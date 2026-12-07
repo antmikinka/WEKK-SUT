@@ -1,0 +1,13 @@
+pod,subsystem_id,subsystem,hardware_spec,verified_metric,mass_kg,power_W,unit_cost_kUSD
+SYS-17L (Lunar),SYS17L-CLK,Space-Compact 87Sr Optical Clock (LTC Engine),"N=2000, T_opt=0.737 s, 13 dB OAT SSS + LTC GR firmware",LTC +56.02 us/day; 24h holdover 0.026 ns (0.78 cm; 229Th 2.59 ps),22.0,65.0,420.0
+SYS-17L (Lunar),SYS17L-GRD,3-Cloud Atom Gradiometer Truss (Lunar PSR),"3-cloud 87Sr Bragg truss L=1.50 m, n_LMT=40, 10 dB SSS",0.0216 E/rtHz (667.2x GGN null),18.5,55.0,390.0
+SYS-17L (Lunar),SYS17L-GYR,Reflectionless Si3N4 Sagnac Optical Gyro,"500 nm Si3N4/SiO2 Kovacic-SUSY PT coupler, L_opt=8.69 m, 0.01 dB/cm","|R|^2=-109.57 dB, ARW=0.0313 deg/rt(hr)",1.2,6.5,18.0
+SYS-17L (Lunar),SYS17L-IMU,Q9 Anti-Stiction MEMS IMU Fringe-Unwrapper,Au/Si proof-mass array (100x100 um2 & 1x1 mm2) + Q11 PU-60A shock mounts,DR_safe=0.345/3.285 um; unwraps 3.13e-09 g,3.8,8.0,24.0
+SYS-17L (Lunar),SYS17L-COM,PSR Cryo-Radiator & Rad-Hard EKF/Tikhonov Avionics,40-110 K PSR MLI + radiator + LunaNet Ka/optical transponder + flight computer,4-hr GPS-free EKF drift 3.04 m RMS; resolves mascon/ice/lava-tube,9.5,28.0,95.0
+SYS-17A (Abyssal),SYS17A-GRD,Compact 3-Cloud Atom Gradiometer (AUV Payload),"3-cloud 87Sr Bragg cell L=0.75 m, n_LMT=60, 10 dB SSS",0.0376 E/rtHz (1334x 1km GGN null); 0 dB sonar,16.0,52.0,360.0
+SYS-17A (Abyssal),SYS17A-GYR,Reflectionless Si3N4 Sagnac Optical Gyro,"500 nm Si3N4/SiO2 Kovacic-SUSY PT coupler, L_opt=8.69 m (275 K locked)","|R|^2=-109.57 dB, ARW=0.0313 deg/rt(hr)",1.2,6.5,18.0
+SYS-17A (Abyssal),SYS17A-CLK,Compact Optical Holdover Clock + MEMS Unwrapper,Micro-cavity Sr/Yb holdover clock + Q9 Casimir-MEMS IMU + Paroscientific depth gauge,24h holdover 0.026 ns; DR_safe=3.285 um,11.5,34.0,210.0
+SYS-17A (Abyssal),SYS17A-POT,Ti-6Al-4V Housing & Q11 Void-Free PU-75D Potting,Vacuum-degassed (<1 mbar) PU-75D (mu=20 MPa) inside Ti-6Al-4V pressure hull,P_crit=50.0 MPa vs 40.60 MPa (SF=1.23x); MUSCL TVD=1.0000,24.0,0.0,48.0
+SYS-17A (Abyssal),SYS17A-CPU,Stealth EKF & Tikhonov Bathymetry Edge Computer,Rad-free subsea GPU/FPGA running 60 s EKF map-match & Li-Oldenburg vent inversion,4-hr GPS/sonar-free drift 4.53 m RMS; 55m vent ROC AUC=1.000,5.3,22.0,36.0
+SYS-17L (Lunar),SYS17L-TOTAL,Complete Lunar Lander/Rover Quantum PNT Pod,5-subsystem vacuum/PSR-rated flight pod,LTC +56.02 us/day; 3.04 m 4-hr EKF,55.0,162.5,947.0
+SYS-17A (Abyssal),SYS17A-TOTAL,"Complete 4,000 m Abyssal AUV Quantum PNT Pod",5-subsystem 40 MPa cavitation-proof stealth pod,0 dB sonar; P_crit=50.0 MPa; 4.53 m 4-hr EKF,58.0,114.5,672.0

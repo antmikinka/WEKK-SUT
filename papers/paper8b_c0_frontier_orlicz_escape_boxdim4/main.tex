@@ -1,0 +1,508 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2.5em}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wekkBlue,
+  citecolor=wekkBlue,
+  urlcolor=wekkBlue,
+  pdftitle={Pushing the 5D C0 Frontier Fence: Sobolev-Orlicz Weak Continuity, Non-Compact Escape, and Box-Dim-4 Obstructions},
+  pdfauthor={Anthony Mikinka}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Vol}{\mathrm{Vol}}
+\newcommand{\Per}{\mathrm{Per}}
+\newcommand{\cof}{\mathrm{cof}}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\dcrit}{d_{\mathrm{crit}}}
+
+\title{\textbf{Pushing the 5D $C^0$ Frontier Fence: \\
+$W^{1,p}$/Orlicz Weak Continuity, Non-Compact Escape, and \\
+Box-Dimension-4 Obstructions in Warped Product Extensions}}
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Paper~8~\cite{Paper8} (Lean 4 Module~19, \texttt{WekkSut.\allowbreak CompensatedCompactnessC0}), we proved that bi-Lipschitz ($W^{1,\infty}$) non-degenerate $C^0$ metric equivalence across the fifth-coordinate singularity $t=0$ fails throughout Regime~III ($\kappa \in (25/16,4)$, $p(\kappa) \in (0,1/5)$, $k(\kappa) \in (0,1/4)$), and closed Sector~\texttt{(a1)}--\texttt{(a2)} weak $C^0$-gauge extensions under five structural hypotheses: compact 4D base geometry, $\beta \le 1$ gradient scaling, subcritical cofactor blow-up ($\gamma < 1$), non-zero Brouwer degree / Lusin-(N) positivity, and singular-set Minkowski dimension $d \le 3$. Here, pushing that frontier fence systematically along all three open axes, we establish a sharp analytical dichotomy separating \emph{genuinely closed} regimes from \emph{irreducible nonlinear geometric and null-escape walls}. Along Axis~I (Sobolev--Orlicz $W^{1,q}$ and anisotropic multi-scale cofactors), we prove exact Murat--Tartar $L^1$ pairing at $q \ge q_{\mathrm{crit}} = 16/5 = 3.2$, strict Rellich--Kondrachov compactness slack for $q > 16/5$, complete critical $\gamma = 1$ closure under an Orlicz $L\log L$--$\exp L$ duality modulus $\omega(t)\to\infty$, and an unconditional anisotropic row-scaling pigeonhole theorem closing every profile with row-exponent sum $\Sigma > -4/3$ (including all volume-preserving $\Sigma = 0$ scalings), juxtaposed against the exact Ball~(1982) 4D radial cavitation family ($\det = 1$, $W^{1,q}$ for $q < 4$) and M\"uller's $L\log L$ biting exclusion. Along Axis~II (non-compact 4D bases), we prove subcritical velocity trapping ($\beta < k+1$), unconditional closure for arbitrary polynomial base growth $|\det g(x)| \le C_0(1+|x|)^{2m}$ under critical logarithmic escape $|x(t)|\le R_0 + c\log(1/t)$, the sharp exponential escape threshold $\lambda c < 2\eta$ versus runaway $\lambda c \ge 2\eta$, the Riemannian-coercive versus Lorentzian-null escape dichotomy, and explicit instantiations on Minkowski/Kerr--Schild, Schwarzschild (degree~4, $2m=4$, $m=2$), and Poincar\'e $\AdS_4$ ($4\sigma < \eta$). Along Axes~III--IV (box-dimension-4 and Lorentzian null compensation), we compute the exact continuous Minkowski ceiling $\dcrit(\kappa) = 4/(k(\kappa)+1) = 4(1-p(\kappa)) = 16/3 - 8/(3\sqrt{\kappa}) \in (16/5, 4)$, prove vanishing $\dcrit$-content closure versus the supercritical tubular fence on $(\dcrit, 4]$, establish Mathlib change-of-variables volume collapse $\Vol_4(x_t(Q)) \le \Lambda_0 |Q| t^{4k} \to 0$ killing Brouwer degree and quasiregular extensions ($\sigma_1/\sigma_4 \ge \Theta(t^{-4k/3})$), unify Steiner perimeter and boundary cofactor explosion ($C_{\mathrm{cof}} \gtrsim t^{-(4k+1)}$), construct explicit 3D folded-sheet and 1D curled Peano-filament witnesses ($d=4$), establish a compact-base Lorentzian SVD sandwich ($\sigma_2, \sigma_3 = \Theta(1)$) closing unfolded straight-tube 1D filaments while leaving the 3D folded sheet ($\sigma_2=\sigma_3=1$, $\det S = -1$) open, restore the $t^{-2k}$ conformal factor to prove algebraic Poincar\'e $\AdS_4$ cross-term divergence $\tilde g_{a5} = \Theta(t^{-(1+k)})$ for all $k > 0$ alongside constant-shift, time-dependent shift, conformal-absorption, and double-null horizon obstructions, and verify stability of determinant floors and $O(t^{4k})$ collapse under subleading curved-ODE remainders $(1+r(u))$. All quantitative identities, analytic estimates, change-of-variables volume bounds, and threshold contradictions are machine-checked in Lean~4 Modules~22 (\texttt{WekkSut.\allowbreak FrontierC0Obstructions}, 18~theorems) and~29 (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}, 12~theorems), bringing the verified suite to 408 kernel-audited declarations across 29~modules with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction: Beyond Paper 8's Frontier Fence}
+\label{sec:intro}
+
+Paper~1~\cite{Paper1} and Paper~8~\cite{Paper8} (unified as Series~M1-I~\cite{PaperM1I}) established that exact power-law Kasner/AdS-type warps parametrized by $\kappa > 0$ split sharply along the Regime~III window $\kappa \in (25/16, 4)$, where the adapted normal exponent satisfies
+\begin{equation}
+  p(\kappa) = \frac{2 - \sqrt{\kappa}}{3\sqrt{\kappa}} \in \Bigl(0, \frac{1}{5}\Bigr),
+  \qquad
+  k(\kappa) = \frac{p(\kappa)}{1 - p(\kappa)} = \frac{2 - \sqrt{\kappa}}{4\sqrt{\kappa} - 2} \in \Bigl(0, \frac{1}{4}\Bigr).
+\end{equation}
+Throughout this window, the $C^0$ adapted-chart determinant factorization
+\begin{equation}
+  \det \tilde G_5(t,z) = C'^8 (\det \widehat W_t(z))^2 \det g(x_t(z))
+  \label{eq:det-factorization}
+\end{equation}
+(proved in Lean~4 Module~19, Theorem~\texttt{adapted\_\allowbreak chart\_\allowbreak 5d\_\allowbreak metric\_\allowbreak det\_\allowbreak factorization}~\cite{Paper8}) pairs an anisotropic chart rescaling $D_z x_t = t^k \widehat W_t(z)$ with the physical $C^0$ non-degeneracy floor $\delta_G \le |\det \tilde G_5| \le M_G$. On compact 4D slices under isotropic subcritical cofactor growth and singular sets of Minkowski dimension $d \le 3$, Paper~8~\cite{Paper8} closed bi-Lipschitz ($W^{1,\infty}$) and Sector~\texttt{(a1)}--\texttt{(a2)} Murat--Tartar~\cite{Murat1978,Tartar1979} weak extensions unconditionally, while leaving open a sharply delineated three-axis frontier fence:
+\begin{enumerate}[label=\textbf{(Axis \Roman*)},leftmargin=2.2em]
+  \item \textbf{Weak Regularity \& Critical Co-Factor Scaling:} Lowering regularity from $W^{1,\infty}$ to $W^{1,q}$ and Orlicz $L\log L$ weak continuity, crossing the $\gamma=1$ cofactor rate and resolving isotropic versus anisotropic multi-scale cofactor matrices $W_{ij} = t^{\beta_i} R_{ij}$, as well as Ball's $W^{1,q}$ cavitation maps~\cite{Ball1982} against M\"uller's equi-integrability~\cite{Muller1990}.
+  \item \textbf{Non-Compact 4D Base Geometry \& Escape:} Dropping global compactness on $(M^4, g)$ so that base trajectories $x_t(z)$ may escape to spatial or null infinity ($|x_t| \to \infty$) where $|\det g(x_t)|$ diverges or collapses.
+  \item \textbf{Fractional Minkowski Box Dimension \& $d=4$ Peano/Folds:} Extending the integer slice codimension bound $d \le 3$ across the continuous Regime~III band up to space-filling topological maps ($d=4$), where volume collapses ($\Vol_4(x_t(Q)) \to 0$) yet Brouwer degree, quasiregular distortion, or Steiner perimeter explosions may compete with folding and null cancellation.
+\end{enumerate}
+
+The purpose of the present paper is to map every edge of this frontier rigorously, distinguishing what closes cleanly by compensated compactness, Orlicz duality, and measure-theoretic area bounds from genuine geometric obstructions whose tightness is witnessed by explicit analytic constructions. In particular, whereas recent causal-diamond, timelike-completeness, and holonomy theorems~\cite{GallowayLing2017,Sbierski2018,GallowayLingSbierski2018,Sbierski2022Duke,Sbierski2024IMRN,Sbierski2025ATMP,Sbierski2026Invent} resolve $C^0$ or $C^{0,1}_{\mathrm{loc}}$ inextendability for globally hyperbolic, timelike-complete, FLRW, or weak-null-singularity spacetimes, finite-volume Regime~III presents a timelike, null-incomplete boundary $\{t=0\}$ where those global causal hypotheses do not hold directly, making chart-level analytic and geometric classification essential.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[xscale=2.7, yscale=2.0, >=Stealth]
+    % Axes
+    \draw[->] (0.0,0) -- (4.35,0) node[right] {$\kappa$};
+    \draw[->] (0.0,0) -- (0.0,2.2) node[above] {Threshold};
+
+    % Shaded bands
+    \fill[wekkBlue!10] (1.5625,0) rectangle (4.0,1.6);
+    \fill[wekkRed!10] (1.5625,1.6) rectangle (4.0,2.0);
+    \draw[dashed, wekkGray] (0.25,0) -- (0.25,2.05);
+    \draw[dashed, wekkBlue] (1.5625,0) -- (1.5625,2.05);
+    \draw[dashed, wekkGreen] (4.0,0) -- (4.0,2.05);
+    \draw[dotted, wekkGold, thick] (1.3061,0) -- (1.3061,2.05);
+
+    % Reference levels on y: map y_math in [2,4] to y_plot = y_math - 2 in [0, 2]
+    \draw[thin, gray!50] (0,1.0) -- (4.1,1.0);
+    \draw[thin, gray!50] (0,1.2) -- (4.1,1.2);
+    \draw[thin, gray!50] (0,2.0) -- (4.1,2.0);
+    \node[left, font=\small] at (0,0.0) {$2.0$};
+    \node[left, font=\small] at (0,1.0) {$3.0$};
+    \node[left, font=\small] at (0,1.2) {$3.2 = \tfrac{16}{5}$};
+    \node[left, font=\small] at (0,2.0) {$4.0$};
+
+    % Plot d_crit(kappa) = 16/3 - 8/(3*sqrt(kappa)), mapped to y_plot = d_crit - 2
+    % Values: k=1 -> 2.667 (0.667); k=64/49 (1.306) -> 3.0 (1.0); k=25/16 (1.5625) -> 3.2 (1.2); k=2 -> 3.448 (1.448); k=3 -> 3.794 (1.794); k=4 -> 4.0 (2.0)
+    \draw[very thick, wekkBlue]
+      plot[domain=0.8:4.0, samples=80, smooth] (\x, {10/3 - 8/(3*sqrt(\x))});
+
+    % Horizontal Sobolev line q_crit = 16/5 = 3.2 (y_plot = 1.2) and Ball cavitation wall q=4 (y_plot = 2.0)
+    \draw[thick, wekkGreen] (1.5625,1.2) -- (4.0,1.2);
+    \draw[thick, wekkRed] (0.0,2.0) -- (4.0,2.0);
+
+    % Landmark dots
+    \fill[wekkGold] (1.3061, 1.0) circle (1.8pt);
+    \fill[wekkBlue] (1.5625, 1.2) circle (2.0pt);
+    \fill[wekkGreen] (4.0, 2.0) circle (2.0pt);
+
+    % X-axis labels
+    \node[below, font=\scriptsize] at (0.25, 0) {$\frac{1}{4}$};
+    \node[below, font=\scriptsize, yshift=-7pt] at (1.3061, 0) {$\frac{64}{49}$};
+    \node[below, font=\scriptsize] at (1.5625, 0) {$\frac{25}{16}$};
+    \node[below, font=\scriptsize] at (4.0, 0) {$4$ ($k=0$)};
+
+    % Annotations
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (1.75, 1.65)
+      {$d_{\mathrm{crit}}(\kappa) = \frac{16}{3} - \frac{8}{3\sqrt{\kappa}}$};
+    \node[wekkGreen, font=\scriptsize, anchor=south west] at (2.25, 1.22)
+      {Sobolev threshold $q_{\mathrm{crit}} = \tfrac{16}{5}$};
+    \node[wekkRed, font=\scriptsize, anchor=south] at (2.8, 2.02)
+      {Ball 4D cavitation cutoff ($q=4$) / Box-Dim $d=4$};
+    \node[wekkBlue, font=\scriptsize] at (2.8, 0.55)
+      {Regime III Closed ($d < d_{\mathrm{crit}}$, $q > \frac{16}{5}$, $\lambda c < 2\eta$)};
+  \end{tikzpicture}
+  \caption{The pushed 5D $C^0$ frontier across Regime~III ($\kappa \in (25/16, 4)$). The critical Sobolev exponent $q_{\mathrm{crit}} = 16/5 = 3.2$ governs $W^{1,q}$ Murat--Tartar pairing, while the continuous Minkowski ceiling $d_{\mathrm{crit}}(\kappa) = 4/(k(\kappa)+1)$ interpolates smoothly from $3$ at $\kappa = 64/49$ through $16/5$ at $\kappa = 25/16$ up to the analytic boundary $4$ at $\kappa = 4$ ($p=0, k=0$). Above $d_{\mathrm{crit}}(\kappa)$, pure tubular covering admits a supercritical fence; below $q=4$, Ball radial cavitation maps satisfy $\det = 1$ pointwise in $W^{1,q}$.}
+  \label{fig:frontier-phase-diagram}
+\end{figure}
+
+Every theorem and bound reported in this manuscript is accompanied by a complete formal proof in Lean~4~v4.14.0~\cite{deMouraUllrich2021} + Mathlib~\cite{Mathlib2020} in Modules~22 (\texttt{WekkSut.\allowbreak FrontierC0Obstructions}, 18~theorems) and~29 (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}, 12~theorems), extending Paper~8's Module~19~\cite{Paper8} within the 29-module, 408-theorem audited suite (\texttt{WekkSut.\allowbreak AxiomAudit}, available at \url{https://github.com/antmikinka/wekk-suk}) with zero \texttt{sorry} and zero custom axioms (see Tables~\ref{tab:lean-registry} and~\ref{tab:lean-registry-mod29}). Note carefully what the Lean~4 kernel verifies versus what remains standard PDE functional analysis: Lean~4 certifies all finite-dimensional matrix/cofactor algebra, Legendre--Fenchel Orlicz inequalities, radial cavitation integrals, measure-theoretic change-of-variables volume collapse, asymptotic power/logarithmic exclusions, SVD/Witt singular-value bounds, curved-ODE remainder stability factors, and witness identities unconditionally, while invoking weak-$L^1$ integration by parts or Lusin-(N) / Area-Formula regularity for hypothetical PDE limits is stated explicitly in the analytic theorems.
+
+\section{Axis I: Sobolev--Piola \texorpdfstring{$W^{1,q}$}{W(1,q)}, Orlicz \texorpdfstring{$L\log L$}{L log L}, Anisotropic Scalings \& Cavitation}
+\label{sec:axis1}
+
+\subsection{Critical 4D Sobolev--Piola Pairing at \texorpdfstring{$q = 16/5$}{q = 16/5} and Orlicz \texorpdfstring{$L\log L$}{L log L} Closure}
+
+In 4 spatial dimensions, if a normalized family $y_t \in W^{1,q}(Q;\R^4)$ with $q \in (3,4)$ has derivative matrix $\widehat W_t = D_z y_t \in L^q$, then the $3\times 3$ cofactor matrix $\cof(\widehat W_t)$ lies in $L^{q/3}$ while the Sobolev embedding places $y_t \in L^{q^*}$ with $q^* = 4q/(4-q)$. For Murat--Tartar distributional weak continuity~\cite{Murat1978,Tartar1979,Ball1977} of $4 \det \widehat W_t = \mathrm{div}((\cof \widehat W_t)^T y_t)$ to pair in $L^1$ (and compactly via Rellich--Kondrachov), Hölder's inequality imposes sharp arithmetic thresholds that extend directly to any critical Orlicz blow-up modulus~\cite{IwaniecSbordone1992}.
+
+\begin{theorem}[Sobolev--Piola $q \ge 16/5$ \& Orlicz $L\log L$ Critical Closure; Thms.~1--2]
+\label{thm:sobolev-orlicz}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{4D Sobolev--Piola Threshold:} For every $q \in (3,4)$,
+  \begin{equation}
+    \frac{1}{q^*} + \frac{3}{q} = \frac{4-q}{4q} + \frac{3}{q} \le 1
+    \quad\Longleftrightarrow\quad q \ge \frac{16}{5} = 3.2,
+    \qquad
+    \frac{q}{q-3} < \frac{4q}{4-q}
+    \quad\Longleftrightarrow\quad q > \frac{16}{5},
+  \end{equation}
+  with exact endpoint saturation $(4 - 16/5)/(4\cdot 16/5) + 3/(16/5) = 1$. Moreover, if any rescaled cofactor-pairing residual satisfies $\Delta I_\psi \le s_{\mathrm{sign}} L(t)$ with $L(t) = -R(t)$ and $|R(t)| \le (C_y t^{\eta_y})(M_{\mathrm{cof}} t^{-3\theta})$ on $t \in (0,1]$ with $\Delta, I_\psi > 0$, then $3\theta < \eta_y$ yields a contradiction ($t^{\eta_y - 3\theta} \to 0$) (\texttt{sobolev\_\allowbreak piola\_\allowbreak 4d\_\allowbreak critical\_\allowbreak exponents\_\allowbreak and\_\allowbreak holder\_\allowbreak closure}).
+  \item \textbf{Orlicz $L\log L$--$\exp L$ Young Duality:} For all $a \ge 0$ and $b \in \R$,
+  \begin{equation}
+    ab \le \bigl[(1+a)\log(1+a) - a\bigr] + \bigl[e^b - b - 1\bigr],
+    \label{eq:orlicz-young}
+  \end{equation}
+  with exact equality at $a = e^b - 1$ for $b \ge 0$. Consequently, the $\gamma = 1$ cofactor wall of Paper~8~\cite{Paper8} closes unconditionally for every superlinear blow-up suppression $|R(t)| \le (C_y t) \cdot M_{\mathrm{cof}} / (t\,\omega(t))$ whenever $\omega(t) \to +\infty$ as $t \to 0^+$, instantiated explicitly by $\omega(t) = (\log(e + 1/t))^\beta$ ($\beta > 0$) (\texttt{orlicz\_\allowbreak llogl\_\allowbreak exp\_\allowbreak young\_\allowbreak duality\_\allowbreak and\_\allowbreak critical\_\allowbreak modulus\_\allowbreak closure}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{General Anisotropic Multi-Scale Scaling and the \texorpdfstring{$\Sigma = 0$}{Sigma = 0} Pigeonhole Wall}
+
+Paper~8~\cite{Paper8} analyzed isotropic scaling $\widehat W_t \sim t^{-p}$ (or homogeneous cofactor rate $O(t^{-\gamma})$). A natural escape attempt tries to compensate one rapidly collapsing row or direction against diverging perpendicular rows so that $|\det \widehat W_t|$ stays bounded from below. Theorem~\ref{thm:anisotropic-pigeonhole} classifies every row-scaling ansatz completely.
+
+\begin{theorem}[Anisotropic Row-Scaling Law \& $\Sigma > -4/3$ Pigeonhole Closure; Lean~4 Thm.~3]
+\label{thm:anisotropic-pigeonhole}
+Let $\beta \colon \{0,1,2,3\} \to \R$ be arbitrary row-scaling exponents with $\Sigma := \sum_{\mu=0}^3 \beta_\mu$, and define $W_{ij}(t) := t^{\beta_i} R_{ij}$ ($t > 0$) for any $4\times 4$ matrix $R$ obeying $|R_{ij}| \le M$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Exact Cofactor \& Determinant Identity:} For all $a,\mu \in \{0,1,2,3\}$,
+  \begin{equation}
+    \adj(W)_{a\mu} = t^{\Sigma - \beta_\mu}\,\adj(R)_{a\mu},
+    \qquad
+    \det W = t^\Sigma \det R,
+    \qquad
+    |\adj(W)_{a\mu}| \le 6 M^3 t^{\Sigma - \beta_\mu}.
+  \end{equation}
+  \item \textbf{Pigeonhole Closure Across $\Sigma > -4/3$:} Under bounded base velocity ($|y^\mu| \le C t$), each row's Murat--Tartar contribution scales as $O(t^{1 + \Sigma - \beta_\mu})$. Whenever $\Sigma > -4/3$---and in particular for \emph{every} volume-preserving anisotropic scaling with $\Sigma = 0$---there exists a row $\mu$ with $\beta_\mu < \Sigma + 1$, forcing $1 + \Sigma - \beta_\mu > 0$ and closing the extension via distributional integration along that row's divergence form.
+  \item \textbf{Sharp $\Sigma = -4/3$ \& Single-Row $\Sigma = 0$ Wall:} Equality holds simultaneously at the isotropic wall $\beta = (-1/3,-1/3,-1/3,-1/3)$ ($\Sigma = -4/3$) and the single-row anisotropic wall $\beta = (1,-1/3,-1/3,-1/3)$ ($\Sigma = 0$, row $\mu=0$ giving $1 + \Sigma - \beta_0 = 0$, $O(1)$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Ball (1982) 4D Radial Cavitation vs.\ M\"uller's \texorpdfstring{$L\log L$}{L log L} Equi-Integrability}
+
+\begin{theorem}[Ball Cavitation vs.\ M\"uller Biting Closure; Lean~4 Thms.~4--5]
+\label{thm:ball-muller}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{4D Radial Cavitation} (\texttt{ball\_\allowbreak 4d\_\allowbreak cavitation\_\allowbreak exact\_\allowbreak unit\_\allowbreak det\_\allowbreak and\_\allowbreak w1q\_\allowbreak threshold})\textbf{:} For any $\lambda > 0$ and $\rho > 0$, the 4D Ball map~\cite{Ball1982,BallMurat1984} with radial profile $r(\rho) = (\rho^4 + \lambda^4)^{1/4}$ maps $B_1\setminus\{0\}$ onto $B_{(1+\lambda^4)^{1/4}}\setminus \overline{B_\lambda}$, satisfying $\frac{dr}{d\rho} = \rho^3(\rho^4+\lambda^4)^{-3/4}$ and exact unit Jacobian
+  \begin{equation}
+    r'(\rho)\left(\frac{r(\rho)}{\rho}\right)^3 = 1,
+    \qquad
+    \Vol_4(B_\lambda) = \bigl((1+\lambda^4)-1\bigr)\frac{\pi^2}{2} = \frac{\pi^2}{2}\lambda^4 > 0,
+  \end{equation}
+  creating an interior cavity $B_\lambda$ of volume $\frac{\pi^2}{2}\lambda^4$ (outer-ball volume defect $((1+\lambda^4)-1)\frac{\pi^2}{2}$).
+  Its radial $W^{1,q}$ density satisfies $\int_\delta^1 s^{3-q}\,ds = (1 - \delta^{4-q})/(4-q) < 1/(4-q)$ uniformly as $\delta \to 0^+$ for all $q < 4$, breaking down logarithmically via $\int_\delta^1 s^{-1}\,ds = \log(1/\delta) \to \infty$ at $q = 4$. Thus pointwise $\det = 1$ inside $W^{1,q}$ ($q < 4$) cannot exclude cavitation without additional topological/energy controls~\cite{KinderlehrerPedregal1991}.
+  \item \textbf{M\"uller $L\log L$ Equi-Integrability} (\texttt{muller\_\allowbreak llogl\_\allowbreak equiintegrability\_\allowbreak and\_\allowbreak biting\_\allowbreak det\_\allowbreak contradiction})\textbf{:} Conversely, for every $s \ge 0$ and $R > 0$,
+  \begin{equation}
+    s \le R + \frac{s\log(1+s)}{\log(1+R)}.
+  \end{equation}
+  Therefore any family $\{J_t \ge 0\}$ with uniform $L\log L$ bound $\int_E J_t \le R|E| + M/\log(1+R)$ is uniformly equi-integrable: for every $\varepsilon > 0$ there exist $R>0$ and $\delta>0$ such that $|E| \le \delta \implies \int_E J_t < \varepsilon$, excluding concentrated Dirac/biting Jacobian spikes~\cite{Muller1990}.
+\end{enumerate}
+\end{theorem}
+
+\section{Axis II: Non-Compact 4D Base Relaxation and Canonical Einstein Manifolds}
+\label{sec:axis2}
+
+When $(M^4, g)$ is non-compact, the physical metric factor $\det g(x_t(z))$ in~\eqref{eq:det-factorization} need not remain bounded away from $0$ or $\infty$ if base trajectories escape to infinity as $t \to 0^+$. We classify base escape via velocity scaling and curvature/determinant asymptotics of canonical 4D Einstein manifolds.
+
+\begin{theorem}[Velocity Trapping \& Logarithmic Escape; Thm.~6]
+\label{thm:velocity-trap}
+Let $x \in C^1([t,t_0];\R)$ satisfy $|\partial_s x(s)| \le B s^{k-\beta}$ ($B \ge 0$) on $[t,t_0] \subset (0,t_0]$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\beta < k + 1$, the displacement is trapped inside a uniform compact ball independent of $t \to 0^+$:
+  \begin{equation}
+    |x(t_0) - x(t)| \le \frac{B}{k + 1 - \beta}\bigl(t_0^{k+1-\beta} - t^{k+1-\beta}\bigr) \le \frac{B}{k + 1 - \beta} t_0^{k+1-\beta}.
+  \end{equation}
+  \item At the critical $1/s$ velocity threshold $\beta = k+1$ ($|\partial_s x(s)| \le c s^{-1}$), trajectories can diverge at most logarithmically: $|x(t_0) - x(t)| \le c\log(t_0/t)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Polynomial Closure, Exponential Threshold \& Coercivity; Thms.~7--8]
+\label{thm:poly-exp-escape}
+Suppose~\eqref{eq:det-factorization} holds with $|\det \tilde G_5(t)| \ge \delta_G > 0$, $|\det \widehat W_t| \le C_{\mathrm{rhs}} t^\eta$ ($\eta > 0$), and critical logarithmic base escape $x_{\mathrm{abs}}(t) \le R_0 + c\log(1/t)$ for $t \in (0,1]$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Unconditional Polynomial Closure:} For \emph{every} polynomial base determinant growth $|\det g(x_t)| \le C_0 (1 + x_{\mathrm{abs}}(t))^{2m}$ ($m \in \N$), logarithmic factors $(1 + R_0/c_{\max} + \log(1/t))^m$ lose to $t^\eta$, forcing a contradiction ($C^0$ closure holds unconditionally; \texttt{noncompact\_\allowbreak polynomial\_\allowbreak det\_\allowbreak escape\_\allowbreak closure}).
+  \item \textbf{Sharp Exponential Escape Threshold:} Under exponential determinant growth $|\det g(x_t)| \le C_0 \exp(\lambda x_{\mathrm{abs}}(t))$, $C^0$ extension closes unconditionally whenever
+  \begin{equation}
+    \lambda c < 2\eta,
+    \label{eq:exp-threshold}
+  \end{equation}
+  whereas for $\lambda c \ge 2\eta$ the lower bound $C'^8 (\Delta_0 t^\eta)^2 C_0 \exp(\lambda c \log(1/t)) \ge C'^8 \Delta_0^2 C_0 > 0$ holds uniformly on $(0,1]$, creating an algebraic runaway channel (\texttt{noncompact\_\allowbreak exponential\_\allowbreak escape\_\allowbreak threshold\_\allowbreak and\_\allowbreak coercive\_\allowbreak dichotomy}).
+  \item \textbf{Riemannian Coercivity vs.\ Lorentzian Null Dichotomy:} Whenever a base metric is coercive ($c_g \|u\|^2 \le g(u,u) \le M_u$, $c_g > 0$), velocity is uniformly bounded $|u| \le \sqrt{M_u / c_g}$, forcing compact trapping by Theorem~\ref{thm:velocity-trap}(i) ($\beta = k < k+1$). Only indefinite (Lorentzian) metrics allow $g(n_0,n_0)=0$ along null vectors $n_0 \ne 0$ to evade the $\tilde g_{55}$ bound~\cite{GallowayLing2017,Sbierski2018}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Canonical Non-Compact 4D Einstein Bases; Lean~4 Thm.~9]
+\label{thm:einstein-bases}
+Applying Theorems~\ref{thm:velocity-trap}--\ref{thm:poly-exp-escape} to standard 4D Einstein base metrics yields:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Minkowski \& Kerr--Schild:} $|\det g| = 1$ ($m=0$), closed unconditionally regardless of escape distance.
+  \item \textbf{Schwarzschild Exterior:} In spherical coordinates, $|\det g(r,\theta)| = |r^4\sin^2\theta| \le (1+r)^4$ ($r \ge 0$), closed unconditionally by Theorem~\ref{thm:poly-exp-escape}(i) with degree $4$ ($2m=4$, $m=2$).
+  \item \textbf{Poincar\'e $\AdS_4$ ($ds_4^2 = L^2 w^{-2}(-d\tau^2 + d\vec z^{\,2} + dw^2)$):} With $|\det g| = L^8/w^8$, any horizon-bounded trajectory $w(t) \ge w_0 > 0$ satisfies $|\det g| \le (L/w_0)^8$ and closes unconditionally. Toward the conformal boundary $w(t) \ge c_w t^\sigma$, the extension closes unconditionally whenever $4\sigma < \eta$, while hitting exact boundary compensation at $\sigma = \eta/4$: $C'^8(\Delta_0 t^\eta)^2 L^8 (c_w t^{\eta/4})^{-8} = C'^8 \Delta_0^2 (L/c_w)^8$.
+\end{enumerate}
+\end{theorem}
+
+\section{Axes III \& IV: Continuous Minkowski Ceiling, Volume Collapse, Steiner--Peano Explosion \& Frontier Witnesses}
+\label{sec:axes34}
+
+\subsection{Continuous Regime III Ceiling \texorpdfstring{$\dcrit(\kappa) \in (16/5, 4)$}{d\_crit(kappa) in (16/5, 4)} and the Supercritical Fence}
+
+Paper~8~\cite{Paper8} proved exclusion of tubular singular sets of integer dimension $d \le 3$. Resolving the full continuous range $d \in [0,4]$ reveals the exact fractional ceiling matching Figure~\ref{fig:frontier-phase-diagram}.
+
+\begin{theorem}[Continuous Box-Dimension Ceiling $\dcrit(\kappa)$ \& Supercritical Fence; Thms.~10--11]
+\label{thm:dcrit}
+Define $\dcrit(\kappa) := \frac{4}{k(\kappa)+1}$ for $\kappa \in (1/4, 4]$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Exact Formula \& Landmarks} (\texttt{fractional\_\allowbreak minkowski\_\allowbreak box\_\allowbreak dim\_\allowbreak ceiling\_\allowbreak regime\_\allowbreak III}): Throughout $\kappa \in (1/4, 4]$,
+  \begin{equation}
+    \dcrit(\kappa) = 4\bigl(1 - p(\kappa)\bigr) = \frac{16}{3} - \frac{8}{3\sqrt{\kappa}},
+  \end{equation}
+  with exact values $\dcrit(64/49) = 3$, $\dcrit(25/16) = 16/5 = 3.2$, and $\dcrit(4) = 4$. On all of Regime~III ($\kappa \in (25/16, 4)$), $16/5 < \dcrit(\kappa) < 4$, and every real Minkowski dimension $d < \dcrit(\kappa)$ satisfies $4k < (4-d)(k+1)$ and is closed unconditionally.
+  \item \textbf{Critical Zero-Content Closure \& Supercritical Fence} (\texttt{critical\_\allowbreak minkowski\_\allowbreak zero\_\allowbreak content\_\allowbreak closure\_\allowbreak and\_\allowbreak supercritical\_\allowbreak fence}): At the exact threshold $d = \dcrit(\kappa)$, vanishing Minkowski content ($\omega_c(t) \to 0$) closes the bound $c_0 t^{4k} \le \omega_c(t)(R_0 t^{k+1})^{4-d}$. Conversely, for \emph{every} supercritical $d \in (\dcrit(\kappa), 4]$, $(4-d)(k+1) < 4k$, so there explicitly exists $t_* \in (0,1]$ such that $c_0 t^{4k} \le C_{\mathrm{tub}}(R_0 t^{k+1})^{4-d}$ holds for all $t \in (0,t_*]$: pure tubular volume comparison alone cannot rule out dimensions $d > \dcrit(\kappa)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Measure-Theoretic Volume Collapse, Lusin-(N), Quasiregular Blow-Up \& Steiner Bridge}
+
+To penetrate the $d \in (\dcrit(\kappa), 4]$ region where pure tubular bounds stall, we exploit the upper physical determinant bound $|\det \tilde G_5| \le M_G$ together with Mathlib's $C^1$ change-of-variables area inequality.
+
+\begin{theorem}[Volume Collapse, Lusin-(N) \& Quasiregular Blow-Up; Thms.~12--13]
+\label{thm:vol-qr}
+Suppose $\delta_g \le |\det g|$ and $|\det \tilde G_5| \le M_G$ with $C' > 0$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Two-Sided Bound \& Measure Collapse:} The rescaled slice derivative obeys $|\det \widehat W_t| \le \Lambda_0 := \sqrt{M_G / ((C')^8 \delta_g)}$. For any injective $C^1$ slice $x_t$ on a measurable set $Q \subset \R^4$ satisfying $|\det D x_t(z)| \le \Lambda_0 t^{4k}$ ($k > 0$), Mathlib's area theorem (\texttt{MeasureTheory.\allowbreak lintegral\_\allowbreak image\_\allowbreak eq\_\allowbreak lintegral\_\allowbreak abs\_\allowbreak det\_\allowbreak fderiv\_\allowbreak mul}) forces
+  \begin{equation}
+    \Vol_4(x_t(Q)) \le \Lambda_0 \, t^{4k}\,\Vol_4(Q) \xrightarrow[t\to 0^+]{} 0.
+  \end{equation}
+  Hence no positive-measure ball $U \subset x_t(Q)$ (as required by a stable non-zero Brouwer degree~\cite{Paper8}) can persist as $t \to 0^+$ (\texttt{upper\_\allowbreak det\_\allowbreak bound\_\allowbreak volume\_\allowbreak collapse\_\allowbreak and\_\allowbreak degree\_\allowbreak ball\_\allowbreak closure}).
+  \item \textbf{Lusin-(N) Exclusion \& Quasiregular Obstruction:} Any limiting map $x_0$ preserving volume collapse ($\Vol_4(x_0(Q)) \le \Lambda_0 \Vol_4(Q) t^{4k}$, which applies unconditionally to Lipschitz and $W^{1,q}$, $q>4$, maps satisfying Lusin's Condition~(N)~\cite{MarcusMizel1973,Reshetnyak1989}) satisfies $\Vol_4(x_0(Q)) = 0$. Moreover, if the singular values $0 < \sigma_4 \le \sigma_3,\sigma_2,\sigma_1$ obey $\sigma_1\sigma_2\sigma_3\sigma_4 \le \Lambda_0 t^{4k}$, then $\sigma_1 \sigma_4^3 \le \Lambda_0 t^{4k}$ forces linear quasiregular distortion blow-up
+  \begin{equation}
+    \frac{\sigma_1}{\sigma_4} \ge \frac{\sigma_1^{4/3}}{\Lambda_0^{1/3}}\, t^{-4k/3},
+  \end{equation}
+  so no constant-$K$ quasiregular limit ($c_1^4 \le K^3 \Lambda_0 t^{4k}$ with $c_1 > 0$) can exist (\texttt{weak\_\allowbreak jacobian\_\allowbreak zero\_\allowbreak lusin\_\allowbreak n\_\allowbreak and\_\allowbreak quasiregular\_\allowbreak distortion\_\allowbreak blowup}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth]
+    % Left Panel: Collapse & Quasiregular Flattening
+    \begin{scope}[shift={(0,0)}]
+      \draw[thick, wekkGray, rounded corners=4pt] (-0.3,-0.6) rectangle (6.2,3.4);
+      \node[font=\small\bfseries, wekkBlue] at (2.95, 3.05) {(A) Slice Collapse \& QR Flattening};
+      % Initial domain Q
+      \draw[thick, wekkBlue, fill=wekkBlue!10] (0.2,0.5) rectangle (1.7,2.0);
+      \node[font=\footnotesize] at (0.95,1.25) {$Q \subset \R^4$};
+      \node[font=\scriptsize, below] at (0.95,0.45) {$\Vol_4(Q) > 0$};
+      % Arrow x_t
+      \draw[->, thick] (1.85,1.25) -- (3.05,1.25) node[midway, above, font=\scriptsize] {$x_t$};
+      % Flattened pancake x_t(Q)
+      \draw[thick, wekkRed, fill=wekkRed!15] (4.55,1.25) ellipse (1.35 and 0.16);
+      \node[font=\scriptsize, above] at (4.55,1.48) {$\sigma_1 / \sigma_4 \ge (\sigma_1^4/\Lambda_0)^{1/3} t^{-4k/3}$};
+      \node[font=\scriptsize, below] at (4.55,0.98) {$\Vol_4(x_t(Q)) \le \Lambda_0 |Q| t^{4k} \to 0$};
+      \node[font=\scriptsize, wekkGreen, align=center] at (3.0,-0.05)
+        {Kills $\deg \ne 0$ balls, $K$-quasiregular maps,\\and Lusin-(N) ($W^{1,q},\, q>4$) limits};
+    \end{scope}
+
+    % Right Panel: Folded Sheet vs Curled Peano Filament
+    \begin{scope}[shift={(7.0,0)}]
+      \draw[thick, wekkGray, rounded corners=4pt] (-0.3,-0.6) rectangle (6.6,3.4);
+      \node[font=\small\bfseries, wekkBlue] at (3.15, 3.05) {(B) Box-Dim $4$ Peano \& Reach Wall};
+      % Folded Sheet wave
+      \draw[thick, wekkBlue]
+        (0.2,1.95) sin (0.5,2.40) cos (0.8,1.95) sin (1.1,1.50) cos (1.4,1.95)
+        sin (1.7,2.40) cos (2.0,1.95) sin (2.3,1.50) cos (2.6,1.95);
+      \node[font=\scriptsize, wekkBlue, align=left, anchor=west] at (2.75,1.95)
+        {3D Folded Sheet:\\$A_t \sim t^{-(k+1)},\ \delta_t \sim t^{5k+1}$\\$\Per \sim t^{-(k+1)}$ (Steiner tight)};
+      % Curled Filament box filling
+      \draw[thick, wekkRed]
+        (0.2,0.65) .. controls (0.4,1.15) and (0.7,0.25) .. (0.9,0.85)
+        .. controls (1.1,1.25) and (1.3,0.25) .. (1.6,0.75)
+        .. controls (1.8,1.15) and (2.1,0.25) .. (2.5,0.80);
+      \node[font=\scriptsize, wekkRed, align=left, anchor=west] at (2.75,0.72)
+        {1D Curled Peano Filament:\\$L_t \sim t^{-3(k+1)},\ \delta_t \sim t^{(7k+3)/3}$\\Aspect $L_t/\delta_t \sim t^{-(16k+12)/3}$\\Perimeter $\Per \sim t^{(5k-3)/3}$};
+      \node[font=\scriptsize, wekkGold, align=center] at (3.15,-0.25)
+        {$\varepsilon_t$-neighborhood $V_0 > 0$ filled via reach collapse!};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Contrast across the $d=4$ Box-Dimension Frontier. \textbf{(A)} Any map obeying the upper determinant bound suffers 4-volume collapse $\Theta(t^{4k}) \to 0$ and singular-value ratio blow-up $\Theta(t^{-4k/3})$, ruling out stable degree balls, constant-$K$ quasiregular maps, and $W^{1,q}$ ($q>4$) Lusin-(N) extensions. \textbf{(B)} Under positive reach / folded sheets, Steiner's tubular inequality forces boundary perimeter $\Theta(t^{-(k+1)})$ and cofactor explosion $\Theta(t^{-(4k+1)})$; dropping reach permits 1D Peano filaments whose $\varepsilon_t$-neighborhood has volume $\Theta(1)$ while ordinary surface perimeter vanishes or blows up only as $t^{(5k-3)/3}$.}
+  \label{fig:peano-reach-wall}
+\end{figure}
+
+When can an $O(t^{4k})$-volume sheet $x_t(Q)$ still fill an open $t^{k+1}$-neighborhood of a limit $V_0 > 0$? Theorem~\ref{thm:steiner-peano} connects linear Steiner geometry directly to boundary cofactor blow-up~\cite{Paper8} while exposing the exact Peano/reach limitation shown in Figure~\ref{fig:peano-reach-wall}(B).
+
+\begin{theorem}[Steiner--Peano Cofactor Explosion \& Sharpness Witnesses; Thms.~14--15]
+\label{thm:steiner-peano}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Steiner Linear Tubular Bridge:} Let $\varepsilon_t = \frac{B}{k+1} t^{k+1}$ ($k>0$). Under the linear Steiner estimate $V_0 \le \Vol_4(x_t(Q)) + C_{\mathrm{per}}\varepsilon_t \Per(x_t(Q))$, volume collapse $\Vol_4(x_t(Q)) \le \Lambda_0 |Q| t^{4k}$, and boundary cofactor bound $\Per(x_t(Q)) \le A_{\partial Q} t^{3k} C_{\mathrm{cof}}(t)$, there exists $t_* \in (0,1]$ such that for all $t \in (0,t_*]$,
+  \begin{equation}
+    \Per(x_t(Q)) \ge \frac{V_0(k+1)}{2 C_{\mathrm{per}} B}\, t^{-(k+1)},
+    \qquad
+    C_{\mathrm{cof}}(t) \ge \frac{V_0(k+1)}{2 C_{\mathrm{per}} B A_{\partial Q}}\, t^{-(4k+1)}.
+    \label{eq:steiner-cof-explosion}
+  \end{equation}
+  Thus under linear Steiner validity, the rescaled boundary cofactor $L^1$-norm must blow up at rate at least $t^{-(4k+1)}$, unifying Wall~\texttt{(b)} directly into Wall~\texttt{(c)}~\cite{Paper8} (\texttt{steiner\_\allowbreak peano\_\allowbreak d4\_\allowbreak perimeter\_\allowbreak and\_\allowbreak cofactor\_\allowbreak explosion\_\allowbreak bridge}).
+  \item \textbf{Sharpness Witnesses: 3D Folded Sheet vs.\ 1D Peano Filament:} For $\varepsilon_t = \frac{B}{k+1} t^{k+1}$ and all $k>0, t>0$ (\texttt{peano\_\allowbreak ribbon\_\allowbreak scaling\_\allowbreak sharpness\_\allowbreak and\_\allowbreak aspect\_\allowbreak ratio\_\allowbreak witness}):
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{3D Folded Sheet} ($A_t = A_0 t^{-(k+1)}$, $\delta_{\mathrm{sheet}} = \delta_0 t^{5k+1}$): achieves exact volume collapse $A_t \delta_{\mathrm{sheet}} = A_0\delta_0 t^{4k}$ and $\varepsilon_t$-neighborhood volume $A_t \varepsilon_t = A_0 B/(k+1) = \Theta(1)$, saturating Theorem~\ref{thm:steiner-peano}(i) tightly.
+    \item \emph{1D Curled Peano Filament} ($L_t = L_0 t^{-3(k+1)}$, $\delta_{\mathrm{fil}} = \delta_0 t^{(7k+3)/3}$): achieves $L_t \delta_{\mathrm{fil}}^3 = L_0\delta_0^3 t^{4k}$ and unit tubular neighborhood $L_t \varepsilon_t^3 = L_0(B/(k+1))^3 = \Theta(1)$, while forcing aspect-ratio blow-up $L_t / \delta_{\mathrm{fil}} = (L_0/\delta_0) t^{-(16k+12)/3}$ and reduced surface perimeter $L_t \delta_{\mathrm{fil}}^2 = L_0\delta_0^2 t^{(5k-3)/3}$. Hence linear Steiner control cannot be applied blindly when reach collapses, requiring curvature-integral controls~\cite{Paper8}.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+For the singular-value separation distinguishing unfolded straight-tube 1D filaments from the 3D folded sheet above, see Proposition~\ref{prop:svd-peano}.
+
+\subsection{Nonlinear Lorentzian Cross-Term Blow-Up and the \texorpdfstring{$\kappa = 4$}{kappa = 4} Sanity Lock}
+
+To probe whether Lorentzian null compensation on Poincar\'e $\AdS_4$~\cite{GallowayLing2017} can smuggle a non-trivial $C^0$ extension across $t=0$ by canceling the divergent $(dt)^2$ metric term via $\tilde g_{55} = 1$, we examine the off-diagonal metric components directly under the exact warped metric $d\hat s^2 = C'^2 t^{-2k}\frac{L^2}{w^2}\bigl(-d\tau^2 + dw^2 + d\vec z^{\,2}\bigr) + dt^2$.
+
+\begin{theorem}[Nonlinear Lorentzian $\AdS_4$ Cross-Term Obstruction \& $\kappa=4$ Lock; Thms.~16--18]
+\label{thm:lorentz-turnoff}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Algebraic Cross-Term Divergence:} In Poincar\'e $\AdS_4$ with $d\hat s^2 = C'^2 t^{-2k}\frac{L^2}{w^2}\bigl(-d\tau^2 + dw^2 + d\vec z^{\,2}\bigr) + dt^2$, $w(t,Z) = t^{-k} W_0(Z)$ ($W_0 \ne 0$), null-compensated coordinate $\tau(t,Z) = t^{-k} W_0(Z) + \tilde\tau(Z)$, and $\partial_t \vec z = 0$, the derivative $\partial_t w = -k t^{-k-1} W_0$ cancels the $(dt)^2$ metric blow-up identically:
+  \begin{equation}
+    \tilde g_{55} = 1 + C'^2 t^{-2k}\frac{L^2}{w^2}\bigl(-(\partial_t\tau)^2 + (\partial_t w)^2\bigr) = 1.
+  \end{equation}
+  Nevertheless, restoring the conformal warp factor $t^{-2k}$ (since $t^{-2k}/w^2 = 1/W_0^2$), every transverse spatial cross-term satisfies identically
+  \begin{equation}
+    \tilde g_{a5} = C'^2 t^{-2k}\frac{L^2}{w^2}\bigl(-(\partial_a \tau)(\partial_t\tau) + (\partial_a w)(\partial_t w)\bigr)
+    = +\frac{C'^2 L^2 k}{W_0}\, t^{-(1+k)}\,\partial_a \tilde\tau(Z).
+  \end{equation}
+  For \emph{every} $k > 0$---and thus across all of Regime~III $k \in (0,1/4)$---the prefactor $t^{-(1+k)} \to +\infty$ diverges strictly faster than $t^{-1}$ as $t \to 0^+$ whenever $\partial_a \tilde\tau \ne 0$, violating $C^0$ continuity across $t=0$, whereas setting $k=0$ kills the cross-term identically (\texttt{nonlinear\_\allowbreak lorentzian\_\allowbreak escape\_\allowbreak cross\_\allowbreak term\_\allowbreak obstruction}, \texttt{ads4\_\allowbreak corrected\_\allowbreak t2k\_\allowbreak cross\_\allowbreak term\_\allowbreak blowup\_\allowbreak all\_\allowbreak k\_\allowbreak pos}).
+  \item \textbf{Real-Analytic $\kappa=4$ Sanity Check \& Unified Regime~III Classification:} At the real-analytic boundary $\kappa = 4$ ($p=0, k=0$), $\dcrit(4) = 4$, volume collapse disappears ($\Lambda_0 |Q| t^0 = \Lambda_0 |Q|$), quasiregular distortion exponents vanish ($t^0 = 1$), and the Lorentzian cross-term vanishes identically---confirming zero false contradictions. Throughout Regime~III ($\kappa \in (25/16, 4)$), $0 < p(\kappa) < 1/5$, $0 < k(\kappa) < 1/4$, $16/5 < \dcrit(\kappa) < 4$, $4k + 1 > 1$, and $\eta - \lambda c/2 > 0$ ($\lambda c < 2\eta$) unify Modules~19, 22, and~29 into a single kernel-verified phase table (\texttt{c8a\_\allowbreak k\_\allowbreak zero\_\allowbreak frontier\_\allowbreak turnoff\_\allowbreak sanity\_\allowbreak battery}, \texttt{unified\_\allowbreak 5d\_\allowbreak c0\_\allowbreak frontier\_\allowbreak fence\_\allowbreak classification\_\allowbreak bridge}, \texttt{module29\_\allowbreak peano\_\allowbreak ads4\_\allowbreak remainder\_\allowbreak stability\_\allowbreak master\_\allowbreak bridge}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Extended \texorpdfstring{$\AdS_4$}{AdS4} Null Geometries, Lorentzian SVD Sandwich, and Remainder Stability}
+\label{sec:mod29-extensions}
+
+The companion formalization (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}, 12~theorems; 30~theorems combined with \texttt{WekkSut.\allowbreak FrontierC0Obstructions} inside the 408-declaration Lean~4 suite) sharpens both the Poincar\'e $\AdS_4$ null-escape boundary and the $d=4$ Peano versus folded-sheet separation while proving stability under subleading curved-ODE remainders.
+
+\begin{proposition}[Poincar\'e $\AdS_4$ Extensions and Escape Walls]
+\label{prop:ads4-extensions}
+Under $d\hat s^2 = C'^2 t^{-2k}\frac{L^2}{w^2}(-d\tau^2 + dw^2 + d\vec z^{\,2}) + dt^2$:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Constant-Shift Collapse ($\partial_a\tilde\tau = 0$):} In Theorem~\ref{thm:lorentz-turnoff}(i), if $\partial_a\tilde\tau = 0$, then $\partial_a\tau = \partial_a w$ cancels the $(\tau,w)$ contribution $-(\partial_a\tau)(\partial_b\tau) + (\partial_a w)(\partial_b w) \equiv 0$ identically, collapsing the 4D tangential metric block $\tilde g_{ab} = \frac{C'^2 L^2}{W_0^2}(D_Z\vec z)^T(D_Z\vec z)$ to $\rank(\tilde g_{ab}) \le 2$ and forcing $\det\tilde g = 0$ everywhere (\texttt{ads4\_\allowbreak constant\_\allowbreak tau\_\allowbreak tilde\_\allowbreak rank2\_\allowbreak collapse\_\allowbreak and\_\allowbreak det\_\allowbreak zero}).
+  \item \textbf{Time-Dependent Shifts \& $\ln t$ Transverse Drift:} For $\tau = w + f(t,Z)$ with $w = t^{-k}W_0(Z)$ and bounded transverse derivatives $|\partial\vec z| = O(1)$, imposing $\tilde g_{55}, \tilde g_{a5} = O(1)$ forces $\partial_t f, \partial_a f = O(t^{k+1})$ on the $+w$ branch (or symmetrically on $-w$), so the $(\tau,w)$ block of $\tilde g_{ab}$ decays as $O(t)$ and closes cleanly. Under logarithmic transverse drift $\vec z = \vec C_0 \ln t + \vec z_0(Z)$ ($\vec C_0 \ne 0$) with $\partial_t f = -|\vec C_0|^2 t^{k-1}/(2k W_0)$ and $\partial_a f = +|\vec C_0|^2 t^k (\partial_a W_0)/(2k^2 W_0^2)$, the $(\tau,w)$ block contributes $-C'^2 L^2 |\vec C_0|^2 (\partial_a W_0)(\partial_b W_0)/(k^2 W_0^4)$, cancelling the $\vec C_0$-parallel part of $(D_Z\vec z_0)^T(D_Z\vec z_0)$ identically (via $\vec C_0\cdot\partial_a\vec z_0 = -|\vec C_0|^2 \partial_a W_0/(k W_0)$) and leaving a residual of $\rank \le 1$ (\texttt{ads4\_\allowbreak time\_\allowbreak dependent\_\allowbreak shift\_\allowbreak and\_\allowbreak log\_\allowbreak z\_\allowbreak rank1\_\allowbreak cancellation}).
+  \item \textbf{Conformal-Absorption Commutator \& Boundary Blow-Up:} Defining $\widetilde W_a^\mu = t^{-k} w^{-1}\partial_a x^\mu$ and $\tilde u^\mu = t^{-k} w^{-1}\partial_t x^\mu$ yields the exact commutator
+  \begin{equation}
+    \partial_a \tilde u^\mu - \partial_t \widetilde W_a^\mu
+    = \Bigl(\frac{k}{t} + \frac{\partial_t w}{w}\Bigr)\widetilde W_a^\mu - \frac{\partial_a w}{w}\tilde u^\mu.
+  \end{equation}
+  Along the horizon ansatz $w = t^{-k}W_0(Z)$, $k/t + \partial_t w/w = 0$ cancels warp damping identically (\texttt{ads4\_\allowbreak conformal\_\allowbreak absorption\_\allowbreak commutator\_\allowbreak and\_\allowbreak horizon\_\allowbreak cancellation}). Conversely, toward the conformal boundary $w(t) = c_w t^\sigma$ ($\sigma > 0$), $\tilde u^w = t^{-k}\partial_t(\ln w) = \sigma t^{-(k+1)} \to +\infty$ diverges unconditionally (forcing $|\tilde u^\tau| \gtrsim \sigma t^{-(k+1)}$ when $\tilde g_{55} = O(1)$), so $t^{k+\sigma}$-integrating-factor absorption cannot achieve $O(t)$ damping (\texttt{ads4\_\allowbreak conformal\_\allowbreak boundary\_\allowbreak velocity\_\allowbreak blowup\_\allowbreak obstruction}).
+  \item \textbf{Double-Null Horizon Ansatz \& Open Walls:} Setting $u_{\mathrm{null}} = \tau - w = t^{k+1}U$ and $v_{\mathrm{null}} = \tau + w = 2t^{-k}$ ($-d\tau^2 + dw^2 = -du_{\mathrm{null}}\,dv_{\mathrm{null}}$, $w = t^{-k}(1 - \frac{1}{2}t^{2k+1}U)$) at fixed $U$ gives
+  \begin{equation}
+    \tilde g_{55} = 1 + \frac{2k(k+1)C'^2 L^2 t^{-1} U}{\bigl(1 - \frac{1}{2}t^{2k+1}U\bigr)^2},
+  \end{equation}
+  blowing up via $+2k(k+1)C'^2 L^2 t^{-1} U$ for $k > 0$ and vanishing at $k = 0$ (\texttt{ads4\_\allowbreak poincare\_\allowbreak horizon\_\allowbreak double\_\allowbreak null\_\allowbreak g55\_\allowbreak blowup}). General non-ansatz horizon maps $u_{\mathrm{null}}(Z,t)$, $v_{\mathrm{null}}(Z,t)$, $\vec z(Z,t)$ with arbitrary $w$-rates or spatial oscillations, as well as $\lambda c \ge 2\eta$ non-compact Einstein escapes, remain genuinely open beyond scalar $|\det g|$ bounds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Compact-Base Lorentzian SVD Sandwich and Peano vs.\ Folded-Sheet Dichotomy]
+\label{prop:svd-peano}
+Let $(M^4, g)$ be a compact 4D Lorentzian base equipped with an auxiliary Riemannian metric $h$, and let $\widehat W_t = U \Sigma V^T$ ($U, V \in O(4)$, singular values $\sigma_1 \ge \sigma_2 \ge \sigma_3 \ge \sigma_4 > 0$) be the singular-value decomposition of the rescaled slice Jacobian with induced block $S = \widehat W_t^T g \widehat W_t$ obeying $\|S\|_{\mathrm{op}} \le C_S$ and $|\det \widehat W_t| \ge \Delta_0 > 0$.
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Lorentzian SVD Sandwich ($\sigma_2, \sigma_3 = \Theta(1)$):} Since $(V^T S V)_{ij} = \sigma_i\sigma_j g(u_i,u_j)$, $C^0$ boundedness yields $|g(u_i,u_j)| \le C_S/(\sigma_i\sigma_j)$. By compactness of the Stiefel frame $(u_1,u_2)$ and Witt's collinearity lemma (Sylvester nondegeneracy of $g$), $\sigma_2$ cannot diverge, forcing an unconditional upper cap $\sigma_2 \le C_2 = O(1)$ (\texttt{lorentzian\_\allowbreak svd\_\allowbreak metric\_\allowbreak entry\_\allowbreak and\_\allowbreak witt\_\allowbreak sigma2\_\allowbreak cap}). Combined with nondegeneracy $\sigma_1\sigma_4 \le B$ and $\sigma_1\sigma_2\sigma_3\sigma_4 \ge \Delta_0$, this forces $\sigma_2 \ge \sigma_3 \ge \Delta_0/(B C_2) = \Theta(1)$ (\texttt{lorentzian\_\allowbreak svd\_\allowbreak sandwich\_\allowbreak sigma3\_\allowbreak lower\_\allowbreak bound}). (Compactness is essential: non-compact horizon limits $g \to 0$ violate the cap.)
+  \item \textbf{Straight-Tube 1D Peano Closure vs.\ 3D Folded Sheet:} Any unfolded straight-tube 1D filament whose transverse singular values satisfy $\sigma_{2,3,4} \to 0$ forces the lower-right $3\times 3$ block of $V^T S V$ to vanish in the limit, locking $\rank(S_0) \le 2$ and $\det\tilde g(0) = 0$ (\texttt{unfolded\_\allowbreak 1d\_\allowbreak peano\_\allowbreak sigma2\_\allowbreak zero\_\allowbreak rank2\_\allowbreak collapse}); moreover, the $\sigma_2,\sigma_3 = \Theta(1)$ spectral gap and transverse projection onto $\operatorname{span}\{E_2,E_3\}$ exclude uniform-$\sigma_1$ locally straight $N_t$-strands of radius $\delta_{\mathrm{fil}} = o(t^k)$. In contrast, the \textbf{3D folded sheet} $\widehat W_t = \operatorname{diag}(t^{-(4k+1)}, 1, 1, t^{4k+1})$ in a null basis $(N_t, E_2, E_3, \bar N_t)$ keeps $\sigma_2 = \sigma_3 = 1$, $\sigma_1\sigma_4 = 1$, and $\det S = -1$ (\texttt{folded\_\allowbreak 3d\_\allowbreak sheet\_\allowbreak svd\_\allowbreak sigma23\_\allowbreak unit\_\allowbreak sharpness\_\allowbreak witness}) while driving boundary cofactor explosion $t^{-(4k+1)}$, bypassing the SVD + Witt cap entirely.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Subleading Curved-ODE Remainder Stability and Causal-Geometry Scope]
+\label{prop:remainder-causal}
+If curved-base or running-coupling perturbations modify the background warp by a bounded subleading remainder $(1+r(u))$ with $|r(u)| \le 1/2$ (giving $\frac{1}{2} \le 1+r(u) \le \frac{3}{2}$ and $C'_{\mathrm{eff}} = C'(1+r)^{1/2}$), then $|\det\widehat W_{\mathrm{eff}}| := |(1+r)^2\det\widehat W| \ge \frac{1}{4}\Delta_0$ whenever $|\det\widehat W| \ge \Delta_0$, the metric-derived floor preserves $|\det\widehat W| \ge \frac{4}{9}\sqrt{\delta_G/(C'^8 C_g)}$ and $(\det\widehat W)^2 \ge (2/3)^4 \delta_G/(C'^8 C_g)$, and the $O(t^{4k})$ volume-collapse bounds survive up to explicit constants $(2/3)^4$ and $(3/2)^4$ (\texttt{subleading\_\allowbreak curved\_\allowbreak ode\_\allowbreak remainder\_\allowbreak det\_\allowbreak and\_\allowbreak volume\_\allowbreak stability}, \texttt{module29\_\allowbreak peano\_\allowbreak ads4\_\allowbreak remainder\_\allowbreak stability\_\allowbreak master\_\allowbreak bridge}); exact algebraic null cancellations still require leading-power stability. Furthermore, while modern causal-diamond, timelike-completeness, and holonomy theorems~\cite{GallowayLing2017,Sbierski2018,GallowayLingSbierski2018,Sbierski2022Duke,Sbierski2024IMRN,Sbierski2025ATMP,Sbierski2026Invent} settle $C^0$ or $C^{0,1}_{\mathrm{loc}}$ inextendability for globally hyperbolic, timelike-complete, FLRW, and weak-null-singularity spacetimes, Regime~III's singular locus $\{t=0\}$ is a timelike, null-incomplete boundary that cannot confine extension-chart causal diamonds inside $M$; thus chart-based compensated compactness and the SVD/$\AdS_4$ obstructions above remain indispensable.
+\end{proposition}
+
+\section{Conclusion: Complete Frontier Ledger \& Machine Verification}
+\label{sec:conclusion}
+
+Pushing Paper~8's five hypotheses systematically yields a clean separation between closed and genuinely sharp regimes:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Genuinely Closed Beyond Paper~8:} $W^{1,q}$ weak extensions for $q > 16/5$ (and critical $q=16/5$ under compact/Orlicz $L\log L$ equi-integrability); every $\gamma = 1$ cofactor rate suppressed by an Orlicz modulus $\omega(t) \to \infty$; all anisotropic multi-scale scalings with row sum $\Sigma > -4/3$ (covering all volume-preserving $\Sigma=0$ scalings); all subcritical base velocities ($\beta < k+1$); all polynomial base metric growths on non-compact Einstein manifolds (Minkowski, Kerr--Schild, Schwarzschild) and subcritical exponential/boundary escapes ($\lambda c < 2\eta$, Poincar\'e $\AdS_4$ $4\sigma < \eta$); every fractional Minkowski dimension $d < \dcrit(\kappa)$ (and vanishing-content $d = \dcrit$); every Lipschitz, $W^{1,q}$ ($q>4$), or constant-$K$ quasiregular extension across $t=0$; unfolded straight-tube 1D Peano filaments ($\sigma_2 \to 0$) and uniform-$\sigma_1$ straight $N_t$-strands of radius $\delta_{\mathrm{fil}}=o(t^k)$ on compact bases; curved-ODE $(1+r(u))$ ($|r|\le 1/2$) remainder perturbations of determinant floors and $O(t^{4k})$ collapse; and Poincar\'e $\AdS_4$ null compensations with $\partial_a\tilde\tau \ne 0$ (now $t^{-(1+k)}$ for all $k > 0$), $\partial_a\tilde\tau = 0$ ($\rank \le 2$), time-dependent $\tau = w + f(t,Z)$ ($|\partial\vec z|=O(1)$), logarithmic drift ($\rank \le 1$), or the double-null horizon ansatz ($v_{\mathrm{null}}=2t^{-k}, u_{\mathrm{null}}=t^{k+1}U$).
+  \item \textbf{Sharp Remaining Analytic Walls:} Below $q=4$, Ball radial cavitation maps prove pointwise $\det=1$ in $W^{1,q}$ cannot alone prevent cavity formation without $L\log L$ or topological control; on $d \in (\dcrit(\kappa), 4]$ without Lusin-(N), quasiregular, or positive-reach Steiner hypotheses, 3D folded sheets $\widehat W_t = \operatorname{diag}(t^{-(4k+1)},1,1,t^{4k+1})$ keep $\sigma_2=\sigma_3=1$ ($\det S=-1$) and evade the compact-base SVD + Witt cap alongside multi-scale cofactor blow-up ($\|\cof\|_{L^1}\gtrsim t^{-1}$); and exponential non-compact escapes with $\lambda c \ge 2\eta$, conformal-boundary $\AdS_4$ profiles with $\sigma \ge \eta/4$, and general non-ansatz Poincar\'e horizon maps remain algebraic escape windows requiring global Lorentzian Einstein/PDE constraints~\cite{Sbierski2018,GallowayLingSbierski2018,Sbierski2026Invent}.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 Kernel Verification Ledger for Module~22 (\texttt{WekkSut.FrontierC0Obstructions}, 18~theorems; historically bringing the suite to 286 and, with Module~29 in Table~\ref{tab:lean-registry-mod29}, to 408 audited declarations across 29~modules with zero \texttt{sorry} and zero custom axioms).}
+  \label{tab:lean-registry}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}c >{\raggedright\arraybackslash}p{7.2cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
+    \toprule
+    \textbf{\#} & \textbf{Lean~4 Theorem Name} & \textbf{Verified Result} \\
+    \midrule
+    1 & \texttt{sobolev\_\allowbreak piola\_\allowbreak 4d\_\allowbreak critical\_\allowbreak exponents\_\allowbreak and\_\allowbreak holder\_\allowbreak closure} & $1/q^* + 3/q \le 1 \iff q \ge 16/5$; $q>16/5$ slack; $3\theta < \eta_y \implies \bot$ \\
+    2 & \texttt{orlicz\_\allowbreak llogl\_\allowbreak exp\_\allowbreak young\_\allowbreak duality\_\allowbreak and\_\allowbreak critical\_\allowbreak modulus\_\allowbreak closure} & $L\log L$--$\exp L$ Young duality; $\gamma=1$ closure for $\omega(t)\to\infty$ \\
+    3 & \texttt{anisotropic\_\allowbreak multiscale\_\allowbreak cofactor\_\allowbreak scaling\_\allowbreak and\_\allowbreak pigeonhole\_\allowbreak wall} & Row-scaling $\Sigma > -4/3$ pigeonhole closure; $\Sigma=-4/3,\, 0$ walls \\
+    4 & \texttt{ball\_\allowbreak 4d\_\allowbreak cavitation\_\allowbreak exact\_\allowbreak unit\_\allowbreak det\_\allowbreak and\_\allowbreak w1q\_\allowbreak threshold} & Exact $r'(\rho)(r/\rho)^3 = 1$, $q<4$ integral vs.\ $\log(1/\delta)$ at $q=4$ \\
+    5 & \texttt{muller\_\allowbreak llogl\_\allowbreak equiintegrability\_\allowbreak and\_\allowbreak biting\_\allowbreak det\_\allowbreak contradiction} & M\"uller $L\log L$ tail bound \& uniform equi-integrability ($\varepsilon$--$\delta$) \\
+    6 & \texttt{subcritical\_\allowbreak velocity\_\allowbreak traps\_\allowbreak trajectory\_\allowbreak in\_\allowbreak compact\_\allowbreak ball} & FTC trapping for $\beta < k+1$; $c\log(t_0/t)$ escape at $\beta=k+1$ \\
+    7 & \texttt{noncompact\_\allowbreak polynomial\_\allowbreak det\_\allowbreak escape\_\allowbreak closure} & Unconditional closure for all $|\det g| \le C_0(1+|x|)^{2m}$ \\
+    8 & \texttt{noncompact\_\allowbreak exponential\_\allowbreak escape\_\allowbreak threshold\_\allowbreak and\_\allowbreak coercive\_\allowbreak dichotomy} & $\lambda c < 2\eta \implies \bot$ vs.\ $\lambda c \ge 2\eta$ runaway; Riemannian vs.\ null \\
+    9 & \texttt{noncompact\_\allowbreak einstein\_\allowbreak bases\_\allowbreak minkowski\_\allowbreak ks\_\allowbreak ads4\_\allowbreak closure\_\allowbreak and\_\allowbreak wall} & Minkowski/KS, Schwarzschild (deg~4, $m=2$), $\AdS_4$ ($4\sigma<\eta$ vs.\ $\eta/4$) \\
+    10 & \texttt{fractional\_\allowbreak minkowski\_\allowbreak box\_\allowbreak dim\_\allowbreak ceiling\_\allowbreak regime\_\allowbreak III} & $\dcrit(\kappa)=16/3-8/(3\sqrt{\kappa}) \in (16/5,4)$; $d<\dcrit \implies \bot$ \\
+    11 & \texttt{critical\_\allowbreak minkowski\_\allowbreak zero\_\allowbreak content\_\allowbreak closure\_\allowbreak and\_\allowbreak supercritical\_\allowbreak fence} & $d=\dcrit$, $\omega_c\to 0 \implies \bot$; supercritical fence on $(\dcrit, 4]$ \\
+    12 & \texttt{upper\_\allowbreak det\_\allowbreak bound\_\allowbreak volume\_\allowbreak collapse\_\allowbreak and\_\allowbreak degree\_\allowbreak ball\_\allowbreak closure} & $|\det \widehat W| \le \Lambda_0$, Mathlib $\Vol_4(x_t(Q)) \le \Lambda_0 |Q| t^{4k}$, kills $\deg \ne 0$ \\
+    13 & \texttt{weak\_\allowbreak jacobian\_\allowbreak zero\_\allowbreak lusin\_\allowbreak n\_\allowbreak and\_\allowbreak quasiregular\_\allowbreak distortion\_\allowbreak blowup} & Lusin-(N) $\Vol_4(x_0(Q))=0$; QR distortion $\sigma_1/\sigma_4 \ge \Theta(t^{-4k/3})$ \\
+    14 & \texttt{steiner\_\allowbreak peano\_\allowbreak d4\_\allowbreak perimeter\_\allowbreak and\_\allowbreak cofactor\_\allowbreak explosion\_\allowbreak bridge} & Steiner $\Per \gtrsim t^{-(k+1)}$ \& boundary $C_{\mathrm{cof}} \gtrsim t^{-(4k+1)}$ \\
+    15 & \texttt{peano\_\allowbreak ribbon\_\allowbreak scaling\_\allowbreak sharpness\_\allowbreak and\_\allowbreak aspect\_\allowbreak ratio\_\allowbreak witness} & 3D folded sheet ($A_t\varepsilon_t = \Theta(1)$) \& 1D Peano filament ($L_t/\delta_{\mathrm{fil}} \sim t^{-(16k+12)/3}$) \\
+    16 & \texttt{nonlinear\_\allowbreak lorentzian\_\allowbreak escape\_\allowbreak cross\_\allowbreak term\_\allowbreak obstruction} & Restored $t^{-2k}$ $\AdS_4$ $\tilde g_{55}=1$ vs.\ $\tilde g_{a5} \sim t^{-(1+k)}\partial_a\tilde\tau \to \infty$ ($\forall k>0$) \\
+    17 & \texttt{c8a\_\allowbreak k\_\allowbreak zero\_\allowbreak frontier\_\allowbreak turnoff\_\allowbreak sanity\_\allowbreak battery} & Exact $\kappa=4$ ($k=0$) turn-off sanity lock ($\dcrit(4)=4$, $\tilde g_{a5}=0$) \\
+    18 & \texttt{unified\_\allowbreak 5d\_\allowbreak c0\_\allowbreak frontier\_\allowbreak fence\_\allowbreak classification\_\allowbreak bridge} & Unified Regime~III bridge connecting Modules~19 and~22 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 Kernel Verification Ledger for Module~29 (\texttt{WekkSut.PeanoAdS4CausalObstructions}, 12~theorems bringing the audited suite from 396 to 408 declarations across 29~modules with zero \texttt{sorry} and zero custom axioms).}
+  \label{tab:lean-registry-mod29}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}c >{\raggedright\arraybackslash}p{7.2cm} >{\raggedright\arraybackslash}p{6.8cm}@{}}
+    \toprule
+    \textbf{\#} & \textbf{Lean~4 Theorem Name} & \textbf{Verified Module~29 Result} \\
+    \midrule
+    1 & \texttt{ads4\_\allowbreak corrected\_\allowbreak t2k\_\allowbreak cross\_\allowbreak term\_\allowbreak blowup\_\allowbreak all\_\allowbreak k\_\allowbreak pos} & Restored $t^{-2k}$ $\AdS_4$ cross-term $+ (C'^2 L^2 k/W_0) t^{-(1+k)}\partial_a\tilde\tau$ ($\forall k>0$) \\
+    2 & \texttt{ads4\_\allowbreak constant\_\allowbreak tau\_\allowbreak tilde\_\allowbreak rank2\_\allowbreak collapse\_\allowbreak and\_\allowbreak det\_\allowbreak zero} & $\partial_a\tilde\tau=0 \implies$ $(\tau,w)$ block vanishes, $\rank(\tilde g_{ab})\le 2$, $\det\tilde g = 0$ \\
+    3 & \texttt{ads4\_\allowbreak time\_\allowbreak dependent\_\allowbreak shift\_\allowbreak and\_\allowbreak log\_\allowbreak z\_\allowbreak rank1\_\allowbreak cancellation} & $\tau=w+f(t,Z)$ $O(t)$ closure vs.\ $\vec z = \vec C_0\ln t + \vec z_0$ $\rank\le 1$ cancellation \\
+    4 & \texttt{ads4\_\allowbreak conformal\_\allowbreak absorption\_\allowbreak commutator\_\allowbreak and\_\allowbreak horizon\_\allowbreak cancellation} & $w^{-1}$ commutator identity \& horizon $k/t + \partial_t w/w = 0$ cancellation \\
+    5 & \texttt{ads4\_\allowbreak conformal\_\allowbreak boundary\_\allowbreak velocity\_\allowbreak blowup\_\allowbreak obstruction} & Conformal boundary $w=c_w t^\sigma$: $\tilde u^w=\sigma t^{-(k+1)}$ blocks $O(t)$ damping \\
+    6 & \texttt{ads4\_\allowbreak poincare\_\allowbreak horizon\_\allowbreak double\_\allowbreak null\_\allowbreak g55\_\allowbreak blowup} & Double-null horizon $\tilde g_{55} = 1 + \frac{2k(k+1)C'^2 L^2 t^{-1} U}{(1-\frac{1}{2}t^{2k+1}U)^2}$ blow-up \\
+    7 & \texttt{lorentzian\_\allowbreak svd\_\allowbreak metric\_\allowbreak entry\_\allowbreak and\_\allowbreak witt\_\allowbreak sigma2\_\allowbreak cap} & $(V^T S V)_{ij}=\sigma_i\sigma_j g(u_i,u_j)$ \& compact Witt cap $\sigma_2 = O(1)$ \\
+    8 & \texttt{lorentzian\_\allowbreak svd\_\allowbreak sandwich\_\allowbreak sigma3\_\allowbreak lower\_\allowbreak bound} & $\sigma_1\sigma_4 \le B$ \& $\sigma_1\sigma_2\sigma_3\sigma_4\ge\Delta_0 \implies \sigma_2\ge\sigma_3\ge\Delta_0/(BC_2)$ \\
+    9 & \texttt{unfolded\_\allowbreak 1d\_\allowbreak peano\_\allowbreak sigma2\_\allowbreak zero\_\allowbreak rank2\_\allowbreak collapse} & $\sigma_{2,3,4}\to 0$ collapses $3\times 3$ block of $V^T S V$, $\rank(S_0)\le 2$, $\det=0$ \\
+    10 & \texttt{folded\_\allowbreak 3d\_\allowbreak sheet\_\allowbreak svd\_\allowbreak sigma23\_\allowbreak unit\_\allowbreak sharpness\_\allowbreak witness} & $\widehat W_t = \operatorname{diag}(t^{-(4k+1)},1,1,t^{4k+1})$ keeps $\sigma_2=\sigma_3=1$, $\det S = -1$ \\
+    11 & \texttt{subleading\_\allowbreak curved\_\allowbreak ode\_\allowbreak remainder\_\allowbreak det\_\allowbreak and\_\allowbreak volume\_\allowbreak stability} & $(1+r(u))$ ($|r|\le 1/2$) preserves $|\det\widehat W|$ floors \& $O(t^{4k})$ collapse \\
+    12 & \texttt{module29\_\allowbreak peano\_\allowbreak ads4\_\allowbreak remainder\_\allowbreak stability\_\allowbreak master\_\allowbreak bridge} & Unified Module~29 bridge locking Theorem~16/17 fix and Thms.~1--11 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+{\sloppy
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

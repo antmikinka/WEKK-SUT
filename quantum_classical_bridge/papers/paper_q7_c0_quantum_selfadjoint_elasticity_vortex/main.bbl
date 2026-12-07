@@ -1,0 +1,102 @@
+\begin{thebibliography}{10}
+
+\bibitem{Ball1977}
+John~M. Ball.
+\newblock Convexity conditions and existence theorems in nonlinear elasticity.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 63:337--403, 1977.
+
+\bibitem{Ball1982}
+John~M. Ball.
+\newblock Discontinuous equilibrium solutions and cavitation in nonlinear
+  elasticity.
+\newblock {\em Philosophical Transactions of the Royal Society of London A},
+  306(1496):557--611, 1982.
+
+\bibitem{ConstantinETiti1994}
+Peter Constantin, Weinan E, and Edriss~S. Titi.
+\newblock Onsager's conjecture on the energy conservation for solutions of
+  euler's equation.
+\newblock {\em Communications in Mathematical Physics}, 165:207--209, 1994.
+
+\bibitem{GallowayLingSbierski2018}
+Gregory~J. Galloway, Eric Ling, and Jan Sbierski.
+\newblock Timelike completeness as an obstruction to $c^0$-extensions.
+\newblock {\em Communications in Mathematical Physics}, 359:937--949, 2018.
+
+\bibitem{HorowitzMarolf1995}
+Gary~T. Horowitz and Donald Marolf.
+\newblock Quantum probes of spacetime singularities.
+\newblock {\em Physical Review D}, 52(10):5670--5675, 1995.
+
+\bibitem{Isett2018}
+Philip Isett.
+\newblock A proof of onsager's conjecture.
+\newblock {\em Annals of Mathematics}, 188(3):871--963, 2018.
+
+\bibitem{IshibashiWald2003}
+Akihiro Ishibashi and Robert~M. Wald.
+\newblock Dynamics in non-globally-hyperbolic static spacetimes: Ii. general
+  analysis of prescriptions for dynamics.
+\newblock {\em Classical and Quantum Gravity}, 20(16):3815--3826, 2003.
+
+\bibitem{PaperM1I}
+Anthony Mikinka.
+\newblock Continuous ($c^0$) boundary inextendability and compensated
+  compactness in five-dimensional scalar--tensor warped spacetimes.
+\newblock {\em WEKK-SUT Series M1-I (Lean 4 Module 19)}, 2026.
+\newblock Paper M1-I, \texttt{WekkSut.CompensatedCompactnessC0}.
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock From kovacic differential galois theory to witten susy quantum
+  mechanics, exact swkb/langer--wkb quantization, and classical graded-index
+  waveguides.
+\newblock {\em WEKK-SUT Quantum--Classical Bridge Series Q1}, 2026.
+\newblock Paper Q1, Track 1.
+
+\bibitem{PaperM1II}
+Anthony Mikinka.
+\newblock Pushing the 5d $c^0$ frontier fence: $w^{1,p}$/orlicz weak
+  continuity, non-compact escape, and box-dimension-4 obstructions in warped
+  product extensions.
+\newblock {\em WEKK-SUT Series M1-II (Lean 4 Modules 22 \& 29)}, 2026.
+\newblock Paper M1-II, \texttt{WekkSut.FrontierC0Obstructions} and
+  \texttt{WekkSut.PeanoAdS4CausalObstructions}.
+
+\bibitem{Muller1990}
+Stefan M\"uller.
+\newblock Higher integrability of determinants and weak convergence in $l^1$.
+\newblock {\em Journal f\"ur die reine und angewandte Mathematik}, 412:20--34,
+  1990.
+
+\bibitem{Murat1978}
+Fran\c{c}ois Murat.
+\newblock Compacit\'e par compensation.
+\newblock {\em Annali della Scuola Normale Superiore di Pisa, Classe di
+  Scienze}, 5(3):489--507, 1978.
+
+\bibitem{Onsager1949}
+Lars Onsager.
+\newblock Statistical hydrodynamics.
+\newblock {\em Il Nuovo Cimento (Series 9)}, 6(Suppl. 2):279--287, 1949.
+
+\bibitem{ReedSimonII}
+Michael Reed and Barry Simon.
+\newblock {\em Methods of Modern Mathematical Physics, Vol.~II: Fourier
+  Analysis, Self-Adjointness}.
+\newblock Academic Press, New York, 1975.
+
+\bibitem{Sbierski2018}
+Jan Sbierski.
+\newblock The $c^0$-inextendibility of the schwarzschild spacetime and the
+  spacelike diameter in lorentzian geometry.
+\newblock {\em Journal of Differential Geometry}, 108(2):319--378, 2018.
+
+\bibitem{Tartar1979}
+Luc Tartar.
+\newblock Compensated compactness and applications to partial differential
+  equations.
+\newblock In R.~J. Knops, editor, {\em Nonlinear Analysis and Mechanics:
+  Heriot-Watt Symposium, Vol.~IV}, pages 136--212. Pitman, 1979.
+
+\end{thebibliography}

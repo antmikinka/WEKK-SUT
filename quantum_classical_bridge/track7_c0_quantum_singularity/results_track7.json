@@ -1,0 +1,514 @@
+{
+  "track": "Track 7 (C^0 Geometry <-> Quantum Singularity, Elasticity Cavitation & Euler Vortex Sheets)",
+  "b71_horowitz_marolf": {
+    "symbolic": {
+      "sympy_checks_passed": 18,
+      "all_zero_residual": true,
+      "residuals": {
+        "k_plus_alpha0": "0",
+        "p_from_k": "0",
+        "liouville_5d_kg": "0",
+        "vmin_p_formula": "0",
+        "ricci_m1_match": "0",
+        "ricci_p_formula": "0",
+        "vsing_p_formula": "0",
+        "nu_sq_closed": "0",
+        "nu_sq_minimal": "0",
+        "nu_sq_conformal_xi_3_16": "0",
+        "kappa4_nu_sq": "0",
+        "kappa4_vsing": "0",
+        "xi_LP_formula": "0",
+        "xi_stab_formula": "0",
+        "xi_LP_at_kappa1": "0",
+        "graviton_V_eff": "0",
+        "radion_V_eff": "0",
+        "smatrix_unitarity": "0"
+      },
+      "formulas": {
+        "nu_sq": "(3 - 4*(4 - kappa)*xi)/(3*kappa)",
+        "nu_minimal": "1/sqrt(kappa)",
+        "xi_LP": "3*(1 - kappa)/(4*(4 - kappa))",
+        "xi_stab": "3/(4*(4 - kappa))",
+        "xi_conformal_5d": "3/16",
+        "nu_graviton": 0.0,
+        "nu_radion": 1.0
+      }
+    },
+    "numerical": {
+      "landmarks": [
+        {
+          "label": "regime_I_II_boundary",
+          "kappa": 0.64,
+          "alpha0": -0.9999999999999998,
+          "p": 0.4999999999999999,
+          "k": 0.9999999999999996,
+          "nu_minimal": 1.25,
+          "c_minimal": 1.3125,
+          "hm_regime_minimal": "limit_point_quantum_regular",
+          "xi_LP": 0.08035714285714286,
+          "xi_stab": 0.22321428571428573
+        },
+        {
+          "label": "minimal_LP_LC_transition",
+          "kappa": 1.0,
+          "alpha0": -0.5,
+          "p": 0.3333333333333333,
+          "k": 0.49999999999999994,
+          "nu_minimal": 1.0,
+          "c_minimal": 0.75,
+          "hm_regime_minimal": "limit_point_quantum_regular",
+          "xi_LP": 0.0,
+          "xi_stab": 0.25
+        },
+        {
+          "label": "codim3_threshold",
+          "kappa": 1.3061224489795917,
+          "alpha0": -0.33333333333333337,
+          "p": 0.25000000000000006,
+          "k": 0.3333333333333334,
+          "nu_minimal": 0.875,
+          "c_minimal": 0.515625,
+          "hm_regime_minimal": "limit_circle_quantum_singular",
+          "xi_LP": -0.0852272727272727,
+          "xi_stab": 0.2784090909090909
+        },
+        {
+          "label": "regime_II_III_boundary",
+          "kappa": 1.5625,
+          "alpha0": -0.25,
+          "p": 0.2,
+          "k": 0.25,
+          "nu_minimal": 0.8,
+          "c_minimal": 0.3900000000000001,
+          "hm_regime_minimal": "limit_circle_quantum_singular",
+          "xi_LP": -0.17307692307692307,
+          "xi_stab": 0.3076923076923077
+        },
+        {
+          "label": "regime_III_interior_low",
+          "kappa": 2.0,
+          "alpha0": -0.1601886205085203,
+          "p": 0.1380711874576983,
+          "k": 0.1601886205085203,
+          "nu_minimal": 0.7071067811865475,
+          "c_minimal": 0.2499999999999999,
+          "hm_regime_minimal": "limit_circle_quantum_singular",
+          "xi_LP": -0.375,
+          "xi_stab": 0.375
+        },
+        {
+          "label": "regime_III_interior_mid",
+          "kappa": 2.25,
+          "alpha0": -0.125,
+          "p": 0.1111111111111111,
+          "k": 0.125,
+          "nu_minimal": 0.6666666666666666,
+          "c_minimal": 0.19444444444444442,
+          "hm_regime_minimal": "limit_circle_quantum_singular",
+          "xi_LP": -0.5357142857142857,
+          "xi_stab": 0.42857142857142855
+        },
+        {
+          "label": "regime_III_interior_high",
+          "kappa": 3.0,
+          "alpha0": -0.05437056466848329,
+          "p": 0.051566846126417196,
+          "k": 0.054370564668483286,
+          "nu_minimal": 0.5773502691896258,
+          "c_minimal": 0.08333333333333343,
+          "hm_regime_minimal": "limit_circle_quantum_singular",
+          "xi_LP": -1.5,
+          "xi_stab": 0.75
+        },
+        {
+          "label": "analytic_endpoint",
+          "kappa": 4.0,
+          "alpha0": 0.0,
+          "p": 0.0,
+          "k": 0.0,
+          "nu_minimal": 0.5,
+          "c_minimal": 0.0,
+          "hm_regime_minimal": "analytic_turnoff",
+          "xi_LP": null,
+          "xi_stab": null
+        }
+      ],
+      "smatrix_bench": {
+        "kappa": 2.25,
+        "nu": 0.6666666666666666,
+        "kz": 3.0,
+        "max_unitarity_err": 6.661338147750939e-16,
+        "theta_grid_rad": [
+          0.0,
+          0.26035298234169557,
+          0.5207059646833911,
+          0.7810589470250867,
+          1.0414119293667823,
+          1.301764911708478,
+          1.5621178940501734,
+          1.8224708763918689,
+          2.0828238587335646,
+          2.3431768410752603,
+          2.603529823416956,
+          2.863882805758651,
+          3.124235788100347
+        ],
+        "arg_R_rad": [
+          2.6179938779914953,
+          -1.057165202326035,
+          -0.16313166405471713,
+          0.14754552647526936,
+          0.3133794799168216,
+          0.42734620284493746,
+          0.5206462296941143,
+          0.608798266284557,
+          0.7041636597138382,
+          0.8236105040014821,
+          1.003325513459061,
+          1.3585086029092692,
+          2.471543666934234
+        ],
+        "wigner_delay": [
+          -0.0,
+          0.11726335728507557,
+          0.056658083447400635,
+          0.03019235935096186,
+          0.016398861989936987,
+          0.007316770517399699,
+          0.00021889319560649797,
+          -0.006148314041570861,
+          -0.0126073315243648,
+          -0.019980957041496928,
+          -0.029360451798560436,
+          -0.04084658700923182,
+          -0.010351623728106033
+        ]
+      }
+    }
+  },
+  "b72_elasticity_vortex_piola": {
+    "symbolic": {
+      "sympy_checks_passed": 20,
+      "all_zero_residual": true,
+      "residuals": {
+        "q_crit_D_formula": "0",
+        "q_crit_D3_9_4": "0",
+        "q_crit_D4_16_5": "0",
+        "piola_4d_div_free": "0",
+        "piola_4d_det_div": "0",
+        "orlicz_young_equality": "0",
+        "ball_cavitation_jac_D3": "0",
+        "ball_cavitation_jac_D4": "0",
+        "neo_hookean_Pcrit_D3": "0",
+        "neo_hookean_Pcrit_D4": "0",
+        "neo_hookean_Pcrit_D5": "0",
+        "neo_hookean_Pgen": "0",
+        "folded_sheet_S_invariant": "0",
+        "folded_sheet_detW": "0",
+        "folded_sheet_detS": "0",
+        "folded_sheet_cof_blowup": "0",
+        "k_at_64_49_eq_1_3": "0",
+        "codim1_margin_at_64_49": "0",
+        "onsager_codim1_exponent_isomorphism": "0",
+        "isotropic_piola_beta_D4": "0"
+      },
+      "formulas": {
+        "q_crit_D": "D^2/(D+1)",
+        "q_crit_3": "9/4 = 2.25",
+        "q_crit_4": "16/5 = 3.20",
+        "P_crit_neo_hookean_D": "(3*D - 4)/(2*(D - 2)) * mu",
+        "onsager_codim1_map": "alpha_eff(kappa) = 2/3 - k(kappa); 3*alpha_eff - 1 = 1 - 3*k"
+      }
+    },
+    "numerical": {
+      "neo_hookean_cavitation": [
+        {
+          "D": 3,
+          "P_crit_exact_over_mu": 2.5,
+          "P_over_mu_at_lam": {
+            "lam_0.5": 2.422495703074084,
+            "lam_0.1": 2.4993337404385136,
+            "lam_0.01": 2.4999993333337533
+          },
+          "lam_0p01_rel_err": 2.666664986605838e-07
+        },
+        {
+          "D": 4,
+          "P_crit_exact_over_mu": 2.0,
+          "P_over_mu_at_lam": {
+            "lam_0.5": 1.954987505086618,
+            "lam_0.1": 1.9999250049995518,
+            "lam_0.01": 1.99999999250003
+          },
+          "lam_0p01_rel_err": 3.7499849891986514e-09
+        },
+        {
+          "D": 5,
+          "P_crit_exact_over_mu": 1.8333333333333333,
+          "P_over_mu_at_lam": {
+            "lam_0.5": 1.8088668140543636,
+            "lam_0.1": 1.8333253333893318,
+            "lam_0.01": 1.8333333332533508
+          },
+          "lam_0p01_rel_err": 4.3626799142967605e-11
+        }
+      ],
+      "ball_4d_w1q_integrals": {
+        "deltas": [
+          0.1,
+          0.01,
+          0.0001,
+          1e-06
+        ],
+        "values": {
+          "q_3.2": [
+            1.0518883509423609,
+            1.2186014196061306,
+            1.2492113033194001,
+            1.2499801888350945
+          ],
+          "q_3.6": [
+            1.504732073616257,
+            2.1037767018847218,
+            2.437202839212261,
+            2.490047320736163
+          ],
+          "q_3.9": [
+            2.056717652757184,
+            3.6904265551980666,
+            6.0189282944650255,
+            7.488113568490417
+          ],
+          "q_4.0": [
+            2.302585092994046,
+            4.605170185988092,
+            9.210340371976184,
+            13.815510557964274
+          ]
+        }
+      },
+      "folded_sheet_witness_k_0p125": [
+        {
+          "t": 1.0,
+          "sigma1": 1.0,
+          "sigma2_3": 1.0,
+          "sigma4": 1.0,
+          "cof_max": 1.0,
+          "vol_4d_collapse": 1.0,
+          "tubular_vol": 1.0
+        },
+        {
+          "t": 0.1,
+          "sigma1": 31.62277660168379,
+          "sigma2_3": 1.0,
+          "sigma4": 0.0316227766016838,
+          "cof_max": 31.62277660168379,
+          "vol_4d_collapse": 0.31622776601683794,
+          "tubular_vol": 1.0
+        },
+        {
+          "t": 0.01,
+          "sigma1": 1000.0,
+          "sigma2_3": 1.0,
+          "sigma4": 0.001,
+          "cof_max": 1000.0,
+          "vol_4d_collapse": 0.1,
+          "tubular_vol": 1.0
+        },
+        {
+          "t": 0.001,
+          "sigma1": 31622.776601683792,
+          "sigma2_3": 1.0,
+          "sigma4": 3.1622776601683795e-05,
+          "cof_max": 31622.776601683792,
+          "vol_4d_collapse": 0.03162277660168379,
+          "tubular_vol": 0.9999999999999999
+        }
+      ],
+      "onsager_kappa_table": [
+        {
+          "kappa": 0.64,
+          "k": 0.9999999999999996,
+          "d_crit": 2.0000000000000004,
+          "alpha_eff": -0.3333333333333329,
+          "onsager_flux_exp_1_minus_3k": -1.9999999999999987,
+          "codim1_closed": false
+        },
+        {
+          "kappa": 1.0,
+          "k": 0.49999999999999994,
+          "d_crit": 2.6666666666666665,
+          "alpha_eff": 0.16666666666666669,
+          "onsager_flux_exp_1_minus_3k": -0.5,
+          "codim1_closed": false
+        },
+        {
+          "kappa": 1.3061224489795917,
+          "k": 0.3333333333333334,
+          "d_crit": 2.9999999999999996,
+          "alpha_eff": 0.3333333333333332,
+          "onsager_flux_exp_1_minus_3k": -4.440892098500626e-16,
+          "codim1_closed": false
+        },
+        {
+          "kappa": 1.5625,
+          "k": 0.25,
+          "d_crit": 3.2,
+          "alpha_eff": 0.41666666666666663,
+          "onsager_flux_exp_1_minus_3k": 0.25,
+          "codim1_closed": true
+        },
+        {
+          "kappa": 2.25,
+          "k": 0.125,
+          "d_crit": 3.5555555555555554,
+          "alpha_eff": 0.5416666666666666,
+          "onsager_flux_exp_1_minus_3k": 0.625,
+          "codim1_closed": true
+        },
+        {
+          "kappa": 3.0,
+          "k": 0.054370564668483286,
+          "d_crit": 3.793732615494331,
+          "alpha_eff": 0.6122961019981833,
+          "onsager_flux_exp_1_minus_3k": 0.8368883059945498,
+          "codim1_closed": true
+        },
+        {
+          "kappa": 4.0,
+          "k": 0.0,
+          "d_crit": 4.0,
+          "alpha_eff": 0.6666666666666666,
+          "onsager_flux_exp_1_minus_3k": 1.0,
+          "codim1_closed": true
+        }
+      ]
+    }
+  },
+  "b73_wavepacket_geodesic": {
+    "grid_params": {
+      "L": 30.0,
+      "nz": 3000,
+      "n_modes": 180,
+      "z0": 12.0,
+      "sigma0": 1.2,
+      "k0": 3.0
+    },
+    "limit_point": {
+      "regime_II_minimal_k0p64": {
+        "kappa": 0.64,
+        "xi": 0.0,
+        "nu": 1.25,
+        "proj_norm_sq": 1.000000000001701,
+        "spectral_unitarity_drift": 2.0872192862952943e-14,
+        "fd_unitarity_drift": 5.88418203051333e-15,
+        "spectral_vs_fd_l2_diff": 0.003295101589162133,
+        "final_mean_z": 12.013820791634988,
+        "min_mean_z_during_bounce": 1.728355902413753
+      },
+      "regime_III_nonmin_k2p25_xim0p8": {
+        "kappa": 2.25,
+        "xi": -0.8,
+        "nu": 1.1287488977066928,
+        "proj_norm_sq": 1.0000000000017002,
+        "spectral_unitarity_drift": 4.218847493575595e-15,
+        "fd_unitarity_drift": 2.1094237467877974e-14,
+        "spectral_vs_fd_l2_diff": 0.0032648107132642124,
+        "final_mean_z": 12.007766372859281,
+        "min_mean_z_during_bounce": 1.7125442212768165
+      }
+    },
+    "limit_circle_kappa_2p25": [
+      {
+        "theta_SA": 0.0,
+        "theta_over_pi": 0.0,
+        "proj_norm_sq": 1.0000000000017004,
+        "spectral_unitarity_drift": 2.0872192862952943e-14,
+        "final_mean_z": 11.990282294820407,
+        "overlap_abs_with_friedrichs": 0.9999999999119145,
+        "wavepacket_phase_shift_rad": 0.0,
+        "analytic_smatrix_phase_shift_rad": -0.0,
+        "phase_match_err_rad": 0.0,
+        "fd_friedrichs_l2_diff": 0.004446476420911396
+      },
+      {
+        "theta_SA": 0.5235987755982988,
+        "theta_over_pi": 0.16666666666666666,
+        "proj_norm_sq": 1.000000763211348,
+        "spectral_unitarity_drift": 2.1760371282653068e-14,
+        "final_mean_z": 11.623319910136004,
+        "overlap_abs_with_friedrichs": 0.9866599380671587,
+        "wavepacket_phase_shift_rad": -2.801196728041443,
+        "analytic_smatrix_phase_shift_rad": -2.776026497682403,
+        "phase_match_err_rad": 0.02517023035903998,
+        "fd_friedrichs_l2_diff": null
+      },
+      {
+        "theta_SA": 0.7853981633974483,
+        "theta_over_pi": 0.25,
+        "proj_norm_sq": 1.0000007084709728,
+        "spectral_unitarity_drift": 5.46229728115577e-14,
+        "final_mean_z": 11.793502382696632,
+        "overlap_abs_with_friedrichs": 0.9955094041749916,
+        "wavepacket_phase_shift_rad": -2.4808416775056843,
+        "analytic_smatrix_phase_shift_rad": -2.466928475916577,
+        "phase_match_err_rad": 0.013913201589107251,
+        "fd_friedrichs_l2_diff": null
+      },
+      {
+        "theta_SA": 1.0471975511965976,
+        "theta_over_pi": 0.3333333333333333,
+        "proj_norm_sq": 1.0000006639115218,
+        "spectral_unitarity_drift": 5.329070518200751e-15,
+        "final_mean_z": 11.884118182238357,
+        "overlap_abs_with_friedrichs": 0.9981687897276065,
+        "wavepacket_phase_shift_rad": -2.309061507783309,
+        "analytic_smatrix_phase_shift_rad": -2.3016876306087597,
+        "phase_match_err_rad": 0.007373877174549292,
+        "fd_friedrichs_l2_diff": null
+      },
+      {
+        "theta_SA": 1.3089969389957472,
+        "theta_over_pi": 0.4166666666666667,
+        "proj_norm_sq": 1.0000006280488365,
+        "spectral_unitarity_drift": 4.529709940470639e-14,
+        "final_mean_z": 11.943776315680237,
+        "overlap_abs_with_friedrichs": 0.9990981339761289,
+        "wavepacket_phase_shift_rad": -2.19097825326922,
+        "analytic_smatrix_phase_shift_rad": -2.187867302292326,
+        "phase_match_err_rad": 0.003110950976894067,
+        "fd_friedrichs_l2_diff": null
+      }
+    ],
+    "kappa4_analytic_control": {
+      "final_mean_z": -11.981646694919977,
+      "unitarity_drift": 5.448974604860268e-13,
+      "transmission_prob_z_lt_0": 0.9996429073356397,
+      "reflection_prob_z_gt_0": 0.00035343768921227705
+    },
+    "relativistic_kg_vs_geodesic": {
+      "kappa": 2.25,
+      "p": 0.1111111111111111,
+      "T_hit_classical": 12.0,
+      "kg_unitarity_drift": 2.220446049250313e-16,
+      "kg_mean_z_at_T0": 12.000000000040814,
+      "kg_mean_z_at_Thit": 0.9986777001887924,
+      "kg_mean_z_at_T24": 12.00193564611012,
+      "classical_z_at_Thit": 0.0,
+      "classical_affine_at_Thit": 0.0,
+      "classical_u_at_Thit": 0.0
+    }
+  },
+  "figures": [
+    "figures\\fig1_hm_phase_diagram_kappa_xi.png",
+    "figures\\fig2_ball_cavitation_euler_piola.png",
+    "figures\\fig3_wavepacket_limit_point_vs_circle.png",
+    "figures\\fig4_quantum_bounce_vs_classical_geodesic.png"
+  ],
+  "summary_checks": {
+    "total_sympy_zero_residual_proofs": 38,
+    "all_sympy_zero_residual": true,
+    "max_smatrix_unitarity_err": 6.661338147750939e-16,
+    "kappa4_smooth_transmission": 0.9996429073356397
+  }
+}

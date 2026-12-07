@@ -1,0 +1,98 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperP1I}
+Anthony Mikinka.
+\newblock {Cusp-Catastrophe Screening, Equivalence-Principle Confrontation, and
+  Viable Completions of Non-Minimal Dilaton--Maxwell Scalar--Tensor Gravity
+  (Series~P1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{PaperE1I}
+Anthony Mikinka.
+\newblock {Full Covariance-Matrix Confrontation, Multi-Band Gravitational
+  Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+  Pure-Lean MCMC for Scalar--Tensor Gravity (Series~E1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{Bertotti2003}
+Bruno Bertotti, Luciano Iess, and Paolo Tortora.
+\newblock A test of general relativity using radio links with the {Cassini}
+  spacecraft.
+\newblock {\em Nature}, 425:374--376, 2003.
+
+\bibitem{Filzinger2023}
+M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
+  E.~Peik, C.~Lisdat, and N.~Huntemann.
+\newblock Improved limits on the coupling of ultralight bosonic dark matter to
+  photons from optical atomic clock comparisons.
+\newblock {\em Physical Review Letters}, 130(25):253001, 2023.
+
+\bibitem{Touboul2022}
+Pierre Touboul, Gilles M{\'e}tris, Manuel Rodrigues, Jo{\"e}l Berg{\'e}, Alain
+  Robert, Quentin Baghi, Yves Andr{\'e}, Judica{\"e}l Bedouet, Damien
+  Boulanger, Stefanie Bremer, et~al.
+\newblock {MICROSCOPE} mission: Final results of the test of the equivalence
+  principle.
+\newblock {\em Physical Review Letters}, 129(12):121102, 2022.
+
+\bibitem{Deffayet2009}
+C.~Deffayet, Gilles Esposito-Far{\`e}se, and A.~Vikman.
+\newblock Covariant {Galileon}.
+\newblock {\em Physical Review D}, 79(8):084003, 2009.
+
+\bibitem{Vainshtein1972}
+A.~I. Vainshtein.
+\newblock To the problem of nonvanishing gravitation mass.
+\newblock {\em Physics Letters B}, 39(3):393--394, 1972.
+
+\bibitem{Renk2017}
+Janina Renk, Miguel Zumalac{\'a}rregui, Francesco Montanari, and Alexandre
+  Barreira.
+\newblock Galileon gravity in light of {ISW}, {CMB}, {BAO} and {$H_0$} data.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2017(10):020,
+  2017.
+
+\bibitem{Murphy2022}
+Michael~T. Murphy, Paolo Molaro, Ana C.~O. Leite, et~al.
+\newblock Fundamental physics with {ESPRESSO}: Precise limit on variations in
+  the fine-structure constant towards the bright quasar {HE 0515--4414}.
+\newblock {\em Astronomy \& Astrophysics}, 658:A123, 2022.
+
+\bibitem{Dvali2003}
+Gia Dvali, Andrei Gruzinov, and Matias Zaldarriaga.
+\newblock The accelerated universe and the moon.
+\newblock {\em Physical Review D}, 68:024012, 2003.
+
+\bibitem{HofmannMuller2018}
+F.~Hofmann and J.~M{\"u}ller.
+\newblock Relativistic tests with lunar laser ranging.
+\newblock {\em Classical and Quantum Gravity}, 35(3):035015, 2018.
+
+\bibitem{BelliniSawicki2014}
+Emilio Bellini and Ignacy Sawicki.
+\newblock Maximal freedom at minimum cost: linear large-scale structure in
+  general modifications of gravity.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2014(07):050,
+  2014.
+
+\bibitem{Deffayet2010}
+C.~Deffayet, Oriol Pujol{\`a}s, Ignacy Sawicki, and Alexander Vikman.
+\newblock Imperfect dark energy from kinetic gravity braiding.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2010(10):026,
+  2010.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

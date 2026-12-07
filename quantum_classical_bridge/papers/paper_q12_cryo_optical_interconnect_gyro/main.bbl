@@ -1,0 +1,110 @@
+\begin{thebibliography}{10}
+
+\bibitem{Krantz2019QuantumGuide}
+P.~Krantz, M.~Kjaergaard, F.~Yan, T.~P. Orlando, S.~Gustavsson, and W.~D.
+  Oliver.
+\newblock A quantum engineer's guide to superconducting qubits.
+\newblock {\em Applied Physics Reviews}, 6:021318, 2019.
+
+\bibitem{Lecocq2021OpticalQubit}
+F.~Lecocq, F.~Quinlan, K.~Cicak, J.~Aumentado, S.~A. Diddams, and J.~D. Teufel.
+\newblock Control and readout of a superconducting qubit using a photonic link.
+\newblock {\em Nature}, 591:575--579, 2021.
+
+\bibitem{Khial2018NanophotonicGyro}
+Parham~P. Khial, Alexander~D. White, and Ali Hajimiri.
+\newblock Nanophotonic optical gyroscope with reciprocal sensitivity
+  enhancement.
+\newblock {\em Nature Photonics}, 12:671--675, 2018.
+
+\bibitem{Gundavarapu2019ChipGyro}
+Sarat Gundavarapu, Grant~M. Brodnik, Matthew Puckett, Taran Huffman, Debapam
+  Bose, Ryan Behunin, Jianfeng Wu, Tiequn Qiu, C{\'a}tia Pinho, Nitesh Chauhan,
+  Jim Nohava, Peter~T. Rakich, Karl~D. Nelson, Mary Salit, and Daniel~J.
+  Blumenthal.
+\newblock Sub-hertz fundamental linewidth photonic integrated {Brillouin}
+  laser.
+\newblock {\em Nature Photonics}, 13:60--67, 2019.
+
+\bibitem{Petermann1995Feedback}
+Klaus Petermann.
+\newblock External optical feedback phenomena in semiconductor lasers.
+\newblock {\em IEEE Journal of Selected Topics in Quantum Electronics},
+  1:480--489, 1995.
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock {Paper Q1}: Kovacic-to-{SUSY-QM} isomorphism, exact
+  {SWKB}/{Langer-WKB} correspondence, {K\"all\'en--Lehmann} bridge, and
+  classical waveguide analogs, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q1\_kovacic\_susy\_wkb\_waveguide}.
+
+\bibitem{PaperQ8}
+Anthony Mikinka.
+\newblock {Paper Q8}: Kovacic--{SUSY} foundry $\mathrm{Si}_3\mathrm{N}_4$
+  reflectionless photonic couplers, $10\,\mathrm{GHz}$ topological {YIG}
+  {Chern} isolators, and $<\$30$ {3D}-printed acoustic {Webster} horns, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q8\_kovacic\_susy\_photonic\_chern\_rf}.
+
+\bibitem{KayMoses1956}
+Irvin Kay and Harry~E. Moses.
+\newblock Reflectionless transmission through dielectrics and scattering
+  potentials.
+\newblock {\em Journal of Applied Physics}, 27:1503--1508, 1956.
+
+\bibitem{Miri2013SUSYOptics}
+Mohammad-Ali Miri, Matthias Heinrich, Ramy El-Ganainy, and Demetrios~N.
+  Christodoulides.
+\newblock Supersymmetric optical structures.
+\newblock {\em Physical Review Letters}, 110:233902, 2013.
+
+\bibitem{PaperQ4}
+Anthony Mikinka.
+\newblock {Paper Q4}: Quantum {Hall} flux isomorphisms, de {Sitter} flux-vacuum
+  instanton crossovers, and eleven-dimensional {Witten} $m^{m,n}$ coupling
+  confrontation, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q4\_6d\_11d\_quantum\_hall\_flux\_witten}.
+
+\bibitem{HaldaneRaghu2008}
+F.~D.~M. Haldane and S.~Raghu.
+\newblock Possible realization of directional optical waveguides in photonic
+  crystals with broken time-reversal symmetry.
+\newblock {\em Physical Review Letters}, 100:013904, 2008.
+
+\bibitem{PaperQ10}
+Anthony Mikinka.
+\newblock {Paper Q10}: Cryogenic {$A_3$}-cusp {AQFP} switching, primary {MQT}
+  millikelvin thermometry, {DIY} buckling-arch memory, and qubit-bath
+  {Fisher}-zero avoidance, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q10\_a3\_cusp\_aqfp\_thermometry\_readout}.
+
+\bibitem{Takeuchi2013AQFP}
+Naoki Takeuchi, Dan Ozawa, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock An adiabatic quantum flux parametron as an ultra-low-power logic
+  device.
+\newblock {\em Superconductor Science and Technology}, 26:035010, 2013.
+
+\bibitem{Eltes2020CryoBTO}
+Felix Eltes, Gerardo~E. Villarreal-Garcia, Daniele Caimi, Heinz Siegwart,
+  Antonio~A. Gentile, Andy Hart, Pascal Stark, Graham~D. Marshall, Mark~G.
+  Thompson, Jorge Barreto, Jean Fompeyrine, and Stefan Abel.
+\newblock An integrated optical modulator operating at cryogenic temperatures.
+\newblock {\em Nature Materials}, 19:1164--1168, 2020.
+
+\bibitem{Youssefi2021CryoEO}
+Amir Youssefi, Itay Shomroni, Yash~J. Joshi, Nathan~R. Bernier, Anton
+  Lukashchuk, Philipp Uhrich, Liu Qiu, and Tobias~J. Kippenberg.
+\newblock A cryogenic electro-optic interconnect for superconducting devices.
+\newblock {\em Nature Electronics}, 4:326--332, 2021.
+
+\bibitem{Reiher2017Nitrogenase}
+Markus Reiher, Nathan Wiebe, Krysta~M. Svore, Dave Wecker, and Matthias Troyer.
+\newblock Elucidating reaction mechanisms on quantum computers.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  114:7555--7560, 2017.
+
+\end{thebibliography}

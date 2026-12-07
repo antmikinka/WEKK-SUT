@@ -1,0 +1,119 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperQ2}
+Anthony Mikinka.
+\newblock Quantum tunneling, instanton bounces, one-loop cusp shift, and
+  quantum--classical crossover inside the {Whitney} {$A_3$} scalar--tensor
+  wedge, 2026.
+\newblock WEKK-SUT Bridge Series Paper Q2,
+  \texttt{quantum\_classical\_bridge/papers/paper\_q2\_cusp\_quantum\_classical\_crossover/}.
+
+\bibitem{PaperQ5}
+Anthony Mikinka.
+\newblock Laplace {Page}-time extremality, multi-qubit quantum-circuit
+  realizations, backreacted {Liu--Mezei} flow, and classical {Plateau} catenoid
+  collapse, 2026.
+\newblock WEKK-SUT Bridge Series Paper Q5,
+  \texttt{quantum\_classical\_bridge/papers/paper\_q5\_laplace\_page\_curve\_circuits\_catenoid/}.
+
+\bibitem{CaldeiraLeggett1983}
+A.~O. Caldeira and A.~J. Leggett.
+\newblock Quantum tunnelling in a dissipative system.
+\newblock {\em Annals of Physics}, 149(2):374--456, 1983.
+
+\bibitem{Chudnovsky1992}
+Eugene~M. Chudnovsky.
+\newblock Phase transitions in the problem of the decay of a metastable state.
+\newblock {\em Physical Review A}, 46(12):8011--8014, 1992.
+
+\bibitem{GorokhovBlatter1997}
+D.~A. Gorokhov and G.~Blatter.
+\newblock Decay of metastable states: Sharp transition from quantum to
+  classical behavior.
+\newblock {\em Physical Review B}, 56(6):3130--3139, 1997.
+
+\bibitem{PaperQ3}
+Anthony Mikinka.
+\newblock Quantum metrology limits, {Lifshitz--Matsubara} crossover, and
+  nanosphere decoherence in scalar--tensor gravity, 2026.
+\newblock WEKK-SUT Bridge Series Paper Q3,
+  \texttt{quantum\_classical\_bridge/papers/paper\_q3\_quantum\_metrology\_casimir\_gravity/}.
+
+\bibitem{Huelga1997}
+Susana~F. Huelga, Chiara Macchiavello, Thomas Pellizzari, Artur~K. Ekert,
+  Martin~B. Plenio, and Juan~I. Cirac.
+\newblock Improvement of frequency standards with quantum entanglement.
+\newblock {\em Physical Review Letters}, 79(20):3865--3868, 1997.
+
+\bibitem{Escher2011}
+B.~M. Escher, R.~L. de~Matos~Filho, and L.~Davidovich.
+\newblock General framework for estimating the ultimate precision limit in
+  noisy quantum-enhanced metrology.
+\newblock {\em Nature Physics}, 7(5):406--411, 2011.
+
+\bibitem{Takeuchi2013}
+Naoki Takeuchi, Dan Ozawa, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock An adiabatic quantum flux parametron as an ultra-low-power logic
+  device.
+\newblock {\em Superconductor Science and Technology}, 26(3):035010, 2013.
+
+\bibitem{Takeuchi2014Rev}
+Naoki Takeuchi, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock Reversible logic gate using adiabatic superconducting devices.
+\newblock {\em Scientific Reports}, 4:6354, 2014.
+
+\bibitem{Charpentier2021CryoCMOS}
+Edoardo Charbon.
+\newblock Cryo-{CMOS} electronics for quantum computing: bringing classical
+  electronics closer to qubits in domes and plates.
+\newblock {\em IEEE Solid-State Circuits Magazine}, 13(2):54--68, 2021.
+
+\bibitem{Kurkijarvi1972}
+Juhani Kurkij{\"a}rvi.
+\newblock Intrinsic fluctuations in a superconducting ring closed with a
+  {Josephson} junction.
+\newblock {\em Physical Review B}, 6(3):832--835, 1972.
+
+\bibitem{FultonDunkleberger1974}
+T.~A. Fulton and L.~N. Dunkleberger.
+\newblock Lifetime of the zero-voltage state in {Josephson} tunnel junctions.
+\newblock {\em Physical Review B}, 9(11):4760--4768, 1974.
+
+\bibitem{Devoret1985MQT}
+Michel~H. Devoret, John~M. Martinis, and John Clarke.
+\newblock Measurements of macroscopic quantum tunneling out of the zero-voltage
+  state of a current-biased {Josephson} junction.
+\newblock {\em Physical Review Letters}, 55(18):1908--1911, 1985.
+
+\bibitem{Cottone2009}
+F.~Cottone, H.~Vocca, and L.~Gammaitoni.
+\newblock Nonlinear energy harvesting.
+\newblock {\em Physical Review Letters}, 102(8):080601, 2009.
+
+\bibitem{HarneWang2013}
+R.~L. Harne and K.~W. Wang.
+\newblock A review of the recent research on vibration energy harvesting via
+  bistable systems.
+\newblock {\em Smart Materials and Structures}, 22(2):023001, 2013.
+
+\bibitem{BraunsteinCaves1994}
+Samuel~L. Braunstein and Carlton~M. Caves.
+\newblock Statistical distance and the geometry of quantum states.
+\newblock {\em Physical Review Letters}, 72(22):3439--3443, 1994.
+
+\bibitem{Blais2021cQED}
+Alexandre Blais, Arne~L. Grimsmo, S.~M. Girvin, and Andreas Wallraff.
+\newblock Circuit quantum electrodynamics.
+\newblock {\em Reviews of Modern Physics}, 93(2):025005, 2021.
+
+\bibitem{Bennett1973}
+Charles~H. Bennett.
+\newblock Logical reversibility of computation.
+\newblock {\em IBM Journal of Research and Development}, 17(6):525--532, 1973.
+
+\bibitem{Landauer1961}
+Rolf Landauer.
+\newblock Irreversibility and heat generation in the computing process.
+\newblock {\em IBM Journal of Research and Development}, 5(3):183--191, 1961.
+
+\end{thebibliography}

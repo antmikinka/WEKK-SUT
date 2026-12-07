@@ -1,0 +1,97 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperQ8}
+Anthony Mikinka.
+\newblock Foundry {Si}$_3${N}$_4$ {Kovacic--SUSY} couplers, {YIG} {Chern}
+  isolators, and {Webster} acoustic horns.
+\newblock {\em WEKK-SUK Quantum--Classical Bridge Series}, Q8, 2026.
+\newblock Track 8 (\texttt{track8\_photonics\_rf\_tech}).
+
+\bibitem{PaperQ10}
+Anthony Mikinka.
+\newblock A$_3$-cusp zeptojoule {AQFP} logic, {Nb} rf-{SQUID} thermometry, and
+  {Fisher}-zero avoidance.
+\newblock {\em WEKK-SUK Quantum--Classical Bridge Series}, Q10, 2026.
+\newblock Track 10 (\texttt{track10\_cryo\_cusp\_tech}).
+
+\bibitem{PaperQ12}
+Anthony Mikinka.
+\newblock Cryogenic quantum-optical interconnects and reflectionless photonic
+  gyroscopes ({SYS-12}).
+\newblock {\em WEKK-SUK Quantum--Classical Bridge Series}, Q12, 2026.
+\newblock Track 12 (\texttt{track12\_cryo\_optics\_system}).
+
+\bibitem{PaperQ15}
+Anthony Mikinka.
+\newblock Autonomous quantum cryo-lab-on-a-chip with {MQT} thermometry and
+  {Fisher}-zero autotuning ({SYS-15}).
+\newblock {\em WEKK-SUK Quantum--Classical Bridge Series}, Q15, 2026.
+\newblock Track 15 (\texttt{track15\_autonomous\_cryo\_lab\_system}).
+
+\bibitem{Tiedau2024Th229}
+J.~Tiedau, M.~V. Okhapkin, K.~Zhang, J.~Thielking, G.~Zitzer, E.~Peik,
+  F.~Schaden, T.~Pronebner, I.~Morawetz, L.~Toscani De~Col, F.~Schneider,
+  A.~Leitner, M.~Pressler, G.~A. Kazakov, K.~Beeks, T.~Sikorsky, and T.~Schumm.
+\newblock Laser excitation of the {Th}-229 nucleus.
+\newblock {\em Physical Review Letters}, 132:182501, 2024.
+
+\bibitem{Zhang2024VUVComb}
+Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
+  Kjeld Beeks, Adrian Leitner, Georgy~A. Kazakov, Peng Li, Peter~G. Thirolf,
+  Thorsten Schumm, and Jun Ye.
+\newblock Frequency ratio of the $^{229\mathrm{m}}${Th} nuclear isomeric
+  transition and the $^{87}${Sr} atomic clock.
+\newblock {\em Nature}, 633:63--70, 2024.
+
+\bibitem{Marchevsky2021REBCO}
+Maxim Marchevsky.
+\newblock Quench detection and protection for high-temperature superconducting
+  accelerator magnets.
+\newblock {\em Instruments}, 5:27, 2021.
+
+\bibitem{Wilson2011DCE}
+C.~M. Wilson, G.~Johansson, A.~Pourkabirian, M.~Simoen, J.~R. Johansson,
+  T.~Duty, F.~Nori, and P.~Delsing.
+\newblock Observation of the dynamical {Casimir} effect in a superconducting
+  circuit.
+\newblock {\em Nature}, 479:376--379, 2011.
+
+\bibitem{Lahteenmaki2013DCE}
+Pasi L{\"a}hteenm{\"a}ki, G.~S. Paraoanu, Juho Hassel, and Pertti~J. Hakonen.
+\newblock Dynamical {Casimir} effect in a {Josephson} metamaterial.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  110:4234--4238, 2013.
+
+\bibitem{Somers2018CasimirTorque}
+David A.~T. Somers, Joseph~L. Garrett, Kevin~J. Palm, and Jeremy~N. Munday.
+\newblock Measurement of the {Casimir} torque.
+\newblock {\em Nature}, 564:386--389, 2018.
+
+\bibitem{Casimir1948}
+H.~B.~G. Casimir.
+\newblock On the attraction between two perfectly conducting plates.
+\newblock {\em Proceedings of the Koninklijke Nederlandse Akademie van
+  Wetenschappen}, 51:793--795, 1948.
+
+\bibitem{PuszWoronowicz1978}
+W.~Pusz and S.~L. Woronowicz.
+\newblock Passive states and {KMS} states for general quantum systems.
+\newblock {\em Communications in Mathematical Physics}, 58:273--290, 1978.
+
+\bibitem{Allahverdyan2004Ergotropy}
+A.~E. Allahverdyan, R.~Balian, and Th.~M. Nieuwenhuizen.
+\newblock Maximal work extraction from finite quantum systems.
+\newblock {\em Europhysics Letters}, 67:565--571, 2004.
+
+\bibitem{Landauer1961}
+Rolf Landauer.
+\newblock Irreversibility and heat generation in the computing process.
+\newblock {\em IBM Journal of Research and Development}, 5:183--191, 1961.
+
+\bibitem{Carroll2004Hf178}
+J.~J. Carroll.
+\newblock An experimental perspective on triggered gamma emission from nuclear
+  isomers.
+\newblock {\em Laser Physics Letters}, 1:275--281, 2004.
+
+\end{thebibliography}

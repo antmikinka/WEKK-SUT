@@ -1,0 +1,133 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperP1I}
+Anthony Mikinka.
+\newblock {Cusp-Catastrophe Screening, Equivalence-Principle Confrontation, and
+  Viable Completions of Non-Minimal Dilaton--Maxwell Scalar--Tensor Gravity
+  (Series~P1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{PaperE1I}
+Anthony Mikinka.
+\newblock {Full Covariance-Matrix Confrontation, Multi-Band Gravitational
+  Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+  Pure-Lean MCMC for Scalar--Tensor Gravity (Series~E1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{BransDicke1961}
+Carl Brans and Robert~H. Dicke.
+\newblock Mach's principle and a relativistic theory of gravitation.
+\newblock {\em Physical Review}, 124(3):925--935, 1961.
+
+\bibitem{Bergmann1968}
+Peter~G. Bergmann.
+\newblock Comments on the scalar-tensor theory.
+\newblock {\em International Journal of Theoretical Physics}, 1(1):25--36,
+  1968.
+
+\bibitem{Wagoner1970}
+Robert~V. Wagoner.
+\newblock Scalar-tensor theory and gravitational waves.
+\newblock {\em Physical Review D}, 1(12):3209--3216, 1970.
+
+\bibitem{DamourPolyakov1994}
+Thibault Damour and Alexander~M. Polyakov.
+\newblock The string dilaton and a least coupling principle.
+\newblock {\em Nuclear Physics B}, 423(2--3):532--558, 1994.
+
+\bibitem{DamourDonoghue2010}
+Thibault Damour and John~F. Donoghue.
+\newblock Equivalence principle violations and couplings of a light dilaton.
+\newblock {\em Physical Review D}, 82(8):084033, 2010.
+
+\bibitem{Filzinger2023}
+M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
+  E.~Peik, C.~Lisdat, and N.~Huntemann.
+\newblock Improved limits on the coupling of ultralight bosonic dark matter to
+  photons from optical atomic clock comparisons.
+\newblock {\em Physical Review Letters}, 130(25):253001, 2023.
+
+\bibitem{Touboul2022}
+Pierre Touboul, Gilles M{\'e}tris, Manuel Rodrigues, Jo{\"e}l Berg{\'e}, Alain
+  Robert, Quentin Baghi, Yves Andr{\'e}, Judica{\"e}l Bedouet, Damien
+  Boulanger, Stefanie Bremer, et~al.
+\newblock {MICROSCOPE} mission: Final results of the test of the equivalence
+  principle.
+\newblock {\em Physical Review Letters}, 129(12):121102, 2022.
+
+\bibitem{DamourEspositoFarese1993}
+Thibault Damour and Gilles Esposito-Far{\`e}se.
+\newblock Nonperturbative strong-field effects in tensor-scalar theories of
+  gravitation.
+\newblock {\em Physical Review Letters}, 70(15):2220--2223, 1993.
+
+\bibitem{Lee2020}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel.
+\newblock New test of the gravitational $1/r^2$ law at separations down to
+  $52\;\mu\mathrm{m}$.
+\newblock {\em Physical Review Letters}, 124(10):101101, 2020.
+
+\bibitem{KhouryWeltman2004}
+Justin Khoury and Amanda Weltman.
+\newblock Chameleon cosmology.
+\newblock {\em Physical Review D}, 69:044026, 2004.
+
+\bibitem{Bogomolnyi1976}
+E.~B. Bogomol'nyi.
+\newblock The stability of classical solutions.
+\newblock {\em Soviet Journal of Nuclear Physics}, 24:449--454, 1976.
+
+\bibitem{Coleman1977}
+Sidney Coleman.
+\newblock Fate of the false vacuum: Semiclassical theory.
+\newblock {\em Physical Review D}, 15:2929--2936, 1977.
+
+\bibitem{Linde1983}
+Andrei~D. Linde.
+\newblock Decay of the false vacuum at finite temperature.
+\newblock {\em Nuclear Physics B}, 216:421--445, 1983.
+
+\bibitem{Caprini2016}
+Chiara Caprini, Mark Hindmarsh, Stephan Huber, Thomas Konstandin, Jonathan
+  Kozaczuk, Germano Nardini, Jose~Miguel No, Antoine Petiteau, Pedro Schwaller,
+  G{\'e}raldine Servant, and David~J. Weir.
+\newblock Science with the space-based interferometer {eLISA}. {II}:
+  Gravitational waves from cosmological phase transitions.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2016(04):001,
+  2016.
+
+\bibitem{Caprini2020}
+Chiara Caprini, Mikael Chala, Glauber~C. Dorsch, Mark Hindmarsh, Stephan~J.
+  Huber, Thomas Konstandin, Jonathan Kozaczuk, Germano Nardini, Jose~Miguel No,
+  Kari Rummukainen, Pedro Schwaller, G{\'e}raldine Servant, Anders Tranberg,
+  and David~J. Weir.
+\newblock Detecting gravitational waves from cosmological phase transitions
+  with {LISA}: an update.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2020(03):024,
+  2020.
+
+\bibitem{DolanJackiw1974}
+L.~Dolan and R.~Jackiw.
+\newblock Symmetry behavior at finite temperature.
+\newblock {\em Physical Review D}, 9:3320--3341, 1974.
+
+\bibitem{KapustaGale2006}
+Joseph~I. Kapusta and Charles Gale.
+\newblock {\em Finite-Temperature Field Theory: Principles and Applications}.
+\newblock Cambridge University Press, 2nd edition, 2006.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

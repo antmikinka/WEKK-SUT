@@ -1,0 +1,159 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperP1III}
+Anthony Mikinka.
+\newblock {Cosmological Dynamics, Bellini--Sawicki Stability, ISW Interference,
+  Quasar $\Delta\alpha/\alpha$ Confrontation, and Lunar Laser Ranging in
+  Luminal Cubic Galileon--Dilaton Gravity (Series~P1-III)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{BransDicke1961}
+Carl Brans and Robert~H. Dicke.
+\newblock Mach's principle and a relativistic theory of gravitation.
+\newblock {\em Physical Review}, 124(3):925--935, 1961.
+
+\bibitem{Bergmann1968}
+Peter~G. Bergmann.
+\newblock Comments on the scalar-tensor theory.
+\newblock {\em International Journal of Theoretical Physics}, 1(1):25--36,
+  1968.
+
+\bibitem{Wagoner1970}
+Robert~V. Wagoner.
+\newblock Scalar-tensor theory and gravitational waves.
+\newblock {\em Physical Review D}, 1(12):3209--3216, 1970.
+
+\bibitem{DamourPolyakov1994}
+Thibault Damour and Alexander~M. Polyakov.
+\newblock The string dilaton and a least coupling principle.
+\newblock {\em Nuclear Physics B}, 423(2--3):532--558, 1994.
+
+\bibitem{DamourDonoghue2010}
+Thibault Damour and John~F. Donoghue.
+\newblock Equivalence principle violations and couplings of a light dilaton.
+\newblock {\em Physical Review D}, 82(8):084033, 2010.
+
+\bibitem{DamourEspositoFarese1993}
+Thibault Damour and Gilles Esposito-Far{\`e}se.
+\newblock Nonperturbative strong-field effects in tensor-scalar theories of
+  gravitation.
+\newblock {\em Physical Review Letters}, 70(15):2220--2223, 1993.
+
+\bibitem{Bertotti2003}
+Bruno Bertotti, Luciano Iess, and Paolo Tortora.
+\newblock A test of general relativity using radio links with the {Cassini}
+  spacecraft.
+\newblock {\em Nature}, 425:374--376, 2003.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\bibitem{Berge2018}
+Jo{\"e}l Berg{\'e}, Philippe Brax, Gilles M{\'e}tris, Martin Pernot-Borr{\`a}s,
+  Pierre Touboul, and Jean-Philippe Uzan.
+\newblock {MICROSCOPE} mission: First constraints on the violation of the weak
+  equivalence principle by a light scalar dilaton.
+\newblock {\em Physical Review Letters}, 120(14):141101, 2018.
+
+\bibitem{Lange2021}
+R.~Lange, N.~Huntemann, J.~M. Rahm, C.~Sanner, H.~Shao, B.~Lipphardt, Chr.
+  Tamm, S.~Weyers, and E.~Peik.
+\newblock Improved limits for violations of local position invariance from
+  atomic clock comparisons.
+\newblock {\em Physical Review Letters}, 126(1):011102, 2021.
+
+\bibitem{Filzinger2023}
+M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
+  E.~Peik, C.~Lisdat, and N.~Huntemann.
+\newblock Improved limits on the coupling of ultralight bosonic dark matter to
+  photons from optical atomic clock comparisons.
+\newblock {\em Physical Review Letters}, 130(25):253001, 2023.
+
+\bibitem{Touboul2022}
+Pierre Touboul, Gilles M{\'e}tris, Manuel Rodrigues, Jo{\"e}l Berg{\'e}, Alain
+  Robert, Quentin Baghi, Yves Andr{\'e}, Judica{\"e}l Bedouet, Damien
+  Boulanger, Stefanie Bremer, et~al.
+\newblock {MICROSCOPE} mission: Final results of the test of the equivalence
+  principle.
+\newblock {\em Physical Review Letters}, 129(12):121102, 2022.
+
+\bibitem{PaperE1I}
+Anthony Mikinka.
+\newblock {Full Covariance-Matrix Confrontation, Multi-Band Gravitational
+  Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+  Pure-Lean MCMC for Scalar--Tensor Gravity (Series~E1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{Lee2020}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel.
+\newblock New test of the gravitational $1/r^2$ law at separations down to
+  $52\;\mu\mathrm{m}$.
+\newblock {\em Physical Review Letters}, 124(10):101101, 2020.
+
+\bibitem{Tan2020}
+Wen-Hai Tan, An-Bin Du, Wen-Can Dong, Shan-Qing Yang, Cheng-Gang Shao,
+  Sheng-Guo Guan, Qing-Lan Wang, Bi-Fu Zhan, Peng-Shun Luo, Liang-Cheng Tu, and
+  Jun Luo.
+\newblock Improvement for testing the gravitational inverse-square law at the
+  submillimeter range.
+\newblock {\em Physical Review Letters}, 124(5):051301, 2020.
+
+\bibitem{Kapner2007}
+D.~J. Kapner, T.~S. Cook, E.~G. Adelberger, J.~H. Gundlach, B.~R. Heckel, C.~D.
+  Hoyle, and H.~E. Swanson.
+\newblock Tests of the gravitational inverse-square law below the dark-energy
+  length scale.
+\newblock {\em Physical Review Letters}, 98(2):021101, 2007.
+
+\bibitem{Koivisto2012}
+Tomi~S. Koivisto, David~F. Mota, and Miguel Zumalac{\'a}rregui.
+\newblock Screening modifications of gravity through disformally coupled
+  fields.
+\newblock {\em Physical Review Letters}, 109(24):241102, 2012.
+
+\bibitem{Sakstein2014}
+Jeremy Sakstein.
+\newblock Disformal theories of gravity: From the solar system to cosmology.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2014(12):012,
+  2014.
+
+\bibitem{Vainshtein1972}
+A.~I. Vainshtein.
+\newblock To the problem of nonvanishing gravitation mass.
+\newblock {\em Physics Letters B}, 39(3):393--394, 1972.
+
+\bibitem{Deffayet2009}
+C.~Deffayet, Gilles Esposito-Far{\`e}se, and A.~Vikman.
+\newblock Covariant {Galileon}.
+\newblock {\em Physical Review D}, 79(8):084003, 2009.
+
+\bibitem{FreundRubin1980}
+Peter G.~O. Freund and Mark~A. Rubin.
+\newblock Dynamics of dimensional reduction.
+\newblock {\em Physics Letters B}, 97(2):233--235, 1980.
+
+\bibitem{Witten1981}
+Edward Witten.
+\newblock Search for a realistic {Kaluza-Klein} theory.
+\newblock {\em Nuclear Physics B}, 186(3):412--428, 1981.
+
+\bibitem{PaperP1II}
+Anthony Mikinka.
+\newblock {First-Order Scalar Phase Transitions Inside the $p_* = 48/23$ Cusp
+  Wedge: Relativistic Neutron-Star Domain Walls, Stochastic Gravitational
+  Waves, and Early-Universe Thermal QED Destabilization (Series~P1-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\end{thebibliography}

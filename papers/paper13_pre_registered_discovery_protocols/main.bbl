@@ -1,0 +1,141 @@
+\begin{thebibliography}{10}
+
+\bibitem{Paper12WEKK}
+Anthony Mikinka.
+\newblock {Full Covariance-Matrix Confrontation, Multi-Band Gravitational
+  Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+  Pure-Lean MCMC for Scalar--Tensor Gravity (Series~E1-I)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Touboul2022}
+Pierre Touboul et~al.
+\newblock {MICROSCOPE Mission: Final Results of the Test of the Equivalence
+  Principle}.
+\newblock {\em Phys. Rev. Lett.}, 129(12):121102, 2022.
+
+\bibitem{Zhang2024}
+Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
+  Kjeld Beeks, Adrian Leitner, Georgy~A. Kazakov, Peng Li, Peter~G. Thirolf,
+  Thorsten Schumm, and Jun Ye.
+\newblock {Frequency ratio of the $^{229\mathrm{m}}$Th nuclear isomeric
+  transition and the $^{87}$Sr atomic clock}.
+\newblock {\em Nature}, 633:63--70, 2024.
+
+\bibitem{Beeks2025}
+Kjeld Beeks, Tomas Sikorsky, Veronika Rosecker, Moritz Pressler, Thorsten
+  Schumm, et~al.
+\newblock {Growth, spectroscopy, and fine-structure-constant sensitivity of
+  $^{229}$Th-doped CaF$_2$ crystals for a solid-state nuclear clock}.
+\newblock {\em Nat. Commun.}, 2025.
+
+\bibitem{Oelker2019}
+E.~Oelker, R.~B. Hutson, C.~J. Kennedy, L.~Sonderhouse, T.~Bothwell, A.~Goban,
+  D.~Kedar, C.~Sanner, J.~M. Robinson, G.~E. Marti, D.~G. Matei, T.~Legero,
+  M.~Giunta, R.~Holzwarth, F.~Riehle, U.~Sterr, and J.~Ye.
+\newblock {Demonstration of $4.8 \times 10^{-17}$ stability at 1 s for two
+  independent optical clocks}.
+\newblock {\em Nat. Photonics}, 13:714--719, 2019.
+
+\bibitem{BACON2021}
+{Boulder Atomic Clock Optical Network (BACON) Collaboration}.
+\newblock {Frequency ratio measurements at 18-digit accuracy using an optical
+  clock network}.
+\newblock {\em Nature}, 591:564--569, 2021.
+
+\bibitem{Badurina2020}
+L.~Badurina, E.~Bentine, D.~Blas, K.~Bongs, D.~Bortoletto, T.~Bowcock,
+  K.~Bridges, W.~Bowden, O.~Buchmueller, C.~Burrage, et~al.
+\newblock {AION: An Atom Interferometer Observatory and Network}.
+\newblock {\em JCAP}, 05:011, 2020.
+
+\bibitem{Abe2021}
+Mahiro Abe, Philip Adamson, Marcel Borcean, Daniela Bortoletto, Kieran Bridges,
+  Samuel~P. Carman, Swapan Chattopadhyay, Jonathon Coleman, Noah~M. Curfman,
+  Kenneth DeRose, et~al.
+\newblock {Matter-wave Atomic Gradiometer Interferometric Sensor (MAGIS-100)}.
+\newblock {\em Quantum Sci. Technol.}, 6(4):044003, 2021.
+
+\bibitem{ElNeaj2020}
+Yousef~Abou El-Neaj, Cristiano Alpigiani, Soloman Amole, et~al.
+\newblock {AEDGE: Atomic Experiment for Dark Matter and Gravity Exploration in
+  Space}.
+\newblock {\em EPJ Quantum Technol.}, 7:6, 2020.
+
+\bibitem{Lee2020}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel.
+\newblock {New Test of the Gravitational $1/r^2$ Law at Separations down to 52
+  $\mu$m}.
+\newblock {\em Phys. Rev. Lett.}, 124(10):101101, 2020.
+
+\bibitem{Tan2020}
+Wen-Hai Tan, An-Bin Du, Wen-Can Dong, Shan-Qing Yang, Cheng-Gang Shao,
+  Sheng-Guo Guan, Qing-Lan Wang, Bi-Fu Zhan, Peng-Shun Luo, Liang-Cheng Tu, and
+  Jun Luo.
+\newblock {Improvement for Testing the Gravitational Inverse-Square Law at the
+  Submillimeter Range}.
+\newblock {\em Phys. Rev. Lett.}, 124(5):051301, 2020.
+
+\bibitem{Paper14WEKK}
+Anthony Mikinka.
+\newblock {Early-Universe Trace-Anomaly Stabilization, Realistic
+  $20$--$52\,\mu\mathrm{m}$ Casimir Systematics, and the $3.4\,\mathrm{meV}$
+  Submillimeter Misalignment Dark-Matter Map (Series~E1-II)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Paper6WEKK}
+Anthony Mikinka.
+\newblock {Cosmological Dynamics, Bellini--Sawicki Stability, ISW Interference,
+  Quasar $\Delta\alpha/\alpha$ Confrontation, and Lunar Laser Ranging in
+  Luminal Cubic Galileon--Dilaton Gravity (Series~P1-III)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Paper5WEKK}
+Anthony Mikinka.
+\newblock {First-Order Scalar Phase Transitions Inside the $p_* = 48/23$ Cusp
+  Wedge: Relativistic Neutron-Star Domain Walls, Stochastic Gravitational
+  Waves, and Early-Universe Thermal QED Destabilization (Series~P1-II)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Paper2WEKK}
+Anthony Mikinka.
+\newblock {Cusp-Catastrophe Screening, Equivalence-Principle Confrontation, and
+  Viable Completions of Non-Minimal Dilaton--Maxwell Scalar--Tensor Gravity
+  (Series~P1-I)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Centers2021}
+Gary~P. Centers, John~W. Blanchard, Jan Conrad, Nataniel~L. Figueroa, Antoine
+  Garcon, Alexander~V. Gramolin, Derek F.~Jackson Kimball, Matthew Lawson, Bart
+  Pelssers, Joseph~A. Smiga, Yevgeny~V. Stadnik, Alexander~O. Sushkov, Arne
+  Wickenbrock, Dmitry Budker, and Andrei Derevianko.
+\newblock {Stochastic fluctuations of bosonic dark matter}.
+\newblock {\em Nat. Commun.}, 12:7321, 2021.
+
+\bibitem{Filzinger2023}
+M.~Filzinger, S.~D{\"o}rscher, R.~Lange, J.~Klose, M.~Steinel, E.~Benkler,
+  E.~Peik, C.~Lisdat, and N.~Huntemann.
+\newblock {Improved Limits on the Coupling of Ultralight Bosonic Dark Matter to
+  Photons from Optical Atomic Clock Comparisons}.
+\newblock {\em Phys. Rev. Lett.}, 130:253001, 2023.
+
+\bibitem{Paper7WEKK}
+Anthony Mikinka.
+\newblock {Standalone Kernel-Verified Libraries for Differential-Galois
+  Non-Integrability, Scalar--Tensor Gravity, and $^{229}$Th/AION Dark-Matter
+  Pipelines (Series~S1-I)}.
+\newblock {\em Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}}, 2026.
+
+\bibitem{Chen2016}
+Y.-J. Chen, W.~K. Tham, D.~E. Krause, D.~L{\'o}pez, E.~Fischbach, and R.~S.
+  Decca.
+\newblock {Stronger Limits on Hypothetical Yukawa Interactions in the 30--8000
+  nm Range}.
+\newblock {\em Phys. Rev. Lett.}, 116(22):221102, 2016.
+
+\end{thebibliography}

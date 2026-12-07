@@ -1,0 +1,127 @@
+\begin{thebibliography}{10}
+
+\bibitem{RandallSundrum1999a}
+Lisa Randall and Raman Sundrum.
+\newblock A large mass hierarchy from a small extra dimension.
+\newblock {\em Physical Review Letters}, 83(17):3370--3373, 1999.
+
+\bibitem{RandallSundrum1999b}
+Lisa Randall and Raman Sundrum.
+\newblock An alternative to compactification.
+\newblock {\em Physical Review Letters}, 83(23):4690--4693, 1999.
+
+\bibitem{KarchRandall2001}
+Andreas Karch and Lisa Randall.
+\newblock Locally localized gravity.
+\newblock {\em Journal of High Energy Physics}, 05:008, 2001.
+
+\bibitem{AlmheiriMahajanMaldacenaZhao2020}
+Ahmed Almheiri, Raghu Mahajan, Juan Maldacena, and Ying Zhao.
+\newblock The {Page} curve of {Hawking} radiation from semiclassical geometry.
+\newblock {\em Journal of High Energy Physics}, 03:149, 2020.
+
+\bibitem{ChenEtAl2020}
+Hong~Zhe Chen, Zachary Fisher, Juan Hernandez, Robert~C. Myers, Shan-Ming Ruan,
+  and Jing Wang.
+\newblock Quantum extremal islands made easy. {Part I}. {Entanglement} on the
+  brane.
+\newblock {\em Journal of High Energy Physics}, 10:166, 2020.
+
+\bibitem{ChenEtAl2020PartII}
+Hong~Zhe Chen, Robert~C. Myers, Dominik Neuenfeld, Ignacio~A. Reyes, and Joshua
+  Sandor.
+\newblock Quantum extremal islands made easy. {Part II}. {Black} holes on the
+  brane.
+\newblock {\em Journal of High Energy Physics}, 12:025, 2020.
+
+\bibitem{GengKarch2020}
+Hao Geng and Andreas Karch.
+\newblock Massive islands.
+\newblock {\em Journal of High Energy Physics}, 09:121, 2020.
+
+\bibitem{GengEtAl2022JHEP}
+Hao Geng, Andreas Karch, Carlos Perez-Pardavila, Suvrat Raju, Lisa Randall,
+  Marcos Riojas, and Sanjit Shashi.
+\newblock Inconsistency of islands in theories with long-range gravity.
+\newblock {\em Journal of High Energy Physics}, 01:182, 2022.
+
+\bibitem{DeWolfeFreedmanGubserKarch2000}
+Oliver DeWolfe, Daniel~Z. Freedman, Steven~S. Gubser, and Andreas Karch.
+\newblock Modeling the fifth dimension with scalars and gravity.
+\newblock {\em Physical Review D}, 62(4):046008, 2000.
+
+\bibitem{LiuMezei2013}
+Hong Liu and M{\'a}rk Mezei.
+\newblock A refinement of entanglement entropy and the number of degrees of
+  freedom.
+\newblock {\em Journal of High Energy Physics}, 04:162, 2013.
+
+\bibitem{PaperM2III}
+Anthony Mikinka.
+\newblock {Two-Brane Goldberger--Wise Stabilization, Laplace Page-Time
+  Extremality, and Holographic $\mathrm{AdS}_5/\mathrm{CFT}_4$ Entanglement
+  (Series~M2-III)}.
+\newblock Companion manuscript and Lean~4 suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock {Kovacic-to-SUSY-QM Isomorphism, Exact SWKB / Langer-WKB
+  Correspondence, and Classical Graded-Index Waveguide Analogs (Paper Q1)}.
+\newblock Preprint in
+  \texttt{quantum\_classical\_bridge/papers/paper\_q1\_kovacic\_susy\_wkb\_waveguide/},
+  2026.
+
+\bibitem{PaperQ3}
+Anthony Mikinka.
+\newblock {Open-Quantum-System Metrology, Lifshitz--Matsubara Phase Boundaries,
+  and Nanosphere Decoherence Ceilings for Scalar--Tensor Gravity (Paper Q3)}.
+\newblock Preprint in
+  \texttt{quantum\_classical\_bridge/papers/paper\_q3\_quantum\_metrology\_casimir\_gravity/},
+  2026.
+
+\bibitem{BakGutperleHirano2003}
+Dongsu Bak, Michael Gutperle, and Shinji Hirano.
+\newblock A dilatonic deformation of {$AdS_5$} and its field theory dual.
+\newblock {\em Journal of High Energy Physics}, 05:072, 2003.
+
+\bibitem{Page1993}
+Don~N. Page.
+\newblock Average entropy of a subsystem.
+\newblock {\em Physical Review Letters}, 71(9):1291--1294, 1993.
+
+\bibitem{Lubkin1978}
+Elihu Lubkin.
+\newblock Entropy of an {$n$}-system from its correlation with a
+  {$k$}-reservoir.
+\newblock {\em Journal of Mathematical Physics}, 19(5):1028--1031, 1978.
+
+\bibitem{Goldschmidt1831}
+Benjamin Goldschmidt.
+\newblock Determinatio superficiei minimae rotatione curvae data duo puncta
+  jungentis circa datum axem ortae.
+\newblock {\em G{\"o}ttingische Gelehrte Anzeigen / Preisschrift}, 1831.
+
+\bibitem{Durand1981}
+Loyal Durand.
+\newblock Stability and oscillations of a soap film: An analytic treatment.
+\newblock {\em American Journal of Physics}, 49(4):334--343, 1981.
+
+\bibitem{Huelga1997}
+Susana~F. Huelga, Chiara Macchiavello, Thomas Pellizzari, Artur~K. Ekert,
+  Martin~B. Plenio, and J.~Ignacio Cirac.
+\newblock Improvement of frequency standards with quantum entanglement.
+\newblock {\em Physical Review Letters}, 79(20):3865--3868, 1997.
+
+\bibitem{Escher2011}
+B.~M. Escher, R.~L. de~Matos~Filho, and L.~Davidovich.
+\newblock General framework for estimating the ultimate precision limit in
+  noisy quantum-enhanced metrology.
+\newblock {\em Nature Physics}, 7:406--411, 2011.
+
+\bibitem{HaydenPreskill2007}
+Patrick Hayden and John Preskill.
+\newblock Black holes as mirrors: quantum information in random subsystems.
+\newblock {\em Journal of High Energy Physics}, 09:120, 2007.
+
+\end{thebibliography}

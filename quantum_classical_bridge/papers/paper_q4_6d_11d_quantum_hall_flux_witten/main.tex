@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\MPl}{M_{\mathrm{Pl,red}}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dS}{\mathrm{dS}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+
+\title{\textbf{Quantum Hall Isomorphisms, de Sitter Flux-Vacuum Instanton Crossovers, and Eleven-Dimensional Witten $M^{m,n}$ Coupling Confrontation}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Higher-dimensional flux compactifications bridge differential geometry, quantum field theory, and topological condensed matter, yet their exact quantum--classical crossovers and empirical Standard Model confrontations remain largely decoupled from Lean-verified UV baselines. Building strictly upon the Lean~4 corpus of Series~H1-I (\texttt{WekkSut.\allowbreak HigherDimFluxAndWittenKK} and \texttt{WekkSut.\allowbreak GreenSchwarzChiral6D}), we derive and verify three quantitative advances across the $6\mathrm{D}\to 11\mathrm{D}$ ladder, with all $51$ algebraic and calculus identities proved to exact zero residual in \texttt{SymPy} alongside numerical convergence and PDG~2024 checks. First (\S\ref{sec:b41}), we prove an exact spectral and topological isomorphism mapping 6D $S^2$ monopole Dirac zero modes ($\lambda_k^2 = k(k+N)/R^2$, $g_0 = N$ bypassing Lichnerowicz $1/(2R^2)$) and magnetized $T^2/\Z_2$ three-generation Landau modes ($M\in\{4,5,6,7,8\}$, $M_L+M_R=M_H$) onto the relativistic spin-$1/2$ Haldane spherical Lowest Landau Level ($\ell_B^2 = 2R^2/N$, converging as $\ell_B/R\to 0$ to planar cyclotron levels) and toroidal magnetic-Bloch Chern bands ($c_1 = M$ verified via Fukui--Hatsugai--Suzuki plaquettes, vs.\ $c_1^{\mathrm{TBC}}=1$ for the $\nu=1$ filled LLL bundle), while computing exact Cremades--Ib\'a\~nez--Marchesano Jacobi-theta Yukawa overlap hierarchies ($y_1/y_3 \sim 6.30\times 10^{-5}\text{--}1.32\times 10^{-1}$) matching 2D quadrature to $6.4\times 10^{-15}$. Second (\S\ref{sec:b42}), chaining Paper~Q2's instanton/crossover formalism to the canonical 6D $\dS_4\times S^2$ Freund--Rubin radion potential $\tilde{U}_\epsilon(\tilde{\phi})$ across $\chi_0/q_m^2 < \Lambda_6 < 4\chi_0/(3q_m^2)$ ($\epsilon\in(0,1/3)$), we prove analytically that the Chudnovsky--Gorokhov--Blatter invariant $\delta_2(s) = -(2-s)^2(41s^2-44s+20)/(24s(2+s)^2)$ is strictly negative everywhere, guaranteeing a global second-order Kramers-to-instanton crossover; moreover, because $|V''_{\mathrm{top}}|/H_{\mathrm{top}}^2 = 9s/(1+s)\in(4,9/2)$ across $0<\epsilon<3/25$, numerical curved-space $O(4)$ Coleman--De Luccia (CdL) bounces remain thick-wall ($0.99945 < \hat{B}_{\mathrm{CdL}}/\hat{B}_{\mathrm{HM}} < 1$) and merge smoothly into Hawking--Moss at $\epsilon=3/25$ ($s=4/5$) ahead of the principal-series boundary $\epsilon=8/25$ ($s=1/5$). Third (\S\ref{sec:b43}), we verify Witten $M^{m,n}$ Einstein uniqueness ($t_*\in(4,12)$, $\Vol(M^{3,2})/\Vol(S^7)=27/128$) and confront the universal trap $2/3 < \alpha_3/\alpha_2 < 1$ directly against PDG~2024 $M_Z$ couplings ($\alpha_s = 0.1180\pm 0.0009$, $\sin^2\theta_W = 0.23122\pm 0.00004$), exposing trans-Planckian SM overshoot ($L_{8/9}^{\mathrm{SM}} = 45.35\pm 0.12$), near-Planckian MSSM crossing ($L_{8/9}^{\mathrm{MSSM}} = 37.79\pm 0.10$ at $M_{\mathrm{SUSY}}=M_Z$; $38.19\pm 0.10$ at $1\,\mathrm{TeV}$), the honest $\alpha_1^{-1}-\alpha_2^{-1}$ unification gap, and the $R_7>0$ chirality no-go, before constructing a regularized classical spherical Pancharatnam--Berry photonic monopole cavity ($10\,\mathrm{GHz}$, $R=25\,\mathrm{mm}$) and microwave Chern waveguide analog ($c_1=3$) with explicit scope fences.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Governance}
+\label{sec:intro}
+%======================================================================
+
+Companion five-dimensional studies in the WEKK--SUK quantum--classical bridge established exact spectral links between 5D warped gravity and Witten supersymmetric quantum mechanics (Paper~Q1~\cite{PaperQ1}), and solved the quantum-tunneling and Chudnovsky--Gorokhov--Blatter (CGB) crossover structure inside the Whitney $A_3$ cusp catastrophe (Paper~Q2~\cite{PaperQ2}). Stepping above five dimensions into the Lean-certified six- and eleven-dimensional UV completions of Series~H1-I~\cite{SeriesH1I} introduces magnetic flux stabilization on curved $S^2$~\cite{FreundRubin1980,RandjbarDaemiSalamStrathdee1983,SalamSezgin1984}, three-generation chiral matter on magnetized $T^2/\Z_2$ orbifolds~\cite{CremadesIbanezMarchesano2004,AbeKobayashiOhki2008}, and homogeneous $M^{m,n}\to\CP^2\times S^2$ geometries in $D=11$~\cite{Witten1981,CastellaniDAuriaFre1984}.
+
+This manuscript establishes three concrete theoretical, empirical, and classical-analog bridges built read-only upon Series~H1-I and Papers~Q1--Q2:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Section~\ref{sec:b41} (B4.1):} Exact isomorphism between 6D $S^2$ monopole / magnetized $T^2/\Z_2$ zero modes and the Haldane spherical Lowest Landau Level~\cite{Haldane1983} and toroidal magnetic-Bloch Chern bands~\cite{TKNN1982,NiuThoulessWu1985,FukuiHatsugaiSuzuki2005}, plus exact Jacobi-theta Yukawa overlap hierarchies vs.\ Wilson-line moduli.
+  \item \textbf{Section~\ref{sec:b42} (B4.2):} Quantum decay of metastable 6D $\dS_4\times S^2$ flux vacua across $\epsilon\in(0,1/3)$, chaining Paper~Q2's CGB/instanton machinery to prove global second-order crossover ($\delta_2<0$), compute thick-wall $O(4)$ Coleman--De Luccia (CdL)~\cite{ColemanDeLuccia1980} vs.\ Hawking--Moss (HM)~\cite{HawkingMoss1982} decay exponents across $\epsilon=3/25$ and $\epsilon=8/25$, and compare against flat-space $O(4)/O(3)$ decompactification bounces.
+  \item \textbf{Section~\ref{sec:b43} (B4.3):} Spin-$M^{m,n}$ Einstein geometry, PDG~2024 1-loop SM/MSSM RG confrontation~\cite{PDG2024} of the universal $2/3<\alpha_3/\alpha_2<1$ trap (exposing honest $\alpha_1$ and $R_7>0$ chirality gaps), and a regularized classical spherical photonic monopole cavity and microwave Chern waveguide~\cite{HaldaneRaghu2008} with explicit scope fences.
+\end{itemize}
+All $51$ symbolic identities ($12$ in B4.1, $21$ in B4.2, $18$ in B4.3) are verified to exact zero residual in \texttt{SymPy~1.14.0} inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track4\_\allowbreak higher\_dim/}, and all $9$ public dataset checksums in \texttt{data/\allowbreak MANIFEST.sha256} pass read-only verification. (In accordance with tooling transparency, structured sequential reasoning operated inline and is documented across Steps~1--7 of \texttt{NOTE\_04} without claiming unexposed MCP tool calls.)
+
+%======================================================================
+\section{B4.1: 6D $S^2$ Monopole \& $T^2/\Z_2$ Quantum Hall Isomorphism}
+\label{sec:b41}
+%======================================================================
+
+\subsection{Haldane Sphere Isomorphism and Planar Cyclotron Recovery}
+
+On $S^2$ of radius $R$ threaded by integer monopole flux $N = |q n_m| \ge 1$, the squared 2D Dirac operator $\mathcal{D}_{S^2}^2$ has eigenvalues $\lambda_k^2 = \frac{1}{R^2}\bigl[(j+\tfrac{1}{2})^2 - (\tfrac{N}{2})^2\bigr] = \frac{k(k+N)}{R^2}$ at total angular momentum $j = \frac{N-1}{2} + k$ ($k\in\Z_{\ge 0}$)~\cite{RandjbarDaemiSalamStrathdee1983,SeriesH1I}. At $k=0$, $\lambda_0^2 = 0$ with degeneracy $g_0 = 2j_0 + 1 = N$, bypassing the Lichnerowicz positivity floor $\frac{1}{4}\mathcal{R}_{S^2} = \frac{1}{2R^2}$ that gaps the $N=0$ spectrum at $\lambda_k^2 = (k+1)^2/R^2 \ge 1/R^2$.
+
+\begin{theorem}[6D $S^2$ Monopole $\leftrightarrow$ Haldane Sphere \& Toroidal Chern Isomorphism]
+\label{thm:b41}
+Identify Haldane's monopole strength $Q_{\mathrm{H}} = N/2$ and magnetic length $\ell_B^2 = 2R^2/N$ ($B = \frac{N\hbar}{2e_* R^2}$). Then (all verified with $0$ residual in \texttt{SymPy}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Relativistic vs.\ Scalar Haldane Sphere:} The 6D $S^2$ monopole Dirac spectrum maps identically to the relativistic spin-$1/2$ Haldane sphere $E_k^{\mathrm{Dirac}} = \pm \hbar v_F \sqrt{\lambda_k^2}$ with
+  \begin{equation}
+  \label{eq:haldane-dirac}
+    \lambda_k^2 = \frac{k(k+N)}{R^2} = \frac{2k}{\ell_B^2}\left(1 + \frac{k\ell_B^2}{2R^2}\right)
+    \xrightarrow{\;\ell_B/R \to 0\;} \frac{2k}{\ell_B^2},
+  \end{equation}
+  while the spinless scalar Haldane Hamiltonian ($l = Q_{\mathrm{H}} + k$, $\omega_c = \hbar/(m_*\ell_B^2)$) obeys $E_k^{\mathrm{scal}} = \hbar\omega_c\bigl(k+\frac{1}{2}\bigr) + \frac{\hbar^2 k(k+1)}{2m_* R^2} \xrightarrow{\ell_B/R\to 0} \hbar\omega_c\bigl(k+\frac{1}{2}\bigr)$. Across $k=0$, the $N$ spinor zero modes sum to an exact uniform spherical LLL density $\sum_{r=0}^{N-1}|\psi_{0,r}(\theta,\phi)|^2 = \frac{N}{4\pi R^2}$ (verified for $N=1\dots 5$).
+  \item[(ii)] \textbf{Toroidal Landau Levels, Chern Numbers \& Cyclotron Limit:} On flat $T^2$ of area $\mathcal{A}$ and quantized flux $M\ge 1$ ($\ell_B^2 = \mathcal{A}/(2\pi M)$), Landau KK modes obey $m_n^2 = \frac{4\pi M}{\mathcal{A}}n = \frac{2n}{\ell_B^2}$, recovering classical cyclotron orbits $E_n \to J_{\mathrm{act}}\omega_c$ at fixed action $J_{\mathrm{act}} = \hbar(n+1/2)$ as $\hbar,\ell_B\to 0$. The $U(1)$ flux bundle carries $c_1(\mathcal{L}_M) = \frac{1}{2\pi}\int_{T^2} F = M$, and occupying $M$ Hofstadter magnetic-Bloch subbands at flux $1/(2M+5)$ yields exact integer Fukui--Hatsugai--Suzuki (FHS) Chern number $c_1^{\mathrm{FHS}} = M$, whereas the $M$-orbital LLL bundle over the twisted-boundary-condition torus $(\theta_1,\theta_2)\in[0,2\pi)^2$ has $c_1^{\mathrm{TBC}} = 1$ (filled $\nu=1$ LLL Hall conductance $\sigma_{xy} = e^2/h$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting $N = 2R^2/\ell_B^2$ into $(j+1/2)^2 - (N/2)^2 = k(k+N)$ and into $l(l+1)-Q_{\mathrm{H}}^2$ yields~\eqref{eq:haldane-dirac} and $E_k^{\mathrm{scal}}$ directly; taking $R\to\infty$ at fixed $\ell_B$ ($\ell_B/R\to 0$) removes the $O(\ell_B^2/R^2)$ curvature correction. For $k=0$, the normalized spinor monopole harmonics satisfy $|\psi_{0,r}|^2 = \frac{N}{4\pi R^2}\binom{N-1}{r}\cos^{2r}(\theta/2)\sin^{2(N-1-r)}(\theta/2)$, whose sum equals $\frac{N}{4\pi R^2}(\cos^2\frac{\theta}{2}+\sin^2\frac{\theta}{2})^{N-1} = \frac{N}{4\pi R^2}$. On $T^2$, $4\pi M/\mathcal{A} = 2/\ell_B^2$ holds identically for $\ell_B^2 = \mathcal{A}/(2\pi M)$, and numerical FHS plaquette summation over $18\times 18$ momentum grids confirms $c_1^{\mathrm{FHS}} = M$ for $M=1\dots 6$ to $<10^{-14}$ and $c_1^{\mathrm{TBC}}=1.000000$ for $M=1\dots 4$ (orthonormality residual $\le 2.0\times 10^{-15}$).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_haldane_torus_yukawa_isomorphism.png}
+  \caption{\textbf{B4.1 Quantum Hall isomorphism and Yukawa hierarchies.} \textbf{(a)} Convergence of $S^2$ monopole Dirac ($k=1,2$) and scalar Haldane sphere levels to planar Landau levels as $\ell_B/R = \sqrt{2/N}\to 0$. \textbf{(b)} Complete $T^2/\Z_2$ three-generation flux classification $M\in\{4,5,6,7,8\}$ alongside FHS Hofstadter Chern numbers $c_1=M$. \textbf{(c)} Exact Jacobi-theta Yukawa singular-value hierarchies $y_a/y_3$ vs.\ Wilson-line separation $\Delta\zeta_2$ at $\tau_2=1.6$ for $T^2\,(3,3,6)$ and $T^2/\Z_2\,(4,4,8)$.}
+  \label{fig:b41}
+\end{figure}
+
+\subsection{Magnetized $T^2/\Z_2$ Three-Generation Classification \& Jacobi-Theta Yukawa Hierarchies}
+
+Under $\Z_2$ orbifolding ($z\to -z$) on $T^2$ ($\tau = i\tau_2$), the $M$ Landau zero modes decompose into $n_+^{(0,0)}(M) = \lfloor M/2\rfloor + 1$ even and $n_-^{(0,0)}(M) = \lfloor(M-1)/2\rfloor$ odd states ($n_+ + n_- = M$), isolating $n_g = 3$ generations uniquely at $M\in\{4,5\}$ ($(0,0)$-even), $M\in\{7,8\}$ ($(0,0)$-odd), and $M=6$ ($(1/2,1/2)$-even)~\cite{AbeKobayashiOhki2008,SeriesH1I}. For flux-neutral trilinear couplings $M_L + M_R = M_H$ and Wilson lines satisfying $M_L\zeta_L + M_R\zeta_R = M_H\zeta_H$ ($\Delta\zeta := \zeta_L - \zeta_R$), the normalized $T^2$ LLL wavefunctions $\psi^{j,M}(z,\tau) = (2M\tau_2/\mathcal{A}^2)^{1/4} e^{i\pi M z\operatorname{Im}z/\tau_2}\vartheta\bigl[\begin{smallmatrix}j/M\\0\end{smallmatrix}\bigr](Mz, M\tau)$ yield the exact Cremades--Ib\'a\~nez--Marchesano overlap~\cite{CremadesIbanezMarchesano2004}:
+\begin{equation}
+\label{eq:yukawa-theta}
+\begin{aligned}
+  Y_{ijk} &= \frac{g_6}{\sqrt{\mathcal{A}}}\left(\frac{2\tau_2 M_L M_R}{M_H}\right)^{1/4}
+  e^{i\pi \mu\,\Delta\zeta\,\frac{\operatorname{Im}\Delta\zeta}{\tau_2}} \\
+  &\quad\times \sum_{m=0}^{M_H-1} \delta_{i+j+M_L m,\, k\,(\mathrm{mod}\,M_H)}\;
+  \vartheta\!\begin{bmatrix}\frac{M_R i - M_L j + M_L M_R m}{M_L M_R M_H}\\0\end{bmatrix}\!\bigl(M_L M_R\,\Delta\zeta,\,M_L M_R M_H\tau\bigr),
+\end{aligned}
+\end{equation}
+where $\mu = M_L M_R / M_H$. Cross-checking~\eqref{eq:yukawa-theta} against direct 2D midpoint quadrature on $[0,1)^2$ gives maximum discrepancy $6.44\times 10^{-15}$ for $T^2\,(3,3,6)$ and $2.33\times 10^{-15}$ for $T^2/\Z_2\,(4,4,8)$ ($n_+(4)=3, n_+(8)=5$). Varying the imaginary Wilson-line separation $\Delta\zeta_2 = \operatorname{Im}(\Delta\zeta)/\tau_2$ at $\tau_2 = 1.6$ generates exponential mass hierarchies (Figure~\ref{fig:b41}(c)): on $T^2\,(3,3,6)$, $y_1/y_3$ drops from $3.50\times 10^{-2}$ ($\Delta\zeta_2=0$) to $2.15\times 10^{-3}$ ($\Delta\zeta_2=0.30$); on $T^2/\Z_2\,(4,4,8)$ (with dominant $H_0 + 0.20 H_1$ vev alignment), $y_1/y_3$ spans $6.30\times 10^{-5}$ ($\Delta\zeta_2=0$) to $1.32\times 10^{-1}$ ($\Delta\zeta_2=0.50$), and $2.21\times 10^{-4}$ at $\tau_2=3.5$.
+
+%======================================================================
+\section{B4.2: Quantum Decay of 6D Metastable $\dS_4 \times S^2$ Flux Vacua}
+\label{sec:b42}
+%======================================================================
+
+\subsection{Canonical 4D Radion Potential \& Global Second-Order CGB Crossover}
+
+Reducing 6D Einstein--Maxwell gravity on $ds_6^2 = e^{2\alpha\rho}g_{\mu\nu}dx^\mu dx^\nu + R_0^2 e^{2\beta\rho}d\Omega_2^2$ with $\alpha = -\beta$ fixes the radion kinetic coefficient $K = -4\beta^2$ and Freund--Rubin potential $V_{\mathrm{FR}}(u) = u(2\Lambda_6 - 2\chi_0 u + \frac{1}{2}\chi_0 q_m^2 u^2)$ ($u = R^{-2}$)~\cite{SeriesH1I}. Parameterizing $\Lambda_6 = \frac{\chi_0}{q_m^2}(1+\epsilon)$ across the metastable $\dS_4$ window $\epsilon\in(0,1/3)$ with $s = \sqrt{1-3\epsilon}\in(0,1)$ and $y_\pm = (2\pm s)/3$, the canonical dimensionless radion $\tilde{\phi} := \phi/M_P = -\ln(u/u_+)$ ($M_P^2 = 8\pi R_+^2\chi_0$, $R_+^2 = q_m^2/(2y_+)$) governs the 4D potential $V_{4\mathrm{D}}(\tilde{\phi}) = (M_P^2/R_+^2)\,\tilde{U}_\epsilon(\tilde{\phi})$:
+\begin{equation}
+\label{eq:Utilde}
+  \tilde{U}_\epsilon(\tilde{\phi}) = \frac{1}{2}\left[(2-s)e^{-\tilde{\phi}} - 2e^{-2\tilde{\phi}} + \frac{2+s}{3}e^{-3\tilde{\phi}}\right],
+\end{equation}
+with metastable $\dS_4$ minimum at $\tilde{\phi}=0$ ($\tilde{U}_\epsilon(0) = \frac{1-s}{3} = 3 H_4^2 R_+^2$, $m_{\mathrm{rad}}^2 R_+^2 = \tilde{U}_\epsilon''(0) = s$) and barrier top at $\tilde{\phi}_{\mathrm{top}} = \ln\!\left(\frac{2+s}{2-s}\right)$ ($\tilde{U}_\epsilon(\tilde{\phi}_{\mathrm{top}}) = (\frac{2-s}{2+s})^2\frac{1+s}{3}$, $|m_{\mathrm{top}}^2| R_+^2 = s(\frac{2-s}{2+s})^2$), beyond which $\tilde{U}_\epsilon(\tilde{\phi})\to 0^+$ as $\tilde{\phi}\to\infty$ (decompactification $R\to\infty$).
+
+\begin{theorem}[Global Second-Order Crossover \& 6D $\dS_4$ Decay Boundaries]
+\label{thm:b42}
+Across the entire 6D $\dS_4\times S^2$ metastability window $\epsilon\in(0,1/3)$ ($s\in(0,1)$):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Chained CGB Crossover Order:} Evaluating Paper~Q2's Chudnovsky--Gorokhov--Blatter invariant~\cite{Chudnovsky1992,GorokhovBlatter1997,PaperQ2} at $\tilde{\phi}_{\mathrm{top}}$ yields identically in \texttt{SymPy}:
+  \begin{equation}
+  \label{eq:cgb-6d}
+    \delta_2(s) = -\frac{1}{8}\!\left(\tilde{U}_\epsilon^{(4)}(\tilde{\phi}_{\mathrm{top}}) + \frac{5\bigl[\tilde{U}_\epsilon'''(\tilde{\phi}_{\mathrm{top}})\bigr]^2}{3|\tilde{U}_\epsilon''(\tilde{\phi}_{\mathrm{top}})|}\right)
+    = -\frac{(2-s)^2\bigl[41\bigl(s-\frac{22}{41}\bigr)^2 + \frac{336}{41}\bigr]}{24\,s\,(2+s)^2} < 0,
+  \end{equation}
+  proving that the Kramers-to-instanton thermal crossover at $T_0(\epsilon) = \hbar|m_{\mathrm{top}}|/(2\pi\kB)$ is \textbf{globally second-order} throughout $\epsilon\in(0,1/3)$.
+  \item[(ii)] \textbf{CdL/HM \& Principal-Series Thresholds:} The Hawking--Moss ratio $|V''_{\mathrm{top}}|/H_{\mathrm{top}}^2 = 9s/(1+s)$ crosses $4$ iff $s=4/5 \iff \epsilon=3/25$ (equivalently $T_0 = 2T_{\mathrm{GH}}^{\mathrm{top}}$, with $T_{\mathrm{GH}}^{\mathrm{top}} = \hbar H_{\mathrm{top}}/(2\pi\kB)$), while $m_{\mathrm{rad}}^2/H_4^2 = 9s/(1-s)$ crosses the principal-series floor $9/4$ iff $s=1/5 \iff \epsilon=8/25$. The exact Hawking--Moss exponent is $\hat{B}_{\mathrm{HM}}(s) = B_{\mathrm{HM}}/(M_P R_+)^2 = 72\pi^2\bigl[\frac{1}{1-s} - \frac{(2+s)^2}{(1+s)(2-s)^2}\bigr]$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Thick-Wall $O(4)$ Coleman--De Luccia Bounces vs.\ Hawking--Moss \& Flat-Space Limits}
+
+Solving the curved-space $O(4)$ Euclidean bounce system $\tilde{\phi}'' + 3(\tilde{a}'/\tilde{a})\tilde{\phi}' = \tilde{U}_\epsilon'(\tilde{\phi})$, $\tilde{a}'' = -\frac{\tilde{a}}{3}(\tilde{\phi}'^2 + \tilde{U}_\epsilon)$ via regular Taylor initialization and overshoot--undershoot bisection across $0 < \epsilon < 3/25$ reveals a striking structural consequence of~\eqref{eq:Utilde}: because $\frac{|m_{\mathrm{top}}^2|}{H_{\mathrm{top}}^2} = \frac{9s}{1+s}$ is strictly bounded above by $\frac{9}{2} = 4.5$ as $\epsilon\to 0^+$, the curved-space CdL bounce \emph{never} enters a thin-wall regime. Instead, $\tilde{\phi}(\xi)$ remains a thick-wall $S^4$ instanton oscillating mildly across $\tilde{\phi}_{\mathrm{top}}$ with $\hat{B}_{\mathrm{CdL}} < \hat{B}_{\mathrm{HM}}$ throughout $(0,3/25)$, converging smoothly to $\hat{B}_{\mathrm{HM}}$ as $\epsilon\to (3/25)^-$ (Table~\ref{tab:b42}, Figure~\ref{fig:b42}). By contrast, in the decoupled flat-space limit ($M_P\to\infty$, $a(\xi)=\xi$), the $O(4)$ instanton $\hat{S}_4^{\mathrm{flat}}$ and $O(3)$ thermal sphaleron $\hat{S}_3^{\mathrm{flat}}$ must tunnel out to $\tilde{\phi}_0 > \tilde{\phi}_{\mathrm{exit}}$, generating much larger actions ($\hat{S}_4^{\mathrm{flat}} = 2.93\times 10^8$ at $\epsilon=0.02$ vs.\ $\hat{B}_{\mathrm{CdL}}\approx 2.0\times 10^4$) and confirming that horizon curvature catalyzes decompactification.
+
+\begin{table}[t]
+\centering
+\caption{Curved-space $O(4)$ CdL, Hawking--Moss, and flat-space $O(3)/O(4)$ decompactification bounces across $\epsilon\in(0,1/3)$, highlighting $\epsilon=3/25$ (CdL$\leftrightarrow$HM) and $\epsilon=8/25$ (principal$\leftrightarrow$complementary). Actions in units of $(M_P R_+)^2$; temperatures in units of $R_+^{-1}$.}
+\label{tab:b42}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\epsilon$ & $s=\sqrt{1-3\epsilon}$ & $|m_{\mathrm{top}}^2|/H_{\mathrm{top}}^2$ & $m_{\mathrm{rad}}^2/H_4^2$ & $\hat{B}_{\mathrm{CdL}}$ & $\hat{B}_{\mathrm{HM}}$ & $\hat{B}_{\mathrm{CdL}}/\hat{B}_{\mathrm{HM}}$ & $\hat{S}_4^{\mathrm{flat}}$ & $\delta_2(s)$ \\
+\midrule
+$0.015$ & $0.97724$ & $4.4482$ & $386.45$ & $28{,}169.3$ & $28{,}177.9$ & $0.99970$ & --- & $-0.0809$ \\
+$0.060$ & $0.90554$ & $4.2769$ & $86.275$ & $4{,}892.01$ & $4{,}894.51$ & $0.99949$ & $6.5\times 10^6$ & $-0.0900$ \\
+$0.080$ & $0.87178$ & $4.1917$ & $61.189$ & $3{,}081.31$ & $3{,}082.36$ & $0.99966$ & $2.08\times 10^6$ & $-0.0943$ \\
+$0.119$ & $0.80187$ & $4.0052$ & $36.425$ & $1{,}429.83$ & $1{,}429.90$ & $0.99995$ & --- & $-0.1053$ \\
+$3/25\,(0.12)$ & $0.80000$ & $4.0000$ & $36.000$ & \multicolumn{2}{c}{$1{,}403.68$ (HM onset)} & $1.00000$ & $3.73\times 10^5$ & $-0.1056$ \\
+$0.200$ & $0.63246$ & $3.4867$ & $15.487$ & --- & $209.68$ & --- & $2.61\times 10^4$ & $-0.1558$ \\
+$8/25\,(0.32)$ & $0.20000$ & $1.5000$ & $2.2500$ & --- & $3.6554$ & --- & --- & $-1.7907$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ds4_cdl_hm_crossover.png}
+  \caption{\textbf{B4.2 6D $\dS_4\times S^2$ vacuum decay and crossover.} \textbf{(a)} Dimensionless canonical potential $\tilde{U}_\epsilon(\tilde{\phi})$ across $\epsilon\in\{0.02, 3/25, 0.22, 8/25\}$. \textbf{(b)} Curved $O(4)$ CdL ($\hat{B}_{\mathrm{CdL}}$), Hawking--Moss ($\hat{B}_{\mathrm{HM}}$), and flat-space $O(4)$ ($\hat{S}_4^{\mathrm{flat}}$) actions across $\epsilon\in(0,1/3)$, joining at $\epsilon=3/25$. \textbf{(c)} Affleck crossover $\hat{T}_0$, horizon scale $2\hat{T}_{\mathrm{GH}}^{\mathrm{top}}$, flat $\hat{S}_3/\hat{S}_4$, and global second-order CGB invariant $\delta_2(\epsilon)<0$.}
+  \label{fig:b42}
+\end{figure}
+
+%======================================================================
+\section{B4.3: 11D Witten $M^{m,n}$, PDG 2024 RG \& Photonic Chern Analog}
+\label{sec:b43}
+%======================================================================
+
+\subsection{Spin-$M^{m,n}$ Einstein Spectrum and PDG 2024 1-Loop RG Confrontation}
+
+Witten's homogeneous $S^1$-bundles $M^{m,n}\to\CP^2\times S^2$ admit a Spin structure iff $m$ is odd and $n$ is even, and reduce at $c=1, b=ta$ to $a = 48/(48m^2+n^2t^2)$ and the monotone Einstein cubic $P_{m,n}(t) = n^2t^2(t-12)+48m^2(t-4)=0$, admitting a unique Einstein root $t_*\in(4,12)$ for every $m,n\ge 1$ ($t_*=6$ for $M^{3,2}$, with $\Vol(M^{3,2})/\Vol(S^7) = 27/128$)~\cite{Witten1981,CastellaniDAuriaFre1984,FabbriEtAl1999,SeriesH1I}. All $18$ O'Neill, volume, and coupling-trap identities verify to \texttt{0} residual in \texttt{SymPy}, trapping every Einstein $M^{m,n}$ within $\frac{2}{3} < \frac{\alpha_3}{\alpha_2}(t) = \frac{32(7t-12)}{t^2(36-t)} < 1$ ($8/9$ at $M^{3,2}$).
+
+Confronting this universal geometric trap directly against PDG~2024 $\overline{\mathrm{MS}}$ electroweak couplings at $M_Z = 91.1876\,\mathrm{GeV}$~\cite{PDG2024}---namely $\alpha_s(M_Z) = 0.1180\pm 0.0009$ ($\alpha_3^{-1} = 8.475\pm 0.065$), $\alpha_{\mathrm{em}}^{-1}(M_Z) = 127.951\pm 0.009$, and $\sin^2\theta_W(M_Z) = 0.23122\pm 0.00004$ ($\alpha_2^{-1} = 29.585\pm 0.006$, $\alpha_1^{-1} = 59.020\pm 0.005$)---with $4000$-sample Monte Carlo error propagation ($L_{\mathrm{Pl,red}} = \ln(\MPl/M_Z) = 37.824$, $\MPl = 2.435\times 10^{18}\,\mathrm{GeV}$) exposes three sharp empirical facts (Table~\ref{tab:b43}, Figure~\ref{fig:b43}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Trans-Planckian SM Overshoot:} Pure 1-loop SM ($b_2=-19/6, b_3=-7$) reaches $\alpha_3/\alpha_2 = 1$ at $L_\times^{\mathrm{SM}} = 34.60\pm 0.11$ ($\mu\approx 9.7\times 10^{16}\,\mathrm{GeV}$), but pushes $M^{3,2}$'s $\alpha_3/\alpha_2 = 8/9$ to $L_{8/9}^{\mathrm{SM}} = 45.35\pm 0.12$ ($\mu \approx 1848\,\MPl$), deep inside the trans-Planckian regime.
+  \item \textbf{Near-Planckian MSSM Window:} Supersymmetric running ($b_2=1, b_3=-3$) lowers $M^{3,2}$ to $L_{8/9}^{\mathrm{MSSM}} = 37.79\pm 0.10$ ($\mu = 0.965\,\MPl$) for $M_{\mathrm{SUSY}}=M_Z$, shifting mildly to $38.19\pm 0.10$ ($1.44\,\MPl$) at $M_{\mathrm{SUSY}}=1\,\mathrm{TeV}$ and $38.57\pm 0.10$ ($2.11\,\MPl$) at $10\,\mathrm{TeV}$.
+  \item \textbf{Honest Unification \& Chirality Gaps:} Even in the MSSM at $L_{8/9}$, $\alpha_1^{-1}$ misses $\alpha_2^{-1}$ by $\alpha_1^{-1}-\alpha_2^{-1} = -4.24$ ($M_{\mathrm{SUSY}}=M_Z$) to $-5.24$ ($1\,\mathrm{TeV}$), requiring 2-loop/KK threshold corrections or non-canonical $U(1)_Y$ normalization. Compounding this, every smooth Einstein $M^{m,n}$ has $R_7 = 84(t+12)/(48m^2+n^2t^2) > 0$ ($R_7 = 2.625$ at $M^{3,2}$) and odd internal dimension $d=7$, enforcing zero smooth 4D chiral fermions via Lichnerowicz ($\|\psi\|=0$)~\cite{Witten1981,SeriesH1I}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Spin-$M^{m,n}$ Einstein roots and PDG~2024 1-loop RG confrontation ($1\sigma$ MC errors; $\MPl = 2.435\times 10^{18}\,\mathrm{GeV}$, $L_{\mathrm{Pl,red}} = 37.824$).}
+\label{tab:b43}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{\quad}|@{\quad}lccc@{}}
+\toprule
+Manifold & $t_*$ & $R_7$ ($c=1$) & $\alpha_3/\alpha_2$ & & RG Scenario ($r=8/9$) & $L_{8/9} = \ln(\mu/M_Z)$ & $\mu / \MPl$ & $\alpha_1^{-1}-\alpha_2^{-1}$ \\
+\midrule
+$M^{1,4}$ & $11.8322$ & $0.875$ & $0.6698$ & & Lean SM $(8.5, 29.6)$ & $45.33$ & $1820$ & $-23.03$ \\
+$M^{1,2}$ & $11.3144$ & $3.497$ & $0.6805$ & & PDG~2024 SM & $45.35\pm 0.12$ & $1848$ & $-23.01$ \\
+$M^{3,4}$ & $10.4025$ & $0.870$ & $0.7026$ & & Lean MSSM $(8.5,29.6)$ & $37.78$ & $0.953$ & $-4.27$ \\
+$M^{5,4}$ & $7.3493$ & $0.787$ & $0.8157$ & & PDG~2024 MSSM ($M_Z$) & $37.79\pm 0.10$ & $0.965$ & $-4.24$ \\
+\textbf{$M^{3,2}$} & $\mathbf{6.0000}$ & $\mathbf{2.625}$ & $\mathbf{8/9\,(0.8889)}$ & & PDG~2024 MSSM ($1\,\mathrm{TeV}$) & $38.19\pm 0.10$ & $1.438$ & $-5.24$ \\
+$M^{5,2}$ & $4.5074$ & $1.082$ & $0.9779$ & & PDG~2024 MSSM ($10\,\mathrm{TeV}$) & $38.57\pm 0.10$ & $2.111$ & $-6.19$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_witten_m32_pdg_rg_trap.png}
+  \caption{\textbf{B4.3 11D $M^{m,n}$ coupling trap and PDG~2024 RG confrontation.} \textbf{(a)} Universal monotone curve $\alpha_3/\alpha_2 \in (2/3, 1)$ across all Spin $M^{m,n}$ solutions ($M^{3,2}$ at $t_*=6$, $\alpha_3/\alpha_2=8/9$). \textbf{(b)} 1-loop running of $\alpha_3(\mu)/\alpha_2(\mu)$ from PDG~2024 $M_Z$ inputs in SM vs.\ MSSM ($M_{\mathrm{SUSY}} = M_Z, 1\,\mathrm{TeV}$) against $M^{3,2}$ and $\MPl$.}
+  \label{fig:b43}
+\end{figure}
+
+\subsection{Classical Photonic Monopole Cavity, Microwave Chern Strip \& Scope Fences}
+
+To realize the $S^2$ monopole spectrum and toroidal Chern bands in classical wave physics, consider a spherical dielectric/metasurface microwave shell ($R_{\mathrm{sph}} = 25\,\mathrm{mm}$, $n_{\mathrm{eff}} = 1.50$, carrier $f_0 = 10.0\,\mathrm{GHz}$, curvature scale $f_R = c/(2\pi n_{\mathrm{eff}}R_{\mathrm{sph}}) = 1.2724\,\mathrm{GHz}$) imprinted with a synthetic Pancharatnam--Berry geometric phase monopole of strength $N\in\{0,1,2,3,4\}$. Transforming the polar Dirac operator $L_\pm = \pm\partial_\theta + W_m(\theta)$ into $x = \cos\theta\in(-1,1)$ eliminates the critical $-1/(4\theta^2)$ pole singularity encountered in naive $\theta$-grids (cf.\ Paper~Q1~\cite{PaperQ1}):
+\begin{equation}
+  -\frac{d}{dx}\!\left[(1-x^2)\frac{du}{dx}\right] + \left[\frac{(m - Q_{\mathrm{eff}} x)^2}{1 - x^2} + c_0\right]u = (\lambda R_{\mathrm{sph}})^2 u,
+\end{equation}
+with $(Q_{\mathrm{eff}}, c_0) = (\frac{N-1}{2}, -\frac{N-1}{2})$ for $N\ge 1$ and $(\frac{1}{2}, +\frac{1}{2})$ for $N=0$. Natural finite-volume discretization ($N_x=400$, grid convergence $200\to 400$ error $5.20\times 10^{-3}$ at $N=2,k=1$) reproduces exact $k(k+N)$ eigenvalues across $N=0\dots 4$, isolating $N$ degenerate chiral zero-detuning resonances at $f = f_0 = 10.000\,\mathrm{GHz}$ strictly inside the $N=0$ Lichnerowicz curvature barrier ($10.040\,\mathrm{GHz}$ barrier; lowest $N=0$ mode $10.081\,\mathrm{GHz}$, Figure~\ref{fig:b44}(a)). Complementarily, an open microwave gyromagnetic Chern waveguide strip ($q=11$, $L_y=55$) exhibits $c_1 = M = 3$ chiral edge-mode pairs spanning its third bulk topological gap (Figure~\ref{fig:b44}(b))~\cite{HaldaneRaghu2008}.
+
+\begin{remark}[Honest Scope Fences of the Classical Analog]
+\label{rem:scope-fence}
+Three strict boundaries separate this classical electromagnetic analog from 6D/11D quantum field theory: (1)~Photonic waveguides simulate only linear spatial 2D Dirac-monopole eigenmodes and Abelian Chern counts $c_1=M$, \emph{not} 6D quantum chiral anomalies ($\tr R^4 = 0$, Green--Schwarz $B_2\wedge F^2$ inflow) or non-Abelian $G_{\mathrm{SM}}$ interactions; (2)~Maxwell polarizations are classical bosonic fields, so chirality reflects classical circular-polarization handedness rather than Fermi--Dirac statistics; and (3)~the spherical Pancharatnam--Berry potential is a narrow-band synthetic geometric phase around $f_0$, not a fundamental magnetic monopole ($\nabla\cdot\mathbf{B}=0$).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_classical_photonic_chern_resonator.png}
+  \caption{\textbf{B4.3 Classical photonic monopole and Chern waveguide analogs.} \textbf{(a)} Finite-volume polar spectra of a $25\,\mathrm{mm}$ spherical Pancharatnam--Berry cavity ($f_0=10\,\mathrm{GHz}$) showing $N$ chiral zero-detuning modes bypassing the shaded $N=0$ Lichnerowicz barrier. \textbf{(b)} Hofstadter microwave Chern strip ($q=11, L_y=55$) hosting $c_1 = M = 3$ chiral edge-mode pairs in its third bulk gap.}
+  \label{fig:b44}
+\end{figure}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+Bridging Series~H1-I's Lean~4 corpus into quantum condensed matter, semiclassical de Sitter decay, PDG phenomenology, and classical photonics establishes a coherent $6\mathrm{D}\to 11\mathrm{D}$ correspondence atlas: (i)~6D $S^2$ monopole and magnetized $T^2/\Z_2$ chiral zero modes map identically to Haldane spherical LLLs and $c_1=M$ toroidal magnetic-Bloch Chern bands, generating exponential Jacobi-theta Yukawa hierarchies down to $6.3\times 10^{-5}$; (ii)~6D $\dS_4\times S^2$ radion decompactification exhibits a globally second-order CGB crossover ($\delta_2 < 0$) and thick-wall $O(4)$ CdL bounces ($B_{\mathrm{CdL}}/B_{\mathrm{HM}} > 0.9994$) merging into Hawking--Moss at $\epsilon=3/25$; and (iii)~11D Spin-$M^{m,n}$ geometry traps $\alpha_3/\alpha_2\in(2/3,1)$ where MSSM (but not SM) 1-loop PDG~2024 running crosses $8/9$ near $\MPl$ while exposing honest hypercharge and $R_7>0$ chirality walls, complemented by regularized $10\,\mathrm{GHz}$ spherical monopole and microwave Chern waveguide realizations.
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

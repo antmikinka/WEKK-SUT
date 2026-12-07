@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkAmber}{HTML}{B76E00}
+\definecolor{wekkPurple}{HTML}{6C3483}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+\numberwithin{equation}{section}
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\csch}{\operatorname{csch}}
+
+\title{\textbf{Zero-Power Physical-Intelligence Metamaterial Tiles and Cavitation-Proof Soft Prosthetic/Surgical Robotics}\\[0.35em]
+\large Integrated Engineering Architecture, Dual-Tier BOM, and Societal Impact of System SYS-14 (Track 14 / Paper Q14)}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We synthesize the Whitney $A_3$ cusp catastrophe, Ball 3D elastomer cavitation, Sobolev--Piola weak continuity, and Webster acoustic wave-shaping results of Papers~Q2, Q7, Q8, Q10, and~Q11 into a unified physical-intelligence hardware platform (\textbf{SYS-14}), verified by $18/18$ zero-residual \texttt{SymPy} proofs and deterministic \texttt{SciPy}/\texttt{NumPy} digital twins. First (\textbf{Subsystem~A: Zero-Power Metamaterial Tile}, $120\times 120\times 28\,\mathrm{mm}$), a $4$-bit graded array of $1095$ spring-steel $A_3$-cusp arches ($h\in\{50,60,75,100\}\,\mu\mathrm{m}$, calibrated to $\{2g,4g,8g,16g\}$ with silicone rebound-arrest pads) latches non-volatile structural overload words (\texttt{0000}--\texttt{1111} under $15\,\mathrm{ms}$ impacts) with \textbf{zero standby power} ($0.00\,\mathrm{W}$) and $11.5\text{--}36.6\times$ endurance-limit safety factors. Co-located inside the tile, a bistable vibration harvester ($160\times 6\times 0.05\,\mathrm{mm}$, $8.14\,\mathrm{g}$) achieves $5.671\times$ off-resonance power gain ($12\text{--}30\,\mathrm{Hz}$, $0.175\,\mathrm{mW}$ at $1.0\,g$) over a matched $46\,\mathrm{Hz}$ linear resonator, charging a $470\,\mu\mathrm{F}$ supercapacitor ($21.5\,\mathrm{s}$ cold-start) to transmit $225\,\mu\mathrm{J}$ wireless structural-health bursts every $1.89\,\mathrm{s}$ at $1.0\,g$ ($12.60\,\mathrm{s}$ at $0.35\,g$) with \textbf{zero electrochemical batteries}, while four parallel two-pass folded $\mathrm{dS}_4$ $\sinh$ Webster channels ($25.00\,\mathrm{mm}$ max OD) provide $30.81\,\mathrm{dB}$ passive low-frequency acoustic rejection below $f_{\mathrm{cut}}=343.0\,\mathrm{Hz}$. Second (\textbf{Subsystem~B: Cavitation-Proof Soft Prosthetic/Surgical Gripper}), enforcing Ball's 3D threshold $P_{\mathrm{crit}}=\frac{5}{2}\mu$, the Miura-ori origami crease bound $(h/w_c)_{\mathrm{crit}}=0.6095$ at $\phi_{\mathrm{fold}}=160^\circ$, and Taylor--Hood \texttt{Q2-P1} LBB-safe FEA ($q_{\max}=3.73>q_{\mathrm{crit}}(3)=9/4$, suppressing spurious hydrostatic spikes from $1.77\times 10^4\,P_{\mathrm{crit}}$ in \texttt{P1/T4} down to $1.44\times 10^{-14}\,P_{\mathrm{crit}}$) yields a $6$-pleat $h/w_c=0.333$ gripper maintaining $\mathrm{SM}_{\mathrm{cav}}\ge 1.984$ across full stroke ($10.46\,\mathrm{N}$ surgical pinch in Ecoflex~00-30 at $\mathrm{SM}\ge 1.75$; $9.23\,\mathrm{N}$ prosthetic pinch in Dragon Skin~10 at $\mathrm{SM}\ge 2.99$). Finally, we deliver a dual-tier itemized BOM (\textbf{$\$131.00 < \$150$} DIY bench kit; \textbf{$\$13.20/\mathrm{tile} < \$15$} and \textbf{$\$27.40/\mathrm{hand}$} at $10{,}000$-unit industrial scale) and quantify both world-shaping societal benefits ($\$751.8\mathrm{k}$ and $6{,}000$ battery swaps saved per $1{,}000$ SHM nodes over $20\,\mathrm{yr}$; $547.4\times$ prosthetic cost reduction) and honest viscoelastic/cycle-fatigue limits ($206{,}137$ cycles at $\mathrm{SM}=2.0$ vs.\ $1{,}815$ at $\mathrm{SM}=0.85$; $4.28\%$ $60\,\mathrm{s}$ creep; $12\%$ Mullins softening).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction, Anchor Provenance, and SYS-14 Architecture}
+\label{sec:intro}
+%======================================================================
+
+Autonomous civil-infrastructure monitoring, passive urban noise mitigation, and affordable soft prosthetic/surgical robotics share a common bottleneck: conventional designs rely on chemically fragile batteries, narrowband linear resonators, and heuristic elastomer geometries prone to internal micro-void tearing. Rather than treating these as disconnected engineering problems, \textbf{SYS-14} unifies five read-only theoretical and component tracks from the WEKK-SUT bridge:
+\begin{itemize}
+  \item \textbf{Papers~Q2 \& Q10~\cite{PaperQ2,PaperQ10}:} Exact Whitney $A_3$ cusp spinodal barrier scaling $\Delta U\propto(\delta F)^{3/2}$ in buckled Euler--Bernoulli arches, yielding zero-power mechanical memory and $>5\times$ off-resonance broadband vibration harvesting.
+  \item \textbf{Papers~Q8 \& Q1~\cite{PaperQ8,PaperQ1}:} Exact Webster--Liouville transformation mapping $\mathrm{dS}_4$ $\sinh$-flared acoustic ducts onto Sturm--Liouville high-pass potentials with Garriga--Sasaki cutoff $f_{\mathrm{cut}}=c_{\mathrm{air}}\alpha/(4\pi)$.
+  \item \textbf{Papers~Q7 \& Q11~\cite{PaperQ7,PaperQ11}:} Ball's 3D incompressible neo-Hookean cavitation bound $P_{\mathrm{crit}}=\frac{5}{2}\mu$~\cite{Ball1982}, Sobolev--Piola weak-continuity exponent $q_{\mathrm{crit}}(3)=9/4$~\cite{Muller1990}, LBB-stable \texttt{Q2-P1} finite elements~\cite{BrezziFortin1991}, and Miura-ori origami crease design bound $(h/w_c)_{\mathrm{crit}}=0.6095$.
+\end{itemize}
+
+Figure~\ref{fig:sys14-arch} summarizes the complete closed-loop architecture linking Subsystem~A (the zero-power metamaterial SHM/acoustic tile) and Subsystem~B (the cavitation-proof soft gripper equipped with an $A_3$ wrist overload fuse) to real-world infrastructure, clinical, and humanitarian deployments.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys14_architecture.png}
+  \caption{Integrated SYS-14 system architecture combining Subsystem~A (zero-power $4$-bit $A_3$ shock memory, $5.67\times$ broadband vibration harvester, battery-free RF burst node, and folded $\mathrm{dS}_4$ Webster acoustic shield) with Subsystem~B (cavitation-proof Miura-ori soft prosthetic/surgical gripper verified by \texttt{Q2-P1} LBB FEA and protected by an $A_3$ wrist overload fuse).}
+  \label{fig:sys14-arch}
+\end{figure}
+
+%======================================================================
+\section{Subsystem A: Zero-Power Physical-Intelligence Metamaterial Tile}
+\label{sec:subA}
+%======================================================================
+
+\subsection{Tile Cross-Section and Physical Integration}
+
+Figure~\ref{fig:tikz-tile} shows the native cross-sectional geometry of the $120\times 120\times 28\,\mathrm{mm}$ metamaterial tile, stacking three co-engineered physical layers inside a single 3D-printed PLA (DIY) or injection-molded glass-filled PP/ABS (industrial) housing.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  % Outer tile housing (17.2 x 7.4 cm spacious canvas)
+  \draw[line width=1.4pt, color=wekkBlue, fill=wekkBlue!4, rounded corners=5pt] (0,0) rectangle (17.2,7.4);
+  \node[anchor=north west, color=wekkBlue, font=\bfseries\normalsize] at (0.35,7.22) {SYS-14 Metamaterial Tile Cross-Section ($120\times 120\times 28\;\mathrm{mm}$)};
+
+  % Layer 1: 4-bit A3 Mechanical Memory Chamber (top left, spacious 2.25 cm height)
+  \draw[line width=0.9pt, dashed, color=wekkBlue, fill=white, rounded corners=3pt] (0.35,4.35) rectangle (11.2,6.60);
+  \node[anchor=north west, color=wekkBlue, font=\bfseries\scriptsize] at (0.55,6.48) {Layer 1: 4-Bit $A_3$ Shock Memory ($2g, 4g, 8g, 16g$; $0.00\;\mathrm{W}$ standby)};
+  % Arch b0 (initial -q_eq)
+  \draw[line width=1.5pt, color=wekkBlue] (0.9,4.90) .. controls (1.9,5.50) and (2.9,5.50) .. (3.9,4.90);
+  \filldraw[color=wekkRed] (2.25,5.30) rectangle (2.55,5.50);
+  \node[anchor=north, font=\scriptsize] at (2.4,4.86) {$b_0$ ($2g$, $-q_{\mathrm{eq}}$)};
+  % Arch b1 (latched +q_eq with silicone pad, positioned well below header)
+  \draw[line width=1.5pt, color=wekkGreen] (5.5,5.30) .. controls (6.5,4.72) and (7.5,4.72) .. (8.5,5.30);
+  \filldraw[color=wekkGreen!70!black] (6.85,4.68) rectangle (7.15,4.88);
+  \draw[fill=wekkAmber!35, draw=wekkAmber] (6.55,4.52) rectangle (7.45,4.66);
+  \node[anchor=south, font=\scriptsize] at (7.0,5.36) {Latched $+q_{\mathrm{eq}}$ (silicone pad)};
+
+  % Zero-Battery RF Node (right column, x=11.7..16.85)
+  \draw[line width=0.9pt, color=wekkPurple, fill=wekkPurple!8, rounded corners=3pt] (11.7,2.25) rectangle (16.85,6.60);
+  \node[anchor=north, color=wekkPurple, font=\bfseries\scriptsize] at (14.27,6.46) {Zero-Battery RF Node};
+  \draw[fill=wekkGreen!22, draw=wekkGreen, rounded corners=2pt] (12.0,5.05) rectangle (14.05,5.75);
+  \node[font=\scriptsize, align=center] at (13.02,5.40) {$470\,\mu\mathrm{F}$ Cap};
+  \draw[fill=wekkPurple!18, draw=wekkPurple, rounded corners=2pt] (14.40,5.05) rectangle (16.55,5.75);
+  \node[font=\scriptsize, align=center] at (15.47,5.40) {RF TX ($225\,\mu\mathrm{J}$)};
+  \node[font=\scriptsize, align=center] at (14.27,3.60) {Passive Reed/Hall Poll\\$\tau_{1g}=1.89\;\mathrm{s}$ ($0$ batteries)\\$21.5\;\mathrm{s}$ cold-start};
+  \draw[-{Stealth[length=2.2mm]}, thick, color=wekkBlue] (11.2,5.45) -- (11.7,5.45);
+
+  % Layer 2: 5x Broadband Vibration Harvester (middle left, y=2.25..4.10)
+  \draw[line width=0.9pt, dashed, color=wekkGreen, fill=wekkGreen!5, rounded corners=3pt] (0.35,2.25) rectangle (11.2,4.10);
+  \node[anchor=north west, color=wekkGreen, font=\bfseries\scriptsize] at (0.55,3.98) {Layer 2: $5.67\times$ Broadband Harvester ($160\times 6\times 0.05\;\mathrm{mm}$, $8.14\;\mathrm{g}$)};
+  \draw[line width=1.6pt, color=wekkGreen] (0.9,2.85) .. controls (2.2,3.30) and (3.6,3.30) .. (4.9,2.85);
+  \filldraw[color=wekkBlue] (2.75,3.05) rectangle (3.05,3.25);
+  \draw[line width=1.0pt, color=wekkAmber, fill=wekkAmber!20] (2.60,2.45) rectangle (3.20,2.72);
+  \node[anchor=west, font=\scriptsize, align=left] at (5.30,2.92) {N52 magnet + $1000$-turn coil\\($0.175\;\mathrm{mW}$ @ $1g$)};
+  \draw[-{Stealth[length=2.2mm]}, thick, color=wekkGreen] (11.2,3.15) -- (11.7,3.15);
+
+  % Layer 3: Folded dS4 Webster Acoustic Shield (bottom, full width x=0.35..16.85)
+  \draw[line width=0.9pt, color=wekkAmber, fill=wekkAmber!8, rounded corners=3pt] (0.35,0.28) rectangle (16.85,2.00);
+  \node[anchor=north west, color=wekkAmber!90!black, font=\bfseries\scriptsize] at (0.55,1.90) {Layer 3: $4\times$ Folded $\mathrm{dS}_4$ $\sinh$ Webster Channels ($L_{\mathrm{eff}}=220\;\mathrm{mm}$, $f_{\mathrm{cut}}=343\;\mathrm{Hz}$, $30.81\;\mathrm{dB}$ rej.)};
+  \draw[line width=1.2pt, color=wekkAmber!90!black] (1.3,0.98) -- (3.4,1.03) .. controls (7.2,1.12) and (11.8,1.30) .. (16.2,1.50);
+  \draw[line width=1.2pt, color=wekkAmber!90!black] (1.3,0.74) -- (3.4,0.69) .. controls (7.2,0.60) and (11.8,0.46) .. (16.2,0.36);
+  \draw[-{Stealth[length=2.2mm]}, thick, color=wekkRed] (0.55,0.86) -- (1.6,0.86);
+  \node[anchor=west, font=\scriptsize] at (3.7,0.86) {Throat $5.0\;\mathrm{mm} \longrightarrow$ Mouth $25.0\;\mathrm{mm}$ (2-pass serpentine inside $28\;\mathrm{mm}$ tile)};
+\end{tikzpicture}%
+}
+\caption{Native vector cross-section of the SYS-14 Zero-Power Metamaterial Tile integrating $4$-bit $A_3$-cusp shock memory, $5.67\times$ broadband harvesting, supercapacitor RF burst readout, and folded $\mathrm{dS}_4$ Webster acoustic shielding.}
+\label{fig:tikz-tile}
+\end{figure}
+
+\subsection{4-Bit $A_3$-Cusp Mechanical Memory and Rebound-Suppression Catch}
+
+Following Papers~Q2 and~Q10~\cite{PaperQ2,PaperQ10}, an Euler--Bernoulli beam of length $L_b$, width $b$, thickness $h$, Young's modulus $E=205\,\mathrm{GPa}$, density $\rho=7850\,\mathrm{kg/m}^3$, and axial compression $\Delta L > \Delta L_c = \frac{\pi^2 h^2}{3L_b}$ obeys the exact $A_3$ quartic double-well potential
+\begin{equation}
+\label{eq:a3-arch}
+  U(q) = \frac{1}{4}k_3 q^4 - \frac{1}{2}k_{\mathrm{eff}} q^2 - F q,
+  \qquad
+  k_{\mathrm{eff}} = \frac{2\pi^4 E I}{L_b^3}(\beta_m - 1),
+  \qquad
+  k_3 = \frac{\pi^4 E A}{8 L_b^3},
+\end{equation}
+where $\beta_m = \Delta L / \Delta L_c > 1$, $q_{\mathrm{eq}} = 2h\sqrt{(\beta_m - 1)/3}$, and the spinodal snap-through force and near-spinodal barrier ($\delta F = F_{\mathrm{spin}} - F > 0$) satisfy exact \texttt{SymPy} identities ($11/11$ zero residuals in \texttt{t14\_1}):
+\begin{equation}
+\label{eq:spinodal-32}
+  F_{\mathrm{spin}} = \frac{2}{3\sqrt{3}}k_{\mathrm{eff}}\sqrt{\frac{k_{\mathrm{eff}}}{k_3}},
+  \qquad
+  \Delta U(\delta F) = \frac{4}{3}(3 k_{\mathrm{eff}} k_3)^{-1/4}(\delta F)^{3/2}.
+\end{equation}
+
+We embed four $L_b=80\,\mathrm{mm}$, $b=5\,\mathrm{mm}$ arches ($m_{\mathrm{proof}}=2.5\,\mathrm{g}$ each) with thicknesses $h_i\in\{50,60,75,100\}\,\mu\mathrm{m}$ tuned to geometric shock thresholds $\{2.0,4.0,8.0,16.0\}\,g$ (Table~\ref{tab:t14-1-arches}). During initial transient \texttt{solve\_ivp} simulations of a $15\,\mathrm{ms}$ half-sine structural shock, light uniform damping ($\zeta=0.14$) allowed Bit~0 ($2.0\,g$) to overshoot $+q_{\mathrm{eq}}$ under $6.0\,g$ and $11.0\,g$ impacts and rebound back into $-q_{\mathrm{eq}}$ (corrupting the code to \texttt{0100} and \texttt{0110}). Placing a thin silicone elastomer bumper pad on the $+q_{\mathrm{eq}}$ latch side ($\zeta_{\mathrm{latch}}=0.68$ for $q > 0.25\,q_{\mathrm{eq}}$, $\zeta_{\mathrm{base}}=0.06$) eliminates rebound completely, latching exact thermometer words \texttt{0000} ($1.5\,g$), \texttt{1000} ($3.0\,g$), \texttt{1100} ($6.0\,g$), \texttt{1110} ($11.0\,g$), and \texttt{1111} ($20.0\,g$) with $0.00\,\mathrm{W}$ standby power (Figure~\ref{fig:t14-1-tile}(a)). Peak bending strain remains $11.5\text{--}36.6\times$ below the $550\,\mathrm{MPa}$ endurance limit of $1095$ spring steel.
+
+\begin{table}[ht]
+\centering
+\caption{4-bit graded $A_3$-cusp mechanical memory bank ($L_b=80\,\mathrm{mm}$, $b=5\,\mathrm{mm}$, $m_{\mathrm{proof}}=2.5\,\mathrm{g}$, $0.00\,\mathrm{W}$ standby).}
+\label{tab:t14-1-arches}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{cccccccc}
+\toprule
+Bit & Target [$g$] & $h$ [$\mu\mathrm{m}$] & $\Delta L$ [$\mu\mathrm{m}$] & $q_{\mathrm{eq}}$ [mm] & $F_{\mathrm{spin}}$ [mN] & $\sigma_{\max}$ [MPa] & Endurance SF \\
+\midrule
+$b_0$ & $2.0$  & $50$  & $7.05$  & $0.475$ & $50.19$  & $15.0$ & $36.6\times$ \\
+$b_1$ & $4.0$  & $60$  & $9.95$  & $0.564$ & $100.84$ & $21.4$ & $25.7\times$ \\
+$b_2$ & $8.0$  & $75$  & $13.70$ & $0.661$ & $203.06$ & $31.3$ & $17.6\times$ \\
+$b_3$ & $16.0$ & $100$ & $18.19$ & $0.759$ & $410.74$ & $47.9$ & $11.5\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Broadband Energy Harvesting, Battery-Free RF Burst, and Folded Webster Shield}
+
+A dedicated $160\times 6\times 0.05\,\mathrm{mm}$ bistable $1095$ arch ($M_{\mathrm{tot}}=8.14\,\mathrm{g}$, $Bl=0.85\,\mathrm{N/A}$, $R_{\mathrm{load}}=120\,\Omega$) excited by $1.0\,g$ broadband vibration (\texttt{seed=20261401}) delivers \textbf{$5.671\times$} higher band-averaged power ($0.175\,\mathrm{mW}$ vs.\ $0.031\,\mathrm{mW}$) than a matched $46\,\mathrm{Hz}$ linear resonator across $12\text{--}30\,\mathrm{Hz}$~\cite{Cottone2009,PaperQ10} (Figure~\ref{fig:t14-1-tile}(b)). Rectified at $\eta_{\mathrm{rect}}=0.68$ ($P_{\mathrm{elec}}=0.119\,\mathrm{mW}$) into a $470\,\mu\mathrm{F}$ storage capacitor ($0\to 3.3\,\mathrm{V}$ cold-start in $21.5\,\mathrm{s}$), each $225\,\mu\mathrm{J}$ wireless telemetry burst ($18\,\mu\mathrm{J}$ passive reed/Hall poll + $42\,\mu\mathrm{J}$ MCU + $165\,\mu\mathrm{J}$ $0\,\mathrm{dBm}$ TX) fires every \textbf{$1.89\,\mathrm{s}$} at $1.0\,g$ ($12.60\,\mathrm{s}$ at $0.35\,g$, Figure~\ref{fig:t14-1-tile}(d)) with zero electrochemical batteries.
+
+Simultaneously, four parallel two-pass serpentine $\mathrm{dS}_4$ $\sinh$-flared acoustic channels ($L_{\mathrm{eff}}=220\,\mathrm{mm}$, $\alpha=4\pi\,\mathrm{m}^{-1}$, $R_{\mathrm{throat}}=2.5\,\mathrm{mm}\to R_{\mathrm{mouth}}=12.5\,\mathrm{mm}$, max OD $25.00\,\mathrm{mm}$) satisfy the Webster--Liouville potential $V_{\mathrm{eff}}=\frac{\alpha^2}{4}(1-\csch^2(\alpha x))$~\cite{Webster1919,GarrigaSasaki2000,PaperQ8}. Transfer-matrix simulation including Kirchhoff viscothermal losses and Rayleigh piston radiation achieves $f_{\mathrm{cut}}=343.0\,\mathrm{Hz}$ with \textbf{$30.81\,\mathrm{dB}$} low-frequency stopband rejection ($80\text{--}160\,\mathrm{Hz}$ mean $-41.97\,\mathrm{dB}$ vs.\ $>520\,\mathrm{Hz}$ passband mean $-11.16\,\mathrm{dB}$, Figure~\ref{fig:t14-1-tile}(c)).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_t14_1_metamaterial_tile_4bit_webster.png}
+  \caption{\textbf{(a)} 4-bit $A_3$ mechanical memory latching word \texttt{1100} under a $6.0\,g$, $15\,\mathrm{ms}$ pulse with silicone anti-rebound damping ($0.00\,\mathrm{W}$ standby). \textbf{(b)} $5.67\times$ broadband harvesting gain ($12\text{--}30\,\mathrm{Hz}$) over matched linear baseline. \textbf{(c)} Folded $\mathrm{dS}_4$ Webster acoustic shield achieving $30.81\,\mathrm{dB}$ rejection below $f_{\mathrm{cut}}=343.0\,\mathrm{Hz}$. \textbf{(d)} $470\,\mu\mathrm{F}$ supercapacitor cold-start ($21.5\,\mathrm{s}$) and steady $1.89\,\mathrm{s}$ RF bursts.}
+  \label{fig:t14-1-tile}
+\end{figure}
+
+%======================================================================
+\section{Subsystem B: Cavitation-Proof Soft Prosthetic and Surgical Gripper}
+\label{sec:subB}
+%======================================================================
+
+\subsection{Gripper Cross-Section, Ball Cavitation Bound, and Miura-Ori Hinge Rule}
+
+Figure~\ref{fig:tikz-gripper} illustrates the $6$-pleat Miura-ori compliant pneumatic finger ($L_f=78\,\mathrm{mm}$, $A_{\mathrm{ch}}=180\,\mathrm{mm}^2$, moment arm $r=13.5\,\mathrm{mm}$) paired with an $A_3$ mechanical wrist overload fuse. Anchored to Papers~Q7 and~Q11 ($7/7$ zero-residual \texttt{SymPy} checks in \texttt{t14\_2}), 3D incompressible neo-Hookean cavitation occurs at $P_{\mathrm{crit}}=\frac{5}{2}\mu$, shifted by micro-void capillarity $P_{\mathrm{onset}}(R_0)=\frac{5}{2}\mu + 2\gamma/R_0$ and bounded at large stretch by Gent finite-chain stiffening $I_1(v_{\mathrm{lock}})=3+J_m$~\cite{Ball1982,GentTompkins1969,Gent1996}. Across our gripper elastomer candidates: Ecoflex~00-10 ($\mu=18\,\mathrm{kPa}$) gives $P_{\mathrm{crit}}=45.0\,\mathrm{kPa}$ ($P_{\mathrm{onset}}=53.4\,\mathrm{kPa}$); Ecoflex~00-30 ($\mu=34\,\mathrm{kPa}$, surgical) gives $P_{\mathrm{crit}}=85.0\,\mathrm{kPa}$ ($93.4\,\mathrm{kPa}$); Dragon Skin~10~NV ($\mu=75\,\mathrm{kPa}$, prosthetic) gives $P_{\mathrm{crit}}=187.5\,\mathrm{kPa}$ ($198.5\,\mathrm{kPa}$); and Sylgard~184~20:1 ($\mu=180\,\mathrm{kPa}$) gives $P_{\mathrm{crit}}=450.0\,\mathrm{kPa}$ ($463.3\,\mathrm{kPa}$).
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  % Wrist & A3 overload fuse
+  \draw[line width=1.2pt, color=wekkBlue, fill=wekkBlue!8, rounded corners=3pt] (-0.2,0.75) rectangle (2.6,3.15);
+  \node[font=\bfseries\scriptsize, color=wekkBlue, align=center] at (1.2,2.80) {PA12 Wrist\\+ $A_3$ Fuse};
+  \draw[line width=1.4pt, color=wekkBlue] (0.25,1.65) .. controls (0.9,2.15) and (1.5,2.15) .. (2.15,1.65);
+  \node[font=\scriptsize, align=center] at (1.2,1.12) {Snap relief\\$P_{\mathrm{drive}}\le 75\;\mathrm{kPa}$};
+
+  % Pneumatic supply line
+  \draw[-{Stealth[length=2.2mm]}, thick, color=wekkGreen] (-1.2,1.95) -- (-0.2,1.95);
+  \node[anchor=east, font=\scriptsize, color=wekkGreen, align=right] at (-1.25,1.95) {$P_{\mathrm{drive}}$\\(0--75 kPa)};
+
+  % 6-pleat Miura-ori finger cross-section
+  \draw[line width=1.3pt, color=wekkRed, fill=wekkRed!8]
+    (2.6,2.65) -- (3.35,3.20) -- (4.10,2.65) -- (4.85,3.20) -- (5.60,2.65) -- (6.35,3.20) -- (7.10,2.65)
+    -- (7.85,3.20) -- (8.60,2.65) -- (9.35,3.20) -- (10.10,2.65) -- (11.0,2.45) -- (11.0,1.25) -- (2.6,1.25) -- cycle;
+  % Rigid PET bottom strain-limiting layer
+  \draw[line width=2.4pt, color=wekkBlue] (2.6,1.25) -- (11.0,1.25);
+  \node[anchor=north, font=\scriptsize, color=wekkBlue] at (6.8,1.12) {PET Strain-Limiting Base ($L_f = 78\;\mathrm{mm}$, $r_{\mathrm{arm}} = 13.5\;\mathrm{mm}$)};
+
+  % Callout for hinge h / w_c
+  \draw[thick, color=wekkGreen] (4.70,3.05) rectangle (5.00,3.26);
+  \draw[-{Stealth[length=2.0mm]}, thick, color=wekkGreen] (4.85,3.85) -- (4.85,3.28);
+  \node[anchor=south, font=\scriptsize, color=wekkGreen, align=center] at (5.3,3.85) {Crease Hinge: $h/w_c = 0.333 < (h/w_c)_{\mathrm{crit}} = 0.6095$\\$\mathrm{SM}_{\mathrm{cav}} \ge 1.984$, \texttt{Q2-P1} LBB-verified ($q_{\max}=3.73>9/4$)};
+
+  % Tip pinch arrow (shifted safely clear of PET base label)
+  \draw[-{Stealth[length=2.2mm]}, very thick, color=wekkRed] (10.8,1.25) -- (10.8,0.25);
+  \node[anchor=west, font=\scriptsize, color=wekkRed, align=left] at (11.05,0.72) {$F_{\mathrm{pinch}}\le 10.46\;\mathrm{N}$ (Surgical)\\$F_{\mathrm{pinch}}\le 9.23\;\mathrm{N}$ (Prosthetic)};
+\end{tikzpicture}%
+}
+\caption{Native vector cross-section of the SYS-14 $6$-pleat Miura-ori soft pneumatic gripper finger with $h/w_c=0.333 < 0.6095$ cavitation-safe hinges and integrated $A_3$-cusp wrist overload fuse.}
+\label{fig:tikz-gripper}
+\end{figure}
+
+Modeling each Miura-ori crease~\cite{SchenkGuest2013} via incompressible SVD deformation
+\begin{equation}
+  F_{\mathrm{crease}} = \diag\bigl(\sigma_1, \sigma_2, (\sigma_1\sigma_2)^{-1}\bigr),
+  \qquad \det F_{\mathrm{crease}} \equiv 1,
+  \qquad C_{\mathrm{cof}} = \sigma_1\sigma_2,
+\end{equation}
+(Figure~\ref{fig:t14-2-gripper}(a)) yields the exact critical thickness-to-crease-width ratio $(h/w_c)_{\mathrm{crit}} = 0.6095$ ($\sigma_{1,\mathrm{crit}}=2.421$) at tight folding ($\phi_{\mathrm{fold}}=160^\circ$). Choosing $h/w_c = 0.333$ guarantees $\mathrm{SM}_{\mathrm{cav}} \ge 1.984$ across $\theta_{\mathrm{fold}}\in[15^\circ,88^\circ]$, whereas a thick $h/w_c=1.50$ hinge drops to $\mathrm{SM}_{\mathrm{cav}}=0.352$ and cavitates internally.
+
+\subsection{LBB-Safe (\texttt{Q2-P1}) FEA Audit, Actuation Curves, and Cycle-Fatigue Limits}
+
+Table~\ref{tab:t14-2-fea} and Figure~\ref{fig:t14-2-gripper}(b) verify that standard pure-displacement or reduced-integration 3D FEA formulations fail catastrophically near incompressible cavitation cores ($q_{\mathrm{crit}}(3)=9/4$), whereas Taylor--Hood \texttt{Q2\_P1\_mixed\_LBB} suppresses spurious pressure spikes to $1.44\times 10^{-14}\,P_{\mathrm{crit}}$ ($q_{\max}=3.73 > 9/4$). Across $P_{\mathrm{drive}}\in[0,75]\,\mathrm{kPa}$ (Figure~\ref{fig:t14-2-gripper}(c)), the surgical Ecoflex~00-30 twin delivers $0\text{--}10.46\,\mathrm{N}$ pinch force at combined $\mathrm{SM}_{\mathrm{cav}}\ge 1.75$, while the prosthetic Dragon Skin~10~NV twin delivers $0\text{--}9.23\,\mathrm{N}$ at $\mathrm{SM}_{\mathrm{cav}}\ge 2.99$. Crucially, Figure~\ref{fig:t14-2-gripper}(d) quantifies the Paris/Lake--Lindley fatigue cliff~\cite{LakeLindley1965,Mullins1969}: maintaining $\mathrm{SM}_{\mathrm{cav}}=2.0$ yields $206{,}137$ predicted cycles before crack growth, whereas cavitating $h/w_c=1.50$ hinges ($\mathrm{SM}_{\mathrm{cav}}=0.85$) tear in $1{,}815$ cycles, alongside $12\%$ Mullins first-cycle softening and $4.28\%$ $60\,\mathrm{s}$ Prony viscoelastic hold creep ($\tan\delta=0.09$).
+
+\begin{table}[ht]
+\centering
+\caption{3D FEA Sobolev--Piola ($q_{\mathrm{crit}}(3)=9/4$) pathology audit at $\mu=34\,\mathrm{kPa}$ ($P_{\mathrm{crit}}=85\,\mathrm{kPa}$).}
+\label{tab:t14-2-fea}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Element Formulation & LBB? & $\max|\det F-1|$ & $P_{\mathrm{spur}}/P_{\mathrm{crit}}$ & $q_{\max}$ & Status \\
+\midrule
+\texttt{P1\_T4\_disp} (4-node tet)       & No  & $44.35$              & $1.77\times 10^4$ & $4.15$ & \textbf{FAIL:} Volumetric locking \\
+\texttt{H8\_1pt\_reduced} (1-pt hex)     & No  & $34.19$              & $1.64\times 10^3$ & $3.76$ & \textbf{FAIL:} Hourglass cavitation \\
+\texttt{H8\_8pt\_full\_disp} (8-pt hex)  & No  & $6.04\times 10^{-14}$ & $385.2$           & $4.70$ & \textbf{FAIL:} Quadrature locking \\
+\texttt{P2\_T10\_disp} (10-node tet)     & No  & $2.86\times 10^{-14}$ & $3.99$            & $3.97$ & \textbf{WARN:} Unstabilized $p$ \\
+\texttt{Q2\_P1\_mixed\_LBB} (Taylor--Hood) & Yes & $3.60\times 10^{-14}$ & $1.44\times 10^{-14}$ & $3.73$ & \textbf{PASS:} Safe ($q>9/4$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_t14_2_soft_gripper_cavitation_fea.png}
+  \caption{\textbf{(a)} Miura-ori hinge $\mathrm{SM}_{\mathrm{cav}}$ vs.\ fold angle showing $(h/w_c)_{\mathrm{crit}}=0.6095$ and safe $h/w_c=0.333$ ($\mathrm{SM}\ge 1.984$). \textbf{(b)} 3D FEA spurious hydrostatic spike audit confirming \texttt{Q2-P1} LBB compliance. \textbf{(c)} Soft gripper $2$-finger pinch force and combined safety margin across $0\text{--}75\,\mathrm{kPa}$. \textbf{(d)} Cyclic crack-growth fatigue life ($206\text{k}$ cycles at $\mathrm{SM}=2.0$ vs.\ $1{,}815$ at $\mathrm{SM}=0.85$) and viscoelastic limits.}
+  \label{fig:t14-2-gripper}
+\end{figure}
+
+%======================================================================
+\section{Dual-Tier Bill of Materials: DIY ($<\$150$) and Industrial ($<\$15/\mathrm{tile}$)}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:sys14-bom} exports the complete itemized dual-tier BOM from \texttt{sys14\_bom.csv}. The open-source DIY bench kit totals \textbf{$\$131.00$ USD} ($<\$150$) for the full tile, RF node, soft gripper, and shaker fixture, while $10{,}000$-unit progressive-die stamping and injection molding lowers the autonomous metamaterial tile to \textbf{$\$13.20/\mathrm{tile}$} ($<\$15$) and the LSR-overmolded soft prosthetic/surgical gripper module to \textbf{$\$27.40/\mathrm{hand}$}.
+
+\begin{table}[ht]
+\centering
+\caption{Itemized SYS-14 dual-tier BOM (\texttt{sys14\_bom.csv}): DIY kit ($\$131.00<\$150$), industrial tile ($\$13.20<\$15$), and industrial gripper ($\$27.40/\mathrm{hand}$).}
+\label{tab:sys14-bom}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lllr}
+\toprule
+Tier / ID & Component & Engineering Specification & Cost [USD] \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 1: DIY Tabletop Bench Kit (Complete Tile + Soft Gripper + Test Rig)}} \\
+\texttt{DIY-01} & 1095 Spring-steel feeler ribbon set & $50, 60, 75, 100\,\mu\mathrm{m}\times 6\,\mathrm{mm}$ arches + harvester & $\$14.00$ \\
+\texttt{DIY-02} & 3D-printed PLA tile + folded Webster core & $120\times 120\times 28\,\mathrm{mm}$, $4\times$ $\mathrm{dS}_4$ channels ($180\,\mathrm{g}$) & $\$4.50$ \\
+\texttt{DIY-03} & N52 NdFeB proof + harvester magnets & $4\times$ $4\times 2\,\mathrm{mm}$ + $2\times$ $8\times 4\,\mathrm{mm}$ ($8\,\mathrm{g}$) & $\$8.00$ \\
+\texttt{DIY-04} & $1000$-turn $38\,\mathrm{AWG}$ coil + Schottky + $470\,\mu\mathrm{F}$ cap & $120\,\Omega$ coil, BAT54S, zero batteries & $\$11.50$ \\
+\texttt{DIY-05} & $4\times$ Micro-reed switches + BLE/$433\,\mathrm{MHz}$ TX & Passive $0\,\mathrm{W}$ bit poll + $0\,\mathrm{dBm}$ beacon & $\$16.50$ \\
+\texttt{DIY-06} & Ecoflex~00-30 \& Dragon Skin~10~NV trial kit & Surgical ($\mu=34\,\mathrm{kPa}$), prosthetic ($75\,\mathrm{kPa}$), dampers & $\$36.00$ \\
+\texttt{DIY-07} & 3D-printed Miura-ori split mold + PET base & $h/w_c=0.333$ ($<0.6095$), $6$ pleats/finger & $\$6.00$ \\
+\texttt{DIY-08} & $60\,\mathrm{mL}$ syringe + tubing + pressure/vacuum gauge & $-100\text{ to }+150\,\mathrm{kPa}$ manual actuation & $\$18.50$ \\
+\texttt{DIY-09} & $5\,\mathrm{W}$ shaker exciter + PAM8403 + M3/M4 hardware & $12\text{--}56\,\mathrm{Hz}$ drive + $\Delta L$ screws & $\$16.00$ \\
+\multicolumn{3}{r}{\textbf{DIY Total (Passes $<\$150$ Limit):}} & \textbf{\$131.00} \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 2: Industrial $10{,}000$-Unit Zero-Power Metamaterial Tile (Stamped / Injection-Molded)}} \\
+\texttt{IND-T01} & Progressive-die stamped 1095/301 spring array & Integrated $4$-bit arches + harvester strip & $\$1.85$ \\
+\texttt{IND-T02} & Injection-molded GF-PP/ABS Webster clamshell & $120\times 120\times 28\,\mathrm{mm}$, $4\times$ $\mathrm{dS}_4$ ducts & $\$2.40$ \\
+\texttt{IND-T03} & Overmolded silicone latch pads + IP67 seal & Anti-rebound cushions + weather gasket & $\$0.85$ \\
+\texttt{IND-T04} & Bonded NdFeB array + $4\times$ SMD reed/Hall & Non-volatile $0\,\mathrm{W}$ standby sensing & $\$2.10$ \\
+\texttt{IND-T05} & Planar PCB coil + nanopower PMIC + $470\,\mu\mathrm{F}$ cap & BQ25570-class cold-start, zero batteries & $\$3.35$ \\
+\texttt{IND-T06} & Sub-GHz / BLE SoC + PCB antenna + test & Conformal coated, $1.89\,\mathrm{s}$ burst @ $1g$ & $\$2.65$ \\
+\multicolumn{3}{r}{\textbf{Industrial Tile Total (Passes $<\$15/\mathrm{tile}$ Limit):}} & \textbf{\$13.20} \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 3: Industrial $10{,}000$-Unit Soft Prosthetic / Surgical Gripper Module (LSR Overmolded)}} \\
+\texttt{IND-G01} & LSR injection-overmolded Miura-ori bellows & $h/w_c=0.333$, \texttt{Q2-P1} verified, $>2\times 10^5$ cycles & $\$8.40$ \\
+\texttt{IND-G02} & Molded PA12 palm manifold + $A_3$ wrist fuse & Quick-swap bayonet + passive overload relief & $\$4.20$ \\
+\texttt{IND-G03} & Micro-diaphragm pump + solenoid + P-sensor & $0\text{--}75\,\mathrm{kPa}$ closed-loop drive & $\$14.80$ \\
+\multicolumn{3}{r}{\textbf{Industrial Gripper ($547.4\times$ cheaper than $\$15\mathrm{k}$ myoelectric):}} & \textbf{\$27.40} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, World-Shaping Analysis, and Honest Limits}
+\label{sec:impact}
+%======================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_t14_3_bom_cost_and_societal_impact.png}
+  \caption{\textbf{(a)} Unit/system cost comparison showing SYS-14 industrial tiles ($\$13.20$), industrial soft hands ($\$27.40$), and DIY kits ($\$131.00$) against commercial body-powered ($\$4{,}500$) and myoelectric ($\$15{,}000$) prosthetics. \textbf{(b)} $20$-year lifecycle TCO for $1{,}000$ bridge/pipeline SHM nodes saving $\$751.8\mathrm{k}$ and avoiding $6{,}000$ battery replacements.}
+  \label{fig:t14-3-impact}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Battery-Free Bridge, Aircraft, and Pipeline Safety:} Over a $20$-year service life, a $1{,}000$-node wireless SHM deployment using conventional lithium-battery nodes ($\$45/\mathrm{node}$ + $\$120$ labor/lane-closure every $3\,\mathrm{yr}$) costs $\$783.0\mathrm{k}$ and consumes $6{,}000$ toxic batteries, whereas zero-battery SYS-14 tiles cost $\$31.2\mathrm{k}$ installed—saving \textbf{$\$751.8\mathrm{k}$ per $1{,}000$ nodes} (Figure~\ref{fig:t14-3-impact}(b)) while preserving peak-impact shock words (\texttt{0000}--\texttt{1111}) even through multi-year blackouts.
+  \item \textbf{Accessible Upper-Limb Prosthetics \& Surgical Robotics:} Commercial myoelectric prosthetic hands cost $\$10{,}000\text{--}\$30{,}000$ ($\$4{,}500$ body-powered), locking millions of amputees in low- and middle-income healthcare systems out of functional grasp. A $\$27.40$ cavitation-proof LSR-overmolded soft hand ($547.4\times$ cheaper than a $\$15{,}000$ mid-range myoelectric hand, Figure~\ref{fig:t14-3-impact}(a))—engineered to resist internal crease tearing beyond $2\times 10^5$ cycles—makes compliant daily-living prosthetics and atraumatic laparoscopic graspers locally manufacturable.
+  \item \textbf{Passive Urban/Industrial Noise Barriers \& Disaster Robotics:} Ventilated $28\,\mathrm{mm}$ tiles with folded $\mathrm{dS}_4$ Webster channels attenuate $<343\,\mathrm{Hz}$ transformer, HVAC, and highway rumble by $30.81\,\mathrm{dB}$ without sealing airflow, while disaster-response robots can combine shock-latching metamaterial armor skins with tear-resistant soft grippers for rubble extraction.
+  \item \textbf{Honest Cycle-Fatigue, Viscoelastic, and Operational Limits:} We explicitly fence four real-world constraints: (i) silicone fingers suffer $12\%$ Mullins first-cycle softening~\cite{Mullins1969}, $4.28\%$ $60\,\mathrm{s}$ Prony hold creep ($\tan\delta=0.09$), and finite crack-growth fatigue ($206{,}137$ cycles at $\mathrm{SM}_{\mathrm{cav}}=2.0$, dropping precipitously to $1{,}815$ cycles if $(h/w_c)$ violates $0.6095$); (ii) narrow $5\,\mathrm{mm}$ Webster throats incur $-11.16\,\mathrm{dB}$ viscothermal passband insertion loss above $520\,\mathrm{Hz}$; (iii) $A_3$ mechanical memory bits require manual or electromagnetic coil reset after an overload event; and (iv) cold-start RF operation from $0\,\mathrm{V}$ requires $21.5\,\mathrm{s}$ of continuous $1.0\,g$ vibration before periodic $1.89\,\mathrm{s}$ beacons begin.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+SYS-14 demonstrates that abstract singularity theorems in nonlinear elasticity, catastrophe theory, and Sturm--Liouville acoustics translate directly into battery-free structural safety tiles ($\$13.20/\mathrm{tile}$ at $10\mathrm{k}$ scale, $30.81\,\mathrm{dB}$ low-frequency shielding, $5.67\times$ broadband harvesting) and cavitation-proof soft prosthetic/surgical grippers ($\$27.40/\mathrm{hand}$ at $10\mathrm{k}$ scale, $\mathrm{SM}_{\mathrm{cav}}\ge 1.984$, $>2\times 10^5$ cycles), fully reproducible from an open-source $\$131.00$ tabletop kit.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

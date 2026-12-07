@@ -1,0 +1,93 @@
+\begin{thebibliography}{10}
+
+\bibitem{Alcubierre1994}
+Miguel Alcubierre.
+\newblock {The warp drive: hyper-fast travel within general relativity}.
+\newblock {\em Class. Quantum Grav.}, 11:L73--L77, 1994.
+
+\bibitem{MorrisThorne1988}
+Michael~S. Morris and Kip~S. Thorne.
+\newblock {Wormholes in spacetime and their use for interstellar travel: A tool
+  for teaching general relativity}.
+\newblock {\em Am. J. Phys.}, 56:395--412, 1988.
+
+\bibitem{PfenningFord1997}
+Michael~J. Pfenning and L.~H. Ford.
+\newblock {The unphysical nature of ``warp drive''}.
+\newblock {\em Class. Quantum Grav.}, 14:1743--1751, 1997.
+
+\bibitem{FinazziLiberatiBarcelo2009}
+Stefano Finazzi, Stefano Liberati, and Carlos Barcel{\'o}.
+\newblock {Semiclassical instability of dynamical warp drives}.
+\newblock {\em Phys. Rev. D}, 79:124017, 2009.
+
+\bibitem{Lubin2016}
+Philip Lubin.
+\newblock {A Roadmap to Interstellar Flight}.
+\newblock {\em J. Br. Interplanet. Soc.}, 69:40--72, 2016.
+
+\bibitem{Parkin2018}
+Kevin L.~G. Parkin.
+\newblock {The {Breakthrough Starshot} system model}.
+\newblock {\em Acta Astronaut.}, 152:370--384, 2018.
+
+\bibitem{Atwater2018}
+Harry~A. Atwater, Artur~R. Davoyan, Ognjen Ilic, Deep Jariwala, Michelle~C.
+  Sherrott, Cora~M. Went, William~S. Whitney, and Joeson Wong.
+\newblock {Materials challenges for the {Starshot} lightsail}.
+\newblock {\em Nature Mater.}, 17:861--867, 2018.
+
+\bibitem{Ilic2018}
+Ognjen Ilic, Cora~M. Went, and Harry~A. Atwater.
+\newblock {Nanophotonic Heterostructures for Efficient Propulsion and Radiative
+  Cooling of Relativistic Light Sails}.
+\newblock {\em Nano Lett.}, 18:5583--5589, 2018.
+
+\bibitem{FordRoman1995}
+L.~H. Ford and Thomas~A. Roman.
+\newblock {Averaged energy conditions and quantum inequalities}.
+\newblock {\em Phys. Rev. D}, 51:4277--4286, 1995.
+
+\bibitem{PaperQ6WEKK}
+Anthony Mikinka.
+\newblock {{WEKK-SUK} Track 6 ({Paper Q6}): Galileon--Dilaton {EFT} Positivity,
+  Multi-Messenger Joint Posteriors, and Emergent Acoustic Shocks}, 2026.
+\newblock WEKK-SUK Quantum--Classical Bridge Series, \texttt{NOTE\_06}.
+
+\bibitem{WekkSutLean2026}
+Anthony Mikinka.
+\newblock {{WEKK-SUK} Formal {Lean 4} Verification Suite:
+  \texttt{WarpDynamics.lean}, \texttt{OpenAndBeyondPaths.lean}, and
+  \texttt{GalileonDilatonCosmology.lean}}, 2026.
+\newblock Read-only Lean 4.14.0 formalization, \texttt{lean/WekkSut/}.
+
+\bibitem{Kovacic1986}
+Jerald~J. Kovacic.
+\newblock {An algorithm for solving second order linear homogeneous
+  differential equations}.
+\newblock {\em J. Symb. Comput.}, 2:3--43, 1986.
+
+\bibitem{PaperQ8WEKK}
+Anthony Mikinka.
+\newblock {{WEKK-SUK} Track 8 ({Paper Q8}): Foundry {Si$_3$N$_4$}
+  {Kovacic}--{SUSY} Photonic Coupler, {10\,GHz} {YIG} {Chern} Isolator, and
+  {Webster} Horn}, 2026.
+\newblock WEKK-SUK Quantum--Classical Bridge Series, \texttt{NOTE\_08}.
+
+\bibitem{PaperQ17WEKK}
+Anthony Mikinka.
+\newblock {{WEKK-SUK} Track 17 ({Paper Q17}): Deep-Space and 4,000\,m
+  Abyssal-Ocean Quantum {PNT} and Gravity-Gradient Cartography}, 2026.
+\newblock WEKK-SUK Quantum--Classical Bridge Series, \texttt{NOTE\_17}.
+
+\bibitem{VanDenBroeck1999}
+Chris Van Den~Broeck.
+\newblock {A `warp drive' with more reasonable total energy requirements}.
+\newblock {\em Class. Quantum Grav.}, 16:3973--3979, 1999.
+
+\bibitem{BobrickMartire2021}
+Alexey Bobrick and Gianni Martire.
+\newblock {Introducing physical warp drives}.
+\newblock {\em Class. Quantum Grav.}, 38:105009, 2021.
+
+\end{thebibliography}

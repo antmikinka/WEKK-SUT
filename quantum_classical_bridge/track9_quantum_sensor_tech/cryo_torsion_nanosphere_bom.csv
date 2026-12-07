@@ -1,0 +1,14 @@
+section,item_or_ts,specification,metric_1,metric_2,target_or_margin
+BOM:4K_35um_Torsion,Cryostat & Vibration Isolation,4.0 K LHe / decoupled pulse-tube + minus-K,75x Brownian variance cooling (8.66x amp fixed-Q),$180k,alpha_95(58um) = 0.02431
+BOM:4K_35um_Torsion,Attractor & Test Pendulum,500 um W/Si isoelectronic rotor + 10 mm span,"rho_W=19300 kg/m^3, P_Y^WW=7.18e-11 Pa",$85k,5-sigma WEKK S=1 at 2.148x Lee2020
+BOM:4K_35um_Torsion,BeCu/Au Faraday Shield,"t_s=10 um foil, T_tens=100 N/m, g_sub=12.5 um","w_grav=0.101 um, w_EM=0.0595 pm, dP_leak=9.55e-15 Pa",$25k,7523x below P_Y^WW; 84.16% spacing; SF=2.64e+07
+BOM:4K_35um_Torsion,Angle Readout & Suspension,Cryo-SQUID / fiber autocollimator + W/CuBe fiber,"Q_4K >= Q_300K, readout < 0.3x thermal floor",$90k,T_tot ~ 1e5-1e6 s integration
+BOM:Dark_Cryo_XHV_Nano,Cryo XHV Chamber & Shield,"T_env=4.0 K, He P_gas<=1e-12 Pa, zero stray IR",Gamma_gas = 8.28e-02 s^-1 (tau_opt = 6.04 s),$220k,T_int < 88.9 K (NO laser during flight!)
+BOM:Dark_Cryo_XHV_Nano,Nanosphere & UV Neutralizer,"R=100 nm SiO2, UV LED discharge to n_q=0","M=9.22e-18 kg, q=0 exact",$40k,Eliminates static q*E_patch & JN noise
+BOM:Dark_Cryo_XHV_Nano,Dark Trap / Stern-Gerlach Kick,Paul/magnetic release + magnetic SG splitting,dx > 25.1 nm (0.2s drop) or 1 um (zero-g),$150k,alpha_95 = 0.0126 (drop) / 1.85e-04 (lev)
+BOM:Dark_Cryo_XHV_Nano,Isoelectronic Au/Si Source,35 um (or 5 um) Au-coated W/Si modulation plate,Subtracts a_N=4.05e-09 m/s^2 (63x a_Y) & a_CP,$65k,Vib <= 1e-14 m/rtHz for d=5 um
+SHIELD_100Nm,t_s=4um (g_sub=15.5um),k_eff=8.03e+06 N/m^3,w_grav=0.0405 um (untens 10.977 um),dP_leak(4K/300K)=(1.46e-15/2.58e-15) Pa,"stict_SF_4K=73082117.0x, spacing=0.9334"
+SHIELD_100Nm,t_s=6um (g_sub=14.5um),k_eff=8.10e+06 N/m^3,w_grav=0.0607 um (untens 4.879 um),dP_leak(4K/300K)=(2.63e-15/4.45e-15) Pa,"stict_SF_4K=52861248.6x, spacing=0.9017"
+SHIELD_100Nm,t_s=8um (g_sub=13.5um),k_eff=8.24e+06 N/m^3,w_grav=0.0809 um (untens 2.744 um),dP_leak(4K/300K)=(4.92e-15/7.97e-15) Pa,"stict_SF_4K=37642122.2x, spacing=0.8712"
+SHIELD_100Nm,t_s=10um (g_sub=12.5um),k_eff=8.46e+06 N/m^3,w_grav=0.1011 um (untens 1.756 um),dP_leak(4K/300K)=(9.55e-15/1.48e-14) Pa,"stict_SF_4K=26352305.4x, spacing=0.8416"
+SHIELD_100Nm,t_s=12um (g_sub=11.5um),k_eff=8.80e+06 N/m^3,w_grav=0.1214 um (untens 1.220 um),dP_leak(4K/300K)=(1.94e-14/2.88e-14) Pa,"stict_SF_4K=18086621.1x, spacing=0.8131"

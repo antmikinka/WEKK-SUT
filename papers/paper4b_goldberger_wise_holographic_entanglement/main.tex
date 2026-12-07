@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,calc}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\cothh}{\operatorname{coth}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\dS}{\mathrm{dS}}
+
+\title{\texorpdfstring{\textbf{Two-Brane Goldberger--Wise Stabilization, Laplace Page-Time Extremality, and Holographic $\AdS_5/\mathrm{CFT}_4$ Entanglement}}{Two-Brane Goldberger-Wise Stabilization, Laplace Page-Time Extremality, and Holographic AdS5/CFT4 Entanglement}}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two-brane scalar--tensor braneworlds admit exact differential-Galois integrable backgrounds and universal supersymmetric Kaluza--Klein spectral towers whenever a Weyl-invariant bulk potential enforces conformal shift symmetry~\cite{PaperM2I,PaperM2II}. Here we construct their finite-radius stabilization and holographic $\AdS_5/\mathrm{CFT}_4$ entanglement completion in one unified action normalization ($\kappa_5^2 = 8\pi G_5$). On the stabilization side, we establish exact conformal radion reduction, Garriga--Tanaka IR Brans--Dicke falsification ($\omega_{\mathrm{BD}}^{\mathrm{IR}} = -\frac{3}{2}(1-\mu^2)$), exact probe Goldberger--Wise untuned ($\AdS_4$) vs.\ tuned ($\mathrm{Mink}_4$) extrema, backreacted DeWolfe--Freedman--Gubser--Karch (DFGK) superpotential flows with stiff brane junctions, and the Karch--Randall two-brane Planck overshoot peaking uniquely at Laplace's limit constant $x_* \in (7/6, 6/5)$ ($x_*\tanh x_* = 1$, $f(x_*) = x_* > 1$)---in sharp contrast to strictly bounded running-coupling Janus throats~\cite{PaperM2II,BakGutperleHirano2003}.
+
+On the holographic entanglement side, we go well beyond classical $\AdS_5$ benchmarks in four directions:
+(1)~we prove exact null-energy monotonicity of the holographic $a$-function along DFGK and Gubser flows, lock pure $\AdS_5$ hemispheres to $-4a_{\mathrm{UV}}\ln(2R/\epsilon)$ via fundamental-theorem integration, and evaluate the exact first-order gauge-invariant entanglement variation $\delta S_{\mathrm{EE}}^{\mathrm{DFGK}}(R) = -\frac{3\pi}{8}a_{\mathrm{UV}}\kappa_5^2 v_0^2(kR)^3$ at relevant dimension $\Delta = 5/2$, proving strict monotonicity of the 4D Liu--Mezei entanglement $c$-function $c_4^{\mathrm{DFGK}}(R) < a_{\mathrm{UV}}$ across $\Delta \in (2,3)$ up to the $\Delta = 3$ UV-subleading crossover~\cite{LiuMezei2013};
+(2)~solving the $\AdS_5$ black-string Ryu--Takayanagi Euler--Lagrange system ($T_H = 3/(4\pi u_h)$), we derive the exact Dvali--Gabadadze--Porrati (DGP) Neumann tilt bound $\beta < 1$, evaluate the symmetric island integral $\int_{\theta_b}^{\pi-\theta_b}\csc^3\theta\,d\theta$ in closed form, prove radial--polar equivalence with $f(x_b)$, and establish existence and uniqueness of the critical Page angle $\theta_c \in (0,\pi/2)$ plus its strict upward DGP shift $\theta_c^{\mathrm{DGP}} > \theta_c$;
+(3)~synthesizing Laplace overshoot with $\partial t_{\mathrm{Page}}/\partial G_4 < 0$, we predict a \textbf{non-monotonic Page-time peak} $t_{\mathrm{Page}}^{\mathrm{KR}}(x_b)$ exceeding the infinite-RS2 baseline by $>16.67\%$ at $x_* \in (7/6, 6/5)$ ($5/6 < T_*/T_{\mathrm{crit}} < 6/7$), preserved in position and damped in relative amplitude $(x_*-1)/(1+\tilde\lambda)$ by DGP gravity yet completely absent in monotonic running-$\omega$ Janus throats; and
+(4)~linking to the Geng--Karch massive-gravity island consistency program~\cite{GengKarch2020,GengEtAl2021SciPost,GengEtAl2022JHEP}, we prove $\Delta_g > 3 \iff m_g \neq 0$ with an exact integer conformal dimension ladder $\Delta_\ell = 3(\ell+1)$ along Janus KK towers, establish $m_{\mathrm{rad}}^2 < (k\mu_*)^2$ hierarchy safety alongside Weyl shift-symmetry breaking, and contrast non-gravitating bath divergence $\int_0^R \cosh^2 x\,dx \ge R \to \infty$ ($G_4^{\mathrm{bath}}\to 0$) against compact two-brane finiteness.
+All $29$ core theorems across \texttt{GoldbergerWiseHolographicEntanglement} ($17$ stabilization/RG theorems) and \texttt{HolographicIslandsAndLaplacePageCurve} ($12$ island/Page/LM theorems) are formally verified in Lean~4 (\texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) inside the $420$-declaration \texttt{AxiomAudit.lean} suite with zero \texttt{sorry}, zero custom axioms, and zero Python scripts.
+\end{abstract}
+
+%======================================================================
+\section{Introduction, Unified Convention, and Honest Scope}
+\label{sec:intro}
+%======================================================================
+
+Companion works~\cite{PaperM2I,PaperM2II} established exact $\mathrm{SL}_2(\mathbb{C})$ differential-Galois classification of curved 5D scalar--tensor braneworlds together with a coupling-blind $N=1$ supersymmetric factorization ($H_{\mathrm{grav}} = Q^\dagger Q$, $H_{\mathrm{rad}} = QQ^\dagger$) of Kaluza--Klein tensor--scalar perturbations. Two foundational questions connect those integrable backgrounds directly to gravitational phenomenology and $\AdS_5/\mathrm{CFT}_4$ quantum information:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \emph{Modulus Stabilization \& Shift-Symmetry Breaking:} In an unstabilized two-brane Randall--Sundrum (RS1) throat, the massless radion couples on the infrared (IR) brane with Brans--Dicke parameter $\omega_{\mathrm{BD}}^{\mathrm{IR}} = -\frac{3}{2}(1-\mu^2)$, violating Solar System parametrized post-Newtonian bounds by $>86{,}000\times$~\cite{GarrigaTanaka2000}. Lifting the radion mass via Goldberger--Wise or DFGK bulk flows~\cite{GoldbergerWise1999,DeWolfeFreedmanGubserKarch2000} necessarily breaks the bulk conformal shift symmetry $5V(\chi) - 3\chi V'(\chi) = 0$~\cite{PaperM2II}.
+  \item \emph{Holographic RG Flow, Black-String Extremal Surfaces \& Massive-Gravity Islands:} Inside the dual holographic setup~\cite{RyuTakayanagi2006,HartmanMaldacena2013,ChenEtAl2020,PeningtonEtAl2022}, Karch--Randall brane islands interacting with a non-gravitating bath intrinsically demand a massive 4D graviton ($\Delta_g > 3$) to evade asymptotic Gauss-law dressing paradoxes~\cite{GengKarch2020,GengEtAl2022JHEP}, whereas compact two-brane wedges preserve a finite $G_4^{\mathrm{eff}} > 0$ whose Laplace overshoot controls Page-curve saturation time non-monotonically.
+\end{enumerate}
+
+\paragraph{Single Unified Action Convention.}
+Every analytical derivation and Lean~4 theorem uses a single normalization $\kappa_5^2 = 8\pi G_5 > 0$:
+\begin{equation}
+\label{eq:action-5d}
+  S_5 = \int d^5x\,\sqrt{-g_5}\left[\frac{1}{2\kappa_5^2} R_5 - \frac{1}{2} g^{MN}\partial_M\phi\,\partial_N\phi - V(\phi)\right]
+  - \sum_{i\in\{\mathrm{UV},\mathrm{IR}\}} \int_{\mathcal{B}_i} d^4x\,\sqrt{-g_{\mathrm{ind}}}\,\lambda_i(\phi),
+\end{equation}
+plus an optional induced 4D Einstein--Hilbert DGP brane term $\frac{\lambda_{\mathrm{DGP}}}{2\kappa_5^2}\int_{\mathcal{B}} d^4x\,\sqrt{-g_{\mathrm{ind}}}\,R_4$ ($\lambda_{\mathrm{DGP}} \ge 0$). Pure $\AdS_5$ of curvature radius $L_5 = 1/k$ carries bulk potential $V_0 = -6k^2/\kappa_5^2$ and critical flat-brane tension $T_{\mathrm{crit}} = 6k/\kappa_5^2 = 6/(\kappa_5^2 L_5)$.
+
+\paragraph{Honest Scope Fences.}
+To keep every claim mathematically watertight:
+\begin{itemize}[nosep]
+  \item \emph{Classical 2-Derivative Gravity + Induced DGP:} Bulk dynamics operate at two-derivative classical Einstein--scalar order; stringy $\alpha'$ curvature corrections and 1-loop bulk quantum-matter stress tensors beyond semiclassical DGP/RT area terms lie outside scope.
+  \item \emph{Perturbative Backreaction on Sphere Entanglement:} Theorem~\ref{thm:liu-mezei-dfgk} computes the exact gauge-invariant first-order (Hellmann--Feynman) entanglement shift $\delta S_{\mathrm{EE}}^{\mathrm{DFGK}}$ around Poincaré $\AdS_5$ using the analytically solved DFGK metric~\eqref{eq:dfgk-exact}; higher-order nonlinear shooting of deformed minimal-surface PDEs in deep-IR throats is left to numerical continuation.
+  \item \emph{Static / Stationary Black-String Islands:} Sections~\ref{sec:islands-page}--\ref{sec:geng-karch} prove exact canonical momentum balances, critical Page-angle existence/uniqueness, Laplace Page-time extremality, and massive-graviton/radion scaling in static $\AdS_5$ black-string and eternal Hartman--Maldacena double-holographic geometries~\cite{AlmheiriMahajanMaldacenaZhao2020,ChenEtAl2020,ChenEtAl2020PartII}; fully dynamical evaporating black-hole QES partial differential equations are not modeled.
+\end{itemize}
+
+%======================================================================
+\section{RS1 Radion Catastrophe and Probe Goldberger--Wise Stabilization}
+\label{sec:rs1-gw-probe}
+%======================================================================
+
+\begin{theorem}[RS1 Planck Integral, Kinetic Reduction \& Garriga--Tanaka Catastrophe]
+\label{thm:rs1-gt}
+\leavevmode
+Let $ds_5^2 = e^{-2ky}\eta_{\mu\nu}dx^\mu dx^\nu + dy^2$ on $y \in [0, r_c]$ with $\mu = e^{-kr_c} \in (0,1)$, $k, r_c, \kappa_5^2 > 0$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Planck Integral \& Junctions:} $2\int_0^{r_c} e^{-2ky}\,dy = (1-\mu^2)/k$, $\MPl^2(\mu) = (1-\mu^2)/(\kappa_5^2 k) \to M_{\mathrm{Pl},\mathrm{RS2}}^2 = 1/(\kappa_5^2 k)$ as $r_c \to \infty$, and $6(-k)^2 = -\kappa_5^2 V_0$ with $T_{\mathrm{UV}} + T_{\mathrm{IR}} = 0$ ($T_{\mathrm{UV}} = 6k/\kappa_5^2$).
+  \item \textbf{Exact 4D Radion Reduction:} With $X = kr_c$, integration by parts evaluates
+  \begin{equation}
+  \label{eq:radion-int}
+    \int_0^X (u^2 - u)e^{-2u}\,du = -\frac{1}{2}X^2 e^{-2X},
+  \end{equation}
+  producing $F(\mu) = 1-\mu^2$ and canonical field $\mu = \tanh\bigl(\varphi/(\sqrt{6}\MPl)\bigr) \in (-1,1)$, whose invariant $3(F')^2 + 2FK = 12$ ($K=6$) normalizes $6(d\mu/d\varphi)^2/(1-\mu^2)^2 = \MPl^{-2}$.
+  \item \textbf{Garriga--Tanaka IR Catastrophe:} The IR and UV Brans--Dicke couplings are
+  \begin{equation}
+  \label{eq:gt-bd}
+    \omega_{\mathrm{BD}}^{\mathrm{IR}} = -\frac{3}{2}(1-\mu^2) \in \left(-\frac{3}{2}, 0\right), \qquad
+    \omega_{\mathrm{BD}}^{\mathrm{UV}} = \frac{3}{2}\left(\frac{1}{\mu^2}-1\right) > 0,
+  \end{equation}
+  giving $|\gamma_{\mathrm{IR}}-1| > 1.999 > 86{,}000\times (2.3\times 10^{-5})$ for $\mu \le 10^{-3}$, whereas $|\gamma_{\mathrm{UV}}-1| < 2.3\times 10^{-5}$.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: rs1\_\allowbreak planck\_\allowbreak integral\_\allowbreak and\_\allowbreak israel\_\allowbreak junction}, \texttt{rs1\_\allowbreak radion\_\allowbreak exact\_\allowbreak 4d\_\allowbreak reduction\_\allowbreak and\_\allowbreak einstein\_\allowbreak frame}, \texttt{garriga\_\allowbreak tanaka\_\allowbreak brane\_\allowbreak bd\_\allowbreak duality\_\allowbreak and\_\allowbreak ir\_\allowbreak catastrophe}.)}\par}
+
+Stabilizing $r_c$ with a bulk scalar $\phi(y)$ of mass $m_\phi^2/k^2 = \epsilon(4+\epsilon)$ ($\epsilon > 0$) and boundary VEVs $\phi(0) = v_0$, $\phi(r_c) = v_1$~\cite{GoldbergerWise1999,GoldbergerWise2000} fixes the throat hierarchy without fine-tuning:
+
+\begin{theorem}[Probe Goldberger--Wise Potential: Untuned $\AdS_4$ vs.\ Tuned $\mathrm{Mink}_4$]
+\label{thm:gw-probe}
+\leavevmode
+For $m_4 = e^{-4kr_c}$, $m_\epsilon = e^{-\epsilon kr_c}$, $m_{4\epsilon} = m_4 m_\epsilon$, $m_{4+2\epsilon} = m_4 m_\epsilon^2 < 1$, and exact bulk solution $\phi(y) = A e^{(4+\epsilon)ky} + B e^{-\epsilon ky}$ with $A = \frac{m_{4\epsilon}(v_1 - v_0 m_\epsilon)}{1 - m_{4+2\epsilon}}$, $B = \frac{v_0 - v_1 m_{4\epsilon}}{1 - m_{4+2\epsilon}}$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Exact Potential Separation:} Subtracting the fixed UV piece $\epsilon k v_0^2$,
+  \begin{equation}
+  \label{eq:gw-exact-id}
+    (1 - m_{4+2\epsilon})\bigl[(m_4 v_1\phi'(r_c) - v_0\phi'(0)) - \epsilon k v_0^2\bigr]
+    = k m_4\!\left[(4+2\epsilon)(v_0 m_\epsilon - v_1)^2 - \epsilon v_1^2 + \epsilon v_1^2 m_{4+2\epsilon}\right].
+  \end{equation}
+  \item \textbf{Untuned $\AdS_4$ Minimum ($\delta T_{\mathrm{IR}} = 0$):} Minimizing $\mu^4[(4+2\epsilon)(v_0\mu^\epsilon - v_1)^2 - \epsilon v_1^2]$ in $X = v_0\mu^\epsilon/v_1$ yields the unique larger root $X_+ = \frac{4+\epsilon + s}{2(2+\epsilon)} > 1$ ($s = \sqrt{\epsilon(4+\epsilon)}$) with strictly negative $\AdS_4$ minimum $V_{\mathrm{lead}}(\mu_+) = -\frac{k v_1^2 \epsilon s}{2+\epsilon}\mu_+^4 < 0$.
+  \item \textbf{Tuned Minkowski Vacuum \& Radion Mass:} Counter-tuning IR tension ($+\epsilon k v_1^2 \mu^4$) isolates $V_{\mathrm{tuned}}(\mu) = 2(2+\epsilon)k\mu^4(v_0\mu^\epsilon - v_1)^2$, minimizing cleanly at $v_0\mu_*^\epsilon = v_1$ with physical radion mass
+  \begin{equation}
+  \label{eq:radion-mass-probe}
+    m_{\mathrm{rad}}^2 = \frac{2(2+\epsilon)}{3}\epsilon^2\kappa_5^2 k^2 v_1^2 \mu_*^2 > 0,
+  \end{equation}
+  where $\epsilon = 1/50$, $v_0/v_1 = 2$ gives $\frac{1}{\epsilon}\ln 2 \in (34.6, 34.7)$ and $\mu_* = 2^{-50} < 10^{-15}$.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: goldberger\_\allowbreak wise\_\allowbreak exact\_\allowbreak probe\_\allowbreak potential\_\allowbreak untuned\_\allowbreak vs\_\allowbreak tuned}.)}\par}
+
+%======================================================================
+\section{Backreacted DFGK Superpotential and Curved Two-Brane Detuning}
+\label{sec:dfgk-kr}
+%======================================================================
+
+\begin{theorem}[5D Bianchi Identity, NEC Raychaudhuri \& Backreacted DFGK]
+\label{thm:bianchi-dfgk}
+\leavevmode
+On curved 4D slices $ds_5^2 = e^{2A(y)}\bar{g}_{\mu\nu}(x)dx^\mu dx^\nu + dy^2$ of constant curvature $\Lambda_4$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Bianchi \& Raychaudhuri NEC:} Differentiating $6(A')^2 - 2\Lambda_4 e^{-2A} = \kappa_5^2(\tfrac{1}{2}(\phi')^2 - V(\phi))$ with $3A'' + \Lambda_4 e^{-2A} = -\kappa_5^2(\phi')^2$ enforces $\phi'(\phi'' + 4A'\phi' - V'(\phi)) = 0$ identically; at $\Lambda_4 = 0$, $A'' = -\frac{\kappa_5^2}{3}(\phi')^2 \le 0$.
+  \item \textbf{Exact Backreacted DFGK Solution~\cite{DeWolfeFreedmanGubserKarch2000}:} For superpotential $W(\phi) = \frac{3k}{\kappa_5^2} + \frac{1}{2}u\phi^2$ ($0 < u < 2k$, $0 < v_0 < v_1$) and potential $V(\phi) = \frac{1}{2}(W')^2 - \frac{2\kappa_5^2}{3}W^2$,
+  \begin{equation}
+  \label{eq:dfgk-exact}
+    \phi(y) = v_0 e^{uy}, \qquad
+    A(y) = -ky - \frac{\kappa_5^2}{12}v_0^2 e^{2uy}, \qquad
+    r_c = \frac{1}{u}\ln\!\frac{v_1}{v_0}
+  \end{equation}
+  solve $\phi' = W'(\phi)$, $A' = -\frac{\kappa_5^2}{3}W(\phi)$, $3A'' = -\kappa_5^2(\phi')^2$, and the full second-order system identically, dual to a relevant CFT deformation of dimension $\Delta = 4 - u/k \in (2,4)$.
+  \item \textbf{Stiff Israel Junctions \& Backreaction Suppression:} With stiff brane couplings $\gamma_0, \gamma_1 \neq 0$, Israel matching holds cleanly, bulk backreaction strictly shrinks $\mu_{\mathrm{back}} = \exp A(r_c) < e^{-kr_c}$, and $m_{\mathrm{rad}}^2 = \frac{2}{9}\kappa_5^2 v_1^2 u^2 e^{2A(r_c)} > 0$ matches~\eqref{eq:radion-mass-probe} in the $u = \epsilon k \ll k$ stiff limit~\cite{CsakiGraesserRandallTerning1999}.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: five\_\allowbreak d\_\allowbreak einstein\_\allowbreak scalar\_\allowbreak bianchi\_\allowbreak and\_\allowbreak nec\_\allowbreak raychaudhuri}, \texttt{dfgk\_\allowbreak superpotential\_\allowbreak exact\_\allowbreak backreacted\_\allowbreak solution}, \texttt{dfgk\_\allowbreak exact\_\allowbreak israel\_\allowbreak brane\_\allowbreak junctions\_\allowbreak and\_\allowbreak radion\_\allowbreak mass\_\allowbreak scaling}.)}\par}
+
+\begin{theorem}[Curved Tension Trichotomy \& Karch--Randall Laplace Overshoot]
+\label{thm:kr-laplace}
+\leavevmode
+Let $L_5, L_4, H, y_b, \kappa_5^2 > 0$, $V_0 = -6/(\kappa_5^2 L_5^2)$, and $T_{\mathrm{crit}} = 6/(\kappa_5^2 L_5)$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Curved Israel Trichotomy~\cite{Kaloper1999,KarchRandall2001}:} $T_{\AdS} = T_{\mathrm{crit}}\tanh(y_b/L_5)$ supports $\AdS_4$ ($\Lambda_4 = -3/L_4^2$), $T = T_{\mathrm{crit}}$ gives $\mathrm{Mink}_4$, and $T_{\dS} = T_{\mathrm{crit}}\cothh(y_b/L_5)$ supports $\dS_4$ ($\Lambda_4 = 3H^2$), all obeying $\Lambda_4 L_5^2 e^{-2A_b} = 3[(T/T_{\mathrm{crit}})^2 - 1]$.
+  \item \textbf{Two-Brane Karch--Randall Laplace Overshoot:} For symmetric $\AdS_4$ branes at $y = \pm y_b$ normalized to $e^{2A(y_b)} = 1$, the 4D Planck length integral is
+  \begin{equation}
+  \label{eq:kr-planck-int}
+    I_{\mathrm{KR}}(y_b) \coloneqq \int_{-y_b}^{y_b} \frac{\cosh^2(y/L_5)}{\cosh^2(y_b/L_5)}\,dy = L_5\,f\!\left(\frac{y_b}{L_5}\right), \qquad
+    f(x) \coloneqq \tanh x + x\sech^2 x,
+  \end{equation}
+  satisfying $f'(x) = 2(1 - x\tanh x)\sech^2 x$ and $\lim_{x\to\infty} f(x) = 1$ (RS2 limit). Remarkably, $f$ attains a unique global maximum strictly above $1$ at \emph{Laplace's limit constant} $x_* \in (7/6, 6/5)$ ($x_*\tanh x_* = 1$), where
+  \begin{equation}
+  \label{eq:laplace-max}
+    f(x_*) = x_* > \frac{7}{6} > 1,
+  \end{equation}
+  increasing on $(0, x_*]$ and decreasing on $[x_*, \infty)$. By contrast, in a running-coupling conformal Janus throat~\cite{PaperM2II,BakGutperleHirano2003}, $I_{\mathrm{Janus}}(\tau_b) = \int_{-\tau_b}^{\tau_b} \frac{\cos(\alpha\tau)}{\kappa_m}\,d\tau = \frac{2}{\kappa_m\alpha}\sin(\alpha\tau_b) < \frac{2}{\kappa_m\alpha}$ stays strictly below its non-compact limit for $\alpha\tau_b \in (0, \pi/2)$.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: curved\_\allowbreak two\_\allowbreak brane\_\allowbreak israel\_\allowbreak tension\_\allowbreak trichotomy}, \texttt{karch\_\allowbreak randall\_\allowbreak two\_\allowbreak brane\_\allowbreak planck\_\allowbreak integral\_\allowbreak and\_\allowbreak laplace\_\allowbreak overshoot}.)}\par}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  \draw[thick, fill=blue!10] (0,0.4) rectangle (0.28,3.6);
+  \node[above, font=\scriptsize] at (0.14,3.6) {UV ($y=0$)};
+  \node[below, font=\scriptsize, align=center] at (0.14,0.34) {$\phi(0)=v_0$\\$T_{\mathrm{UV}}>0$};
+
+  \draw[thick, fill=red!12] (5.2,0.9) rectangle (5.48,3.1);
+  \node[above, font=\scriptsize] at (5.34,3.15) {IR ($y=r_c$)};
+  \node[below, font=\scriptsize, align=center] at (5.34,0.84) {$\phi(r_c)=v_1$\\$m_{\mathrm{rad}}^2 > 0$};
+
+  \draw[blue!70!black, ultra thick] (0.28,3.45) .. controls (2.0,3.25) and (3.5,2.95) .. (5.2,2.85);
+  \draw[blue!70!black, ultra thick] (0.28,0.55) .. controls (2.0,0.75) and (3.5,1.05) .. (5.2,1.15);
+  \node[font=\scriptsize, blue!60!black] at (2.75,2.65) {Warp $e^{A(y)}$};
+  \draw[red!70!black, thick, dashed, arr] (0.4,1.5) -- (5.05,2.35) node[midway, below, sloped, font=\scriptsize] {DFGK flow $\phi(y) = v_0 e^{uy}$};
+  \draw[<->, thick] (0.28,-0.55) -- (5.2,-0.55) node[midway, below, font=\scriptsize] {$r_c = \frac{1}{u}\ln(v_1/v_0)$};
+
+  \begin{scope}[xshift=7.4cm, yshift=0.35cm]
+    \draw[->] (-0.1,0) -- (5.9,0) node[right, font=\scriptsize] {$x = y_b/L_5$};
+    \draw[->] (0,-0.1) -- (0,3.4) node[above, font=\scriptsize] {$f(x) = I_{\mathrm{KR}}/L_5$};
+    \draw[dashed, gray!80, thick] (0,2.1) -- (5.7,2.1) node[above left, font=\scriptsize, black] {RS2 limit ($f=1$)};
+    \draw[blue!75!black, ultra thick] plot[smooth] coordinates
+      {(0,0) (0.6,1.798) (1.2,2.480) (1.44,2.519) (1.8,2.463) (2.4,2.321) (3.6,2.152) (5.4,2.102)};
+    \fill[red!75!black] (1.44,2.519) circle (2.2pt);
+    \draw[dotted, red!75!black, thick] (1.44,0) -- (1.44,2.519);
+    \node[below, font=\scriptsize] at (1.44,0) {$x_*$};
+    \node[above right, font=\scriptsize, align=left, red!75!black] at (1.35,2.55)
+      {Laplace max\\$x_* \in (\tfrac{7}{6},\tfrac{6}{5})$\\$f(x_*) = x_* > 1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: Stabilized two-brane throat uniting probe Goldberger--Wise stabilization (Theorem~\ref{thm:gw-probe}) and backreacted DFGK superpotential flow (Theorem~\ref{thm:bianchi-dfgk}). Right: Normalized two-brane Karch--Randall Planck integral $f(x) = \tanh x + x\sech^2 x$ (Theorem~\ref{thm:kr-laplace}), attaining Laplace's global maximum $f(x_*) = x_* \in (7/6, 6/5)$ strictly above the RS2 asymptote.}
+\label{fig:gw-kr}
+\end{figure}
+
+%======================================================================
+\section{Holographic \texorpdfstring{$a$}{a}-Theorem, Sphere Entanglement, and the Exact Liu--Mezei \texorpdfstring{$c$}{c}-Function on Backreacted Flows}
+\label{sec:holo-rg-rt}
+%======================================================================
+
+\begin{theorem}[5D NEC Holographic $a$-Theorem \& Exact DFGK / Gubser Realizations]
+\label{thm:holo-a}
+\leavevmode
+Let $A' < 0$ and $3A'' = -\kappa_5^2(\phi')^2$ hold on $[y_{\mathrm{UV}}, y_{\mathrm{IR}}]$, with $a_{\mathrm{holo}}(y) \coloneqq \frac{\pi}{8G_5(-A'(y))^3}$~\cite{FreedmanGubserPilchWarner1999}. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Universal NEC Monotonicity:} $da_{\mathrm{holo}}/dy = -\pi^2 (\phi'(y))^2/(-A'(y))^4 \le 0$ ($G_5$ cancels identically), locking $a_{\mathrm{holo}}$ at an $\AdS_5$ fixed point $A' = -1/L_5$ to $a_{\mathrm{UV}} = \pi L_5^3/(8G_5)$~\cite{HenningsonSkenderis1998}.
+  \item \textbf{Exact Backreacted \& Gubser Flows:} Along~\eqref{eq:dfgk-exact}, $a_{\mathrm{DFGK}}(r_c) < a_{\mathrm{DFGK}}(0)$ satisfies $a_{\mathrm{DFGK}}(0)/a_{\mathrm{DFGK}}(r_c) = \bigl(\frac{k + (\kappa_5^2 u/6)v_1^2}{k + (\kappa_5^2 u/6)v_0^2}\bigr)^3 > 1$, while on the integrable Family~III Gubser flow~\cite{PaperM2I}, $a_{\mathrm{Gub}}(y) = a_{\mathrm{UV}}\tanh^3(4y/L_5)$ increases monotonically from the IR singularity ($y\to 0^+$) to the UV fixed point ($y\to\infty$).
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: holographic\_\allowbreak a\_\allowbreak theorem\_\allowbreak from\_\allowbreak 5d\_\allowbreak nec}, \texttt{holographic\_\allowbreak a\_\allowbreak theorem\_\allowbreak dfgk\_\allowbreak and\_\allowbreak gubser\_\allowbreak family3\_\allowbreak exact}.)}\par}
+
+\begin{theorem}[Exact RT Hemisphere Minimality \& Universal $-4a_{\mathrm{UV}}$ Anomaly Lock]
+\label{thm:rt-sphere}
+\leavevmode
+For a 3-ball $B_R \subset \R^3$ in Poincaré $\AdS_5$ ($ds_5^2 = \frac{L_5^2}{z^2}(dz^2 - dt^2 + dr^2 + r^2 d\Omega_2^2)$, $0 < \epsilon < R$), the hemisphere $r(z) = \sqrt{R^2-z^2}$ solves the Euler--Lagrange equation with canonical momentum $p_r(z) = -R/z^2 + 1/R$ and exact regulated integral ($w_\epsilon = \sqrt{R^2-\epsilon^2}$)~\cite{RyuTakayanagi2006,CasiniHuertaMyers2011}:
+\begin{equation}
+\label{eq:rt-entropy}
+  S_{\mathrm{RT}}(R;\epsilon) = \frac{4\pi L_5^3 R}{4G_5}\int_\epsilon^R \frac{\sqrt{R^2-z^2}}{z^3}\,dz
+  = 4a_{\mathrm{UV}}\left(\frac{R w_\epsilon}{\epsilon^2} - \ln\!\frac{R + w_\epsilon}{\epsilon}\right),
+\end{equation}
+with $\lim_{\epsilon\to 0^+}\bigl[\ln\frac{R+w_\epsilon}{\epsilon} - \ln\frac{2R}{\epsilon}\bigr] = 0$, fixing the logarithmic anomaly coefficient strictly to $-4a_{\mathrm{UV}}$.
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: ryu\_\allowbreak takayanagi\_\allowbreak sphere\_\allowbreak euler\_\allowbreak lagrange\_\allowbreak minimality}, \texttt{ryu\_\allowbreak takayanagi\_\allowbreak sphere\_\allowbreak exact\_\allowbreak intervalIntegral\_\allowbreak and\_\allowbreak 4a\_\allowbreak lock}.)}\par}
+
+To probe RG monotonicity directly via sphere entanglement beyond the UV fixed point, Liu and Mezei~\cite{LiuMezei2013} introduced the 4D renormalized entanglement $c$-function
+\begin{equation}
+\label{eq:liu-mezei-def}
+  c_4(R) \coloneqq \frac{1}{8}\bigl(R^2 S''(R) - R S'(R)\bigr).
+\end{equation}
+Evaluating~\eqref{eq:liu-mezei-def} along the exact backreacted DFGK metric~\eqref{eq:dfgk-exact} establishes a gauge-invariant analytical theorem in Lean~4:
+
+\begin{theorem}[Liu--Mezei $c$-Function Lock, Coordinate-Invariant DFGK Variation \& $\Delta \in (2,3)$ Monotonicity]
+\label{thm:liu-mezei-dfgk}
+\leavevmode
+Let $R, \epsilon, a_{\mathrm{UV}}, \kappa_5^2, v_0, k > 0$ and write $\eta_0 = \kappa_5^2 v_0^2 / 12$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Exact $\AdS_5$ Lock:} On $S(R) = c_2 R^2/\epsilon^2 - 4a_{\mathrm{UV}}\ln(2R/\epsilon) + s_0$, the operator~\eqref{eq:liu-mezei-def} identically annihilates both the quadratic UV area law and $s_0$, locking $c_4(R) = a_{\mathrm{UV}}$ for every $R, \epsilon > 0$.
+  \item \textbf{Exact FTC Sphere Integrals \& Coordinate Invariance:} Evaluating via $G(z) = \tfrac{1}{2}\bigl(z\sqrt{R^2-z^2} + R^2\arcsin(z/R)\bigr)$ yields
+  \begin{equation}
+  \label{eq:dfgk-integrals}
+  \begin{gathered}
+    \int_0^R \sqrt{R^2 - z^2}\,dz = \frac{\pi}{4}R^2, \qquad
+    \int_0^R z^2\sqrt{R^2 - z^2}\,dz = \frac{\pi}{16}R^4, \\
+    \int_0^R (2R^2+z^2)\sqrt{R^2-z^2}\,dz = \frac{9\pi}{16}R^4.
+  \end{gathered}
+  \end{equation}
+  Consequently, both proper-distance DFGK perturbation ($\delta(z) = -\eta_0(kz)^3$, Hellmann--Feynman density $(2R^2+z^2)\sqrt{R^2-z^2}/R$) and conformal Fefferman--Graham gauge ($\delta_c(z_c) = -\frac{3}{4}\eta_0(kz_c)^3$, density $3R\sqrt{R^2-z_c^2}$) at $u = \frac{3}{2}k$ ($\Delta = 5/2 \in (2,3)$) produce the identical first-order entanglement shift and Liu--Mezei decay:
+  \begin{equation}
+  \label{eq:c4-dfgk}
+    \delta S_{\mathrm{EE}}^{\mathrm{DFGK}}(R) = -\frac{3\pi}{8}\,a_{\mathrm{UV}}\kappa_5^2 v_0^2 (kR)^3 < 0, \qquad
+    c_4^{\mathrm{DFGK}}(R) = a_{\mathrm{UV}}\!\left(1 - \frac{9\pi}{64}\,\kappa_5^2 v_0^2 (kR)^3\right) < a_{\mathrm{UV}},
+  \end{equation}
+  with strictly negative slope $\frac{d c_4^{\mathrm{DFGK}}}{dR} = -\frac{27\pi}{64}\,a_{\mathrm{UV}}\kappa_5^2 v_0^2 k^3 R^2 < 0$.
+  \item \textbf{General $\Delta$-Window \& $\Delta = 3$ Crossover:} For any relevant deformation $\delta S(R) = -B R^\gamma$ ($B > 0$, $\gamma = 2(4-\Delta)$), $\delta c_4(R) = -\frac{B}{8}\gamma(\gamma-2)R^\gamma$ is strictly negative with $\delta c_4'(R) < 0$ iff $\Delta \in (2,3)$ ($\gamma \in (2,4)$), vanishing at the UV-subleading crossover $\Delta = 3$ ($\gamma = 2$).
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: liu\_\allowbreak mezei\_\allowbreak 4d\_\allowbreak entanglement\_\allowbreak c\_\allowbreak function\_\allowbreak exact\_\allowbreak ads5\_\allowbreak lock}, \texttt{dfgk\_\allowbreak backreacted\_\allowbreak rt\_\allowbreak first\_\allowbreak variation\_\allowbreak and\_\allowbreak liu\_\allowbreak mezei\_\allowbreak monotonicity}.)}\par}
+
+%======================================================================
+\section{\texorpdfstring{$\AdS_5$}{AdS5} Black-String Islands, Critical Page Angle, Laplace Page-Time Peak, and Massive-Graviton Consistency}
+\label{sec:islands-page}
+%======================================================================
+
+\subsection{\texorpdfstring{$\AdS_5$}{AdS5} Black-String Extremal Surfaces, DGP Neumann Bound, and Critical Page Angle}
+
+In double holography~\cite{ChenEtAl2020,GengKarch2020,ChenEtAl2020PartII}, the 5D bulk dual of a planar black hole on an $\AdS_4$ brane is the $\AdS_5$ black string
+\begin{equation}
+\label{eq:black-string}
+  ds_5^2 = \frac{L_5^2}{u^2\sin^2\theta}\left(-h(u)\,dt^2 + \frac{du^2}{h(u)} + d\vec{x}^2 + u^2\,d\theta^2\right), \qquad
+  h(u) = 1 - \left(\frac{u}{u_h}\right)^3,
+\end{equation}
+whose KR brane sits at polar angle $\theta = \theta_b \in (0,\pi/2)$ related to proper position $x_b = y_b/L_5 > 0$ by $\cos\theta_b = \tanh x_b$ and $\sin\theta_b = \sech x_b$. On a fixed time slice, the codimension-2 Ryu--Takayanagi area functional is $\Area_3 = \Area_2 L_5^3 \int \frac{du\,\mathcal{L}}{1}$ with Lagrangian density $\mathcal{L}(\theta, u, u') = \frac{L_5^3}{u^2\sin^3\theta}\sqrt{1 + (u')^2/(u^2 h(u))}$.
+
+\begin{theorem}[Planar Black-Brane GKP $3/4$, Black-String Canonical Momentum \& DGP Neumann Tilt]
+\label{thm:black-string-ode}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Planar Black Brane \& Hartman--Maldacena Velocity:} On $f(z) = 1 - (z/z_h)^4$, $T_H = 1/(\pi z_h)$, $\varepsilon = 3P$, $d\varepsilon/dT_H = T_H\,ds_{\mathrm{BH}}/dT_H$, Gubser--Klebanov--Peet ratio $s_{\mathrm{BH}}/s_{\mathrm{free}} = 3/4$~\cite{GubserKlebanovPeet1996}, and Hartman--Maldacena velocity~\cite{HartmanMaldacena2013} achieves its global maximum at $w_* = 3$: $v_E = (4/27)^{1/4} \in (0.62, 0.63)$.
+  \item \textbf{Black-String Horizon \& RT Momentum:} For~\eqref{eq:black-string}, $h'(u_h) = -3/u_h$ yields Hawking temperature $T_H = 3/(4\pi u_h)$. Defining normalized slope $q \coloneqq u'/(u\sqrt{h(u)})$, the exact canonical momentum conjugate to $u'$ is
+  \begin{equation}
+  \label{eq:black-string-pu}
+    p_u \coloneqq \frac{\partial\mathcal{L}}{\partial u'} = \frac{L_5^3}{u^3\sqrt{h(u)}\sin^3\theta}\frac{q}{\sqrt{1+q^2}}.
+  \end{equation}
+  \item \textbf{DGP Neumann Boundary \& Exact Tilt Bound:} Adding an induced 4D DGP island boundary term imposes $p_u + \frac{2\lambda_{\mathrm{DGP}}L_5^2}{u_b^3\sin^2\theta_b} = 0$, equivalently
+  \begin{equation}
+  \label{eq:dgp-neumann}
+    \frac{q}{\sqrt{1+q^2}} = -\beta, \qquad
+    \beta \coloneqq \frac{2\lambda_{\mathrm{DGP}}}{L_5}\sqrt{h(u_b)}\,\sin\theta_b.
+  \end{equation}
+  At $\lambda_{\mathrm{DGP}} = 0$, extremality enforces orthogonal intersection $u'(\theta_b) = 0$; whenever $\beta > 0$, existence requires strictly $\beta < 1$ and selects the unique inward-tilted slope $q = -\beta/\sqrt{1-\beta^2} < 0$.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: ads5\_\allowbreak black\_\allowbreak brane\_\allowbreak thermodynamics\_\allowbreak and\_\allowbreak gkp\_\allowbreak three\_\allowbreak quarters}, \texttt{hartman\_\allowbreak maldacena\_\allowbreak entanglement\_\allowbreak velocity\_\allowbreak ads5\_\allowbreak exact}, \texttt{ads5\_\allowbreak black\_\allowbreak string\_\allowbreak rt\_\allowbreak ode\_\allowbreak and\_\allowbreak dgp\_\allowbreak neumann\_\allowbreak boundary}.)}\par}
+
+\begin{theorem}[Exact $\csc^3\theta$ Island Integral, Radial Equivalence \& Critical Page Angle $\theta_c$]
+\label{thm:csc3-critical-angle}
+\leavevmode
+Let $F(\theta) \coloneqq -\frac{\cos\theta}{2\sin^2\theta} + \frac{1}{2}\ln\!\frac{1-\cos\theta}{\sin\theta}$ and $\Delta\mathcal{A}(\theta) \coloneqq \frac{\cos\theta}{2\sin^2\theta} + \frac{1}{2}\ln\!\frac{1+\cos\theta}{\sin\theta}$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Exact Antiderivative \& Symmetric Two-Brane Equivalence:} For all $0 < \theta_1 \le \theta_2 < \pi$, Mathlib FTC evaluates $\int_{\theta_1}^{\theta_2} \frac{d\theta}{\sin^3\theta} = F(\theta_2) - F(\theta_1)$. Across symmetric branes $(\theta_b, \pi-\theta_b)$ ($\theta_b \in (0,\pi/2)$), $\int_{\theta_b}^{\pi-\theta_b}\frac{d\theta}{\sin^3\theta} = 2\Delta\mathcal{A}(\theta_b)$; under $\cos\theta_b = \tanh x_b$ ($x_b > 0$), this reproduces Theorem~\ref{thm:kr-laplace} identically:
+  \begin{equation}
+  \label{eq:polar-radial-id}
+    L_5 \sin^2\theta_b \int_{\theta_b}^{\pi-\theta_b} \frac{d\theta}{\sin^3\theta}
+    = L_5\bigl(\tanh x_b + x_b\sech^2 x_b\bigr) = I_{\mathrm{KR}}(y_b).
+  \end{equation}
+  \item \textbf{Unique Critical Page Angle $\theta_c$ \& DGP Shift:} On $(0, \pi/2]$, $\Delta\mathcal{A}'(\theta) = -\csc^3\theta < 0$, $\Delta\mathcal{A}(\pi/2) = 0$, and $\Delta\mathcal{A}$ is strictly decreasing. For every dimensionless Hartman--Maldacena cap $C_{\mathrm{HM}} > 0$, there exists a \emph{unique} critical angle $\theta_c \in (0,\pi/2)$ solving $\Delta\mathcal{A}(\theta_c) = C_{\mathrm{HM}}$: branes with $\theta_b < \theta_c$ exhibit a nontrivial Page curve ($\Delta\mathcal{A}(\theta_b) > C_{\mathrm{HM}}$), whereas $\theta_b > \theta_c$ starts permanently in the island phase~\cite{GengKarch2020,ChenEtAl2020}. Including positive DGP curvature ($\tilde\lambda > 0$, $\Delta\mathcal{A}_{\mathrm{DGP}}(\theta) = \Delta\mathcal{A}(\theta) + \tilde\lambda/\sin^2\theta$) strictly increases $\Delta\mathcal{A}$ everywhere, either shifting the unique critical angle upward to $\theta_c^{\mathrm{DGP}} \in (\theta_c, \pi/2)$ ($C_{\mathrm{HM}} > \tilde\lambda$) or preserving a nontrivial Page phase across all $\theta_b \in (0,\pi/2)$ ($C_{\mathrm{HM}} \le \tilde\lambda$).
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: ads5\_\allowbreak kr\_\allowbreak island\_\allowbreak exact\_\allowbreak csc3\_\allowbreak integral\_\allowbreak and\_\allowbreak brane\_\allowbreak monotonicity}, \texttt{ads5\_\allowbreak critical\_\allowbreak page\_\allowbreak angle\_\allowbreak threshold\_\allowbreak and\_\allowbreak phase\_\allowbreak exchange}.)}\par}
+
+\subsection{Non-Monotonic Laplace Page-Time Peak vs.\ Running-\texorpdfstring{$\omega$}{omega} Janus}
+
+Synthesizing Theorem~\ref{thm:kr-laplace} with the effective 4D island Newton constant $(G_4^{\mathrm{eff}})^{-1} = (I_{\mathrm{bulk}} + \lambda_{\mathrm{DGP}}w_b)/G_5$~\cite{AlmheiriMahajanMaldacenaZhao2020,ChenEtAl2020} yields a sharp geometric signature distinguishing standard Karch--Randall throats from running-$\omega$ conformal Janus compactifications~\cite{PaperM2II}:
+
+\begin{theorem}[Laplace Page-Time Maximum, DGP Suppression \& Janus Monotonicity]
+\label{thm:laplace-page-peak}
+\leavevmode
+Let $S_{\mathrm{HM}}(t) = S_0 + rt$ ($r > 0$, $S_0 \ge 0$) and $S_{\mathrm{Page}}(t) = \min(S_{\mathrm{HM}}(t), 2S_{\mathrm{BH}})$ saturate at $t_{\mathrm{Page}} = (2S_{\mathrm{BH}} - S_0)/r$, where $S_{\mathrm{BH}} = \Area_2/(4G_4^{\mathrm{eff}})$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Non-Monotonic Karch--Randall Page Time:} With $I_{\mathrm{bulk}} = I_{\mathrm{KR}}(y_b) = L_5 f(x)$ ($x = y_b/L_5$, $\lambda_{\mathrm{DGP}} = 0$),
+  \begin{equation}
+  \label{eq:tpage-kr}
+    t_{\mathrm{Page}}^{\mathrm{KR}}(x) = \frac{\Area_2 L_5}{2 r G_5} f(x) - \frac{S_0}{r}, \qquad
+    \frac{dt_{\mathrm{Page}}^{\mathrm{KR}}}{dx} = \frac{\Area_2 L_5}{r G_5}\frac{1 - x\tanh x}{\cosh^2 x}.
+  \end{equation}
+  As $x$ increases from $0$ to $\infty$, $t_{\mathrm{Page}}^{\mathrm{KR}}(x)$ rises strictly on $(0, x_*]$, attains a \textbf{unique global maximum} at Laplace's constant $x_* \in (7/6, 6/5)$ exceeding its infinite-brane RS2 limit $t_{\mathrm{Page}}^{\mathrm{RS2}}$ by $\frac{\Area_2 L_5}{2rG_5}(x_* - 1) > \frac{\Area_2 L_5}{12rG_5}$ ($>16.67\%$ fractional overshoot at $S_0 = 0$), and then \emph{decreases} monotonically back to $t_{\mathrm{Page}}^{\mathrm{RS2}}$ on $[x_*, \infty)$.
+  \item \textbf{DGP Peak Invariance vs.\ Monotonic Janus:} Adding brane DGP coupling $\tilde\lambda = \lambda_{\mathrm{DGP}}/L_5 \ge 0$ leaves the critical peak coordinate $x_*$ strictly invariant while monotonically damping the fractional overshoot $\delta_{\mathrm{rel}}(\tilde\lambda) = (x_* - 1)/(1 + \tilde\lambda)$ ($\partial\delta_{\mathrm{rel}}/\partial\tilde\lambda < 0$). Conversely, on Paper~M2-II's running-$\omega$ conformal Janus throat, $t_{\mathrm{Page}}^{\mathrm{Janus}}(\tau_b) = \frac{\Area_2}{r G_5 \kappa_m \alpha}\sin(\alpha\tau_b) - \frac{S_0}{r}$ increases strictly across all $\tau_b \in [0, \pi/(2\alpha)]$ with zero overshoot.
+  \item \textbf{Exact Radial--Polar Duality \& Laplace Tension Bracket:} Under $\theta_b(x) = \arccos(\tanh x) \in (0,\pi/2)$, $\cos\theta_b = \tanh x = T_{\mathrm{KR}}/T_{\mathrm{crit}}$, $\sin\theta_b = \sech x$, and $d\theta_b/dx = -\sech x$; at the Laplace peak $x_* \in (7/6, 6/5)$, the critical brane tension and polar angle satisfy
+  \begin{equation}
+  \label{eq:tension-bracket}
+    \frac{5}{6} < \frac{T_*}{T_{\mathrm{crit}}} = \frac{1}{x_*} < \frac{6}{7}, \qquad
+    \frac{13}{49} < \sin^2\theta_* < \frac{11}{36}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: kr\_\allowbreak page\_\allowbreak time\_\allowbreak nonmonotonic\_\allowbreak laplace\_\allowbreak peak\_\allowbreak vs\_\allowbreak rs2}, \texttt{kr\_\allowbreak dgp\_\allowbreak peak\_\allowbreak invariance\_\allowbreak and\_\allowbreak janus\_\allowbreak monotonic\_\allowbreak page\_\allowbreak time}, \texttt{kr\_\allowbreak tension\_\allowbreak angle\_\allowbreak duality\_\allowbreak and\_\allowbreak laplace\_\allowbreak brane\_\allowbreak tension\_\allowbreak bracket}.)}\par}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  % Left: Non-monotonic Page Time vs Janus Monotonic & DGP suppression
+  \begin{scope}
+    \draw[->] (-0.1,0) -- (5.25,0) node[right, font=\scriptsize, align=left] {$x = y_b/L_5$\\[-2pt]($\frac{\pi}{2}\tau_b/\tau_{\max}$)};
+    \draw[->] (0,-0.1) -- (0,3.30) node[above, font=\scriptsize] {$t_{\mathrm{Page}}/t_{\mathrm{Page}}^{\mathrm{RS2}}$ ($S_0=0$)};
+    \draw[dashed, gray!80, thick] (0,2.2) -- (5.05,2.2) node[below left, font=\scriptsize, black] {Asymptote $=1$};
+
+    % Pure KR: peak at x_plot=1.32, y=2.639
+    \draw[blue!75!black, ultra thick] plot[smooth] coordinates
+      {(0,0) (0.55,1.882) (1.10,2.600) (1.32,2.639) (1.76,2.558) (2.42,2.378) (3.30,2.254) (4.95,2.202)};
+    % DGP-damped KR (lamTilde = 0.5): peak at exact same x_plot=1.32, y=2.493
+    \draw[teal!70!black, thick, dash dot] plot[smooth] coordinates
+      {(0,0) (0.55,1.988) (1.10,2.467) (1.32,2.493) (1.76,2.439) (2.42,2.319) (3.30,2.236) (4.95,2.201)};
+    % Monotonic running-omega Janus: sin(pi/2 * u) normalized to 2.2 at 4.95
+    \draw[orange!85!black, thick] plot[smooth] coordinates
+      {(0,0) (0.82,0.569) (1.65,1.100) (2.47,1.556) (3.30,1.905) (4.12,2.125) (4.95,2.200)};
+
+    \fill[red!75!black] (1.32,2.639) circle (2.2pt);
+    \fill[teal!70!black] (1.32,2.493) circle (2.0pt);
+    \draw[dotted, red!75!black, thick] (1.32,0) -- (1.32,2.639);
+    \node[below, font=\scriptsize] at (1.32,0) {$x_*$};
+    \node[above right, font=\scriptsize, red!75!black, align=left] at (0.35,2.72) {KR Laplace peak\\$x_* \in (\tfrac{7}{6},\tfrac{6}{5})$};
+    \draw[arr, teal!70!black, thin] (3.55,2.60) -- (2.52,2.34);
+    \node[above right, font=\scriptsize, teal!70!black, align=left] at (3.25,2.58) {DGP damped\\(same $x_*$)};
+    \node[font=\scriptsize, orange!85!black, align=left] at (3.65,1.25) {Running-$\omega$ Janus\\(strictly monotonic $<1$)};
+  \end{scope}
+
+  % Right: Critical Page angle DeltaA(theta) and DGP upward shift
+  \begin{scope}[xshift=8.45cm]
+    \fill[blue!6] (0,0) rectangle (2.98,2.95);
+    \fill[red!6] (2.98,0) rectangle (5.0,2.95);
+    \draw[->] (-0.1,0) -- (5.45,0) node[right, font=\scriptsize] {$\theta_b$};
+    \draw[->] (0,-0.1) -- (0,3.30) node[above, font=\scriptsize] {$\Delta\mathcal{A}(\theta_b)$};
+
+    % Horizontal C_HM = 0.80 -> y_plot = 0.80 * 1.1 = 0.88
+    \draw[dashed, black!75, thick] (0,0.88) -- (5.15,0.88) node[right, font=\scriptsize] {$C_{\mathrm{HM}}$};
+
+    % Pure AdS5 black-string DeltaA(theta) scaled y*1.1:
+    \draw[blue!75!black, ultra thick] plot[smooth] coordinates
+      {(1.59,2.85) (2.07,1.79) (2.55,1.22) (2.98,0.88) (3.18,0.75) (3.82,0.44) (4.46,0.19) (5.00,0.00)};
+    % DGP lambda_tilde=0.35:
+    \draw[teal!70!black, thick, dash dot] plot[smooth] coordinates
+      {(2.07,2.85) (2.55,1.97) (3.18,1.30) (3.82,0.88) (4.46,0.59) (5.00,0.385)};
+
+    \fill[blue!75!black] (2.98,0.88) circle (2.2pt);
+    \fill[teal!70!black] (3.82,0.88) circle (2.2pt);
+    \draw[dotted, thick] (2.98,0) -- (2.98,0.88);
+    \draw[dotted, teal!70!black, thick] (3.82,0) -- (3.82,0.88);
+    \node[below, font=\scriptsize] at (2.98,0) {$\theta_c$};
+    \node[below, font=\scriptsize, teal!70!black] at (3.82,0) {$\theta_c^{\mathrm{DGP}}$};
+    \node[below, font=\scriptsize] at (5.00,0) {$\frac{\pi}{2}$};
+    \draw[arr, teal!70!black] (3.02,0.62) -- (3.78,0.62);
+
+    \node[font=\scriptsize, blue!75!black, align=center] at (1.10,2.50) {Nontrivial\\Page curve};
+    \node[font=\scriptsize, red!70!black, align=center] at (4.15,2.50) {Immediate\\island};
+    \node[font=\scriptsize, teal!70!black] at (3.45,1.88) {$\Delta\mathcal{A}_{\mathrm{DGP}}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: Non-monotonic two-brane Karch--Randall Page time peaking at Laplace's constant $x_* \in (7/6, 6/5)$ vs.\ DGP amplitude damping (with $x_*$ strictly invariant) and strictly monotonic running-$\omega$ Janus evolution (Theorem~\ref{thm:laplace-page-peak}). Right: $\AdS_5$ black-string critical Page angle $\theta_c$ separating nontrivial Page curves ($\theta_b < \theta_c$) from immediate islands ($\theta_b > \theta_c$), together with the upward DGP shift $\theta_c \to \theta_c^{\mathrm{DGP}}$ (Theorem~\ref{thm:csc3-critical-angle}).}
+\label{fig:laplace-page-angle}
+\end{figure}
+
+\subsection{Massive Gravitons, Radion Hierarchy \& Gravitating vs.\ Non-Gravitating Baths}
+\label{sec:geng-karch}
+
+\begin{theorem}[Massive-Graviton Dimension Bound ($\Delta_\ell = 3(\ell+1)$), Radion Hierarchy \& Bath Dichotomy]
+\label{thm:geng-karch-bridge}
+\leavevmode
+Let $L_4, L_5, G_5, k, \mu_*, v_1, \kappa_5^2 > 0$.
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{$\AdS_4$ Massive Graviton Bound \& Exact Janus Legendre Ladder:} On an $\AdS_4$ brane of curvature radius $L_4$, the spin-2 scaling dimension $\Delta_g(m_g,L_4) = \bigl(3 + \sqrt{9 + 4 m_g^2 L_4^2}\bigr)/2$ solves $\Delta_g(\Delta_g - 3) = m_g^2 L_4^2$, satisfies $\Delta_g > 3 \iff m_g \neq 0$, and obeys $\Delta_g - 3 = \frac{2m_g^2 L_4^2}{3 + \sqrt{9 + 4m_g^2 L_4^2}}$ (evading massless Gauss-law island paradoxes~\cite{GengKarch2020,GengEtAl2022JHEP}). Along Companion Paper~M2-II's~\cite{PaperM2II} running-$\omega$ $\AdS_4$ Legendre tower ($|\Lambda_4| = 3/L_4^2$, $m_\ell^2 L_4^2 = 9\ell(\ell+1)$), every KK mode sits at the exact integer dimension $\Delta_\ell = 3(\ell + 1)$ ($\Delta_{0,1,2,3} = 3, 6, 9, 12$).
+  \item \textbf{Stabilized Radion Hierarchy \& Conformal Shift-Symmetry Breaking:} Whenever $\epsilon \in (0, 1/2]$ and $\kappa_5^2 v_1^2 \le 1$, Goldberger--Wise stabilization keeps the radion strictly lighter than the first KK graviton scale, $0 < m_{\mathrm{rad}}^2/(k\mu_*)^2 \le \frac{5}{3}\epsilon^2 \le \frac{5}{12} < 1$, while DFGK backreaction strictly breaks Paper~M2-II's conformal shift condition $5V(\chi) - 3\chi V'(\chi) = 0$.
+  \item \textbf{Non-Gravitating Bath Divergence vs.\ Compact Two-Brane Finiteness:} For any single-brane wedge extending to the conformal boundary ($R \ge 0$),
+  \begin{equation}
+  \label{eq:bath-div}
+    \int_0^R \cosh^2 x\,dx = \frac{1}{2}(\sinh R\cosh R + R) \ge R \;\xrightarrow{R\to\infty}\; +\infty,
+  \end{equation}
+  driving $G_4^{\mathrm{bath}} \to 0$ (non-normalizable massless graviton, forcing $m_g > 0$), whereas compact two-brane wedges satisfy $0 < I_{\mathrm{KR}}(y_b) < \frac{6}{5}L_5$ and strictly positive $G_4^{\mathrm{eff}} > \frac{G_5}{(6/5)L_5}$~\cite{GengEtAl2021SciPost}.
+\end{enumerate}
+\end{theorem}
+
+{\raggedright\noindent{\small(\texttt{Lean~4: ads4\_\allowbreak kr\_\allowbreak massive\_\allowbreak graviton\_\allowbreak bound\_\allowbreak and\_\allowbreak gauss\_\allowbreak law\_\allowbreak screening}, \texttt{two\_\allowbreak brane\_\allowbreak gw\_\allowbreak radion\_\allowbreak vs\_\allowbreak kk\_\allowbreak graviton\_\allowbreak hierarchy\_\allowbreak and\_\allowbreak geng\_\allowbreak karch\_\allowbreak window}, \texttt{geng\_\allowbreak karch\_\allowbreak non\_\allowbreak gravitating\_\allowbreak vs\_\allowbreak gravitating\_\allowbreak bath\_\allowbreak dichotomy}, \texttt{series\_\allowbreak m2\_\allowbreak 3\_\allowbreak holographic\_\allowbreak islands\_\allowbreak laplace\_\allowbreak master\_\allowbreak bridge}.)}\par}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  \begin{scope}[yshift=0.3cm]
+    \draw[thick] (-0.3,2.8) -- (5.2,2.8) node[above right, font=\scriptsize] at (3.95,2.82) {$z=\epsilon$ (UV boundary)};
+    \fill[blue!8] (0.9,2.8) -- (4.1,2.8) arc (0:-180:1.6);
+    \draw[blue!75!black, ultra thick] (0.9,2.8) arc (180:360:1.6);
+    \draw[<->, thick] (2.5,2.8) -- (2.5,1.2) node[pos=0.45, left, font=\scriptsize] {$r(z)=\sqrt{R^2-z^2}$};
+    \node[above, font=\scriptsize] at (2.5,2.8) {$B_R$};
+    \draw[red!75!black, thick, dashed] (-0.1,0.45) -- (5.25,2.22) node[below right, font=\scriptsize] at (4.15,1.80) {KR brane ($G_4^{\mathrm{eff}}$)};
+    \fill[red!75!black] (3.44,1.64) circle (2pt);
+    \node[above, font=\scriptsize, align=center] at (3.38,1.82) {$\partial\mathcal{I}$\\($\Area_2$)};
+    \draw[->] (-0.2,2.8) -- (-0.2,0.3) node[below, font=\scriptsize] {$z$};
+  \end{scope}
+
+  \begin{scope}[xshift=8.25cm, yshift=0.45cm]
+    \draw[->] (-0.1,0) -- (5.8,0) node[right, font=\scriptsize] {$t$};
+    \draw[->] (0,-0.1) -- (0,3.2) node[above, font=\scriptsize] {$S_{\mathrm{ent}}(t)$};
+    \draw[dashed, red!75!black, thick] (0,2.3) -- (5.5,2.3);
+    \node[left, font=\scriptsize, red!75!black] at (0,2.3) {$2S_{\mathrm{BH}}$};
+    \draw[dashed, gray!80, thick] (2.6,2.3) -- (3.85,3.2) node[right, font=\scriptsize, black] {naive $S_{\mathrm{HM}}$};
+    \draw[blue!75!black, ultra thick] (0,0.4) -- (2.6,2.3) -- (5.5,2.3);
+    \node[left, font=\scriptsize] at (0,0.4) {$S_0$};
+    \draw[dotted, thick] (2.6,0) -- (2.6,2.3);
+    \node[below, font=\scriptsize] at (2.6,0) {$t_{\mathrm{Page}} = \frac{2S_{\mathrm{BH}}-S_0}{r}$};
+    \node[above, font=\scriptsize, blue!75!black] at (4.2,2.35) {Island plateau ($S_{\mathrm{island}}$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: Poincaré $\AdS_5$ Ryu--Takayanagi hemisphere (Theorem~\ref{thm:rt-sphere}; Liu--Mezei $c$-function monotonically decreasing along DFGK flows via Theorem~\ref{thm:liu-mezei-dfgk}) and brane quantum-extremal island boundary $\partial\mathcal{I}$. Right: Unitary Page-curve transition $S_{\mathrm{Page}}(t) = \min(S_{\mathrm{HM}}(t), 2S_{\mathrm{BH}})$ whose transition time $t_{\mathrm{Page}}$ exhibits the Laplace maximum in Figure~\ref{fig:laplace-page-angle}.}
+\label{fig:rt-page}
+\end{figure}
+
+%======================================================================
+\section{Machine-Checked Lean~4 Theorem Ledger}
+\label{sec:audit}
+%======================================================================
+
+Every analytical claim above is backed by $29$ kernel-checked Lean~4 theorems ($17$ in \texttt{GoldbergerWise\allowbreak Holographic\allowbreak Entanglement} plus $12$ in \texttt{Holographic\allowbreak Islands\allowbreak And\allowbreak Laplace\allowbreak Page\allowbreak Curve}) inside the $420$-declaration \texttt{AxiomAudit.lean} suite (public repository at \url{https://github.com/antmikinka/wekk-suk}), compiling with zero \texttt{sorryAx}, zero custom axioms, and zero Python dependencies (Tables~\ref{tab:lean-map-p4b} and~\ref{tab:lean-map-m30}).
+
+\begin{table}[htbp]
+\centering
+\caption{Verified Lean~4 theorems in \texttt{GoldbergerWiseHolographicEntanglement} (stabilization, DFGK backreaction, NEC $a$-theorem, RT spheres, and black-brane benchmarks).}
+\label{tab:lean-map-p4b}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+Mathematical / Physical Result & Sec. & Lean~4 Audited Theorem Identifier \\
+\midrule
+RS1 Planck integral \& Israel tension balance & \S\ref{sec:rs1-gw-probe} & \texttt{rs1\_\allowbreak planck\_\allowbreak integral\_\allowbreak and\_\allowbreak israel\_\allowbreak junction} \\
+RS1 kinetic reduction \& Einstein $3(F')^2+2FK=12$ & \S\ref{sec:rs1-gw-probe} & \texttt{rs1\_\allowbreak radion\_\allowbreak exact\_\allowbreak 4d\_\allowbreak reduction\_\allowbreak and\_\allowbreak einstein\_\allowbreak frame} \\
+Garriga--Tanaka IR/UV BD duality \& Cassini bound & \S\ref{sec:rs1-gw-probe} & \texttt{garriga\_\allowbreak tanaka\_\allowbreak brane\_\allowbreak bd\_\allowbreak duality\_\allowbreak and\_\allowbreak ir\_\allowbreak catastrophe} \\
+GW probe untuned $\AdS_4$ vs.\ tuned $m_{\mathrm{rad}}^2 > 0$ & \S\ref{sec:rs1-gw-probe} & \texttt{goldberger\_\allowbreak wise\_\allowbreak exact\_\allowbreak probe\_\allowbreak potential\_\allowbreak untuned\_\allowbreak vs\_\allowbreak tuned} \\
+\midrule
+5D Bianchi identity \& NEC $3A'' = -\kappa_5^2(\phi')^2$ & \S\ref{sec:dfgk-kr} & \texttt{five\_\allowbreak d\_\allowbreak einstein\_\allowbreak scalar\_\allowbreak bianchi\_\allowbreak and\_\allowbreak nec\_\allowbreak raychaudhuri} \\
+Exact backreacted DFGK superpotential solution & \S\ref{sec:dfgk-kr} & \texttt{dfgk\_\allowbreak superpotential\_\allowbreak exact\_\allowbreak backreacted\_\allowbreak solution} \\
+DFGK stiff Israel junctions \& radion mass scaling & \S\ref{sec:dfgk-kr} & \texttt{dfgk\_\allowbreak exact\_\allowbreak israel\_\allowbreak brane\_\allowbreak junctions\_\allowbreak and\_\allowbreak radion\_\allowbreak mass\_\allowbreak scaling} \\
+Curved $\AdS_4/\mathrm{Mink}_4/\dS_4$ tension trichotomy & \S\ref{sec:dfgk-kr} & \texttt{curved\_\allowbreak two\_\allowbreak brane\_\allowbreak israel\_\allowbreak tension\_\allowbreak trichotomy} \\
+KR Planck integral \& Laplace $x_*\in(7/6,6/5)$ overshoot & \S\ref{sec:dfgk-kr} & \texttt{karch\_\allowbreak randall\_\allowbreak two\_\allowbreak brane\_\allowbreak planck\_\allowbreak integral\_\allowbreak and\_\allowbreak laplace\_\allowbreak overshoot} \\
+\midrule
+5D NEC holographic $a$-theorem ($G_5$ cancels) & \S\ref{sec:holo-rg-rt} & \texttt{holographic\_\allowbreak a\_\allowbreak theorem\_\allowbreak from\_\allowbreak 5d\_\allowbreak nec} \\
+Exact $a_{\mathrm{DFGK}}$ ratio \& Family~III Gubser flow & \S\ref{sec:holo-rg-rt} & \texttt{holographic\_\allowbreak a\_\allowbreak theorem\_\allowbreak dfgk\_\allowbreak and\_\allowbreak gubser\_\allowbreak family3\_\allowbreak exact} \\
+RT hemisphere Euler--Lagrange minimality & \S\ref{sec:holo-rg-rt} & \texttt{ryu\_\allowbreak takayanagi\_\allowbreak sphere\_\allowbreak euler\_\allowbreak lagrange\_\allowbreak minimality} \\
+Exact FTC RT \texttt{intervalIntegral} \& $-4a_{\mathrm{UV}}$ lock & \S\ref{sec:holo-rg-rt} & \texttt{ryu\_\allowbreak takayanagi\_\allowbreak sphere\_\allowbreak exact\_\allowbreak intervalIntegral\_\allowbreak and\_\allowbreak 4a\_\allowbreak lock} \\
+\midrule
+$\AdS_5$ black-brane first law \& GKP $3/4$ ratio & \S\ref{sec:islands-page} & \texttt{ads5\_\allowbreak black\_\allowbreak brane\_\allowbreak thermodynamics\_\allowbreak and\_\allowbreak gkp\_\allowbreak three\_\allowbreak quarters} \\
+Hartman--Maldacena $v_E=(4/27)^{1/4}\in(0.62,0.63)$ & \S\ref{sec:islands-page} & \texttt{hartman\_\allowbreak maldacena\_\allowbreak entanglement\_\allowbreak velocity\_\allowbreak ads5\_\allowbreak exact} \\
+KR + DGP + Janus island $S_{\mathrm{island}}=\Area_2/(4G_4^{\mathrm{eff}})$ & \S\ref{sec:islands-page} & \texttt{island\_\allowbreak area\_\allowbreak equals\_\allowbreak 4d\_\allowbreak bh\_\allowbreak entropy\_\allowbreak with\_\allowbreak dgp\_\allowbreak and\_\allowbreak conformal\_\allowbreak bridge} \\
+Unitary Page curve $\min(S_{\mathrm{HM}}, 2S_{\mathrm{BH}})$ \& $\partial t_{\mathrm{Page}}/\partial G_4$ & \S\ref{sec:islands-page} & \texttt{unitary\_\allowbreak page\_\allowbreak curve\_\allowbreak phase\_\allowbreak transition\_\allowbreak and\_\allowbreak page\_\allowbreak time} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{New Lean~4 theorems in \texttt{HolographicIslandsAndLaplacePageCurve} ($12$ declarations bringing \texttt{AxiomAudit.lean} from $408$ to $420$ total audited theorems).}
+\label{tab:lean-map-m30}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+New Holographic / Island Result & Sec. & Lean~4 Audited Theorem Identifier \\
+\midrule
+Non-monotonic Laplace Page-time peak vs.\ RS2 & \S\ref{sec:islands-page} & \texttt{kr\_\allowbreak page\_\allowbreak time\_\allowbreak nonmonotonic\_\allowbreak laplace\_\allowbreak peak\_\allowbreak vs\_\allowbreak rs2} \\
+DGP peak invariance vs.\ monotonic Janus Page time & \S\ref{sec:islands-page} & \texttt{kr\_\allowbreak dgp\_\allowbreak peak\_\allowbreak invariance\_\allowbreak and\_\allowbreak janus\_\allowbreak monotonic\_\allowbreak page\_\allowbreak time} \\
+Radial--polar duality \& $5/6 < T_*/T_{\mathrm{crit}} < 6/7$ bracket & \S\ref{sec:islands-page} & \texttt{kr\_\allowbreak tension\_\allowbreak angle\_\allowbreak duality\_\allowbreak and\_\allowbreak laplace\_\allowbreak brane\_\allowbreak tension\_\allowbreak bracket} \\
+$\AdS_5$ black-string RT momentum \& DGP $\beta < 1$ tilt & \S\ref{sec:islands-page} & \texttt{ads5\_\allowbreak black\_\allowbreak string\_\allowbreak rt\_\allowbreak ode\_\allowbreak and\_\allowbreak dgp\_\allowbreak neumann\_\allowbreak boundary} \\
+Exact FTC $\csc^3\theta$ integral \& $I_{\mathrm{KR}}(x_b)$ equivalence & \S\ref{sec:islands-page} & \texttt{ads5\_\allowbreak kr\_\allowbreak island\_\allowbreak exact\_\allowbreak csc3\_\allowbreak integral\_\allowbreak and\_\allowbreak brane\_\allowbreak monotonicity} \\
+Unique critical Page angle $\theta_c$ \& DGP upward shift & \S\ref{sec:islands-page} & \texttt{ads5\_\allowbreak critical\_\allowbreak page\_\allowbreak angle\_\allowbreak threshold\_\allowbreak and\_\allowbreak phase\_\allowbreak exchange} \\
+$\AdS_4$ massive graviton $\Delta_g > 3$ \& $\Delta_\ell = 3(\ell+1)$ ladder & \S\ref{sec:geng-karch} & \texttt{ads4\_\allowbreak kr\_\allowbreak massive\_\allowbreak graviton\_\allowbreak bound\_\allowbreak and\_\allowbreak gauss\_\allowbreak law\_\allowbreak screening} \\
+GW radion hierarchy $m_{\mathrm{rad}}^2 < (k\mu_*)^2$ \& shift breaking & \S\ref{sec:geng-karch} & \texttt{two\_\allowbreak brane\_\allowbreak gw\_\allowbreak radion\_\allowbreak vs\_\allowbreak kk\_\allowbreak graviton\_\allowbreak hierarchy\_\allowbreak and\_\allowbreak geng\_\allowbreak karch\_\allowbreak window} \\
+Non-gravitating bath $\int\cosh^2 \to \infty$ vs.\ two-brane & \S\ref{sec:geng-karch} & \texttt{geng\_\allowbreak karch\_\allowbreak non\_\allowbreak gravitating\_\allowbreak vs\_\allowbreak gravitating\_\allowbreak bath\_\allowbreak dichotomy} \\
+Liu--Mezei $c_4(R)$ operator annihilating UV divergences & \S\ref{sec:holo-rg-rt} & \texttt{liu\_\allowbreak mezei\_\allowbreak 4d\_\allowbreak entanglement\_\allowbreak c\_\allowbreak function\_\allowbreak exact\_\allowbreak ads5\_\allowbreak lock} \\
+Gauge-invariant DFGK RT shift \& $c_4^{\mathrm{DFGK}}(R)$ flow & \S\ref{sec:holo-rg-rt} & \texttt{dfgk\_\allowbreak backreacted\_\allowbreak rt\_\allowbreak first\_\allowbreak variation\_\allowbreak and\_\allowbreak liu\_\allowbreak mezei\_\allowbreak monotonicity} \\
+Unified Laplace peak, $\theta_c$, $\Delta_\ell$, \& RG master bridge & \S\ref{sec:geng-karch} & \texttt{series\_\allowbreak m2\_\allowbreak 3\_\allowbreak holographic\_\allowbreak islands\_\allowbreak laplace\_\allowbreak master\_\allowbreak bridge} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

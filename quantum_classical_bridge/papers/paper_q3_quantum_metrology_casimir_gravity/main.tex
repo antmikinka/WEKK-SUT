@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+
+\title{\textbf{Open-Quantum-System Metrology, Lifshitz--Matsubara Phase Boundaries, and Nanosphere Decoherence Ceilings for Scalar--Tensor Gravity}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Discovering or falsifying WEKK--SUT's rigid scalar--tensor coupling $|d_e(S)| = 2/\sqrt{3+S}$ across its ultralight dark-matter ($10^{-21}\text{--}10^{-14}\,\mathrm{eV}$) and submillimeter ($3.40\,\mathrm{meV}$, $\ell = 58.0\,\mu\mathrm{m}$, $S=1$) windows requires confronting idealized sensitivity estimates with open-quantum-system decoherence, finite-temperature QED vacuum fluctuations, and raw experimental residuals. We establish three exact analytical and empirical results verified symbolically in \texttt{SymPy} (zero residuals) and numerically against SHA-256-checked datasets (\texttt{9/9} verified in \texttt{data/MANIFEST.sha256}):
+(1)~\emph{QFI \& Entanglement Ceiling (\S\ref{sec:b31}):} Under local Lindblad dephasing $\gamma_\phi$, $N$-atom GHZ states collapse to $T_{\mathrm{opt}}^{\mathrm{GHZ}} = 1/(2N\gamma_\phi)$ with zero asymptotic gain over the standard quantum limit (SQL), while spin-squeezed states ($\xi_0^2 < 1$) satisfy $(1-x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 1-\xi_0^2$ ($x = 2\gamma_\phi T_{\mathrm{opt}}$) and hit the exact Escher--Huelga $e$-fold Fisher-rate ceiling ($\sqrt{e} \approx 1.649\times$ in $|d_e|$ reach), restoring classical $\sqrt{N}$ scaling whenever $T$ is unconstrained; only when $T$ is capped below $1/(2\gamma_\phi)$ by the ULDM oscillation half-period (e.g., $6.98\times$ QFI gain at $10^{-14}\,\mathrm{eV}$) or dead time does squeezing retain pre-saturation gains.
+(2)~\emph{Lifshitz--Matsubara Quantum--Classical Phase Boundary (\S\ref{sec:b32}):} Decomposing gold Casimir pressure $P_C = P_{n=0} + P_{n\ge 1}$ across $(d,T)\in [1,100]\,\mu\mathrm{m}\times[0.1,300]\,\mathrm{K}$ yields universal crossover constants $\tau_{\mathrm{qc}}^{\mathrm{Plasma}} = 1.36670$ and $\tau_{\mathrm{qc}}^{\mathrm{Drude}} = 1.87601$, placing a $35\,\mu\mathrm{m}$ gap at $T_{\mathrm{qc}} = 14.21\,\mathrm{K}$ (Plasma) / $19.45\,\mathrm{K}$ (Drude). Thus $300\,\mathrm{K}$ is $100.00\%$ classical equipartition ($1.996\times$ Drude/Plasma split), whereas $4\,\mathrm{K}$ enters the $n\ge 1$ quantum-vacuum regime ($f_{\mathrm{cl}} = 14.24\%$) and reaches $\alpha_{95}(58\,\mu\mathrm{m}) = 0.0243$ above the raw $87$-point Kapner \emph{et al.} residual floor ($\chi^2_{\mathrm{null}} = 85.53$, $\Delta\chi^2_{S=1,58\,\mu\mathrm{m}} = 0.2526$).
+(3)~\emph{Nanosphere Decoherence vs.\ Classical Torsion (\S\ref{sec:b33}):} While gas-limited matter-wave interferometry (MWI) beats the classical Epstein thermal floor of the \emph{same} $R=100\,\mathrm{nm}$ sphere by $\propto (\lambda_{\mathrm{th}}/\Delta x)^2$, it loses decisively to macroscopic $4\,\mathrm{K}$ torsion balances at $d=35\,\mu\mathrm{m}$ whenever laser trapping elevates internal temperature ($T_{\mathrm{int}}=500\,\mathrm{K} \implies \Gamma_{\mathrm{BB}} = 8.42\times 10^7\,\mathrm{s^{-1}}$, $\alpha_{95}=5.91$) or at $300\,\mathrm{K}$ ($\alpha_{95}=1.81$). Surpassing $4\,\mathrm{K}$ torsion ($\alpha_{95} < 0.0243$) requires dark cryogenic XHV ($T_{\mathrm{int}}=T_{\mathrm{env}}=4\,\mathrm{K}, P_{\mathrm{gas}} \le 10^{-12}\,\mathrm{Pa}, n_q=0$) with $\Delta x > 25.1\,\mathrm{nm}$ (in a $0.2\,\mathrm{s}$ drop) plus isoelectronic Newtonian/Casimir--Polder subtraction, or vibration-isolated operation inside the $d < 15\,\mu\mathrm{m}$ planar-torsion crash wall.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Governance}
+\label{sec:intro}
+%======================================================================
+
+Companion WEKK--SUT studies~\cite{Paper13WEKK,Paper14WEKK} established pre-registered discovery protocols for two surviving experimental regimes: ultralight dilaton dark matter ($10^{-21}\text{--}10^{-14}\,\mathrm{eV}$) below the MICROSCOPE equivalence-principle bound ($|d_e| \le 2.074\times 10^{-6}$, $S > 9.30\times 10^{11}$)~\cite{Touboul2022}, and the $3.40\,\mathrm{meV}$ ($\ell = 58.0\,\mu\mathrm{m}$, $S=1$, $\alpha_{\mathrm{Yuk}}=1/4$) submillimeter Yukawa window adjacent to Kapner \emph{et al.}~\cite{Kapner2007,KrishakDesai2020} and Lee \emph{et al.}~\cite{Lee2020} ($52\,\mu\mathrm{m}$). Those baseline protocols treated quantum sensors largely at the standard quantum limit (SQL), modeled thermal Casimir pressures via asymptotic formulas, and focused on macroscopic torsion balances rather than levitated quantum matter-wave sensors~\cite{Rider2016,Blakemore2021,RomeroIsart2011}.
+
+This paper closes the open-quantum-system and quantum--classical crossover foundations across all three fronts:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Section~\ref{sec:b31} (B3.1):} Exact analytical Quantum Fisher Information (QFI), optimal interrogation time $T_{\mathrm{opt}}$, and the Huelga--Escher entanglement ceiling for spin-squeezed and GHZ probes of $|d_e| = 2/\sqrt{3+S}$ under Lindblad dephasing and finite halo virial coherence $\tau_{\mathrm{coh}}$.
+  \item \textbf{Section~\ref{sec:b32} (B3.2):} Exact Lifshitz--Matsubara $n=0$ vs.\ $n\ge 1$ decomposition across $(d, T)\in [1,100]\,\mu\mathrm{m}\times[0.1,300]\,\mathrm{K}$ comparing Drude and Plasma prescriptions, proving the exact crossover curve $T_{\mathrm{qc}}(d)$ and confronting raw SHA-256-verified $87$-point E\"ot-Wash data~\cite{Kapner2007}.
+  \item \textbf{Section~\ref{sec:b33} (B3.3):} Full Lindblad localization rate $\Gamma_{\mathrm{dec}}$ for a levitated $\mathrm{SiO}_2$ nanosphere near a $35\,\mu\mathrm{m}$ W/Au source mass, establishing exact quantitative conditions where quantum matter-wave interferometry beats classical torsion balances---and explicitly flagging the thermal, kinematic, and systematic regimes where it does not.
+\end{itemize}
+All symbolic derivations were verified with zero residuals in \texttt{SymPy} (\texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track3\_\allowbreak metrology/}), numerical solvers were cross-checked via $2^N$ Lindblad density matrices and Euler--Maclaurin quadrature convergence, and all $9$ public dataset files in \texttt{data/\allowbreak MANIFEST.sha256} were verified read-only. (Structured \texttt{sequential-thinking} MCP reasoning operated at coordinator level, with the full eight-step derivation and audit chain documented inline in \texttt{NOTE\_03}.)
+
+%======================================================================
+\section{B3.1: Quantum Fisher Information and Entanglement Ceiling for ULDM}
+\label{sec:b31}
+%======================================================================
+
+Consider $N$ two-level clock or interferometer atoms coupled to the WEKK--SUT dilaton amplitude $\theta \equiv |d_e| = 2/\sqrt{3+S}$ through the collective Hamiltonian $H(\theta) = \theta\Omega_0 J_z$ ($J_z = \frac{1}{2}\sum_{j=1}^N \sigma_z^{(j)}$) and independent local Markovian dephasing at single-atom rate $\gamma_\phi$:
+\begin{equation}
+  \frac{\mathrm{d}\rho}{\mathrm{d}t} = -i\,[H(\theta),\rho] + \frac{\gamma_\phi}{2}\sum_{j=1}^N \left(\sigma_z^{(j)}\rho\,\sigma_z^{(j)} - \rho\right).
+\end{equation}
+Since $H(\theta)$ commutes with $\sigma_z^{(j)}$, any computational basis coherence $|b\rangle\langle b'|$ decays exactly as $\exp[-\gamma_\phi T\, d_H(b,b')]$ where $d_H$ is the Hamming distance.
+
+\begin{theorem}[Dephasing-Restored $\sqrt{N}$ Scaling and Exact SSS Optimality]
+\label{thm:b31}
+Let a campaign of duration $T_{\mathrm{tot}}$ execute shots of interrogation time $T$ (dead time $T_d = 0$) with Fisher information rate $R(T) \equiv F_Q(\theta; T)/T$:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Huelga SQL--GHZ Equivalence:} Coherent spin states (CSS) and GHZ states satisfy
+  \begin{equation}
+    F_Q^{\mathrm{SQL}}(T) = N(\Omega_0 T)^2 e^{-2\gamma_\phi T}, \qquad
+    F_Q^{\mathrm{GHZ}}(T) = N^2(\Omega_0 T)^2 e^{-2 N \gamma_\phi T},
+  \end{equation}
+  yielding optimal times $T_{\mathrm{opt}}^{\mathrm{SQL}} = 1/(2\gamma_\phi)$ and $T_{\mathrm{opt}}^{\mathrm{GHZ}} = 1/(2N\gamma_\phi)$ with identical maximum rate $R_{\mathrm{GHZ}}^{\max} = R_{\mathrm{SQL}}^{\max} = N\Omega_0^2/(2e\gamma_\phi)$ (zero asymptotic entanglement gain)~\cite{Huelga1997}.
+  \item[(ii)] \textbf{Spin-Squeezed Transcendental Law \& Escher Ceiling:} A spin-squeezed state (SSS) with initial contrast $C_0$ and Wineland squeezing $\xi_0^2 \in (0, 1)$ obeys
+  \begin{equation}
+    F_{\mathrm{SSS}}(T) = \frac{N C_0^2 (\Omega_0 T)^2}{e^{2\gamma_\phi T} - 1 + \xi_0^2},
+  \end{equation}
+  whose rate $R_{\mathrm{SSS}}(T) = \frac{N C_0^2 \Omega_0^2}{2\gamma_\phi} g(x)$ ($x = 2\gamma_\phi T$) is uniquely maximized at $(1 - x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 1 - \xi_0^2$ (asymptotically $T_{\mathrm{opt}}^{\mathrm{SSS}} \simeq \xi_0/(\sqrt{2}\gamma_\phi)$), giving $g(x_{\mathrm{opt}}) = e^{-x_{\mathrm{opt}}}$ and the exact Escher--Huelga ceiling~\cite{Escher2011}
+  \begin{equation}
+    \frac{R_{\mathrm{SSS}}^{\max}}{R_{\mathrm{SQL}}^{\max}} = C_0^2\,e^{1 - x_{\mathrm{opt}}} \xrightarrow{\xi_0^2\to 0,\; C_0\to 1} e \approx 2.71828 \quad (\sqrt{e} \approx 1.6487\times\text{ in }|d_e|).
+  \end{equation}
+  \item[(iii)] \textbf{WEKK--SUT Jacobian \& Virial Coherence Crossover:} For $S$, $F_Q(S) = F_Q(|d_e|)/(3+S)^3$. Across finite ULDM virial coherence $\tau_{\mathrm{coh}} = 2\pi\hbar/(m_\phi v_0^2)$ ($v_0 = 220\,\mathrm{km/s}$)~\cite{Centers2021}, Ornstein--Uhlenbeck phase diffusion attenuates single-shot QFI by $W_{\mathrm{OU}}(u) = \frac{2}{u}[1 - \frac{1}{u}(1-e^{-u})]$ ($u = T/\tau_{\mathrm{coh}}$), while multi-cell campaigns ($T_{\mathrm{tot}} > \tau_{\mathrm{coh}}$) obey complex-Gaussian cell Fisher information $I_{\mathrm{cell}}(\theta) = 4\theta^2/(\theta^2 + \sigma_{\mathrm{cell}}^2)^2$, recovering $(T_{\mathrm{tot}}\tau_{\mathrm{coh}})^{1/4}$ amplitude SNR scaling.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)~For a single qubit in $|+\rangle$ under $\theta\Omega_0\sigma_z/2$ and dephasing $\gamma_\phi$, the Bloch vector has equatorial length $r = e^{-\gamma_\phi T}$ and angle $\alpha = \theta\Omega_0 T$, giving SLD QFI $F_Q^{(1)} = r^2(\partial_\theta\alpha)^2 = (\Omega_0 T)^2 e^{-2\gamma_\phi T}$ and $F_Q^{\mathrm{SQL}} = N F_Q^{(1)}$ by additivity. For GHZ, $|0\rangle^{\otimes N}\langle 1|^{\otimes N}$ has Hamming distance $d_H = N$, so off-diagonals decay as $e^{-N\gamma_\phi T}$ while accumulating phase $N\theta\Omega_0 T$, yielding $F_Q^{\mathrm{GHZ}} = N^2(\Omega_0 T)^2 e^{-2N\gamma_\phi T}$. Setting $\partial_T[F_Q/T] = 0$ gives $T_{\mathrm{opt}}^{\mathrm{SQL}} = 1/(2\gamma_\phi)$ and $T_{\mathrm{opt}}^{\mathrm{GHZ}} = 1/(2N\gamma_\phi)$ with identical peak $N\Omega_0^2/(2e\gamma_\phi)$.
+(ii)~Under local dephasing $p=e^{-\gamma_\phi T}$, $\langle J_x(T)\rangle = p C_0(N/2)\cos\alpha$ while two-body spin correlations shrink by $p^2$ and diagonal $\sigma_y^{(j)2}=I$ terms remain invariant, yielding $\mathrm{Var}(J_y(T)) = \frac{N}{4}(1-p^2 + p^2\xi_0^2)$ and error-propagation Fisher information $F_{\mathrm{SSS}}(T) = N C_0^2(\Omega_0 T)^2/(e^{2\gamma_\phi T}-1+\xi_0^2)$. Differentiating $g(x) = x/(e^x - 1 + \xi_0^2)$ sets $(1-x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 1-\xi_0^2$, which substitutes directly into the denominator to give $g(x_{\mathrm{opt}}) = e^{-x_{\mathrm{opt}}} \to 1$ as $\xi_0^2\to 0$.
+(iii)~Chain-rule pullback of $\theta = 2(3+S)^{-1/2}$ gives $(\partial_S\theta)^2 = (3+S)^{-3}$. Integrating the Ornstein--Uhlenbeck autocorrelation $e^{-|t-t'|/\tau_{\mathrm{coh}}}$ over $[0,T]^2$ produces $W_{\mathrm{OU}}(T/\tau_{\mathrm{coh}})$, while complex-Gaussian cell amplitudes $Z_k \sim \mathcal{CN}(0, \theta^2+\sigma_{\mathrm{cell}}^2)$ yield $I_{\mathrm{cell}}(\theta) = (\partial_\theta\Sigma/\Sigma)^2 = 4\theta^2/(\theta^2+\sigma_{\mathrm{cell}}^2)^2$.
+\end{proof}
+
+All algebraic identities in Theorem~\ref{thm:b31} vanish identically in \texttt{SymPy}, and exact $2^N\times 2^N$ Lindblad density-matrix symmetric-logarithmic-derivative (SLD) QFI evaluations for $N=4, 6$ (including Kitagawa--Ueda one-axis twisting~\cite{KitagawaUeda1993}) agree with analytical formulas to relative error $\le 2.27\times 10^{-15}$ (SQL) and $\le 9.55\times 10^{-16}$ (GHZ).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_b31_qfi_entanglement_ceiling.png}
+  \caption{\textbf{B3.1 Quantum Fisher Information ceiling.} \textbf{(a)} Normalized Fisher rate $g(x) = x/(e^x - 1 + \xi_0^2)$ vs.\ $x = 2\gamma_\phi T$: GHZ states peak at $x=1/N$ with identical height $1/e$ to SQL, whereas spin-squeezed states approach the Escher ceiling $g=1$ ($e\times$ SQL). \textbf{(b)} QFI rate gain vs.\ $N$: free-$T_{\mathrm{opt}}$ OAT saturates at $\le e$ (restoring $\sqrt{N}$ scaling), whereas high-$m_\phi$ half-period capping ($2\gamma_\phi T_{\mathrm{cap}} = 0.02$) preserves pre-saturation OAT gains while GHZ collapses for $N > 50$.}
+  \label{fig:b31}
+\end{figure}
+
+Crucially, Figure~\ref{fig:b31}(b) and Table~\ref{tab:b31} reveal when entanglement escapes the $e$-fold ceiling: whenever $T$ is forced below $1/(2\gamma_\phi)$ by the ULDM oscillation half-period $T_{\mathrm{half}} = 1/(2f_0)$ (such as $m_\phi = 10^{-14}\,\mathrm{eV}$, $T_{\mathrm{half}} = 0.207\,\mathrm{s}$ in a $^{229}\mathrm{Th}$ clock~\cite{Zhang2024,Beeks2025}) or by resonant timing in \texttt{AION}/\texttt{AEDGE} gradiometers~\cite{Badurina2020,ElNeaj2020}, $2\gamma_\phi T < 1$ prevents full dephasing saturation and yields $6.98\times$ QFI gain in $^{229}\mathrm{Th}$ (and $1.80\times\text{--}2.86\times$ at fixed resonant $T$ in \texttt{AION}/\texttt{AEDGE} where $2\gamma_\phi T \in [0.42, 0.80]$).
+
+\begin{table}[t]
+  \centering
+  \caption{B3.1 Open-system ULDM clock ($^{229}\mathrm{Th}$, $N=10^5$, $\gamma_\phi=0.25\,\mathrm{s^{-1}}$, $T_d=0.2\,\mathrm{s}$, $\xi_0^2=0.05$, $T_{\mathrm{tot}}=10^5\,\mathrm{s}$) and resonant atom-gradiometer ($N=10^8$, $\xi_0^2=0.01$) QFI benchmarks.}
+  \label{tab:b31}
+  \scriptsize
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}llllllll@{}}
+    \toprule
+    \multicolumn{8}{@{}l}{\textbf{Panel A: $^{229}\mathrm{Th}$ Nuclear Clock ($K_{\mathrm{Th}}=5900$, $\nu_{\mathrm{Th}}=2.02\,\mathrm{PHz}$)}} \\
+    \midrule
+    $m_\phi\;[\mathrm{eV}]$ & $\tau_{\mathrm{coh}}\;[\mathrm{s}]$ & $T_{\mathrm{opt}}^{\mathrm{SQL}}\;[\mathrm{s}]$ & $T_{\mathrm{opt}}^{\mathrm{SSS}}\;[\mathrm{s}]$ & QFI Gain & $|d_e|_{5\sigma}^{\mathrm{SSS}}$ & $S_{5\sigma}^{\mathrm{SSS}}$ & Regime ($10^5\,\mathrm{s}$) \\
+    \midrule
+    $10^{-21}$ & $7.68\times 10^{12}$ & $2.169$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-16}$ & $5.55\times 10^{30}$ & Coherent (deph.-sat.) \\
+    $10^{-18}$ & $7.68\times 10^{9}$  & $2.169$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-13}$ & $5.55\times 10^{24}$ & Coherent (deph.-sat.) \\
+    $10^{-16}$ & $7.68\times 10^{7}$  & $2.169$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-11}$ & $5.55\times 10^{20}$ & Coherent (deph.-sat.) \\
+    $10^{-15}$ & $7.68\times 10^{6}$  & $2.068$ & $0.975$ & $1.779\times$ & $8.491\times 10^{-10}$ & $5.55\times 10^{18}$ & Coherent ($T_{\mathrm{half}}$-edge) \\
+    $10^{-14}$ & $7.68\times 10^{5}$  & $0.207$ & $0.207$ & $6.978\times$ & $1.140\times 10^{-8}$  & $3.08\times 10^{16}$ & Coherent ($T_{\mathrm{half}}$-capped) \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textbf{Panel B: Resonant Atom Gradiometers (Fixed $T_{\mathrm{res}}$, $N=10^8$, $\xi_0^2=0.01$)}} \\
+    \midrule
+    Facility & $f_{\mathrm{res}}\;[\mathrm{Hz}]$ & $T_{\mathrm{res}}\;[\mathrm{s}]$ & $\gamma_\phi\;[\mathrm{s^{-1}}]$ & $2\gamma_\phi T_{\mathrm{res}}$ & SSS QFI Gain & $N_{\mathrm{sat}}^{\mathrm{GHZ}}$ & $N_{\mathrm{sat}}^{\mathrm{OAT}}$ \\
+    \midrule
+    \texttt{AION-100} (Goal) & $0.3571$ & $1.40$ & $0.15$ & $0.420$ & $2.861\times$ & $2.38$ & $2.65$ \\
+    \texttt{AION-km} (2\,km) & $0.1000$ & $5.00$ & $0.08$ & $0.800$ & $1.801\times$ & $1.25$ & $0.74$ \\
+    \texttt{AEDGE} (MEO)     & $8.33\times 10^{-4}$ & $600$ & $5\times 10^{-4}$ & $0.600$ & $2.190\times$ & $1.67$ & $1.34$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{B3.2: Lifshitz--Matsubara Phase Boundary and Raw E\"ot-Wash Confrontation}
+\label{sec:b32}
+%======================================================================
+
+For parallel gold plates ($\hbar\omega_p = 9.0\,\mathrm{eV}$, skin depth $\delta_p = c/\omega_p = 21.926\,\mathrm{nm}$; Drude damping $\hbar\gamma = 0.035\,\mathrm{eV}$) at separation $d$ and temperature $T$, the Lifshitz pressure decomposes into the classical thermal $n=0$ mode and the quantum $n \ge 1$ Matsubara sum ($\xi_n = 2\pi n k_B T/\hbar$, $\tau \equiv d/d_T = 2\pi k_B T d/(\hbar c)$)~\cite{Klimchitskaya2009RMP,Sushkov2011NatPhys}:
+\begin{equation}
+  P_C(d, T) = P_{n=0}(d, T) + P_{n\ge 1}(d, T)
+  = \frac{k_B T}{8\pi d^3} \left[ \frac{1}{2} I_0(d) + \sum_{n=1}^{\infty} I_n(d, T) \right],
+\end{equation}
+where $I_n = \int_{2n\tau}^{\infty} y^2 \big[ \frac{r_{\mathrm{TM}}^2 e^{-y}}{1-r_{\mathrm{TM}}^2 e^{-y}} + \frac{r_{\mathrm{TE}}^2 e^{-y}}{1-r_{\mathrm{TE}}^2 e^{-y}} \big]\,\mathrm{d}y$. Using 48-point Gauss--Legendre inner quadrature combined with a 60-term direct sum and 32-node Euler--Maclaurin tail continuation, we achieve relative convergence error $3.49\times 10^{-14}$ at $(1\,\mu\mathrm{m}, 0.1\,\mathrm{K})$ and $7.18\times 10^{-16}$ at $(35\,\mu\mathrm{m}, 4\,\mathrm{K})$.
+
+\begin{theorem}[Quantum-Vacuum to Classical-Thermal Casimir Crossover]
+\label{thm:b32}
+\leavevmode
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Exact $n=0$ Equipartition Split:} Via exact Bose--Einstein summation in \texttt{SymPy} (zero residual), $r_{\mathrm{TM},0}=1$ fixes $P_{n=0}^{\mathrm{TM}} = \zeta(3)k_B T/(8\pi d^3)$. Because $r_{\mathrm{TE},0}^{\mathrm{Drude}} = 0$ whereas $r_{\mathrm{TE},0}^{\mathrm{Plasma}} \to -1$ as $\delta_p/d \to 0$,
+  \begin{equation}
+    P_{n=0}^{\mathrm{Drude}}(d,T) = \frac{\zeta(3) k_B T}{8\pi d^3}, \qquad
+    P_{n=0}^{\mathrm{Plasma}}(d,T) \xrightarrow{\delta_p \ll d} \frac{\zeta(3) k_B T}{4\pi d^3} = 2\,P_{n=0}^{\mathrm{Drude}}(d,T).
+  \end{equation}
+  \item[(ii)] \textbf{Exact Crossover Curve $T_{\mathrm{qc}}(d)$:} Defining the classical fraction $f_{\mathrm{cl}}(d,T) = P_{n=0}/P_C$, the unique crossover surface $f_{\mathrm{cl}}(d, T_{\mathrm{qc}}) = 1/2$ obeys $T_{\mathrm{qc}}(d) = \frac{\hbar c}{2\pi k_B d}\,\tau_{\mathrm{qc}}(d)$, where in the ideal-conductor limit $\delta_p \ll d$,
+  \begin{equation}
+    \sum_{n=1}^{\infty}\int_{2n\tau_{\mathrm{qc}}}^{\infty} \frac{y^2\,\mathrm{d}y}{e^y - 1} = \begin{cases} \zeta(3) \implies \tau_{\mathrm{qc}}^{\mathrm{Plasma}} = 1.36670, \\ \frac{1}{2}\zeta(3) \implies \tau_{\mathrm{qc}}^{\mathrm{Drude}} = 1.87601. \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)~At $n=0$ ($\xi_0=0$), expanding $(e^{2u}-1)^{-1} = \sum_{k=1}^\infty e^{-2ku}$ for $u=k_\perp d$ integrates term-by-term to $\sum_{k=1}^\infty \frac{2}{(2k)^3} = \zeta(3)/4$, multiplying $k_B T/(2\pi d^3)$ to give $\zeta(3)k_B T/(8\pi d^3)$ for TM alone (Drude, $r_{\mathrm{TE},0}=0$) and twice that when $r_{\mathrm{TE},0}^{\mathrm{Plasma}} \to -1$.
+(ii)~In the ideal-conductor limit $r_{\mathrm{TM}}^2 = r_{\mathrm{TE}}^2 = 1$, $P_{n\ge 1}$ carries the identical prefactor $\frac{k_B T}{4\pi d^3}$ multiplying $\sum_{n=1}^\infty \int_{2n\tau}^\infty \frac{y^2\,\mathrm{d}y}{e^y-1}$, which decreases strictly monotonically from $\infty$ ($\tau\to 0$) to $0$ ($\tau\to\infty$), guaranteeing a unique root $\tau_{\mathrm{qc}}$ at $P_{n=0}=P_{n\ge 1}$ (solved to $30$ digits via polylogarithmic series in \texttt{mpmath}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_b32_lifshitz_phase_boundary.png}
+  \caption{\textbf{B3.2 Lifshitz--Matsubara phase diagram.} \textbf{(a)} Classical $n=0$ fraction $f_{\mathrm{cl}}$ across $(d,T)\in[1,100]\,\mu\mathrm{m}\times[0.1,300]\,\mathrm{K}$ with exact Plasma ($T_{\mathrm{qc}}=14.21\,\mathrm{K}$ at $35\,\mu\mathrm{m}$) and Drude ($19.45\,\mathrm{K}$) phase boundaries. \textbf{(b)} Pressure comparison at $4\,\mathrm{K}$ and $300\,\mathrm{K}$ against $500\,\mu\mathrm{m}$ tungsten Yukawa pressure ($S=1, 58\,\mu\mathrm{m}$).}
+  \label{fig:b32}
+\end{figure}
+
+Figure~\ref{fig:b32} and Table~\ref{tab:b32} summarize the exact phase boundary: at $(35\,\mu\mathrm{m}, 300\,\mathrm{K})$, thermal fluctuations account for $f_{\mathrm{cl}} = 100.00\%$ and Plasma exceeds Drude by $1.9963\times$ ($9.224\,\mathrm{nPa}$ vs.\ $4.620\,\mathrm{nPa}$); cooling to $4\,\mathrm{K}$ shifts the gap deep beneath $T_{\mathrm{qc}}(35\,\mu\mathrm{m}) = 14.21\,\mathrm{K}$ into the $n \ge 1$ quantum-vacuum regime ($f_{\mathrm{cl}}^{\mathrm{Plasma}} = 14.24\%$, $f_{\mathrm{cl}}^{\mathrm{Drude}} = 7.72\%$), shrinking the Plasma--Drude model ambiguity to $8.24\%$ ($0.8636\,\mathrm{nPa}$ vs.\ $0.7978\,\mathrm{nPa}$). Notably, at $d = 100\,\mu\mathrm{m}$ and $T=4\,\mathrm{K}$, $T_{\mathrm{qc}}^{\mathrm{Plasma}} = 4.98\,\mathrm{K}$ sits right beside the cryostat temperature ($f_{\mathrm{cl}} = 40.45\%$).
+
+\begin{table}[t]
+  \centering
+  \caption{Exact Lifshitz--Matsubara decomposition ($P_C = P_{n=0} + P_{n\ge 1}$), crossover temperatures $T_{\mathrm{qc}}(d)$, and WEKK--SUT $S=1, \ell=58\,\mu\mathrm{m}$ tungsten-slab Yukawa pressure $P_Y^{\mathrm{W}}$ across key separations.}
+  \label{tab:b32}
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}lllllllll@{}}
+    \toprule
+    $d\;[\mu\mathrm{m}]$ & $T_{\mathrm{qc}}^{\mathrm{P}}\;[\mathrm{K}]$ & $T_{\mathrm{qc}}^{\mathrm{D}}\;[\mathrm{K}]$ & $P_C^{\mathrm{P}}(4\,\mathrm{K})\;[\mathrm{Pa}]$ & $f_{\mathrm{cl}}^{\mathrm{P}}(4\,\mathrm{K})$ & $P_C^{\mathrm{P}}(300\,\mathrm{K})\;[\mathrm{Pa}]$ & $P_C^{\mathrm{D}}(300\,\mathrm{K})\;[\mathrm{Pa}]$ & $P^{\mathrm{P}}/P^{\mathrm{D}}(300\,\mathrm{K})$ & $P_Y^{\mathrm{W}}\;[\mathrm{Pa}]$ \\
+    \midrule
+    $1.0$   & $474.27$ & $633.43$ & $1.162\times 10^{-3}$ & $0.0043$ & $1.165\times 10^{-3}$ & $9.832\times 10^{-4}$ & $1.1845\times$ & $1.291\times 10^{-10}$ \\
+    $12.5$  & $39.69$  & $54.22$  & $5.276\times 10^{-8}$ & $0.0510$ & $2.018\times 10^{-7}$ & $1.014\times 10^{-7}$ & $1.9895\times$ & $1.059\times 10^{-10}$ \\
+    $35.0$  & $14.21$  & $19.45$  & $8.636\times 10^{-10}$ & $0.1424$ & $9.224\times 10^{-9}$ & $4.620\times 10^{-9}$ & $1.9963\times$ & $7.182\times 10^{-11}$ \\
+    $58.0$  & $8.58$   & $11.75$  & $1.147\times 10^{-10}$ & $0.2357$ & $2.028\times 10^{-9}$ & $1.015\times 10^{-9}$ & $1.9977\times$ & $4.831\times 10^{-11}$ \\
+    $100.0$ & $4.98$   & $6.82$   & $1.305\times 10^{-11}$ & $0.4045$ & $3.959\times 10^{-10}$ & $1.981\times 10^{-10}$ & $1.9987\times$ & $2.342\times 10^{-11}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Direct Raw 87-Point E\"ot-Wash Confrontation}
+Read-only SHA-256 verification confirms all $9/9$ files in \texttt{data/MANIFEST.sha256} ($5$ raw byte-exact matches including \texttt{eotwash/Data.txt}, $4$ Windows CRLF$\to$LF normalized text matches). Confronting all $87$ points of \texttt{data/eotwash/Data.txt} ($s_{\min} = 56.67\,\mu\mathrm{m}$)~\cite{Kapner2007} yields $\chi^2_{\mathrm{null}} = 85.5282$ ($\chi^2/\mathrm{dof} = 0.9831$). Injecting WEKK--SUT's $(S=1, \ell=58.0\,\mu\mathrm{m}, m_\psi=3.40\,\mathrm{meV})$ benchmark yields $\chi^2 = 85.7700$ ($\Delta\chi^2_{\min} = 0.2526 < 3.841$, not excluded at $95\%$ CL), and an independent Green's-theorem 3D Monte Carlo integration of the 21-hole molybdenum attractor ring gives $\tau_0^{\mathrm{MC}}(58\,\mu\mathrm{m}) = 0.01451\,\mathrm{fN\cdot m} \implies \alpha_{95}^{\mathrm{MC}}(58\,\mu\mathrm{m}) = 0.9844$. As shown in Figure~\ref{fig:b32ew}, upgrading from Lee \emph{et al.}'s $52\,\mu\mathrm{m}$ room-temperature balance to a $4\,\mathrm{K}$ Casimir-shielded $35\,\mu\mathrm{m}$ tungsten apparatus ($75\times$ Brownian torque-variance reduction $\implies 8.66\times$ fixed-$Q$ amplitude gain) drives reach down to $\alpha_{95}(58\,\mu\mathrm{m}) = 0.0243$ ($2.148\times$ needed over Lee \emph{et al.}\ for $5\sigma$ discovery), whereas published levitated-microsphere limits~\cite{Rider2016,Blakemore2021} ($\alpha_{95} \sim 10^6\text{--}10^8$) remain $\sim 10^6\times$ above E\"ot-Wash.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_b32_eotwash_realdata_bounds.png}
+  \caption{\textbf{Raw E\"ot-Wash confrontation and short-range bounds.} \textbf{(a)} Short-range subset of all $87$ SHA-256-verified residuals in \texttt{data/eotwash/Data.txt} ($s_{\min}=56.67\,\mu\mathrm{m}$) vs.\ the viable $3.4\,\mathrm{meV}$ ($S=1, 58\,\mu\mathrm{m}$) signal ($\Delta\chi^2 = 0.253$). \textbf{(b)} $95\%$ CL bounds from Kapner \emph{et al.}, Lee \emph{et al.}, levitated microspheres~\cite{Rider2016,Blakemore2021}, and the $4\,\mathrm{K}$ $35\,\mu\mathrm{m}$ tungsten upgrade.}
+  \label{fig:b32ew}
+\end{figure}
+
+%======================================================================
+\section{B3.3: Macroscopic Quantum Decoherence vs.\ Classical Gravity}
+\label{sec:b33}
+%======================================================================
+
+Can quantum matter-wave interferometry (MWI) with a levitated dielectric nanosphere ($\mathrm{SiO}_2$, $\rho_s = 2200\,\mathrm{kg/m^3}$, radius $R$, mass $M = \frac{4}{3}\pi R^3\rho_s$) in spatial superposition $\Delta x$ at distance $d = 35\,\mu\mathrm{m}$ from a $500\,\mu\mathrm{m}$ W/Au source mass outperform classical torsion balances? We evaluate the open-quantum-system Lindblad localization rate $\Gamma_{\mathrm{dec}}(\Delta x) = \Gamma_{\mathrm{gas}} + (\Lambda_{\mathrm{BB}} + \Lambda_{\mathrm{JN},q} + \Lambda_{\mathrm{patch,JN}} + \Lambda_{\mathrm{CP,vib}})(\Delta x)^2$ combining~\cite{JoosZeh1985,RomeroIsart2011,Henkel1999}:
+\begin{align}
+  \Gamma_{\mathrm{gas}}(\Delta x) &= \pi R^2 n_g \bar{v}_g \left[1 - \exp\!\left(-\frac{(\Delta x)^2}{2\lambda_{\mathrm{th}}^2}\right)\right], \\
+  \Lambda_{\mathrm{BB}} &= \frac{8!\,\zeta(9)}{9\pi} c R^6 \left(\frac{k_B T_{\mathrm{env}}}{\hbar c}\right)^9 \left(\frac{\varepsilon_{\mathrm{opt}}-1}{\varepsilon_{\mathrm{opt}}+2}\right)^2 + \frac{16\pi^5}{189} c R^3 \sum_{T\in\{T_{\mathrm{env}}, T_{\mathrm{int}}\}} \left(\frac{k_B T}{\hbar c}\right)^6 \mathrm{Im}\!\left(\frac{\varepsilon_{\mathrm{IR}}-1}{\varepsilon_{\mathrm{IR}}+2}\right), \\
+  \Lambda_{\mathrm{JN},q} &= \frac{(n_q e)^2 k_B T_{\mathrm{env}}}{16\pi \hbar^2 \sigma_{\mathrm{Au}}(T_{\mathrm{env}}) d^3}, \qquad
+  \Lambda_{\mathrm{patch,JN}} = \frac{\alpha_0^2 V_{\mathrm{patch}}^2 \ell_p^2 k_B T_{\mathrm{env}}}{16\pi \hbar^2 \sigma_{\mathrm{Au}}(T_{\mathrm{env}}) d^9},
+\end{align}
+plus lateral/normal Casimir--Polder gradient vibration $\Lambda_{\mathrm{CP,vib}} = (\partial_d^2 U)^2 S_d/(2\hbar^2)$ ($V_{\mathrm{patch}}=50\,\mathrm{mV}$, $\ell_p=1\,\mu\mathrm{m}$, $\sigma_{\mathrm{Au}}(4\,\mathrm{K}) = 10^9\,\mathrm{S/m}$).
+
+\begin{theorem}[Nanosphere MWI Optimality and Classical-Thermal Crossover]
+\label{thm:b33}
+\leavevmode
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Optimal Free-Fall / Coherence Time:} Maximizing single-shot visibility-weighted QFI rate $V^2\tau = \tau e^{-2\Gamma_{\mathrm{dec}}\tau}$ fixes $\tau_{\mathrm{opt}} = 1/(2\Gamma_{\mathrm{dec}})$, yielding the MWI acceleration noise floor
+  \begin{equation}
+    \sqrt{S_a^{\mathrm{MWI}}} = \frac{\hbar}{M\,\Delta x}\sqrt{2 e\,\Gamma_{\mathrm{dec}}(\Delta x)}.
+  \end{equation}
+  \item[(ii)] \textbf{Beating Classical Brownian Noise of the Same Sphere:} In the gas-limited short-wavelength regime ($\Delta x \gg \lambda_{\mathrm{th}}$, $\Gamma_{\mathrm{gas}} = \pi R^2 n_g \bar{v}_g$), comparing $S_a^{\mathrm{MWI}}$ against the classical Epstein gas-damped thermal floor $S_a^{\mathrm{cl}} = 4 k_B T \gamma_{\mathrm{Epstein}}/M = \frac{16\pi}{3} R^2 n_g m_g \bar{v}_g k_B T / M^2$ gives (\texttt{SymPy} residual \texttt{0}):
+  \begin{equation}
+    \frac{S_a^{\mathrm{MWI}}}{S_a^{\mathrm{cl}}} = \frac{3 e}{16\pi}\left(\frac{\lambda_{\mathrm{th}}}{\Delta x}\right)^2 \ll 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)~The single-shot acceleration Fisher information scales as $F_a(\tau) = (M\Delta x\,\tau/\hbar)^2 e^{-2\Gamma_{\mathrm{dec}}\tau}$; maximizing $F_a(\tau)/\tau$ yields $\tau_{\mathrm{opt}} = 1/(2\Gamma_{\mathrm{dec}})$ and rate $R_a^{\max} = (M\Delta x/\hbar)^2/(2e\Gamma_{\mathrm{dec}})$, whose inverse square root is $\sqrt{S_a^{\mathrm{MWI}}}$.
+(ii)~Substituting $\Gamma_{\mathrm{gas}} = \pi R^2 n_g \bar{v}_g$ and $\lambda_{\mathrm{th}}^2 = h^2/(2\pi m_g k_B T) = 2\pi\hbar^2/(m_g k_B T)$ into $S_a^{\mathrm{MWI}}/S_a^{\mathrm{cl}}$ cancels $R^2 n_g \bar{v}_g / M^2$ identically, leaving $\frac{3e}{16\pi}(\lambda_{\mathrm{th}}/\Delta x)^2$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_b33_nanosphere_decoherence.png}
+  \caption{\textbf{B3.3 Nanosphere decoherence vs.\ classical torsion.} \textbf{(a)} Lindblad decoherence budget across cryogenic dark, charged ($n_q=1$), $5\,\mu\mathrm{m}$ short-gap, room-temperature, and laser-heated ($T_{\mathrm{int}}=500\,\mathrm{K}$) protocols. \textbf{(b)} $95\%$ CL Yukawa reach $\alpha_{95}$ ($10^5\,\mathrm{s}$ integration) vs.\ gap $\ell = d$: laser-heated MWI loses decisively to classical balances, whereas dark cryogenic XHV MWI ($\Delta x \ge 50\,\mathrm{nm}$) beats $4\,\mathrm{K}$ torsion at $d < 60\,\mu\mathrm{m}$ and opens the $d < 15\,\mu\mathrm{m}$ region inaccessible to flat torsion plates.}
+  \label{fig:b33}
+\end{figure}
+
+Table~\ref{tab:b33} and Figure~\ref{fig:b33} establish an uncompromising quantitative boundary between quantum advantage and failure:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Where Quantum MWI Loses to Torsion Balances:} Under laser-trapping heating ($T_{\mathrm{int}} = 500\,\mathrm{K}$, scenario S3)~\cite{Delic2020} or room-temperature operation ($300\,\mathrm{K}$, S4), $T^6$ blackbody emission drives $\Gamma_{\mathrm{BB}} = 8.42\times 10^7\,\mathrm{s^{-1}}$ ($\tau_{\mathrm{opt}} = 5.9\,\mathrm{ns}$), degrading $\alpha_{95}(58\,\mu\mathrm{m})$ to $5.91$ ($1.81$ at $300\,\mathrm{K}$)---$74\times$--$243\times$ \emph{worse} than a $4\,\mathrm{K}$ torsion balance ($0.0243$), and even $5.5\times$ worse than classical thermal sensing on the same sphere. Moreover, at $d=35\,\mu\mathrm{m}$ with $q=1e$ (S5), static patch fields ($q V_{\mathrm{patch}}/d$) swamp gravity unless UV-discharged ($n_q=0$).
+  \item \textbf{Where Quantum MWI Wins:} In dark cryogenic XHV ($T_{\mathrm{env}} = T_{\mathrm{int}} = 4\,\mathrm{K}$, $P_{\mathrm{gas}} = 10^{-12}\,\mathrm{Pa}$, $n_q=0$), even a realistic terrestrial $0.2\,\mathrm{s}$ free-fall drop with $\Delta x = 50\,\mathrm{nm}$ (S1) reaches $\alpha_{95} = 1.26\times 10^{-2}$, beating $4\,\mathrm{K}$ torsion whenever $\Delta x > 25.1\,\mathrm{nm}$. Pushing to $R = 300\,\mathrm{nm}, \Delta x = 10\,\mu\mathrm{m}$ (S6) reaches $3.85\times 10^{-6}$, while vibration-isolated operation at $d = 5\,\mu\mathrm{m}$ (S7) reaches $\alpha_{95}(5\,\mu\mathrm{m}) = 2.66\times 10^{-3}$ inside the $d < 15\,\mu\mathrm{m}$ planar-torsion crash wall.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{B3.3 Open-quantum-system Lindblad decoherence budget and $10^5\,\mathrm{s}$ $95\%$ CL Yukawa reach ($R = 100\,\mathrm{nm}$ $\mathrm{SiO}_2$ at $d=35\,\mu\mathrm{m}$, except S6 [$R=300\,\mathrm{nm}$] and S7 [$d=5\,\mu\mathrm{m}$]), vs.\ $4\,\mathrm{K}$ $35\,\mu\mathrm{m}$ torsion ($\alpha_{95} = 0.0243$).}
+  \label{tab:b33}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    Scenario & $\Gamma_{\mathrm{tot}}\;[\mathrm{s^{-1}}]$ & $\tau_{\mathrm{eff}}\;[\mathrm{s}]$ & $\sqrt{S_a^{\mathrm{MWI}}}\;[\mathrm{m\,s^{-2}\,Hz^{-1/2}}]$ & $\sqrt{S_a^{\mathrm{cl}}/S_a^{\mathrm{MWI}}}$ & $\alpha_{95}(58\,\mu\mathrm{m})$ & Verdict vs.\ $4\,\mathrm{K}$ Torsion \\
+    \midrule
+    S1: Cryo Dark Drop ($50\,\mathrm{nm}, 0.2\,\mathrm{s}$) & $8.28\times 10^{-2}$ & $0.200$ & $5.20\times 10^{-10}$ & $83.9\times$ & $1.26\times 10^{-2}$ & \textbf{Beats} ($1.9\times$; $\Delta x > 25.1\,\mathrm{nm}$) \\
+    S2: Cryo Dark Lev.\ ($1\,\mu\mathrm{m}, 10^{-12}\,\mathrm{Pa}$) & $8.28\times 10^{-2}$ & $6.038$ & $7.68\times 10^{-12}$ & $5687\times$ & $1.85\times 10^{-4}$ & \textbf{Beats} ($131\times$; needs trap/0-$g$) \\
+    S3: Cryo Laser-Heated ($T_{\mathrm{int}}=500\,\mathrm{K}$) & $8.42\times 10^{7}$ & $5.9\times 10^{-9}$ & $2.45\times 10^{-7}$ & $0.18\times$ & $5.91$ & \textbf{Loses} ($243\times$ worse) \\
+    S4: Room Temp ($300\,\mathrm{K}, 10^{-10}\,\mathrm{Pa}$) & $7.86\times 10^{6}$ & $6.4\times 10^{-8}$ & $7.48\times 10^{-8}$ & $28.0\times$ & $1.81$ & \textbf{Loses} ($74\times$ worse) \\
+    S5: Cryo Charged ($n_q=1, 35\,\mu\mathrm{m}$) & $1.42\times 10^{-1}$ & $3.522$ & $1.01\times 10^{-11}$ & $4344\times$ & $2.43\times 10^{-4}$ & Static $q E_{\mathrm{patch}}$ swamps gravity \\
+    S6: Macro Target ($R=300\,\mathrm{nm}, 10\,\mu\mathrm{m}$) & $2.61$ & $0.192$ & $1.60\times 10^{-13}$ & $9620\times$ & $3.85\times 10^{-6}$ & \textbf{Beats} ($6{,}300\times$) \\
+    S7: Short Gap ($d=5\,\mu\mathrm{m}$, vib-iso) & $4.79\times 10^{1}$ & $0.010$ & $1.85\times 10^{-10}$ & $236\times$ & $2.66\times 10^{-3}$ ($\ell=5\,\mu\mathrm{m}$) & \textbf{Beats} torsion crash wall \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+%======================================================================
+\section{Scope Fence and Experimental Outlook}
+\label{sec:fence}
+%======================================================================
+
+Two physical caveats bound our nanosphere MWI conclusions: first, generating $\Delta x = 1\,\mu\mathrm{m}$ for $M = 9.22\times 10^{-18}\,\mathrm{kg}$ has free-expansion timescale $M(\Delta x)^2/\hbar = 8.7\times 10^4\,\mathrm{s}$, requiring Stern--Gerlach or magnetic-potential kicks rather than free Talbot--Lau expansion, and $\tau_{\mathrm{opt}}=6.04\,\mathrm{s}$ demands magnetic/Paul levitation or microgravity rather than terrestrial drop; second, at $d=35\,\mu\mathrm{m}$, Newtonian slab gravity ($a_N = 4.05\times 10^{-9}\,\mathrm{m/s^2}$, $63\times$ $a_Y$) and Casimir--Polder acceleration ($a_{\mathrm{CP}} = 1.1\times 10^{-11}\,\mathrm{m/s^2}$) demand differential Au/Si isoelectronic source-mass modulation or Faraday shielding. Jointly, Theorems~\ref{thm:b31}--\ref{thm:b33} establish exact quantum-to-classical metrological boundaries across WEKK--SUT's ultralight and submillimeter discovery windows.
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

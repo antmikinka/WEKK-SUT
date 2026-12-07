@@ -1,0 +1,123 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock {Kovacic-to-SUSY-QM Isomorphism, Exact SWKB/Langer--WKB
+  Correspondence, K{\"a}ll{\'e}n--Lehmann Crossover, and Classical Waveguide
+  Analogs (Paper~Q1)}.
+\newblock Preprint, WEKK--SUK Quantum--Classical Bridge, 2026.
+
+\bibitem{PaperQ2}
+Anthony Mikinka.
+\newblock {Quantum Tunneling, Instanton Bounces, One-Loop Cusp Shift, and
+  Quantum--Classical Crossover Inside the Whitney $A_3$ Scalar--Tensor Wedge
+  (Paper~Q2)}.
+\newblock Preprint, WEKK--SUK Quantum--Classical Bridge, 2026.
+
+\bibitem{SeriesH1I}
+Anthony Mikinka.
+\newblock {Six-Dimensional Monopole Flux Stabilization, Green--Schwarz Chiral
+  Anomaly Cancellation, and Eleven-Dimensional Witten $M^{m,n}$ Geometry
+  (Series~H1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{FreundRubin1980}
+Peter G.~O. Freund and Mark~A. Rubin.
+\newblock Dynamics of dimensional reduction.
+\newblock {\em Physics Letters B}, 97:233--235, 1980.
+
+\bibitem{RandjbarDaemiSalamStrathdee1983}
+S.~Randjbar-Daemi, Abdus Salam, and J.~Strathdee.
+\newblock Spontaneous compactification in six-dimensional {Einstein--Maxwell}
+  theory.
+\newblock {\em Nuclear Physics B}, 214:491--512, 1983.
+
+\bibitem{SalamSezgin1984}
+Abdus Salam and E.~Sezgin.
+\newblock Chiral compactification on {Minkowski} $\times s^2$ of {$N=2$}
+  {Einstein--Maxwell} supergravity in six dimensions.
+\newblock {\em Physics Letters B}, 147:47--51, 1984.
+
+\bibitem{CremadesIbanezMarchesano2004}
+Daniel Cremades, Luis~E. Ib{\'a}{\~n}ez, and Fernando Marchesano.
+\newblock Computing {Yukawa} couplings from magnetized extra dimensions.
+\newblock {\em Journal of High Energy Physics}, 2004(05):079, 2004.
+
+\bibitem{AbeKobayashiOhki2008}
+Hiroyuki Abe, Tatsuo Kobayashi, and Hiroshi Ohki.
+\newblock Magnetized orbifold models.
+\newblock {\em Journal of High Energy Physics}, 2008(09):043, 2008.
+
+\bibitem{Witten1981}
+Edward Witten.
+\newblock Search for a realistic {Kaluza--Klein} theory.
+\newblock {\em Nuclear Physics B}, 186:412--428, 1981.
+
+\bibitem{CastellaniDAuriaFre1984}
+Leonardo Castellani, Riccardo D'Auria, and Pietro Fr{\'e}.
+\newblock $su(3)\otimes su(2)\otimes u(1)$ from $d=11$ supergravity.
+\newblock {\em Nuclear Physics B}, 239:610--652, 1984.
+
+\bibitem{Haldane1983}
+F.~D.~M. Haldane.
+\newblock Fractional quantization of the {Hall} effect: A hierarchy of
+  incompressible quantum fluid states.
+\newblock {\em Physical Review Letters}, 51:605--608, 1983.
+
+\bibitem{TKNN1982}
+D.~J. Thouless, M.~Kohmoto, M.~P. Nightingale, and M.~den Nijs.
+\newblock Quantized {Hall} conductance in a two-dimensional periodic potential.
+\newblock {\em Physical Review Letters}, 49:405--408, 1982.
+
+\bibitem{NiuThoulessWu1985}
+Qian Niu, D.~J. Thouless, and Yong-Shi Wu.
+\newblock Quantized {Hall} conductance as a topological invariant.
+\newblock {\em Physical Review B}, 31:3372--3377, 1985.
+
+\bibitem{FukuiHatsugaiSuzuki2005}
+Takahiro Fukui, Yasuhiro Hatsugai, and Hiroshi Suzuki.
+\newblock Chern numbers in discretized {Brillouin} zone: Efficient method of
+  computing (spin) {Hall} conductances.
+\newblock {\em Journal of the Physical Society of Japan}, 74:1674--1677, 2005.
+
+\bibitem{ColemanDeLuccia1980}
+Sidney Coleman and Frank De~Luccia.
+\newblock Gravitational effects on and of vacuum decay.
+\newblock {\em Physical Review D}, 21:3305--3315, 1980.
+
+\bibitem{HawkingMoss1982}
+S.~W. Hawking and I.~G. Moss.
+\newblock Supercooled phase transitions in the very early universe.
+\newblock {\em Physics Letters B}, 110:35--38, 1982.
+
+\bibitem{PDG2024}
+S.~Navas et~al.
+\newblock Review of particle physics.
+\newblock {\em Physical Review D}, 110(3):030001, 2024.
+
+\bibitem{HaldaneRaghu2008}
+F.~D.~M. Haldane and S.~Raghu.
+\newblock Possible realization of directional optical waveguides in photonic
+  crystals with broken time-reversal symmetry.
+\newblock {\em Physical Review Letters}, 100:013904, 2008.
+
+\bibitem{Chudnovsky1992}
+E.~M. Chudnovsky.
+\newblock Phase transitions in the problem of the decay of a metastable state.
+\newblock {\em Physical Review A}, 46:8011--8014, 1992.
+
+\bibitem{GorokhovBlatter1997}
+D.~A. Gorokhov and G.~Blatter.
+\newblock Decay of metastable states: Sharp transition from quantum to
+  classical behavior.
+\newblock {\em Physical Review B}, 56:3130--3139, 1997.
+
+\bibitem{FabbriEtAl1999}
+Davide Fabbri, Pietro Fr{\'e}, Leonardo Gualtieri, Cesare Reina, Alessandro
+  Tomasiello, Alberto Zaffaroni, and Alessandro Zampa.
+\newblock 3d superconformal theories from {Sasakian} seven-manifolds: New
+  nontrivial evidence for {$\mathrm{AdS}_4/\mathrm{CFT}_3$}.
+\newblock {\em Nuclear Physics B}, 577:547--608, 2000.
+
+\end{thebibliography}

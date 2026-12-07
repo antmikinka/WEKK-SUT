@@ -1,0 +1,48 @@
+name = "wekk_sut"
+version = "0.1.0"
+defaultTargets = ["WekkSut", "LeanKovacic", "LeanScalarTensor", "LeanThClock"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.14.0"
+
+[[lean_lib]]
+name = "WekkSut"
+
+[[lean_lib]]
+name = "LeanKovacic"
+
+[[lean_lib]]
+name = "LeanScalarTensor"
+
+[[lean_lib]]
+name = "LeanThClock"
+
+[[lean_exe]]
+name = "leankovacic"
+root = "LeanKovacic.Main"
+
+[[lean_exe]]
+name = "th229-clock-pipeline"
+root = "LeanThClock.Main"
+
+[[lean_exe]]
+name = "wekk-data-pipeline"
+root = "WekkSut.RealDataCLI"
+
+[[lean_exe]]
+name = "wekk-cov-gw-tov"
+root = "WekkSut.CovGWTovMCMC_CLI"
+
+[[lean_exe]]
+name = "wekk-discovery-protocol"
+root = "WekkSut.ProtocolSimulatorCLI"
+
+[[lean_exe]]
+name = "wekk-raw-ingest"
+root = "WekkSut.RawPublicDataCLI"
+
+[[lean_exe]]
+name = "wekk-submm-dm"
+root = "WekkSut.SubmmDarkMatterCLI"

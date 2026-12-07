@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gtilde}{\tilde{g}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\aPPN}{\alpha_{\mathrm{PPN}}}
+\newcommand{\Lthree}{\Lambda_3}
+\newcommand{\LthreeDE}{\Lambda_3^{\mathrm{DE}}}
+
+\title{\textbf{Cosmological Dynamics, Bellini--Sawicki Stability, ISW Interference, Quasar $\Delta\alpha/\alpha$ Confrontation, and Lunar Laser Ranging in Luminal Cubic Galileon--Dilaton Gravity}\\[0.4em]
+\large With Machine-Checked Lean~4 Formalization}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In companion Series~P1-I~\cite{PaperP1I}, augmenting natural massless conformal dilaton--Maxwell gravity ($S = 1$, $\alpha_{\mathrm{PPN}}^2 = 1/4$) with a single luminal ($c_T = 1$) Horndeski cubic Galileon operator $\mathcal{L}_3 = -\Lambda_3^{-3}(\tilde\partial\psi)^2\tilde\Box\psi$ at the dark-energy scale $\LthreeDE = (\MPl H_0^2)^{1/3} = 1.72\times 10^{-13}\,\mathrm{eV}$ cleared static Solar System Cassini, PTB optical clock, and MICROSCOPE Weak Equivalence Principle bounds simultaneously. Here we execute the complete cosmological, perturbative, spectroscopic, and Earth--Moon confrontation of this theory (see also companion Series~E1-I~\cite{PaperE1I} for correlated DESI~DR1 $\rho$-sweep and MCMC bounds), verifying all $16$ theorems in Lean~4 (\texttt{v4.14.0} + Mathlib, zero \texttt{sorry}, zero custom axioms inside our $420$-declaration audited suite). First, in FLRW cosmology, dust shift symmetry yields the exact first integral $a^3(c_2\dot\psi + 3g_3 H\dot\psi^2) = (\beta_{\mathrm{conf}}\rho_{m0}/\MPl)t + C_{\mathrm{init}}$, whose Einstein--de Sitter quadratic branch gives closed-form cosmological evolution. Second, computing the exact Bellini--Sawicki functions yields $\alpha_T = \alpha_M = 0$ in Einstein frame (locked to Jordan Planck running $\alpha_M^{(J)} = 2\gamma_c = -d\ln\alpha_{\mathrm{EM}}/d\ln a$), unitary-gauge kinetic stability $D = x_K + 6x_B + \frac{3}{2}x_B^2 > 0$, exact $\epsilon_H$-cancellation in the sound speed $c_s^2$, and a \emph{strictly subluminal cosmological Vainshtein-braided attractor} with $0 < c_s^2 < 2/3 < 1$ (curing the superluminal $c_s^2 \to 4/3$ self-accelerating tracker). Third, solving the quasistatic $2\times 2$ Poisson--Cramer system establishes exact destructive interference along the ISW-lock manifold $\alpha_B + 2\gamma_c = 0$ and opens an opposite-sign $\Sigma < 1$ positive-ISW reinforcement window unavailable to uncoupled Galileons. Fourth, confronting Series~P1-I's static benchmark $\Lthree = \LthreeDE$ directly with cosmological and solar-system time-variation probes \emph{falsifies $\Lthree = \LthreeDE$ at natural $S=1$}: exact Dvali--Gruzinov--Zaldarriaga Earth--Moon precession yields $\delta\dot\varpi_{\mathrm{LLR}} = \frac{3}{32}H_0 > 6.5\times 10^{-12}\,\mathrm{rad/yr}$ (excluded by Lunar Laser Ranging by $>6.5\times$), while convergent high-redshift quasar evolution yields $|\Delta\alpha/\alpha(z)| > 1.5\times 10^{-1}$ (excluded by ESPRESSO/VLT bounds $|\Delta\alpha/\alpha| \le 10^{-6}$ by $> 1.5\times 10^5\times$). Satisfying every cosmological and local test simultaneously requires lowering the EFT strong-coupling scale strictly below $\Lthree < 3\times 10^{-4}\LthreeDE$ ($\Lthree \lesssim 3.6\times 10^{-17}\,\mathrm{eV}$, a mandatory $> 3333\times$ UV cutoff suppression).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Series~P1-I~\cite{PaperP1I} proved that pure massless conformal dilaton--Maxwell gravity ($S_4$ at $V \equiv 0$, $A^2(\varphi) = \varphi_0/\varphi$, $S := \sigma/\varphi_0 > -3$, $\aPPN^2 = 1/(3+S)$) satisfies the rigid electromagnetic fine-structure lock $k_\alpha = 1 - \gamma = 2/(4+S)$, driving natural $S = O(1)$ couplings into severe conflict with Cassini~\cite{Bertotti2003}, PTB optical clocks~\cite{Filzinger2023}, and final MICROSCOPE WEP measurements~\cite{Touboul2022}. Among the five completions introduced in Series~P1-I, adding a covariant Horndeski cubic Galileon derivative self-interaction~\cite{Deffayet2009,Vainshtein1972} preserves exact luminal gravitational-wave speed $c_T = 1$ while invoking Vainshtein screening around compact masses. Evaluated at the natural dark-energy scale $\LthreeDE := (\MPl H_0^2)^{1/3} \approx 1.72\times 10^{-13}\,\mathrm{eV}$ ($\MPl = 2.435\times 10^{18}\,\mathrm{GeV}$), natural $S = 1$ ($\aPPN = 1/2$) effortlessly clears static Cassini ($8.4\times 10^6\times$), PTB clocks ($3.1\times 10^3\times$), and MICROSCOPE ($7.1\times 10^3\times$).
+
+Whether this $\Lthree = \LthreeDE$ rescue survives full four-dimensional FLRW cosmology, linear growth and Integrated Sachs--Wolfe (ISW) cross-correlations~\cite{Renk2017}, high-redshift ESPRESSO/VLT quasar fine-structure spectroscopy~\cite{Murphy2022}, and Lunar Laser Ranging (LLR)~\cite{Dvali2003,HofmannMuller2018} is resolved here analytically from first principles with all $16$ theorems machine-checked in Lean~4, demonstrating that precision cosmology and LLR \textbf{falsify} the naive $\LthreeDE$ benchmark at natural $S=1$ while carving out an exact subluminal ($c_s^2 < 2/3$) low-$\Lthree$ window at an explicit EFT cutoff cost (confirmed across all DESI~DR1 cross-correlations $|\rho| \le 0.9$ in companion Series~E1-I~\cite{PaperE1I}).
+
+%======================================================================
+\section{Canonical Conformal Coupling and Exact FLRW Shift-Symmetry First Integral}
+\label{sec:flrw}
+%======================================================================
+
+With $\varphi_0 = \frac{1}{2}\MPl^2$ ($\MPl = 2.435\times 10^{18}\,\mathrm{GeV}$), the canonically normalized Einstein-frame scalar is $d\psi = \MPl\sqrt{(3+S)/2}\,d\ln\varphi$, casting the Galileon--dilaton Lagrangian into $\mathcal{L}_{\mathrm{EF}} = \frac{\MPl^2}{2}\tilde{R} - \frac{1}{2}c_2(\tilde\partial\psi)^2 - g_3(\tilde\partial\psi)^2\tilde\Box\psi - \frac{\kappa}{4}\varphi \tilde{F}^2$ ($g_3 = \Lthree^{-3}$, $c_2 = 1$). Because $A(\varphi) = (\varphi_0/\varphi)^{1/2} = \exp\bigl(-\beta_{\mathrm{conf}}(S)\psi/\MPl\bigr)$, the universal conformal matter coupling is $\beta_{\mathrm{conf}}(S) := \frac{1}{\sqrt{2(3+S)}}$.
+
+\begin{theorem}[Canonical Coupling and Exact Dust First Integral]
+\label{thm:flrw}
+\begin{enumerate}[label=(\roman*)]
+  \item For all $S > -3$, $2\beta_{\mathrm{conf}}(S)^2 = \aPPN^2(S) = \frac{1}{3+S}$ (giving $\beta_{\mathrm{conf}}(1) = \frac{1}{2\sqrt{2}}$ and $2\beta_{\mathrm{conf}}(1)^2 = \frac{1}{4}$), and the Jordan-frame Planck-mass run rate $\alpha_M^{(J)}$ is locked directly to cosmic electromagnetic variation:
+  \begin{equation}
+    \alpha_M^{(J)} = 2\gamma_c = -\frac{d\ln\alpha_{\mathrm{EM}}}{d\ln a}, \qquad \gamma_c := \frac{\beta_{\mathrm{conf}}\dot\psi}{H\MPl}.
+  \end{equation}
+  \item On spatially flat FLRW backgrounds with Galileon energy density $\rho_\psi = \frac{1}{2}c_2\dot\psi^2 + 3g_3 H\dot\psi^3$, pressure $P_\psi = \frac{1}{2}c_2\dot\psi^2 - g_3\dot\psi^2\ddot\psi$, and shift current $J_\psi := c_2\dot\psi + 3g_3 H\dot\psi^2$, covariant energy balance holds identically via $\dot\rho_\psi + 3H(\rho_\psi + P_\psi) = \dot\psi(\dot{J}_\psi + 3HJ_\psi)$.
+  \item For pressureless dust ($\rho_m = \rho_{m0}a^{-3}, P_m = 0$), the nonlinear second-order scalar equation reduces to the exact conserved first integral
+  \begin{equation}
+  \label{eq:flrw-integral}
+    \frac{d}{dt}\left[a(t)^3\bigl(c_2\dot\psi + 3g_3 H\dot\psi^2\bigr) - \frac{\beta_{\mathrm{conf}}\rho_{m0}}{\MPl}t\right] = 0.
+  \end{equation}
+  Setting the decaying integration constant $C_{\mathrm{init}} = 0$ on Einstein--de Sitter ($H = \frac{2}{3t}, \rho_m = 3\MPl^2 H^2$) selects the exact positive attractor root
+  \begin{equation}
+  \label{eq:eds-root}
+    \dot\psi_+ = \frac{-c_2 + \sqrt{c_2^2 + 24 g_3 \beta_{\mathrm{conf}}\MPl H^2}}{6 g_3 H} < \min\!\left(\frac{2\beta_{\mathrm{conf}}\MPl H}{c_2},\,\sqrt{\frac{2\beta_{\mathrm{conf}}\MPl}{3g_3}}\right).
+  \end{equation}
+\end{enumerate}
+(\texttt{Lean 4: conformal\_\allowbreak dilaton\_\allowbreak canonical\_\allowbreak couplings\_\allowbreak exact, flrw\_\allowbreak cubic\_\allowbreak galileon\_\allowbreak covariant\_\allowbreak conservation, flrw\_\allowbreak dust\_\allowbreak shift\_\allowbreak symmetry\_\allowbreak exact\_\allowbreak first\_\allowbreak integral, flrw\_\allowbreak matter\_\allowbreak domination\_\allowbreak quadratic\_\allowbreak attractor}.)
+\end{theorem}
+
+%======================================================================
+\section{Bellini--Sawicki Stability and the Subluminal $c_s^2 < 2/3$ Braided Attractor}
+\label{sec:bs}
+%======================================================================
+
+In the Einstein-frame Bellini--Sawicki effective field theory parameterization~\cite{BelliniSawicki2014}, the tensor sector retains $\alpha_T = 0$ and $\alpha_M = 0$, while kinetic gravity braiding~\cite{Deffayet2010} generates $\alpha_B = x_B := \frac{2g_3\dot\psi^3}{\MPl^2 H}$ and $\alpha_K = x_K + 6x_B$ ($x_K := \frac{c_2\dot\psi^2}{\MPl^2 H^2}$).
+
+\begin{theorem}[Unitary-Gauge No-Ghost \texttt{D} and Exact $\epsilon_H$-Cancelling Sound Speed]
+\label{thm:bs}
+\begin{enumerate}[label=(\roman*)]
+  \item Solving the unitary-gauge $(00)$ and $(0i)$ constraints yields kinetic coefficient $D := \alpha_K + \frac{3}{2}\alpha_B^2 = x_K + 6x_B + \frac{3}{2}x_B^2$, strictly positive both on the normal coupled branch ($x_K \ge 0, x_B > 0$) and on the self-accelerating branch ($x_K = -3x_B$, where $D = \frac{3}{2}x_B(2+x_B) > 0$).
+  \item The Hubble slow-roll parameter $\epsilon_H := -\dot{H}/H^2$ cancels identically in the gradient coefficient $B_{\mathrm{grad}} := D c_s^2 = x_K + 4x_B - \frac{1}{2}x_B^2 + 2x_B\frac{\ddot\psi}{H\dot\psi}$. Consequently:
+  \begin{itemize}[nosep]
+    \item \emph{Self-accelerating de Sitter} ($x_K = -3x_B, \ddot\psi = 0$): $c_s^2 = \frac{2 - x_B}{3(2 + x_B)} \in (0, 1/3)$ for $0 < x_B < 2$.
+    \item \emph{Matter-domination tracker} ($x_K = -3x_B, \frac{\ddot\psi}{H\dot\psi} = \frac{3}{2}$): $c_s^2 = \frac{8 - x_B}{3(2 + x_B)} > 1$ for $0 < x_B < 1/2$, encountering the superluminal $c_s^2 \to 4/3$ pathology.
+    \item \emph{Cosmological Vainshtein-braided attractor} ($x_K \to 0, \ddot\psi \approx 0$): for ALL $x_B \in (0, 8)$,
+    \begin{equation}
+    \label{eq:cs2-braid}
+      D = 6x_B + \frac{3}{2}x_B^2 > 0, \qquad
+      B_{\mathrm{grad}} = 4x_B - \frac{1}{2}x_B^2 > 0, \qquad
+      0 < c_s^2 = \frac{8 - x_B}{12 + 3x_B} < \frac{2}{3} < 1,
+    \end{equation}
+    reconciling non-vanishing braiding with exact subluminality!
+  \end{itemize}
+\end{enumerate}
+(\texttt{Lean 4: bellini\_\allowbreak sawicki\_\allowbreak no\_\allowbreak ghost\_\allowbreak and\_\allowbreak unitary\_\allowbreak action, bellini\_\allowbreak sawicki\_\allowbreak sound\_\allowbreak speed\_\allowbreak epsilonH\_\allowbreak cancellation, vainshtein\_\allowbreak braided\_\allowbreak subluminal\_\allowbreak attractor}.)
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): (alpha_B, gamma_c) ISW interference plane
+  \begin{scope}[xshift=0cm]
+    \node[anchor=north west, font=\bfseries] at (-0.6, 5.2) {(a) ISW Interference Plane $(\alpha_B, \gamma_c)$ ($\Sigma_{\mathrm{ISW}} = 1 + \frac{\alpha_B(\alpha_B+2\gamma_c)}{2B}$)};
+    % Axes centered at (3.0, 2.3)
+    \draw[->] (0, 2.3) -- (6.0, 2.3) node[right] {$\alpha_B$};
+    \draw[->] (3.0, 0.1) -- (3.0, 4.6) node[above] {$\gamma_c$};
+    % Shade Sigma < 1 (positive ISW reinforcement) regions:
+    % Quadrant alpha_B > 0, alpha_B + 2 gamma_c < 0 => gamma_c < -alpha_B/2
+    \fill[blue!14] (3.0, 2.3) -- (5.8, 0.9) -- (5.8, 0.2) -- (3.0, 0.2) -- cycle;
+    % Quadrant alpha_B < 0, alpha_B + 2 gamma_c > 0 => gamma_c > -alpha_B/2
+    \fill[blue!14] (3.0, 2.3) -- (0.2, 3.7) -- (0.2, 4.4) -- (3.0, 4.4) -- cycle;
+    % Shade Sigma > 1 regions lightly
+    \fill[red!8] (3.0, 2.3) -- (5.8, 0.9) -- (5.8, 4.4) -- (3.0, 4.4) -- cycle;
+    \fill[red!8] (3.0, 2.3) -- (0.2, 3.7) -- (0.2, 0.2) -- (3.0, 0.2) -- cycle;
+    % Re-draw axes
+    \draw[->] (0, 2.3) -- (6.0, 2.3) node[right] {$\alpha_B$};
+    \draw[->] (3.0, 0.1) -- (3.0, 4.6) node[above] {$\gamma_c$};
+    % ISW lock line: gamma_c = -alpha_B / 2 (in coords: dx=+2.8 => dy=-1.4; wait if x=alphaB, y=gammaC same scale, slope -0.5)
+    \draw[ultra thick, teal!65!black] (0.2, 3.7) -- (5.8, 0.9);
+    \node[teal!55!black, rotate=-26.5, above, font=\footnotesize] at (1.5, 3.15) {ISW Lock: $\alpha_B + 2\gamma_c = 0$ ($\mu=\Sigma=1$)};
+    \node[blue!65!black, font=\footnotesize, align=center] at (4.7, 0.65) {$\Sigma < 1$\\(+ISW Reinforcement)};
+    \node[blue!65!black, font=\footnotesize, align=center] at (1.3, 4.0) {$\Sigma < 1$\\(+ISW Reinforcement)};
+    \node[red!65!black, font=\footnotesize, align=center] at (4.7, 3.5) {$\Sigma > 1$ (Braided\\Attractors)};
+    % Braided attractor ray gamma_c = 3/2 alpha_B
+    \draw[thick, purple!75!black, ->] (3.0, 2.3) -- (4.4, 4.4) node[above right, font=\footnotesize] {$\gamma_c = \frac{3}{2}\alpha_B$};
+    % Uncoupled Galileon axis gamma_c = 0
+    \draw[ultra thick, orange!75!black] (3.0, 2.3) -- (5.8, 2.3) node[below left, font=\footnotesize] {$\gamma_c=0$ ($\Sigma>1$)};
+  \end{scope}
+
+  % Panel (b): Sound speed c_s^2(x_B) comparison
+  \begin{scope}[xshift=7.8cm]
+    \node[anchor=north west, font=\bfseries] at (-0.4, 5.2) {(b) Scalar Sound Speed $c_s^2(x_B)$ Stability Regimes};
+    \draw[->] (0,0) -- (6.0,0) node[right] {$x_B$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$c_s^2$};
+    % Scale: x_B in [0, 3] => x = 1.8 * x_B; c_s^2 in [0, 1.5] => y = 2.8 * c_s^2
+    \foreach \xb/\xx in {0/0, 0.5/0.9, 1.0/1.8, 2.0/3.6, 3.0/5.4} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below] {$\xb$};
+    }
+    \foreach \cs/\yy in {0.33/0.933, 0.67/1.867, 1.0/2.8, 1.33/3.733} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left] {$\cs$};
+    }
+    % Luminal speed line c_s^2 = 1 at y = 2.8
+    \fill[red!8] (0, 2.8) rectangle (5.6, 4.3);
+    \draw[dashed, red!75!black, thick] (0, 2.8) -- (5.6, 2.8) node[anchor=south east, font=\footnotesize] {Luminal Bound $c_s^2 = 1$};
+    \draw[dotted, blue!60!black, thick] (0, 1.867) -- (5.6, 1.867) node[anchor=south east, font=\footnotesize] {Braided Ceiling $c_s^2 = 2/3$};
+    % Matter-domination tracker (8 - xB)/(3*(2+xB)):
+    % xB=0: 4/3 (y=3.733); xB=0.5: 1.0 (y=2.8); xB=1.0: 7/9=0.778 (y=2.178); xB=2.0: 0.5 (y=1.4); xB=3.0: 5/15=0.333 (y=0.933)
+    \draw[ultra thick, orange!75!black]
+      (0, 3.733) .. controls (0.6, 2.95) and (1.8, 1.85) .. (5.4, 0.933);
+    \node[orange!70!black, font=\footnotesize, anchor=west] at (0.35, 3.55) {EdS Tracker ($c_s^2 \to 4/3$, Superluminal)};
+    % Braided attractor (8 - xB)/(12 + 3*xB):
+    % xB=0: 2/3 (y=1.867); xB=0.5: 7.5/13.5=0.556 (y=1.556); xB=1.0: 7/15=0.467 (y=1.307); xB=2.0: 6/18=0.333 (y=0.933); xB=3.0: 5/21=0.238 (y=0.667)
+    \draw[ultra thick, blue!75!black]
+      (0, 1.867) .. controls (1.2, 1.45) and (3.0, 1.0) .. (5.4, 0.667);
+    \node[blue!70!black, font=\footnotesize, anchor=west] at (1.5, 1.55) {\textbf{Braided Attractor ($c_s^2 < 2/3$)}};
+    % dS_4 self-accel (2 - xB)/(3*(2+xB)):
+    % xB=0: 1/3 (y=0.933); xB=0.5: 1.5/7.5=0.2 (y=0.56); xB=1.0: 1/9=0.111 (y=0.311); xB=2.0: 0 (y=0)
+    \draw[thick, teal!65!black]
+      (0, 0.933) .. controls (1.0, 0.5) and (2.2, 0.2) .. (3.6, 0);
+    \node[teal!60!black, font=\footnotesize, anchor=west] at (0.15, 0.22) {Self-Accel.\ $\mathrm{dS}_4$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Linear perturbation stability and ISW interference verified in Lean~4 (\texttt{WekkSut.\allowbreak GalileonDilatonCosmology}). \textbf{(a)} $(\alpha_B, \gamma_c)$ plane displaying the destructive-interference ISW-lock manifold $\alpha_B + 2\gamma_c = 0$, the opposite-sign $\Sigma < 1$ positive-ISW reinforcement regions, and the Vainshtein-braided ray $\gamma_c = \frac{3}{2}\alpha_B$. \textbf{(b)} Scalar sound speed $c_s^2(x_B)$ showing how conformal-dilaton braiding lowers $c_s^2$ strictly below $2/3$, curing the superluminal $c_s^2 \to 4/3$ self-accelerating tracker.}
+\label{fig:bs-isw}
+\end{figure}
+
+%======================================================================
+\section{Quasistatic Perturbations and ISW Destructive Interference}
+\label{sec:qsa}
+%======================================================================
+
+In the quasistatic sub-horizon limit, linearized Poisson and scalar constraints link Newtonian potential $\Psi$, scalar perturbation $v_x := H\delta\psi/\dot\psi$, and source $s := 4\pi G a^2\bar\rho_m\delta_m$ through $-2\Psi - \alpha_B v_x = s$ and $-\alpha_B\Psi - (B_{\mathrm{grad}} + \frac{1}{2}\alpha_B^2)v_x = -\gamma_c s$.
+
+\begin{theorem}[Exact 2$\times$2 Poisson--Cramer Solution and ISW Sign Structure]
+\label{thm:qsa}
+For any $B_{\mathrm{grad}} > 0$:
+\begin{enumerate}[label=(\roman*)]
+  \item The linear system has determinant $2B_{\mathrm{grad}}$ and exact solution $\Psi_J = -\frac{s}{2}\mu$, $\Phi_+ := \frac{1}{2}(\Phi_J + \Psi_J) = \Psi = -\frac{s}{2}\Sigma$, and slip $\eta = \Phi_J/\Psi_J$, where
+  \begin{equation}
+  \label{eq:mu-sigma}
+    \mu = 1 + \frac{(\alpha_B + 2\gamma_c)^2}{2B_{\mathrm{grad}}}, \qquad
+    \Sigma = 1 + \frac{\alpha_B(\alpha_B + 2\gamma_c)}{2B_{\mathrm{grad}}}, \qquad
+    \eta = \frac{B_{\mathrm{grad}} + \frac{1}{2}\alpha_B^2 - 2\gamma_c^2}{B_{\mathrm{grad}} + \frac{1}{2}(\alpha_B + 2\gamma_c)^2}.
+  \end{equation}
+  In the pure Brans--Dicke limit ($\alpha_B = 0, \gamma_c^2 = \beta_{\mathrm{conf}}^2 x_K$),~\eqref{eq:mu-sigma} reduces identically to $\mu = 1 + \aPPN^2$, $\Sigma = 1$, and $\eta = \gamma_{\mathrm{PPN}}$; in the uncoupled Galileon limit ($\gamma_c = 0$), $\mu = \Sigma \ge 1$ and $\eta = 1$.
+  \item Matter clustering always obeys $\mu \ge 1$, while ISW/lensing obeys $\Sigma = 1$ iff $\alpha_B = 0$ or $\alpha_B + 2\gamma_c = 0$ (\textbf{ISW-lock manifold}), and enters the positive-ISW reinforcement window $\Sigma < 1$ iff $\alpha_B$ and $\gamma_c$ have opposite signs satisfying $2|\gamma_c| > |\alpha_B|$ (Figure~\ref{fig:bs-isw}a).
+  \item Along the braided Vainshtein attractor ($B_0 = 4x_B, \gamma_c = \frac{3}{2}x_B$), leading perturbations simplify identically to $\mu - 1 = 2x_B$ and $\Sigma - 1 = \frac{1}{2}x_B$.
+\end{enumerate}
+(\texttt{Lean 4: quasistatic\_\allowbreak 2x2\_\allowbreak poisson\_\allowbreak cramer\_\allowbreak solution, quasistatic\_\allowbreak limits\_\allowbreak recovery\_\allowbreak BD\_\allowbreak and\_\allowbreak galileon, isw\_\allowbreak destructive\_\allowbreak interference\_\allowbreak and\_\allowbreak sign\_\allowbreak reversal, vainshtein\_\allowbreak braided\_\allowbreak subluminal\_\allowbreak attractor}.)
+\end{theorem}
+
+%======================================================================
+\section{Decisive Confrontation: Quasar $\Delta\alpha/\alpha(z)$, LLR, and EFT Cutoff Trade-Off}
+\label{sec:obs}
+%======================================================================
+
+Confronting natural $S = 1$ conformal Galileon--dilaton gravity with electromagnetic variation across cosmic time~\cite{Murphy2022} and Earth--Moon orbital dynamics~\cite{Dvali2003,HofmannMuller2018} exposes a dramatic falsification of Series~P1-I's static benchmark $\Lthree = \LthreeDE$:
+
+\begin{theorem}[High-Redshift Quasar Saturation and Falsification of $\Lthree = \LthreeDE$]
+\label{thm:quasars}
+\begin{enumerate}[label=(\roman*)]
+  \item Across matter domination ($H \propto (1+z)^{3/2}$, $\gamma_c(z) \propto (1+z)^{-3/2}$), integrating $-d\ln\alpha_{\mathrm{EM}}/\allowbreak d\ln a = 2\gamma_c$ gives a finite high-redshift limit:
+  \begin{align}
+  \label{eq:quasar-int}
+    \int_0^{z_{\max}} (1 + z)^{-5/2}\,dz &= \frac{2}{3}\bigl[1 - (1 + z_{\max})^{-3/2}\bigr] < \frac{2}{3} \qquad (\forall z_{\max} > 0), \nonumber\\
+    \lim_{z_{\max}\to\infty} \int_0^{z_{\max}} (1+z)^{-5/2}\,dz &= \frac{2}{3}.
+  \end{align}
+  \item At natural $S = 1$ ($\beta_{\mathrm{conf}} = \frac{1}{2\sqrt{2}}$), the linear conformal drift is $|d\ln\alpha_{\mathrm{EM}}/d\ln a|_0 = 1/2$, while the cosmological $\Lthree = \LthreeDE$ braided branch ($c_3 = 1$) gives $(2\gamma_{c0})^2 = \frac{1}{12\sqrt{2}}$, implying $2\gamma_{c0} \in (0.24, 0.25)$---violating ESPRESSO/VLT quasar limits ($|\Delta\alpha/\alpha| \le 10^{-6}$~\cite{Murphy2022}) by $> 2.4 \times 10^5 \times$ (and linear by $5 \times 10^5 \times$)!
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: quasar\_\allowbreak delta\_\allowbreak alpha\_\allowbreak redshift\_\allowbreak integral\_\allowbreak convergence, self\_\allowbreak accelerating\_\allowbreak and\_\allowbreak lambdaDE\_\allowbreak quasar\_\allowbreak falsification}.)\par}
+\end{theorem}
+
+\begin{theorem}[Exact Mass/Radius-Independent LLR Exclusion and Universal Low-$\Lthree$ Survival Window]
+\label{thm:llr}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Dvali--Gruzinov--Zaldarriaga Cancellation:} With positive parameters $(\alpha,\allowbreak G,\allowbreak M,\allowbreak r,\allowbreak \MPl,\allowbreak \Lthree)$ and Vainshtein radius $r_V =\allowbreak (8\alpha G M \MPl /\allowbreak \Lthree^3)^{1/3}$, both planetary mass $M$ and orbital radius $r$ cancel from perihelion precession~\cite{Dvali2003}:
+  \begin{equation}
+  \label{eq:llr-cancel}
+    \delta\dot\varpi_{\mathrm{LLR}} = \frac{3}{4}\alpha^2\sqrt{\frac{GM}{r^3}}\left(\frac{r}{r_V}\right)^{3/2} = \frac{3}{8\sqrt{2}}\,\alpha^{3/2}\sqrt{\frac{\Lthree^3}{\MPl}}.
+  \end{equation}
+  At $S = 1$ ($\alpha = 1/2$) and $\Lthree = \LthreeDE = (\MPl H_0^2)^{1/3}$,~\eqref{eq:llr-cancel} equals $\frac{3}{32}H_0 > 6.5\times 10^{-12}\,\mathrm{rad/yr}$ ($H_0 = 7.0\times 10^{-11}\,\mathrm{yr}^{-1}$), exceeding LLR precision ($|\delta\dot\varpi| \le 10^{-12}\,\mathrm{rad/yr}$~\cite{HofmannMuller2018}) by $> 6.5\times$ and forcing $\Lthree/\LthreeDE < 3/10$.
+  \item \textbf{Universal Low-$\Lthree$ Survival \& EFT Cutoff Trade-Off:} Setting $(\Lthree/\LthreeDE)^{3/2} \le 3\times 10^{-6}$ ($\Omega_m \ge 0.3, S = 1$) satisfies ESPRESSO quasars ($|\Delta\alpha/\alpha| < 10^{-6}$), LLR ($< 10^{-16}\,\mathrm{rad/yr}$), DESI linear growth ($|\mu - 1| < 10^{-6}$), and Planck ISW ($|\Sigma - 1| < 10^{-6}$) simultaneously, while tightening local Cassini/clock/MICROSCOPE screening by an extra $> 3\times 10^5\times$. Conversely, passing quasar bounds ($q^{3/2} \le 4\times 10^{-6}$, $q := \Lthree/\LthreeDE$) mathematically forces $\Lthree / \LthreeDE < 3\times 10^{-4}$ ($\LthreeDE / \Lthree > 3333$, Figure~\ref{fig:probe-survival}).
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: llr\_\allowbreak precession\_\allowbreak mass\_\allowbreak radius\_\allowbreak cancellation\_\allowbreak exact, llr\_\allowbreak excludes\_\allowbreak lambdaDE\_\allowbreak at\_\allowbreak natural\_\allowbreak S1, viable\_\allowbreak low\_\allowbreak lambda3\_\allowbreak universal\_\allowbreak window, eft\_\allowbreak strong\_\allowbreak coupling\_\allowbreak scale\_\allowbreak tradeoff}.)\par}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Log scale map across q = Lambda_3 / Lambda_3^DE from 10^-6 to 10^+2
+  \draw[->] (0,0) -- (13.6,0) node[right] {$\log_{10}(\Lambda_3 / \Lambda_3^{\mathrm{DE}})$};
+  \draw[->] (0,0) -- (0,5.2) node[above] {Constraint Margin ($\log_{10}\text{Ratio} > 0$: Safe)};
+  % x-axis: log10(q) in [-6, 1] -> x = 1.6*(logq + 6) + 0.8 (so -6->0.8, 0->10.4, 1->12.0)
+  \foreach \lq/\xx in {-6/0.8, -5/2.4, -4/4.0, -3/5.6, -2/7.2, -1/8.8, 0/10.4, 1/12.0} {
+    \draw (\xx, 0.08) -- (\xx, -0.08) node[below] {$\lq$};
+  }
+  % Survival zone q < 3e-4 (log10(q) < -3.52 => x < 4.77)
+  \fill[green!12] (0.8, 0) rectangle (4.77, 4.9);
+  \fill[red!8] (4.77, 0) rectangle (12.6, 4.9);
+  % Vertical lines
+  % Lambda_3^DE at log10(q)=0 => x=10.4
+  \draw[dashed, thick, gray!70!black] (10.4, 0) -- (10.4, 4.9) node[above, font=\footnotesize] {$\Lambda_3^{\mathrm{DE}}$ (P1-I)};
+  % LLR bound q < 0.285 (log10=-0.545 => x=9.53)
+  \draw[ultra thick, blue!75!black] (9.53, 0) -- (9.53, 4.9) node[above, font=\footnotesize, xshift=-8pt] {LLR Bound ($6.5\times$ Excl.\ at $\Lambda_3^{\mathrm{DE}}$)};
+  % ESPRESSO bound q < 3e-4 (log10=-3.52 => x=4.77)
+  \draw[ultra thick, purple!75!black] (4.77, 0) -- (4.77, 4.9) node[above, font=\footnotesize] {ESPRESSO/VLT Bound ($\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}}$)};
+  % Local Cassini/PTB/MICROSCOPE upper bound around log10(q) ~ +2.4 (note MICROSCOPE forces Lambda3 <= 6.36e-11 eV ~ 370 * LambdaDE => logq = 2.57)
+  % Let's place annotations cleanly inside safe vs excluded regions
+  \node[green!45!black, align=center, font=\small] at (2.8, 3.6) {\textbf{Universal Viable Window}\\ESPRESSO $\Delta\alpha/\alpha < 10^{-6}$\\LLR $< 10^{-16}\;\mathrm{rad/yr}$\\DESI/ISW $< 10^{-6}$\\Local Screening ($+3\times 10^5\times$)};
+  \node[red!65!black, align=center, font=\small] at (7.15, 3.5) {\textbf{Falsified by ESPRESSO}\\$|\Delta\alpha/\alpha| \sim 10^{-5}\text{--}10^{-1}$\\(Passes Local + LLR\\below $\log_{10} q = -0.55$)};
+  \node[orange!70!black, align=center, font=\footnotesize] at (11.55, 2.3) {\textbf{Falsified by}\\\textbf{LLR \&}\\\textbf{Quasars}};
+  \draw[<->, ultra thick, teal!65!black] (4.77, 1.1) -- (10.4, 1.1) node[midway, above, font=\footnotesize] {$> 3333\times$ Mandatory EFT Cutoff Reduction};
+  \filldraw[red!75!black] (10.4, 1.1) circle (2.8pt) node[below right, font=\footnotesize] {P1-I Local Benchmark};
+  \filldraw[green!55!black] (4.0, 1.1) circle (2.8pt) node[below, font=\footnotesize, yshift=-2pt] {$\Lambda_3 \approx 1.7\times 10^{-17}\;\mathrm{eV}$};
+\end{tikzpicture}%
+}
+\caption{Consolidated observational parameter space in $\log_{10}(\Lambda_3 / \Lambda_3^{\mathrm{DE}})$ at natural $S=1$ conformal coupling. While Series~P1-I's~\cite{PaperP1I} static benchmark $\Lambda_3^{\mathrm{DE}}$ passes Cassini, PTB clocks, and MICROSCOPE, Theorem~\ref{thm:llr} shows it is excluded by LLR ($6.5\times$) and Theorem~\ref{thm:quasars} shows it is excluded by ESPRESSO/VLT quasar $\Delta\alpha/\alpha$ bounds ($> 1.5\times 10^5\times$). Lowering $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}}$ ($\Lambda_3 \lesssim 3.6\times 10^{-17}\,\mathrm{eV}$) clears every local and cosmological bound simultaneously at an explicit $> 3333\times$ EFT strong-coupling cost.}
+\label{fig:probe-survival}
+\end{figure}
+
+%======================================================================
+\section{Machine-Checked Lean~4 Formal Verification}
+\label{sec:lean}
+%======================================================================
+
+All 16 theorems in Sections~\ref{sec:flrw}--\ref{sec:obs} are formally proved without \texttt{sorry} and without custom axioms inside \texttt{lean/\allowbreak WekkSut/\allowbreak GalileonDilatonCosmology.lean} (Lean~4 \texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}), verified within the \textbf{30-module, 420-declaration} \texttt{lean/AxiomAudit.lean} library (\texttt{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:lean-map-p6} indexes every theorem.
+
+\begin{table}[t]
+\centering
+\caption{Exact correspondence between Series~P1-III theorems and kernel-checked Lean~4 identifiers in \texttt{WekkSut/GalileonDilatonCosmology.lean} (audited via \texttt{AxiomAudit.lean}).}
+\label{tab:lean-map-p6}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Result & Mathematical Content & Lean~4 Theorem Identifier \\
+\midrule
+Theorem~\ref{thm:flrw}(i) & Canonical $2\beta_{\mathrm{conf}}^2 = \alpha_{\mathrm{PPN}}^2$ \& $\alpha_M^{(J)} = 2\gamma_c$ & \texttt{conformal\_dilaton\_canonical\_couplings\_exact} \\
+Theorem~\ref{thm:flrw}(ii) & FLRW $\rho_\psi' + 3H(\rho_\psi+P_\psi) = \dot\psi(J_\psi'+3HJ_\psi)$ & \texttt{flrw\_cubic\_galileon\_covariant\_conservation} \\
+Theorem~\ref{thm:flrw}(iii) & Exact closed-form dust integral $a^3 J_\psi - \frac{\beta\rho_{m0}}{\MPl}t$ & \texttt{flrw\_dust\_shift\_symmetry\_exact\_first\_integral} \\
+Eq.~\eqref{eq:eds-root} & EdS quadratic attractor $\dot\psi_+$ \& linear/braid bounds & \texttt{flrw\_matter\_domination\_quadratic\_attractor} \\
+Theorem~\ref{thm:bs}(i) & Unitary-gauge $D = x_K + 6x_B + \frac{3}{2}x_B^2 > 0$ & \texttt{bellini\_sawicki\_no\_ghost\_and\_unitary\_action} \\
+Theorem~\ref{thm:bs}(ii) & $\epsilon_H$-cancellation in $B_{\mathrm{grad}}$ \& $\mathrm{dS}_4$/tracker $c_s^2$ & \texttt{bellini\_sawicki\_sound\_speed\_epsilonH\_cancellation} \\
+Theorem~\ref{thm:qsa}(i) & $2\times 2$ Cramer solution, $(\mu, \Sigma, \eta)$, $\Phi_J+\Psi_J=2\Psi$ & \texttt{quasistatic\_2x2\_poisson\_cramer\_solution} \\
+Theorem~\ref{thm:qsa}(i) & Exact Brans--Dicke ($\Sigma=1$) \& Galileon ($\eta=1$) limits & \texttt{quasistatic\_limits\_recovery\_BD\_and\_galileon} \\
+Theorem~\ref{thm:qsa}(ii) & ISW-lock manifold $\alpha_B+2\gamma_c=0$ \& $\Sigma<1$ window & \texttt{isw\_destructive\_interference\_and\_sign\_reversal} \\
+Eq.~\eqref{eq:cs2-braid} & Strictly subluminal $0 < c_s^2 < 2/3$ braided attractor & \texttt{vainshtein\_braided\_subluminal\_attractor} \\
+Theorem~\ref{thm:quasars}(i) & Convergent $(1+z)^{-5/2}$ integral ($\to 2/3$) & \texttt{quasar\_delta\_alpha\_redshift\_integral\_convergence} \\
+Theorem~\ref{thm:quasars}(ii) & $10^5\times$ ESPRESSO exclusion of $\Lambda_3^{\mathrm{DE}}$ at $S=1$ & \texttt{self\_accelerating\_and\_lambdaDE\_quasar\_falsification} \\
+Theorem~\ref{thm:llr}(i) & Exact Dvali--Gruzinov--Zaldarriaga $(M, r)$ cancellation & \texttt{llr\_precession\_mass\_radius\_cancellation\_exact} \\
+Theorem~\ref{thm:llr}(i) & Exact $\frac{3}{32}H_0$ LLR exclusion ($\Lambda_3/\Lambda_3^{\mathrm{DE}} < 3/10$) & \texttt{llr\_excludes\_lambdaDE\_at\_natural\_S1} \\
+Theorem~\ref{thm:llr}(ii) & Simultaneous survival of quasars, LLR, DESI \& ISW & \texttt{viable\_low\_lambda3\_universal\_window} \\
+Theorem~\ref{thm:llr}(ii) & Mandatory $> 3333\times$ EFT cutoff reduction trade-off & \texttt{eft\_strong\_coupling\_scale\_tradeoff} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+
+Our complete analysis turns Series~P1-I's~\cite{PaperP1I} local Solar System parameter estimate into a sharp, quantitative cosmological criterion: \textbf{luminal ($c_T = 1$) cubic Galileon + dilaton--Maxwell gravity cannot survive cosmological spectroscopy and LLR at the dark-energy scale $\LthreeDE \approx 1.72\times 10^{-13}\,\mathrm{eV}$}, despite passing every Solar System Shapiro, optical-clock, and MICROSCOPE test there. Instead, cosmological viability selects a strictly subluminal ($c_s^2 < 2/3$) Vainshtein-braided window below $\Lthree \lesssim 3.6\times 10^{-17}\,\mathrm{eV}$ ($\Lambda_3/\Lambda_3^{\mathrm{DE}} < 3\times 10^{-4}$), purchasing universal empirical compliance across 4D cosmology and laboratory gravitation at an explicit $> 3333\times$ reduction in the cubic EFT strong-coupling cutoff (with full correlated DESI~DR1 $\rho$-sweep and MCMC dominance confirmed in Series~E1-I~\cite{PaperE1I}).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

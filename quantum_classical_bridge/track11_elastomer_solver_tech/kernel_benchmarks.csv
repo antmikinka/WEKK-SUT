@@ -1,0 +1,6 @@
+kernel,metric,wekk_kernel_value,baseline_name,baseline_value,speedup_or_gain
+Q7 Bessel-Spectral CN,"Max norm drift (nu=1.25, 2/3)",5.174e-14,Naive explicit Euler,Diverges (inf),> 1e14x norm stability
+Q7 FD Crank-Nicolson,Max norm drift on 1/z^2,6.994e-15,Naive explicit Euler,Diverges (inf),Unconditionally unitary
+Q1 Langer-WKB,Max rel err (AdS4 radion l=1..8),6.217e-15,Naive WKB (no +1/4x^2),1.920e-01,Exact spectrum (<1e-9)
+Q1 SWKB,Max abs err (AdS4 graviton l=0..7),1.137e-13,Naive WKB (no turning pts),Fails (no real roots),Exact unbroken SUSY
+Q6 MUSCL-KT (N=400),Burgers shock TVD ratio / overshoot,1.0019 / -5.61e-04,Naive Lax-Wendroff,2.4000 / +1.202,Zero Gibbs oscillations

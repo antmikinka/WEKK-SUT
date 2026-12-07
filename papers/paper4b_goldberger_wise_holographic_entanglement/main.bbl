@@ -1,0 +1,151 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperM2I}
+Anthony Mikinka.
+\newblock {Exact Integrability, Differential-Galois Sensitivity, and
+  Inverse-Kovacic Design of Five-Dimensional Scalar--Tensor Braneworlds
+  (Series~M2-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{PaperM2II}
+Anthony Mikinka.
+\newblock {Universal Coupling-Blind Graviton Localization, Exact Tensor--Scalar
+  Supersymmetric Spectra, and Higuchi Mass Gaps in Curved Five-Dimensional
+  Scalar--Tensor Braneworlds (Series~M2-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{BakGutperleHirano2003}
+Dongsu Bak, Michael Gutperle, and Shinji Hirano.
+\newblock A dilatonic deformation of {$AdS_5$} and its field theory dual.
+\newblock {\em Journal of High Energy Physics}, 05:072, 2003.
+
+\bibitem{LiuMezei2013}
+Hong Liu and M{\'a}rk Mezei.
+\newblock A refinement of entanglement entropy and the number of degrees of
+  freedom.
+\newblock {\em Journal of High Energy Physics}, 04:162, 2013.
+
+\bibitem{GengKarch2020}
+Hao Geng and Andreas Karch.
+\newblock Massive islands.
+\newblock {\em Journal of High Energy Physics}, 09:121, 2020.
+
+\bibitem{GengEtAl2021SciPost}
+Hao Geng, Andreas Karch, Carlos Perez-Pardavila, Suvrat Raju, Lisa Randall,
+  Marcos Riojas, and Sanjit Shashi.
+\newblock Information transfer with a gravitating bath.
+\newblock {\em SciPost Physics}, 10:103, 2021.
+
+\bibitem{GengEtAl2022JHEP}
+Hao Geng, Andreas Karch, Carlos Perez-Pardavila, Suvrat Raju, Lisa Randall,
+  Marcos Riojas, and Sanjit Shashi.
+\newblock Inconsistency of islands in theories with long-range gravity.
+\newblock {\em Journal of High Energy Physics}, 01:182, 2022.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\bibitem{GarrigaTanaka2000}
+Jaume Garriga and Takahiro Tanaka.
+\newblock Gravity in the brane-world.
+\newblock {\em Physical Review Letters}, 84(13):2778--2781, 2000.
+
+\bibitem{GoldbergerWise1999}
+Walter~D. Goldberger and Mark~B. Wise.
+\newblock Modulus stabilization with bulk fields.
+\newblock {\em Physical Review Letters}, 83(24):4922--4925, 1999.
+
+\bibitem{DeWolfeFreedmanGubserKarch2000}
+Oliver DeWolfe, Daniel~Z. Freedman, Steven~S. Gubser, and Andreas Karch.
+\newblock Modeling the fifth dimension with scalars and gravity.
+\newblock {\em Physical Review D}, 62(4):046008, 2000.
+
+\bibitem{RyuTakayanagi2006}
+Shinsei Ryu and Tadashi Takayanagi.
+\newblock Holographic derivation of entanglement entropy from the anti--de
+  {Sitter} space / conformal field theory correspondence.
+\newblock {\em Physical Review Letters}, 96(18):181602, 2006.
+
+\bibitem{HartmanMaldacena2013}
+Thomas Hartman and Juan Maldacena.
+\newblock Time evolution of entanglement entropy from black hole interiors.
+\newblock {\em Journal of High Energy Physics}, 05:014, 2013.
+
+\bibitem{ChenEtAl2020}
+Hong~Zhe Chen, Zachary Fisher, Juan Hernandez, Robert~C. Myers, Shan-Ming Ruan,
+  and Jing Wang.
+\newblock Quantum extremal islands made easy. {Part I}. {Entanglement} on the
+  brane.
+\newblock {\em Journal of High Energy Physics}, 10:166, 2020.
+
+\bibitem{PeningtonEtAl2022}
+Geoff Penington, Stephen~H. Shenker, Douglas Stanford, and Zhenbin Yang.
+\newblock Replica wormholes and the black hole interior.
+\newblock {\em Journal of High Energy Physics}, 03:205, 2022.
+
+\bibitem{AlmheiriMahajanMaldacenaZhao2020}
+Ahmed Almheiri, Raghu Mahajan, Juan Maldacena, and Ying Zhao.
+\newblock The {Page} curve of {Hawking} radiation from semiclassical geometry.
+\newblock {\em Journal of High Energy Physics}, 03:149, 2020.
+
+\bibitem{ChenEtAl2020PartII}
+Hong~Zhe Chen, Robert~C. Myers, Dominik Neuenfeld, Ignacio~A. Reyes, and Joshua
+  Sandor.
+\newblock Quantum extremal islands made easy. {Part II}. {Black} holes on the
+  brane.
+\newblock {\em Journal of High Energy Physics}, 12:025, 2020.
+
+\bibitem{GoldbergerWise2000}
+Walter~D. Goldberger and Mark~B. Wise.
+\newblock Phenomenology of a stabilized modulus.
+\newblock {\em Physics Letters B}, 475:275--279, 2000.
+
+\bibitem{CsakiGraesserRandallTerning1999}
+Csaba Cs{\'a}ki, Michael Graesser, Lisa Randall, and John Terning.
+\newblock Cosmology of brane models with radion stabilization.
+\newblock {\em Physical Review D}, 62:045015, 2000.
+
+\bibitem{Kaloper1999}
+Nemanja Kaloper.
+\newblock Bent domain walls as braneworlds.
+\newblock {\em Physical Review D}, 60:123506, 1999.
+
+\bibitem{KarchRandall2001}
+Andreas Karch and Lisa Randall.
+\newblock Locally localized gravity.
+\newblock {\em Journal of High Energy Physics}, 05:008, 2001.
+
+\bibitem{FreedmanGubserPilchWarner1999}
+Daniel~Z. Freedman, Steven~S. Gubser, Krzysztof Pilch, and Nicholas~P. Warner.
+\newblock Renormalization group flows from holography---supersymmetry and a
+  c-theorem.
+\newblock {\em Advances in Theoretical and Mathematical Physics}, 3:363--417,
+  1999.
+
+\bibitem{HenningsonSkenderis1998}
+M{\aa}ns Henningson and Kostas Skenderis.
+\newblock The holographic {Weyl} anomaly.
+\newblock {\em Journal of High Energy Physics}, 07:023, 1998.
+
+\bibitem{CasiniHuertaMyers2011}
+Horacio Casini, Marina Huerta, and Robert~C. Myers.
+\newblock Towards a derivation of holographic entanglement entropy.
+\newblock {\em Journal of High Energy Physics}, 05:036, 2011.
+
+\bibitem{GubserKlebanovPeet1996}
+Steven~S. Gubser, Igor~R. Klebanov, and Amanda~W. Peet.
+\newblock Entropy and temperature of black 3-branes.
+\newblock {\em Physical Review D}, 54:3915--3919, 1996.
+
+\end{thebibliography}

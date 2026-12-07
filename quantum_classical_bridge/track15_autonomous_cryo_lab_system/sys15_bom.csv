@@ -1,0 +1,10 @@
+item_id,subsystem,stage_T,item_name,specification,qty,unit_cost_usd,total_cost_usd
+SYS15-01,SYS15_Autocalib_Kit,20 mK / 100 mK,Dual-Range Nb rf-SQUID MQT Primary Thermometer Array,"Nb/Al-AlOx-Al die (Ic=2.0 uA, L=250 pH; C=80 fF, 2 pF, 20 pF MIM shunts)",2,3200.0,6400.0
+SYS15-02,SYS15_Autocalib_Kit,20 mK,Co-Located Reversible AQFP Fast-Bias & Fisher-Zero Modulator IC,"Nb 4-phase A3-cusp AQFP cells (0.0232 zJ/op @ 1 GHz, BER <= 1e-15)",1,4800.0,4800.0
+SYS15-03,SYS15_Autocalib_Kit,4.2 K,4.2 K AQFP 8:1 Multiplexer & Superconducting Tank Resonator,"Nb AQFP 8:1 mux/demux (12 zJ/op @ 5 GHz, Q_tank=2000 resonant clock)",2,5500.0,11000.0
+SYS15-04,SYS15_Autocalib_Kit,4.2 K,Q9 Tensioned BeCu/Au Faraday & Thermal Shield Assembly,"10 um Au-coated BeCu foil (100 N/m tension, g_sub=12.5 um, OFHC Cu frame)",1,12500.0,12500.0
+SYS15-05,SYS15_Autocalib_Kit,300 K - 20 mK,Multiplexed NbTi Coax & Cryogenic Optical Loom,8-ch NbTi/CuNi superconducting harness + 4 SM optical links (replaces 128 coax),1,9800.0,9800.0
+SYS15-06,SYS15_Autocalib_Kit,300 K,RFSoC Bayesian/Kalman & Fisher-Zero Host Controller,Zynq UltraScale+ FPGA/SoC + 16-bit low-noise flux DAC + Q11 solver firmware,1,11450.0,11450.0
+SYS15-07,SYS15_Autocalib_Kit,4.2 K,4.2 K Cryogenic HEMT LNA & Dual Isolator Pair,"4-8 GHz ultra-low-noise amplifier (T_n < 2.2 K, 10 mW/ch) + cryo-isolator",2,4250.0,8500.0
+DR-01,DR_Base_Platform,300 K - 20 mK,Dry Pulse-Tube Dilution Refrigerator Core,"10 kW compressor, 45 W@50 K, 1.5 W@4.2 K, 30 mW@800 mK, 20 uW@20 mK",1,340000.0,340000.0
+DR-02,DR_Base_Platform,300 K,Vibration Isolation Frame & Closed-Cycle 3He/4He Gas Rack,Minus-K / pneumatic isolator + turbopump + automated 3He/4He mixture manifold,1,45000.0,45000.0

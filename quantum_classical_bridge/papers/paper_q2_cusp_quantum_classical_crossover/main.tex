@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\emergencystretch=3em
+
+% Clean 0.95in margins without external geometry.sty
+\setlength{\oddsidemargin}{-0.30in}
+\setlength{\evensidemargin}{-0.30in}
+\setlength{\textwidth}{6.87in}
+\setlength{\topmargin}{-0.55in}
+\setlength{\textheight}{9.75in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{18pt}
+
+% Self-contained theorem/proof environments without external amsthm.sty
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\newcommand{\toprule}{\hline\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline\hline}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\MPl}{M_{\mathrm{Pl,red}}}
+\newcommand{\rhotilde}{\tilde{\rho}}
+\newcommand{\Veff}{\tilde{V}_{\mathrm{eff}}}
+\newcommand{\psitilde}{\tilde{\psi}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+
+\title{\textbf{Quantum Tunneling, Instanton Bounces, One-Loop Cusp Shift, and Quantum--Classical Crossover Inside the Whitney $A_3$ Scalar--Tensor Wedge}}
+
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In non-minimal dilaton--Maxwell scalar--tensor gravity with convex self-interaction $V(\varphi)=c(\varphi-\varphi_v)^p$, retaining the exact Einstein-frame conformal weight $A^4(\varphi)=(\varphi_0/\varphi)^2$ organizes the $(p,R)$ parameter space around a Whitney $A_3$ cusp catastrophe at $(p_*=48/23,\,x_*=23/3)$ with a bistable first-order coexistence wedge $p\in(2,48/23)$ rationally uniformized by $p(t)=48/(23+t^2)$, $x_{1,2}(t)=(23+t^2)/((1\pm t)(3\pm t))$ ($t\in(0,1)$). Here we derive and verify the complete quantum-statistical field theory and classical--quantum crossover of this cusp wedge. First, transforming to the exact canonical field $\psitilde(x)$ ($0$ symbolic residual in SymPy across $17$ identities), we prove closed-form spinodal barriers $\Delta U_\pm(t,\delta_\pm)=C_\pm(t)\delta_\pm^{3/2}+O(\delta_\pm^2)$, squared barrier-top curvatures $\hat{\omega}_{\mathrm{top},\pm}^2(t,\delta_\pm)=A_\pm(t)\delta_\pm^{1/2}+O(\delta_\pm)$, and a global Chudnovsky--Gorokhov--Blatter second-order quantum--thermal crossover at $T_0(p,R)=\hbar\omega_{\mathrm{top}}/(2\pi\kB)$ ($\delta_2<0$ across all $425$ wedge grid points; $T_0\approx 0.909\,\mathrm{K}$ at $t=1/2$, $\ell=50\,\mu\mathrm{m}$, $S=1$). Second, solving the 1D and 3D $s$-wave radial Schr\"odinger equations via tridiagonal discretization and complex-absorbing-potential resonances, together with $(3+1)$D $O(3)$ and $O(4)$ Euclidean bounce shooting, we verify WKB/Herring splittings ($\Delta E_{\mathrm{exact}}/\Delta E_{\mathrm{WKB}}\in[0.925,1.031]$), 1D/3D decay rates, thick-wall deviations exceeding $10\times$ near the spinodal, and spinodal completion exponents ($0.783$ vs.\ $3/4$ for $S_3$; $0.577$ vs.\ $1/2$ for $S_4$). Third, regulating the Linde infrared breakdown at the massless cusp via the 1-loop Hartree tadpole $\kappa_q=\langle\delta\psitilde^2\rangle$ yields exact linear shifts $dp_*/d\kappa_q=-0.016304$, $dx_*/d\kappa_q=+2.8508$, $dR_*/d\kappa_q=-0.076847$ (matched to $0.007\%$ by non-perturbative Gaussian convolution), certifying classical cusp rigidity in gravitational EFT ($\epsilon_{\mathrm{loop}}\approx 1.05\times 10^{-59}$ at $\ell=50\,\mu\mathrm{m}$) while bounding EFT validity to $\kappa_q\ll 0.1$. Finally, we construct the unified three-regime phase diagram and map the cusp onto a $\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ rf-SQUID ($\beta_L=1.519$, $T_0=195.9\,\mathrm{mK}$) and a two-mode $^{87}\mathrm{Rb}$ Bose--Einstein condensate ($\hbar_{\mathrm{eff}}=1/N$), demonstrating quantitative $O(\hbar_{\mathrm{eff}})$ recovery of classical Maxwell coexistence across all three systems.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Conformal dilaton--Maxwell scalar--tensor gravity~\cite{DamourPolyakov1994,KhouryWeltman2004,PaperP1I,PaperP1II} governs a dimensionless scalar $x:=\varphi/\varphi_v > 1$ coupled to conserved Einstein-frame dust density $\rhotilde$ through the dimensionless control ratio $R:=\rhotilde/(2c\varphi_0^{3/2}\varphi_v^{p-3/2}) > 0$ and the exact Einstein-frame potential (in units of $V_0:=c\varphi_0^2\varphi_v^{p-2}$)
+\begin{equation}
+\label{eq:Up-base}
+  U_p(x;R) = \frac{(x-1)^p}{x^2} + \frac{2R}{\sqrt{x}} = W_p(u) + 2Ru, \qquad u := x^{-1/2}\in(0,1),
+\end{equation}
+where $W_p(u)=u^{4-2p}(1-u^2)^p$. As established analytically and formally verified in Lean~4~\cite{PaperP1I,PaperP1II}, stationarity $dU_p/dx = (F_p(x)-R)/x^{3/2}=0$ defines the equilibrium response $F_p(x)=(x-1)^{p-1}[(p-2)x+2]/x^{3/2}$ with stability quadratic $Q_p(x)=(p-2)(2p-3)x^2+(5p-12)x+6$ and discriminant $\Delta(p)=p(48-23p)$. At $(p_*=48/23,\,x_*=23/3,\,R_*\approx 0.987670)$, the system exhibits an exact Whitney $A_3$ cusp catastrophe. Throughout the bistable coexistence wedge $2 < p < 48/23$, the spinodal folds $R_-(p):=F_p(x_2(p)) < R_+(p):=F_p(x_1(p))$ are rationally uniformized by $t\in(0,1)$:
+\begin{equation}
+\label{eq:rat-unif}
+  p(t) = \frac{48}{23+t^2}, \qquad
+  x_1(t) = \frac{23+t^2}{(1+t)(3+t)}, \qquad
+  x_2(t) = \frac{23+t^2}{(1-t)(3-t)}.
+\end{equation}
+
+While the classical thermodynamics, neutron-star domain walls, and thin-wall $O(3)/O(4)$ bounces of~\eqref{eq:Up-base} were established in~\cite{PaperP1II}, four fundamental quantum-statistical questions remained open: (1) exact analytical spinodal barriers $\Delta U_\pm$, barrier-top curvatures $\omega_{\mathrm{top}}$, and the order of the quantum--thermal crossover $T_0(p,R)$ inside the rational uniformization; (2) exact numerical 1D and 3D radial Schr\"odinger tunneling splittings, metastability decay widths, and thick-wall $(3+1)$D bounce actions beyond the thin-wall approximation; (3) the sign, magnitude, and EFT validity regime of 1-loop quantum shifts $(\delta p_*,\delta x_*,\delta R_*)$ of the classical cusp endpoint; and (4) a unified three-regime classical--quantum phase diagram directly bridged to macroscopic quantum tunneling (MQT) in superconducting rf-SQUIDs and ultracold Bose--Einstein condensates (BECs) with explicit $\hbar_{\mathrm{eff}}\to 0$ recovery of Maxwell coexistence. This work resolves all four completely.
+
+%======================================================================
+\section{Canonical Field Map, Spinodal Barriers, and Crossover Order}
+\label{sec:b21}
+%======================================================================
+
+\subsection{Exact Canonical Coordinate Bijection}
+
+In the Einstein frame of~\cite{PaperP1I}, the scalar kinetic term is $-\frac{1}{2}\varphi_0(3+\sigma_v/x)(\tilde{\partial}\ln x)^2$, where $\sigma_v:=\sigma/\varphi_v$ ($\sigma_v=S$ when $\varphi_v=\varphi_0$). Defining the dimensionless canonical field $\psitilde(x)$ via $d\psitilde/dx = \sqrt{3+\sigma_v/x}/x$ ($\psi_{\mathrm{phys}}=\sqrt{\varphi_0}\,\psitilde$) yields the exact elementary antiderivative (verified in SymPy with $0$ residual)
+\begin{equation}
+\label{eq:psi-map}
+  \psitilde(x) = -2w(x) + \sqrt{3}\ln\!\left(\frac{w(x)+\sqrt{3}}{w(x)-\sqrt{3}}\right) - C_0, \qquad w(x):=\sqrt{3+\frac{\sigma_v}{x}},
+\end{equation}
+where $C_0$ fixes $\psitilde(1)=0$. For $\sigma_v>0$, $\psitilde:(0,\infty)\to(-\infty,\infty)$ is a smooth bijection. Extending $V(\varphi)=c|\varphi-\varphi_v|^p$ continuously to $0<x<1$ yields a globally confining $C^2$-smooth asymmetric double well on $\psitilde\in\R$ (with $U_p\sim x^{-2}\to\infty$ as $x\to 0^+$ and $U_p\sim x^{p-2}\to\infty$ as $x\to\infty$). At any equilibrium $F_p(x_e)=R$, the canonical squared frequency $\omega^2=\omega_0^2\,\hat{\omega}^2$ ($\omega_0^2:=c\varphi_0\varphi_v^{p-2}$) obeys
+\begin{equation}
+\label{eq:omega-can}
+  \hat{\omega}^2(x_e) = \frac{d^2U_p}{d\psitilde^2}\Bigg|_{x_e} = \frac{(x_e-1)^{p-2}\,Q_p(x_e)}{2\,x_e^2\,(3+\sigma_v/x_e)}.
+\end{equation}
+
+\subsection{Exact Spinodal Scaling Laws in the Rational Uniformization}
+
+\begin{theorem}[Exact Spinodal Barrier and Crossover Scaling]
+\label{thm:spinodal-b21}
+Along the rational uniformization~\eqref{eq:rat-unif} for $t\in(0,1)$, the discriminant simplifies identically to $\Delta(p(t))=(t\,p(t))^2$, yielding rational stability slopes $Q'_{p(t)}(x_{1,2}(t)) = \mp \frac{48t}{23+t^2}$. Consequently, approaching either spinodal fold ($\delta_+:=R_+(t)-R\to 0^+$ near $x_1$, or $\delta_-:=R-R_-(t)\to 0^+$ near $x_2$), the barrier height and squared top curvature obey
+\begin{equation}
+\label{eq:spinodal-laws}
+  \Delta U_\pm(t,\delta_\pm) = C_\pm(t)\,\delta_\pm^{3/2} + O(\delta_\pm^2), \qquad
+  \hat{\omega}_{\mathrm{top},\pm}^2(t,\delta_\pm) = A_\pm(t)\,\delta_\pm^{1/2} + O(\delta_\pm),
+\end{equation}
+with exact algebraic prefactors (verified symbolically to $0$ residual in SymPy):
+\begin{equation}
+\label{eq:CA-exact}
+  C_\pm(t) = \frac{2}{3\,x_{1,2}(t)^{1/4}\bigl(x_{1,2}(t)-1\bigr)^{\frac{p(t)-2}{2}}}\sqrt{\frac{23+t^2}{3t}}, \qquad
+  A_\pm(t) = \frac{\bigl(x_{1,2}(t)-1\bigr)^{\frac{p(t)-2}{2}}}{x_{1,2}(t)^{3/4}\bigl(3+\sigma_v/x_{1,2}(t)\bigr)}\sqrt{\frac{48t}{23+t^2}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding $U_p(x_{1,2}+y; R_\pm\mp\delta_\pm)$ around $y=0$ gives $U_p'(x_{1,2})=\pm\delta_\pm/x_{1,2}^{3/2}$, $U_p''(x_{1,2})=0$, and $U_p'''(x_{1,2})=F_p''(x_{1,2})/x_{1,2}^{3/2}=\mp\frac{24t(x_{1,2}-1)^{p-2}}{(23+t^2)x_{1,2}^4}$. Balancing $U_p'(x_{1,2})+\frac{1}{2}U_p'''(x_{1,2})y^2=0$ locates $y_{\mathrm{meta,top}}=\mp\sqrt{2\delta_\pm/|F_p''(x_{1,2})|}$, whose cubic barrier integral yields $\Delta U_\pm = \frac{4\sqrt{2}}{3}\delta_\pm^{3/2}/(x_{1,2}^{3/2}\sqrt{|F_p''(x_{1,2})|}) = C_\pm(t)\delta_\pm^{3/2}$, while substituting $Q_p(x_{1,2}\pm y_0)\approx\pm Q_p'(x_{1,2})y_0$ into~\eqref{eq:omega-can} yields $A_\pm(t)\delta_\pm^{1/2}$. All $17$ symbolic identities verify with zero residual in SymPy.
+\end{proof}
+
+At the flagship rational witness $t=1/2$ ($p=64/31$, $x_1=31/7$, $x_2=93/5$), exact evaluation of $F_{64/31}$ gives $R_-(1/2)=0.844790$ and $R_+(1/2)=0.910465$ (refining the rounded Table~1 entries \texttt{0.8224} and \texttt{0.9001} in~\cite{PaperP1II}), with Maxwell coexistence $R_c(1/2)=0.881628$ and $\Delta U_+(1/2,\delta_+)$ matching~\eqref{eq:spinodal-laws} to relative error $5.28\times 10^{-7}$ at $\delta_+=10^{-6}$ (Table~\ref{tab:b21-bench}, Figure~\ref{fig:fig1}).
+
+\subsection{Global Second-Order Quantum--Thermal Crossover}
+
+By Affleck's periodic-instanton theorem~\cite{Affleck1981,Hanggi1990}, the transition between classical Kramers thermal activation and quantum instanton tunneling occurs at $T_0(p,R) = \hbar\omega_0\hat{\omega}_{\mathrm{top}}(p,R)/(2\pi\kB)$. Expanding the periodic Euclidean trajectory $\psitilde(\tau)$ around the barrier top with frequency $\Omega^2(\epsilon)=\omega_{\mathrm{top}}^2+\delta_2\epsilon^2$~\cite{Chudnovsky1992,GorokhovBlatter1997} determines whether the crossover is smooth (second-order, $\delta_2<0$) or sharp (first-order, $\delta_2>0$), where
+\begin{equation}
+\label{eq:cgb}
+  \delta_2(p,R) = -\frac{1}{8}\!\left(U_p^{(4)}(\psitilde_{\mathrm{top}}) + \frac{5\bigl[U_p'''(\psitilde_{\mathrm{top}})\bigr]^2}{3\,\hat{\omega}_{\mathrm{top}}^2}\right).
+\end{equation}
+Evaluating~\eqref{eq:cgb} across $425$ points spanning $t\in[0.05,0.85]$ and $(R-R_-)/(R_+-R_-)\in[0.02,0.98]$ yields $\delta_2\in[-0.01707,-0.001114] < 0$ at every point ($0$ first-order points), proving a \textbf{global second-order quantum--thermal crossover} across the entire WEKK-SUT cusp wedge. For the torsion-balance-safe benchmark $\ell=50\,\mu\mathrm{m}$ ($m_\psi=3.947\,\mathrm{meV}$, $S=1$, $\omega_0=5.581\,\mathrm{meV}$), $T_0(p,R_c)$ spans $0.190\,\mathrm{K}$ ($t=0.10$) to $0.909\,\mathrm{K}$ ($t=0.50$) and $1.396\,\mathrm{K}$ ($t=0.85$).
+
+\begin{table}[t]
+\centering
+\caption{Exact Maxwell coexistence and quantum--thermal crossover benchmarks inside the rational uniformization ($S=1$; physical $T_{0,c}$ evaluated at $\ell=50\,\mu\mathrm{m}$, $\omega_0=5.581\,\mathrm{meV}$).}
+\label{tab:b21-bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$t$ & $p(t)$ & $R_-(t)$ & $R_c(t)$ & $R_+(t)$ & $\Delta U_c$ & $\hat{\omega}_{\mathrm{top},c}$ & $\hat{T}_{0,c}$ & $T_{0,c}$ ($\ell=50\,\mu\mathrm{m}$) \\
+\midrule
+$0.10$ & $2.08605$ & $0.983125$ & $0.983395$ & $0.983652$ & $1.40\times 10^{-5}$ & $0.018455$ & $0.002937$ & $0.190\,\mathrm{K}$ \\
+$0.25$ & $2.08130$ & $0.956645$ & $0.961001$ & $0.964863$ & $5.53\times 10^{-4}$ & $0.045689$ & $0.007272$ & $0.471\,\mathrm{K}$ \\
+$0.35$ & $2.07590$ & $0.923293$ & $0.935507$ & $0.945819$ & $2.11\times 10^{-3}$ & $0.063248$ & $0.010066$ & $0.652\,\mathrm{K}$ \\
+$0.50$ & $2.06452$ & $0.844790$ & $0.881628$ & $0.910465$ & $8.66\times 10^{-3}$ & $0.088168$ & $0.014032$ & $0.909\,\mathrm{K}$ \\
+$0.65$ & $2.04931$ & $0.724781$ & $0.809121$ & $0.869974$ & $2.44\times 10^{-2}$ & $0.110727$ & $0.017623$ & $1.141\,\mathrm{K}$ \\
+$0.75$ & $2.03714$ & $0.615477$ & $0.750183$ & $0.841514$ & $4.30\times 10^{-2}$ & $0.124024$ & $0.019739$ & $1.278\,\mathrm{K}$ \\
+$0.85$ & $2.02340$ & $0.473068$ & $0.681750$ & $0.812662$ & $7.13\times 10^{-2}$ & $0.135474$ & $0.021561$ & $1.396\,\mathrm{K}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_spinodal_barrier_and_crossover.png}
+\caption{\textbf{(a)} Asymmetric double-well canonical potential $U_{64/31}(\psitilde;R)$ at $t=1/2$ across Maxwell coexistence $R_c$ and spinodal neighbors. \textbf{(b)} Exact numerical spinodal barrier $\Delta U_+$ and top curvature $\hat{\omega}_{\mathrm{top}}^2$ vs.\ Theorem~\ref{thm:spinodal-b21} asymptotes $\delta_+^{3/2}$ and $\delta_+^{1/2}$ (relative error $5.28\times 10^{-7}$ at $\delta_+=10^{-6}$). \textbf{(c)} Quantum--thermal crossover temperature $T_0(p,R_c)$ across $2<p<48/23$ at $\ell=50\,\mu\mathrm{m}$, $S=1$.}
+\label{fig:fig1}
+\end{figure}
+
+%======================================================================
+\section{1D/3D Quantum Tunneling, QFT Bounces, and 1-Loop Cusp Shift}
+\label{sec:b22}
+%======================================================================
+
+\subsection{Exact 1D Schr\"odinger Splitting and $\hbar_{\mathrm{eff}}\to 0$ Coexistence Recovery}
+
+Solving the 1D canonical Schr\"odinger equation $-\frac{1}{2}\hbar_{\mathrm{eff}}^2\phi''(\psitilde)+U_p(\psitilde;R)\phi=E\phi$ on an $N=1200$ finite-difference grid (grid-convergence relative difference $8.76\times 10^{-5}$ against $N=2000$) reveals how asymmetry between the two minima ($\hat{\omega}_L=0.1709 > \hat{\omega}_H=0.0804$ at $t=1/2$) shifts exact quantum level degeneracy away from classical Maxwell coexistence $R_c$:
+\begin{equation}
+\label{eq:Rres-shift}
+  R_{\mathrm{res}}(\hbar_{\mathrm{eff}}) - R_c = \frac{\hbar_{\mathrm{eff}}(\hat{\omega}_H - \hat{\omega}_L)}{4\bigl(x_L^{-1/2} - x_H^{-1/2}\bigr)} + O(\hbar_{\mathrm{eff}}^2),
+\end{equation}
+with linear slope $-0.054742$ at $t=1/2$. Tuning $R$ to the exact avoided crossing $R_{\mathrm{res}}(\hbar_{\mathrm{eff}})$, Table~\ref{tab:b22-split} compares the exact minimum splitting $\Delta E_{\min}$ against the asymmetric WKB/Herring formula $\Delta E_{\mathrm{WKB}} = \frac{\hbar_{\mathrm{eff}}\sqrt{\hat{\omega}_L\hat{\omega}_H}}{\pi}\exp(-S_E/\hbar_{\mathrm{eff}})$~\cite{Herring1962} (Figure~\ref{fig:fig2}a), achieving agreement within $0.925$–$1.031$ across three orders of magnitude in $\Delta E$.
+
+\begin{table}[t]
+\centering
+\caption{Exact 1D Schr\"odinger avoided-crossing splitting vs.\ WKB/Herring and $\hbar_{\mathrm{eff}}\to 0$ recovery of Maxwell coexistence $R_c=0.881628$ at $t=1/2$ ($p=64/31$).}
+\label{tab:b22-split}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\hbar_{\mathrm{eff}}$ & $R_{\mathrm{res}}$ & $R_{\mathrm{res}} - R_c$ & $\Delta E_{\mathrm{exact}}$ & $\Delta E_{\mathrm{WKB}}$ & $\Delta E_{\mathrm{exact}}/\Delta E_{\mathrm{WKB}}$ \\
+\midrule
+$0.080$ & $0.877672$ & $-0.003956$ & $3.521\times 10^{-4}$ & $3.805\times 10^{-4}$ & $0.9253$ \\
+$0.065$ & $0.878322$ & $-0.003306$ & $1.133\times 10^{-4}$ & $1.173\times 10^{-4}$ & $0.9661$ \\
+$0.050$ & $0.879028$ & $-0.002599$ & $1.822\times 10^{-5}$ & $1.825\times 10^{-5}$ & $0.9986$ \\
+$0.040$ & $0.879523$ & $-0.002105$ & $2.519\times 10^{-6}$ & $2.477\times 10^{-6}$ & $1.0171$ \\
+$0.032$ & $0.879929$ & $-0.001699$ & $2.145\times 10^{-7}$ & $2.081\times 10^{-7}$ & $1.0308$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{1D/3D Radial Metastability Decay and Thick-Wall $O(3)/O(4)$ Bounces}
+
+For overdense states $R\in(R_c, R_+)$ ($\hbar_{\mathrm{eff}}=0.008$ at $t=1/2$), introducing a quadratic Complex Absorbing Potential (CAP) $-i\eta(\psitilde-\psitilde_{\mathrm{cap}})^2\Theta(\psitilde-\psitilde_{\mathrm{cap}})$ strictly beyond the exit turning point isolates the metastable Gamow resonance $E_{\mathrm{res}}=E_r - i\hbar_{\mathrm{eff}}\Gamma_{\mathrm{exact}}/2$ (well localization $>93\%$, $>99.9\%$ at fractional overdensity $f\le 0.72$). In 1D, $\Gamma_{\mathrm{exact}}$ rises from $4.314\times 10^{-11}$ ($f=0.55$) to $1.344\times 10^{-3}$ ($f=0.84$) with $\Gamma_{\mathrm{exact}}/\Gamma_{\mathrm{WKB}}\in[0.847,1.034]$ evaluated at $E_r$. For the 3D $s$-wave radial equation ($u(0)=0$ at $\psitilde_L$, zero-point energy $\frac{3}{2}\hbar_{\mathrm{eff}}\hat{\omega}_L$), $\Gamma_{\mathrm{exact}}^{(3\mathrm{D})}=9.681\times 10^{-8}$ ($f=0.55$) and $3.877\times 10^{-5}$ ($f=0.65$), yielding $\Gamma_{\mathrm{exact}}^{(3\mathrm{D})}/\Gamma_{\mathrm{WKB}}^{(3\mathrm{D})}=1.413$ and $1.296$ (reflecting the $n=1$ radial-node WKB prefactor $\sim\sqrt{2\pi/e}\approx 1.52$; Figure~\ref{fig:fig2}b).
+
+In $(3+1)$D quantum field theory, integrating the radial $O(d)$ Euclidean bounce equation $\psitilde''+\frac{d-1}{\rho}\psitilde'=dU_p/d\psitilde$ ($d=3$ thermal, $d=4$ vacuum) by overshoot/undershoot shooting~\cite{Coleman1977,CallanColeman1977,Linde1983} demonstrates strong thick-wall corrections relative to~\cite{PaperP1II}'s thin-wall formula (with BPS tension $\sigma_{\mathrm{BPS}}=0.3804$ at $R_c(1/2)$): at $f=0.25$, $S_3^{\mathrm{exact}}=22{,}567$ vs.\ $S_3^{\mathrm{TW}}=26{,}494$ ($15\%$ reduction) and $S_4^{\mathrm{exact}}=1.107\times 10^7$ vs.\ $S_4^{\mathrm{TW}}=1.358\times 10^7$, whereas near the spinodal at $f=0.95$, $S_3^{\mathrm{exact}}=150.2$ vs.\ $2{,}014$ ($13.4\times$ reduction) and $S_4^{\mathrm{exact}}=18{,}402$ vs.\ $284{,}621$ ($15.5\times$ reduction). Asymptotically as $\delta_+\to 0^+$, shooting recovers the spinodal completion exponents $d\ln S_3/d\ln\delta_+=0.783$ (theory $3/4$) and $d\ln S_4/d\ln\delta_+=0.577$ (theory $1/2$; Figure~\ref{fig:fig2}c).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_quantum_tunneling_and_bounces.png}
+\caption{\textbf{(a)} Exact 1D Schr\"odinger avoided-crossing splitting vs.\ WKB/Herring across $1/\hbar_{\mathrm{eff}}$ at $t=0.35$ and $t=0.50$. \textbf{(b)} 1D and 3D $s$-wave radial CAP resonance decay rates vs.\ WKB at $\hbar_{\mathrm{eff}}=0.008$. \textbf{(c)} Exact $O(3)$ thermal and $O(4)$ vacuum bounce actions from ODE shooting vs.\ thin-wall asymptotes.}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{1-Loop Coleman--Weinberg / Hartree Quantum Shift of $(p_*,x_*)$}
+
+In $(3+1)$D Einstein frame, the 1-loop Coleman--Weinberg (CW) potential~\cite{ColemanWeinberg1973} is $\Delta V_{\mathrm{CW}} = V_0\epsilon_{\mathrm{loop}}\frac{[\hat{m}^2]^2}{64\pi^2}[\ln(\hat{m}^2/\hat{\mu}^2)-\frac{3}{2}]$ with dimensionless loop parameter $\epsilon_{\mathrm{loop}}:=\hbar\omega_0^2/\varphi_0 = (3+S)(m_\psi/\MPl)^2$. At the classical cusp $(p_*,x_*)$, however, $\hat{m}^2(x_*)=0$, so the pure MS-bar scalar CW term $\propto (\psitilde-\psitilde_*)^4\ln|\psitilde-\psitilde_*|^2$ undergoes \textbf{Linde infrared breakdown} (a divergent fourth derivative at the massless critical point). Regulating the IR singularity via the 1-loop Hartree / cutoff-regulated tadpole variance $\kappa_q:=\langle\delta\psitilde^2\rangle = \epsilon_{\mathrm{loop}}\Lambda_{\mathrm{EFT}}^2/(8\pi^2\omega_0^2)$,
+\begin{equation}
+\label{eq:U-hartree}
+  U_{\mathrm{eff}}(\psitilde;p,R,\kappa_q) = U_p(\psitilde;R) + \frac{\kappa_q}{2}\,U_p''(\psitilde;R),
+\end{equation}
+and solving $U_{\mathrm{eff}}'=U_{\mathrm{eff}}''=U_{\mathrm{eff}}'''=0$ via 5th-order Taylor-jet arithmetic yields exact linear shift slopes (Figure~\ref{fig:fig3}):
+\begin{equation}
+\label{eq:1loop-slopes}
+  \frac{dp_*}{d\kappa_q} = -0.0163043 < 0, \qquad
+  \frac{dx_*}{d\kappa_q} = +2.85082 > 0, \qquad
+  \frac{dR_*}{d\kappa_q} = -0.076847 < 0,
+\end{equation}
+verified at $\kappa_q=10^{-3}$ against non-perturbative Gaussian convolution $\langle U_p(\psitilde+z)\rangle_{z\sim\mathcal{N}(0,\kappa_q)}$ ($\delta p_*=-1.6304\times 10^{-5}$ vs.\ $-1.6303\times 10^{-5}$, $0.007\%$ discrepancy). Physically:
+\begin{itemize}
+  \item \textbf{Sign:} Quantum fluctuations strictly \emph{lower} $p_*$ ($\delta p_* < 0$), contracting the bistable wedge as thermal/quantum smearing washes out shallow barriers near the cusp.
+  \item \textbf{Magnitude \& EFT Validity:} For the submillimeter WEKK-SUT benchmark ($\ell=50\,\mu\mathrm{m}$, $S=1$), $\epsilon_{\mathrm{loop}} = 1.05\times 10^{-59}$ (yielding $\delta p_* = -3.48\times 10^{-35}$ even at $\Lambda_{\mathrm{EFT}}=1\,\mathrm{TeV}$), rigorously certifying classical cusp rigidity in 4D gravitational EFT. Perturbative cusp expansion holds for $\kappa_q \ll 0.1$ and breaks down at $\kappa_q\sim O(1)$ where fluctuations exceed the wedge width.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_one_loop_cusp_shift.png}
+\caption{\textbf{(a)} 1-loop Hartree cusp shifts $|\delta p_*|$ and $|\delta x_*|$ vs.\ $\kappa_q=\langle\delta\psitilde^2\rangle$, verified by non-perturbative Gaussian convolution at $\kappa_q=10^{-3}$ (black star). \textbf{(b)} Quantum cusp trajectory $(p_*(\kappa_q),R_*(\kappa_q))$ showing wedge contraction inside the classical spinodal envelope.}
+\label{fig:fig3}
+\end{figure}
+
+%======================================================================
+\section{Unified Three-Regime Phase Diagram and rf-SQUID / BEC Bridge}
+\label{sec:b23}
+%======================================================================
+
+Combining Theorems~\ref{thm:spinodal-b21} and~\eqref{eq:cgb} yields the complete three-regime phase diagram in $(p,R,T)$ (Figure~\ref{fig:fig4}a for $p=64/31$, $\ell=50\,\mu\mathrm{m}$, $S=1$):
+\begin{enumerate}
+  \item[\textbf{Regime I:}] \textbf{Deterministic Spinodal Roll-Off ($R < R_-(p)$ or $R > R_+(p)$):} $\Delta U = 0$; instantaneous classical relaxation on timescale $\omega_0^{-1}$.
+  \item[\textbf{Regime II:}] \textbf{Thermal Kramers Escape ($R_-<R<R_+$, $T>T_0(p,R)$):} Thermally activated escape at rate $\Gamma_{\mathrm{Kr}}\propto\exp(-\Delta U/\kB T)$~\cite{Hanggi1990}. Because $T_0\propto\delta_\pm^{1/4}\to 0$ at both folds, a narrow thermal classicalization strip always separates Regime~III from Regime~I at any $T>0$.
+  \item[\textbf{Regime III:}] \textbf{Quantum Instanton Tunneling ($R_-<R<R_+$, $T<T_0(p,R)$):} Tunneling-dominated escape $\Gamma_Q\propto\exp(-S_E/\hbar)$ below $T_0(p,R_c)=0.909\,\mathrm{K}$.
+\end{enumerate}
+
+\subsection{Quantitative rf-SQUID MQT and Double-Well BEC Analogs}
+
+To anchor these universal $A_3$ crossover laws in laboratory platforms, we map~\eqref{eq:Up-base} onto two macroscopic quantum systems (all $10$ cusp and spinodal identities verified in SymPy with $0$ residual):
+\begin{enumerate}
+  \item \textbf{$\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ rf-SQUID~\cite{CaldeiraLeggett1983,Clarke1988,Rouse1995}:} Potential $U_{\mathrm{SQ}}(\phi)/E_J = \frac{(\phi-\phi_{\mathrm{ext}})^2}{2\beta_L}-\cos\phi$ has its Whitney $A_3$ cusp at $(\beta_L^*=1,\,\phi_{\mathrm{ext}}^*=\pi)$. Using realistic device parameters ($I_c=2.0\,\mu\mathrm{A}$, $L=250\,\mathrm{pH}\implies\beta_L=1.5193$, $C=80\,\mathrm{fF}$, $\omega_J/(2\pi)=43.87\,\mathrm{GHz}$, $\hbar_{\mathrm{eff}}=0.04416$), the symmetric crossover temperature is $T_0=195.88\,\mathrm{mK}$ ($\Delta U/\kB=9.004\,\mathrm{K}$), separating MQT ($\Gamma_{\mathrm{MQT}}=1.90\times 10^{-14}\,\mathrm{Hz}$ at $\phi_{\mathrm{ext}}=\pi$, rising to $\sim 10^{10}\,\mathrm{Hz}$ near $\delta\phi_{\mathrm{ext},c}=0.2914\,\mathrm{rad}$) from $300\,\mathrm{mK}$ Kramers activation (Figure~\ref{fig:fig4}b).
+  \item \textbf{Two-Mode $^{87}\mathrm{Rb}$ Double-Well BEC~\cite{Smerzi1997,Albiez2005}:} Population imbalance $z=(N_L-N_R)/N$ obeys $u_{\mathrm{BEC}}(z)=-\frac{\Lambda}{2}z^2-\sqrt{1-z^2}+\Delta\mu\,z$ with cusp at $(\Lambda_*=1,\,z_*=0)$, spinodal folds $\Delta\mu_\pm=\pm(\Lambda^{2/3}-1)^{3/2}$, and effective Planck constant $\hbar_{\mathrm{eff}}=1/N$.
+\end{enumerate}
+
+Breaking $\mathbb{Z}_2$ symmetry weakly in both analogs ($-\epsilon_2\sin(2\phi)$ with $\epsilon_2=0.08$ for the rf-SQUID; $+\epsilon_u z^3$ with $\epsilon_u=0.12$ at $\Lambda=1.6$ for the $(N+1)$-dimensional Bose--Hubbard Hamiltonian) enables a direct quantitative test of the classical limit $\hbar_{\mathrm{eff}}\to 0$: as shown in Figure~\ref{fig:fig4}c, WEKK-SUT ($|R_{\mathrm{res}}-R_c| = 3.956\times 10^{-3}\to 1.699\times 10^{-3}$), the tilted rf-SQUID ($|\phi_{\mathrm{res}}-\phi_{\mathrm{eq}}| = 0.01013\to 0.00298$), and the $^{87}\mathrm{Rb}$ BEC ($|\Delta\mu_{\mathrm{res}}-\Delta\mu_{\mathrm{eq}}| = 2.958\times 10^{-3}\to 1.709\times 10^{-4}$ for $N=20\to 320$) all recover classical Maxwell coexistence linearly as $O(\hbar_{\mathrm{eff}})$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_unified_3regime_and_analog_bridge.png}
+\caption{\textbf{(a)} Unified three-regime $(R,T)$ phase diagram at $p=64/31$ ($\ell=50\,\mu\mathrm{m}, S=1$). \textbf{(b)} Nb rf-SQUID escape rate across bias $\delta\phi_{\mathrm{ext}}/\delta\phi_{\mathrm{ext},c}$ comparing MQT ($T\ll T_0\approx 196\,\mathrm{mK}$) and Kramers ($T=300\,\mathrm{mK}$). \textbf{(c)} Universal $O(\hbar_{\mathrm{eff}})$ recovery of classical Maxwell coexistence across WEKK-SUT, the tilted rf-SQUID, and the $^{87}\mathrm{Rb}$ double-well BEC ($\hbar_{\mathrm{eff}}=1/N$).}
+\label{fig:fig4}
+\end{figure}
+
+%======================================================================
+\section{Discussion and Scope Fences}
+\label{sec:discussion}
+%======================================================================
+
+Our results establish the complete quantum--classical bridge across the Whitney $A_3$ cusp wedge of conformal scalar--tensor gravity: exact algebraic spinodal scaling, a globally second-order crossover $T_0(p,R)$, benchmarked 1D/3D quantum tunneling and thick-wall $O(3)/O(4)$ bounces, a finite IR-regulated 1-loop Hartree cusp shift proving classical gravitational rigidity, and a quantitative MQT laboratory correspondence.
+
+Three scope fences govern interpretation: (i) the $0.909\,\mathrm{K}$ crossover scale applies specifically to the laboratory $\ell=50\,\mu\mathrm{m}$, $S=1$ dilaton benchmark, whereas in early-universe cosmology $O(3)/O(4)$ bubble nucleation governs phase completion; (ii) the 1-loop Hartree shift $\delta p_* = -0.016304\,\kappa_q$ requires a UV-regulated variance $\kappa_q\ll 0.1$ and does not alter gravitational EFT predictions ($\kappa_q\sim 10^{-59}$); and (iii) the rf-SQUID and BEC mappings represent structural $A_3$ normal-form universality rather than direct gravitational coupling to laboratory devices.
+
+\paragraph{Reproducibility Note.}
+All symbolic derivations ($17$ identities in Section~\ref{sec:b21} and $10$ analog identities in Section~\ref{sec:b23}) and numerical solvers are archived in \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track2\_\allowbreak catastrophe/} (\texttt{results\_\allowbreak track2.json}), with inline structured-reasoning milestones documented in \texttt{NOTE\_02\_\allowbreak cusp\_\allowbreak quantum\_\allowbreak tunneling\_\allowbreak crossover.md} (the \texttt{sequential-thinking} MCP tool ran at coordinator level while worker toolsets recorded reasoning steps inline).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

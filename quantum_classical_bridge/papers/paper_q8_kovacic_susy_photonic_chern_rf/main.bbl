@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock {Paper Q1}: Kovacic-to-{SUSY-QM} isomorphism, exact
+  {SWKB}/{Langer-WKB} correspondence, {K\"all\'en--Lehmann} bridge, and
+  classical waveguide analogs, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q1\_kovacic\_susy\_wkb\_waveguide}.
+
+\bibitem{PaperQ4}
+Anthony Mikinka.
+\newblock {Paper Q4}: Quantum {Hall} flux isomorphisms, de {Sitter} flux-vacuum
+  instanton crossovers, and eleven-dimensional {Witten} $m^{m,n}$ coupling
+  confrontation, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q4\_6d\_11d\_quantum\_hall\_flux\_witten}.
+
+\bibitem{FukuiHatsugaiSuzuki2005}
+Takahiro Fukui, Yasuhiro Hatsugai, and Hiroshi Suzuki.
+\newblock Chern numbers in discretized {Brillouin} zone: Efficient method of
+  computing (spin) {Hall} conductances.
+\newblock {\em Journal of the Physical Society of Japan}, 74:1674--1677, 2005.
+
+\bibitem{HaldaneRaghu2008}
+F.~D.~M. Haldane and S.~Raghu.
+\newblock Possible realization of directional optical waveguides in photonic
+  crystals with broken time-reversal symmetry.
+\newblock {\em Physical Review Letters}, 100:013904, 2008.
+
+\bibitem{KayMoses1956}
+Irvin Kay and Harry~E. Moses.
+\newblock Reflectionless transmission through dielectrics and scattering
+  potentials.
+\newblock {\em Journal of Applied Physics}, 27:1503--1508, 1956.
+
+\bibitem{CooperKhareSukhatme1995}
+Fred Cooper, Avinash Khare, and Uday Sukhatme.
+\newblock Supersymmetry and quantum mechanics.
+\newblock {\em Physics Reports}, 251:267--385, 1995.
+
+\bibitem{Miri2013SUSYOptics}
+Mohammad-Ali Miri, Matthias Heinrich, Ramy El-Ganainy, and Demetrios~N.
+  Christodoulides.
+\newblock Supersymmetric optical structures.
+\newblock {\em Physical Review Letters}, 110:233902, 2013.
+
+\bibitem{Heinrich2014SUSYMUX}
+Matthias Heinrich, Mohammad-Ali Miri, Simon St{\"u}tzer, Ramy El-Ganainy,
+  Stefan Nolte, Alexander Szameit, and Demetrios~N. Christodoulides.
+\newblock Supersymmetric mode converters.
+\newblock {\em Nature Communications}, 5:3698, 2014.
+
+\bibitem{WangChongJoannopoulosSoljacic2009}
+Zheng Wang, Yidong Chong, J.~D. Joannopoulos, and Marin Solja{\v{c}}i{\'c}.
+\newblock Observation of unidirectional backscattering-immune topological
+  electromagnetic states.
+\newblock {\em Nature}, 461:772--775, 2009.
+
+\bibitem{SkirloLuSoljacic2014}
+Scott~A. Skirlo, Ling Lu, and Marin Solja{\v{c}}i{\'c}.
+\newblock Multimode one-way waveguides of large {Chern} numbers.
+\newblock {\em Physical Review Letters}, 113:113904, 2014.
+
+\bibitem{Pozar2011Microwave}
+David~M. Pozar.
+\newblock {\em Microwave Engineering}.
+\newblock Wiley, 4th edition, 2011.
+
+\bibitem{BlanterBuxton2000}
+Daniel~S. Fisher and Patrick~A. Lee.
+\newblock Relation between conductivity and transmission matrix.
+\newblock {\em Physical Review B}, 23:6851--6854, 1981.
+
+\bibitem{BlanterCryoYIG2017}
+P.~Krantz, M.~Kjaergaard, F.~Yan, T.~P. Orlando, S.~Gustavsson, and W.~D.
+  Oliver.
+\newblock A quantum engineer's guide to superconducting qubits.
+\newblock {\em Applied Physics Reviews}, 6:021318, 2019.
+
+\bibitem{Webster1919Horn}
+Arthur~Gordon Webster.
+\newblock Acoustical impedance, and the theory of horns and of the phonograph.
+\newblock {\em Proceedings of the National Academy of Sciences}, 5:275--282,
+  1919.
+
+\bibitem{GarrigaSasaki2000}
+Jaume Garriga and Misao Sasaki.
+\newblock Brane-world creation and black holes.
+\newblock {\em Physical Review D}, 62:043523, 2000.
+
+\end{thebibliography}

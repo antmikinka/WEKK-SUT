@@ -1,0 +1,88 @@
+\begin{thebibliography}{10}
+
+\bibitem{Bennett1993Teleportation}
+Charles~H. Bennett, Gilles Brassard, Claude Cr{\'e}peau, Richard Jozsa, Asher
+  Peres, and William~K. Wootters.
+\newblock Teleporting an unknown quantum state via dual classical and
+  {E}instein--{P}odolsky--{R}osen channels.
+\newblock {\em Physical Review Letters}, 70(13):1895--1899, 1993.
+
+\bibitem{Sun2013OPA}
+Jie Sun, Erman Timurdogan, Ami Yaacobi, Ehsan~Shah Hosseini, and Michael~R.
+  Watts.
+\newblock Large-scale nanophotonic phased array.
+\newblock {\em Nature}, 493:195--199, 2013.
+
+\bibitem{Chakravarthula2019Wirtinger}
+Praneeth Chakravarthula, Yifan Peng, Joel Kollin, Henry Fuchs, and Felix Heide.
+\newblock Wirtinger holography for near-eye displays.
+\newblock {\em {ACM} Transactions on Graphics}, 38(6):213, 2019.
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock From {K}ovacic differential {G}alois theory to {W}itten {SUSY}
+  quantum mechanics, exact {SWKB}/{L}anger--{WKB} quantization, and classical
+  graded-index waveguides.
+\newblock {\em {WEKK-SUT} Quantum--Classical Bridge Series Q1}, 2026.
+\newblock Paper Q1, Track 1.
+
+\bibitem{PaperQ8}
+Anthony Mikinka.
+\newblock Foundry {$\mathrm{Si}_3\mathrm{N}_4$} {K}ovacic--{SUSY} photonic
+  couplers, topological {YIG} {C}hern isolators, and sub-$\$30$ acoustic
+  {W}ebster horns.
+\newblock {\em {WEKK-SUT} Quantum--Classical Bridge Series Q8}, 2026.
+\newblock Paper Q8, Track 8.
+
+\bibitem{PaperQ12}
+Anthony Mikinka.
+\newblock Cryo-optical million-qubit interconnects, photonic gyroscopes, and
+  reflectionless {$\mathrm{Si}_3\mathrm{N}_4$} waveguide routing.
+\newblock {\em {WEKK-SUT} Quantum--Classical Bridge Series Q12}, 2026.
+\newblock Paper Q12, Track 12.
+
+\bibitem{WoottersZurek1982}
+William~K. Wootters and Wojciech~H. Zurek.
+\newblock A single quantum cannot be cloned.
+\newblock {\em Nature}, 299:802--803, 1982.
+
+\bibitem{BuzekHillery1996}
+Vladim{\'\i}r Bu{\v{z}}ek and Mark Hillery.
+\newblock Quantum copying: Beyond the no-cloning theorem.
+\newblock {\em Physical Review A}, 54(3):1844--1852, 1996.
+
+\bibitem{MassarPopescu1995}
+Serge Massar and Sandu Popescu.
+\newblock Optimal extraction of information from finite quantum ensembles.
+\newblock {\em Physical Review Letters}, 74(8):1259--1263, 1995.
+
+\bibitem{Landauer1961}
+Rolf Landauer.
+\newblock Irreversibility and heat generation in the computing process.
+\newblock {\em {IBM} Journal of Research and Development}, 5(3):183--191, 1961.
+
+\bibitem{Bekenstein1981}
+Jacob~D. Bekenstein.
+\newblock Universal upper bound on the entropy-to-energy ratio for bounded
+  systems.
+\newblock {\em Physical Review D}, 23(2):287--298, 1981.
+
+\bibitem{GerchbergSaxton1972}
+Ralph~W. Gerchberg and W.~Owen Saxton.
+\newblock A practical algorithm for the determination of phase from image and
+  diffraction plane pictures.
+\newblock {\em Optik}, 35:237--246, 1972.
+
+\bibitem{Valivarthi2016Metro}
+Raju Valivarthi, Marcel{\'\i}~Grimau Puigibert, Qiang Zhou, Gabriel~H. Aguilar,
+  Varun~B. Verma, Francesco Marsili, Matthew~D. Shaw, Sae~Woo Nam, Daniel
+  Oblak, and Wolfgang Tittel.
+\newblock Quantum teleportation across a metropolitan fibre network.
+\newblock {\em Nature Photonics}, 10:676--680, 2016.
+
+\bibitem{Sangouard2011Repeater}
+Nicolas Sangouard, Christoph Simon, Hugues de~Riedmatten, and Nicolas Gisin.
+\newblock Quantum repeaters based on atomic ensembles and linear optics.
+\newblock {\em Reviews of Modern Physics}, 83(1):33--80, 2011.
+
+\end{thebibliography}

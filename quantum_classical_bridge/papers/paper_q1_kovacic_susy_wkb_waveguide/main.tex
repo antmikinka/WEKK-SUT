@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\setlength{\oddsidemargin}{-0.05in}
+\setlength{\evensidemargin}{-0.05in}
+\setlength{\topmargin}{-0.45in}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\providecommand{\texorpdfstring}[2]{#1}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\toprule}{\hline\noalign{\smallskip}}
+\newcommand{\midrule}{\noalign{\smallskip}\hline\noalign{\smallskip}}
+\newcommand{\bottomrule}{\noalign{\smallskip}\hline}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\dS}{\mathrm{dS}}
+
+\title{\texorpdfstring{\textbf{From Kovacic Differential Galois Theory to Witten SUSY Quantum Mechanics, Exact SWKB/Langer--WKB Quantization, and Classical Graded-Index Waveguides}\\[0.4em]
+\large Spectral Geometry, K\"all\'en--Lehmann Short-Range Gravity, and Photonic/Acoustic Analogs of Five-Dimensional Scalar--Tensor Braneworlds}{Kovacic-to-SUSY-QM Isomorphism, SWKB/Langer-WKB, and Waveguide Analogs}}
+
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an exact mathematical and experimental correspondence bridging five-dimensional running-coupling Brans--Dicke braneworlds~\cite{PaperM2I,PaperM2II}, Witten supersymmetric quantum mechanics (SUSY QM)~\cite{Witten1981,CooperKhareSukhatme1995}, semiclassical quantization, and classical photonic/acoustic waveguides.
+First (\textbf{Kovacic-to-SUSY-QM Isomorphism}), we prove symbolically in SymPy (zero residuals across 13 identities) that the $\chi$-space Kovacic logarithmic derivative $\tilde\omega_\pm(\chi) = A_{\mathrm{K}}(\chi) \pm \sqrt{B_{\mathrm{K}}(\chi)}$ solving $\tilde\omega_\pm^2 + \tilde\omega_\pm' = \omega_{\mathrm{K}}[W]$ maps via the Schwarzian identity $\omega_{\mathrm{K}}[W] = (\Theta')^2 - \frac{1}{2}\{\Theta,\chi\}$ and the physical graviton amplitude $A(z) = \chi^{1/2} e^{3\sigma/2} = \sqrt{Z(z)}$ directly to the conformal-coordinate Witten superpotential $W_{\mathrm{SUSY}}(z) = A'(z)/A(z) = \frac{C_*}{4Z\sqrt{B_{\mathrm{K}}}}(A_{\mathrm{K}} - r_{\mathrm{K}})$. This induces exact partner Hamiltonians $H_- \equiv H_{\mathrm{grav}} = Q^\dagger Q$ and $H_+ \equiv H_{\mathrm{rad}} = Q Q^\dagger$, exhibiting trigonometric P\"oschl--Teller~I shape invariance on $\AdS_4$ ($m_\ell^2 = 3\ell(\ell+1)|\Lambda_4|$), hyperbolic P\"oschl--Teller~II shape invariance on $\dS_4$ above the Garriga--Sasaki/Higuchi gap $\frac{9}{4}H^2 > 2H^2$, reflectionless integer-$\nu$ P\"oschl--Teller bands ($|T(E)|^2 \equiv 1$), and a universal $\delta$-well jump $[W_{\mathrm{SUSY}}]_{z_b} = -\kappa_5^2 e^{\sigma_b} T_b/(2\chi_b)$ across positive-tension $\chi_0$-hub scalar-kink branes.
+Second (\textbf{SWKB / Langer--WKB / K\"all\'en--Lehmann Correspondence}), we prove exactness of both Comtet--Bandrauk--Campbell SWKB and Langer-corrected WKB on $\AdS_4$ (verified to $5.35\times 10^{-51}$ in 50-digit \texttt{mpmath}, whereas naive WKB fails at $-1/(4x^2)$ and mispredicts $V_{\mathrm{rad}}$), quantify finite-$O(1)$ SWKB/Langer offsets ($\approx +0.21\alpha^2$) when a $\chi_0$-hub $\delta$-brane breaks continuous shape invariance, verify $\hbar_{\mathrm{eff}} \to 0$ Weyl-law recovery ($0.026\%$ error at $\hbar_{\mathrm{eff}}=0.01$), confirm exact hypergeometric vs.\ ODE transmission ($<2.3\times 10^{-8}$) and SUSY isospectrality for $\delta$-wells, and evaluate the K\"all\'en--Lehmann bridge recovering 5D $1/r^2$ short-range gravity ($\alpha r \ll 1$) and the $3.40\,\mathrm{meV}$ ($58.04\,\mu\mathrm{m}$, $S=1$) WEKK--SUT Yukawa pole.
+Third (\textbf{Classical Waveguide Analogs}), we derive the photonic refractive-index map $n_{\mathrm{eff}}^2(z) = 1 - V_{\mathrm{KK}}(z)/k_0^2$ and exact acoustic Webster-horn isomorphism $S_{\mathrm{duct}}(z) \propto Z(z)$, yielding concrete $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$ ($\lambda_0 = 1.55\,\mu\mathrm{m}$) and $0.50\,\mathrm{m}$ air-horn parameters together with a full-wave split-step beam-propagation vs.\ ray-caustic demonstration ($\Delta x_{\mathrm{focus}} = +13.34\,\mu\mathrm{m}$ diffractive shift).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Governance Anchors}
+\label{sec:intro}
+%======================================================================
+
+Five-dimensional scalar--tensor braneworlds with an arbitrary running Brans--Dicke coupling $\omega(\chi)$ on maximally symmetric 4D Einstein slices $d\hat{s}^2 = e^{2\sigma(y)} g_{\mu\nu}(x)\,dx^\mu dx^\nu + dy^2$ ($R_{\mu\nu}(g) = \Lambda_4 g_{\mu\nu}$) possess two complementary mathematical layers established in Series~M2-I~\cite{PaperM2I} and Series~M2-II~\cite{PaperM2II}:
+\begin{enumerate}
+  \item[(1)] At the \emph{background differential-Galois level}, eliminating the metric warp slope $w(\chi) = d\sigma/d\chi$ yields a $\chi$-space Schr\"odinger equation $\zeta''(\chi) = \omega_{\mathrm{K}}[W](\chi)\zeta(\chi)$ ($W(\chi) := 3\omega(\chi)+4 > 0$) whose universal Kovacic~\cite{Kovacic1986} logarithmic-derivative factorization $\omega_{\mathrm{K}}[W] = \tilde\omega_\pm^2 + \tilde\omega_\pm'$ classifies every rational coupling into Kovacic Case~1 or Case~2.
+  \item[(2)] At the \emph{linearized perturbation level} in conformal bulk coordinate $dz = e^{-\sigma(y)}dy$ ($z \equiv \tau$), transforming to 5D Einstein frame collapses the warp cube $Z(z) := \chi(z)e^{3\sigma(z)}$ to the $\omega$-blind harmonic oscillator $Z''(z) = 3\Lambda_4 Z(z)$ and factorizes the spin-2 graviton and spin-0 radion Schr\"odinger operators into an $\mathcal{N}=1$ supersymmetric pair $H_{\mathrm{grav}} = Q^\dagger Q$ and $H_{\mathrm{rad}} = Q Q^\dagger$.
+\end{enumerate}
+
+While those two structures were derived and formally verified in Lean~4 separately in~\cite{PaperM2I,PaperM2II}, three foundational bridges connecting mathematical integrability, semiclassical quantum mechanics, and classical laboratory wave physics remained open:
+\begin{itemize}
+  \item \textbf{B1.1 (Kovacic $\leftrightarrow$ SUSY QM):} How does the $\chi$-space Kovacic Case-1/Case-2 Riccati solution $\tilde\omega_\pm(\chi)$ map constructively into the conformal-coordinate Witten superpotential $W_{\mathrm{SUSY}}(z)$, what shape-invariance and reflectionless classes emerge across $\AdS_4/\mathrm{Mink}_4/\dS_4$, and how does a thin positive-tension $\chi_0$-hub $\delta$-brane (a pure scalar-kink brane with $[\sigma']=0$, $[\chi']<0$ at $\omega(\chi_0)=0$) imprint itself onto $H_{\mathrm{grav}}$ and $H_{\mathrm{rad}}$?
+  \item \textbf{B1.2 (Exact vs.\ SWKB / Langer--WKB / Weyl / K\"all\'en--Lehmann):} When are SWKB~\cite{ComtetBandraukCampbell1985} and Langer-corrected WKB~\cite{Langer1937} exact, why does naive WKB fail at the $-1/(4x^2)$ Friedrichs endpoints, how is exactness broken at $O(1)$ by a $\chi_0$-hub $\delta$-brane while recovering Weyl's law as $\hbar_{\mathrm{eff}} \to 0$, and how does the quantum KK spectral density sum to classical short-range $1/r^2$ and Yukawa corrections?
+  \item \textbf{B1.3 (Graded-Index Photonic \& Acoustic Waveguide Analogs):} How can 5D graviton localization, the $\chi_0$-hub $\delta$-well, and the $\dS_4$ Garriga--Sasaki/Higuchi gap be mapped quantitatively onto planar graded-index (GRIN) optical waveguides and acoustic Webster horns~\cite{Webster1919}, and how does full-wave propagation regularize classical ray caustics?
+\end{itemize}
+
+This paper derives and verifies all three bridges cleanly, citing the underlying Lean-4-verified corpus~\cite{PaperM2I,PaperM2II,PaperE1II} without altering any prior results, and pairing every analytical claim with deterministic SymPy, 50-digit \texttt{mpmath}, and SciPy checks stored in \texttt{results\_track1.json}.
+
+%======================================================================
+\section{B1.1: Kovacic-to-SUSY-QM Isomorphism and $\chi_0$-Hub $\delta$-Branes}
+\label{sec:b1_1}
+%======================================================================
+
+\subsection{From $\chi$-Space Kovacic Factorization to Conformal Witten SUSY QM}
+
+For any $C^2$ non-ghost coupling $W(\chi) := 3\omega(\chi) + 4 > 0$ at $V \equiv 0$, the curved-slice Riccati equation $w'(\chi) = 3w^2 + R_1[W]w + R_0[W]$ maps via $w = -z_{\mathrm{Ric}}'/(3z_{\mathrm{Ric}})$ and $z_{\mathrm{Ric}} = \zeta(\chi)\chi^{1/2}W(\chi)^{1/4}$ to $\zeta''(\chi) = \omega_{\mathrm{K}}[W](\chi)\zeta(\chi)$, where~\cite{PaperM2I}
+\begin{equation}
+\label{eq:kov-factor}
+  \omega_{\mathrm{K}}[W](\chi) = \tilde\omega_\pm(\chi)^2 + \tilde\omega_\pm'(\chi), \qquad
+  \tilde\omega_\pm(\chi) := A_{\mathrm{K}}(\chi) \pm \sqrt{B_{\mathrm{K}}(\chi)},
+\end{equation}
+with $A_{\mathrm{K}}(\chi) := \frac{1}{2\chi} - \frac{W'(\chi)}{4W(\chi)}$, $B_{\mathrm{K}}(\chi) := \frac{W(\chi)}{4\chi^2}$, and exact cross-term cancellation $2A_{\mathrm{K}} + B_{\mathrm{K}}'/(2B_{\mathrm{K}}) \equiv 0$. Introducing the canonical phase $\Theta(\chi) := \int \sqrt{B_{\mathrm{K}}(\chi)}\,d\chi = \int \frac{\sqrt{W(\chi)}}{2\chi}\,d\chi$ exposes the Liouville--Schwarzian origin of~\eqref{eq:kov-factor}.
+
+\begin{theorem}[Kovacic--Schwarzian--Witten Isomorphism]
+\label{thm:kov-susy}
+Let $z \equiv \tau$ ($dz = e^{-\sigma(y)}dy$) be the conformal bulk coordinate, let $A(z) := \chi(z)^{1/2}e^{3\sigma(z)/2} = \sqrt{Z(z)}$ be the physical spin-2 graviton zero-mode amplitude, and let $\zeta(\chi) = \chi^{1/2}W(\chi)^{-1/4}(c_+ e^{\Theta(\chi)} + c_- e^{-\Theta(\chi)})$ be any general Kovacic solution with logarithmic derivative $r_{\mathrm{K}}(\chi) := \zeta'(\chi)/\zeta(\chi)$. Then:
+\begin{enumerate}
+  \item[(i)] \textbf{Schwarzian Identity:} $\omega_{\mathrm{K}}[W](\chi) \equiv \bigl(\Theta'(\chi)\bigr)^2 - \frac{1}{2}\{\Theta,\chi\}$, where $\{\Theta,\chi\} = \frac{\Theta'''}{\Theta'} - \frac{3}{2}\bigl(\frac{\Theta''}{\Theta'}\bigr)^2$ is the Schwarzian derivative, mapping $\zeta'' = \omega_{\mathrm{K}}\zeta$ to the constant-potential Helmholtz equation $\tilde\zeta''(\Theta) = \tilde\zeta(\Theta)$.
+  \item[(ii)] \textbf{Exact Chain-Rule Bridge to $W_{\mathrm{SUSY}}(z)$:} Along every vacuum solution with conserved Noether current $\mathcal{J}_5 = e^{4\sigma}\chi'\sqrt{W(\chi)} = C_* \neq 0$,
+  \begin{equation}
+  \label{eq:logZ-kov}
+    \frac{d\ln Z}{d\chi} = A_{\mathrm{K}}(\chi) - r_{\mathrm{K}}(\chi), \qquad
+    W_{\mathrm{SUSY}}(z) := \frac{A'(z)}{A(z)} = \frac{C_*}{4 Z(z)\sqrt{B_{\mathrm{K}}(\chi)}}\bigl(A_{\mathrm{K}}(\chi) - r_{\mathrm{K}}(\chi)\bigr).
+  \end{equation}
+  In particular, along the two Kovacic Case-1/Case-2 fundamental branches $r_{\mathrm{K}} = \tilde\omega_\pm$ ($c_- = 0$ or $c_+ = 0$, the $\mathrm{Mink}_4$ separatrix), $A_{\mathrm{K}}(\chi)$ cancels identically, yielding $W_{\mathrm{SUSY}}^{(\pm)}(z) = \mp \frac{C_*}{4Z(z)}$; on the positive-$Z$ conformal domain, $Z_+(z) = \frac{C_*}{2}(z_0 - z)$ for $z < z_0$ ($+$ branch, $W_{\mathrm{SUSY}}^{(+)} = -\frac{1}{2(z_0 - z)}$) and $Z_-(z) = \frac{C_*}{2}z$ for $z > 0$ ($-$ branch, $W_{\mathrm{SUSY}}^{(-)} = +\frac{1}{2z}$). For Designer Family~I~\cite{PaperM2I}, $W(\chi) = \bigl(\frac{2\chi}{\chi+\mu}\bigr)^2$ places the background in Kovacic Case~1 with rational $\tilde\omega_+(\chi) = \frac{3}{2(\chi+\mu)}$.
+  \item[(iii)] \textbf{Partner Hamiltonians:} Defining $Q := \partial_z - W_{\mathrm{SUSY}}(z)$ and $Q^\dagger := -\partial_z - W_{\mathrm{SUSY}}(z)$ on $Z''(z) = 3\Lambda_4 Z(z)$ produces exact Witten SUSY QM partners~\cite{Witten1981,PaperM2II}
+  \begin{align}
+    H_- \equiv H_{\mathrm{grav}} &= Q^\dagger Q = -\partial_z^2 + V_{\mathrm{grav}}(z), & V_{\mathrm{grav}}(z) &= W_{\mathrm{SUSY}}^2 + W_{\mathrm{SUSY}}' = -\frac{1}{4}\left(\frac{Z'}{Z}\right)^2 + \frac{3}{2}\Lambda_4, \\
+    H_+ \equiv H_{\mathrm{rad}} &= Q Q^\dagger = -\partial_z^2 + V_{\mathrm{rad}}(z), & V_{\mathrm{rad}}(z) &= W_{\mathrm{SUSY}}^2 - W_{\mathrm{SUSY}}' = +\frac{3}{4}\left(\frac{Z'}{Z}\right)^2 - \frac{3}{2}\Lambda_4,
+  \end{align}
+  satisfying $Q A(z) = 0$, $H_{\mathrm{grav}} A(z) = 0$, and $Q(H_{\mathrm{grav}}\psi) = H_{\mathrm{rad}}(Q\psi)$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All five identities—cross-term cancellation, Kovacic Riccati residual, Schwarzian identity, chain-rule log-derivative~\eqref{eq:logZ-kov}, and partner/intertwining relations—are verified symbolically in SymPy (\texttt{prove\_b1\_1\_symbolic()}) with zero residual.
+\end{proof}
+
+\subsection{Shape Invariance, Reflectionless Bands, and the $\chi_0$-Hub $\delta$-Brane}
+
+Specializing Theorem~\ref{thm:kov-susy} across $\Lambda_4 \in \R$ ($\alpha := \sqrt{3|\Lambda_4|}$) and smoothed domain-wall regulators yields four exact SUSY classes (Figure~\ref{fig:b1_1_potentials}, Table~\ref{tab:susy-classes}):
+
+\begin{table}[t]
+\centering
+\caption{Classification of Kovacic-induced Witten SUSY QM Hamiltonians across the curved-slice trichotomy, smoothed P\"oschl--Teller walls, and the thin $\chi_0$-hub $\delta$-brane.}
+\label{tab:susy-classes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Sector / Brane & $W_{\mathrm{SUSY}}(z)$ & Shape-Invariance Map & $H_{\mathrm{grav}}$ Zero Mode & Spectral Gap / Scattering \\
+\midrule
+$\AdS_4$ ($\Lambda_4 < 0$) & $-\frac{\alpha}{2}\tan(\alpha z)$ & $V_+(a_0) = V_-(a_0+\alpha) + (a_0+\alpha)^2 - a_0^2$ & Normalizable ($m_0^2=0$) & $m_\ell^2 = \ell(\ell+1)\alpha^2$; radion $m_1^2 = 2\alpha^2$ \\
+$\mathrm{Mink}_4$ ($\Lambda_4 = 0$) & $\pm \frac{1}{2z}$ & Scale-invariant ($-1/(4z^2)$ vs $+3/(4z^2)$) & Non-norm.\ on $(0,\infty)$ & Bessel continuum $m > 0$ \\
+$\dS_4$ ($\Lambda_4 = 3H^2$) & $\frac{\alpha}{2}\coth(\alpha z)$ & $V_+(a_0) = V_-(a_0+\alpha) + a_0^2 - (a_0+\alpha)^2$ & Non-norm.\ ($\sinh^{1/2}\alpha z$) & Continuum $\ge \frac{9}{4}H^2 > 2H^2$ (Higuchi safe) \\
+PT Thick Wall & $-\nu\alpha\tanh(\alpha z)$ & $V_+(\nu) = V_-(\nu-1) + \alpha^2(2\nu-1)$ & $\sech^\nu(\alpha z) \in L^2$ & Reflectionless $|T|^2 \equiv 1$ for $\nu \in \Z_{\ge 1}$ \\
+$\chi_0$-Hub $\delta$-Brane & $-\frac{\gamma_0}{2}\sgn(z) + \cdots$ & Broken continuous shape invariance & Localized at $\chi_0$ & $|T_-|^2 = |T_+|^2 = \frac{4k^2}{4k^2+\gamma_0^2} < 1$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{enumerate}
+  \item[(1)] \textbf{$\AdS_4$ Trigonometric P\"oschl--Teller~I ($\Lambda_4 = -\alpha^2/3 < 0$):} $Z_-(z) = \kappa_-^{-1}\cos(\alpha z)$ ($|z| < \frac{\pi}{2\alpha}$) gives $W_{\mathrm{SUSY}}(z;a_0) = -a_0\tan(\alpha z)$ with $a_0 = \alpha/2$. Gendenshtein shape invariance~\cite{Gendenshtein1983} $V_+(z;a_0) = V_-(z;a_0+\alpha) + (a_0+\alpha)^2 - a_0^2$ directly generates $m_\ell^2 = a_\ell^2 - a_0^2 = (\ell+\frac{1}{2})^2\alpha^2 - \frac{1}{4}\alpha^2 = \ell(\ell+1)\alpha^2$, with Legendre eigenmodes $\psi_\ell = \sqrt{\cos\alpha z}\,P_\ell(\sin\alpha z)$ ($\ell\ge 0$) and gapped radion modes $u_\ell = \cos^{3/2}(\alpha z)P_\ell'(\sin\alpha z)$ ($\ell \ge 1$), verified symbolically through $\ell = 4$.
+  \item[(2)] \textbf{$\dS_4$ Hyperbolic P\"oschl--Teller~II ($\Lambda_4 = 3H^2 > 0$):} $Z_+(z) = \kappa_+^{-1}\sinh(\alpha z)$ ($z>0$, $\alpha=3H$) gives $W_{\mathrm{SUSY}}(z;a_0) = a_0\coth(\alpha z)$ with $a_0 = \frac{3}{2}H$. Here $\coth^2 = 1 + \csch^2$ flips the sign of the parameter-shift constant: $V_+(z;a_0) = V_-(z;a_0+\alpha) + a_0^2 - (a_0+\alpha)^2$ (verified with zero SymPy residual). Because $A(z) \sim e^{3Hz/2} \notin L^2(0,\infty)$, no discrete bound state exists and the continuous spectrum starts at the Garriga--Sasaki gap $m_{\mathrm{gap}}^2 = a_0^2 = \frac{9}{4}H^2$, safely above the Higuchi bound $2H^2$~\cite{Higuchi1987,GarrigaSasaki2000}.
+  \item[(3)] \textbf{Reflectionless P\"oschl--Teller Thick-Brane Band:} Smoothing a kink superpotential via $W_{\mathrm{PT}}(z) = -\nu\alpha\tanh(\alpha z)$ yields $V_-(z) = \nu^2\alpha^2 - \nu(\nu+1)\alpha^2\sech^2(\alpha z)$ and $V_+(z) = \nu^2\alpha^2 - \nu(\nu-1)\alpha^2\sech^2(\alpha z)$, satisfying $V_+(z;\nu) = V_-(z;\nu-1) + \alpha^2(2\nu-1)$ and reflectionless transmission $|T(E)|^2 = \frac{\sinh^2(\pi k/\alpha)}{\sinh^2(\pi k/\alpha) + \sin^2(\pi\nu)} \equiv 1$ for every integer $\nu \in \Z_{\ge 1}$ ($k = \sqrt{E - \nu^2\alpha^2}$).
+\end{enumerate}
+
+\begin{proposition}[$\chi_0$-Hub Positive-Tension $\delta$-Brane Junction Law]
+\label{prop:chi0-delta}
+In proper distance $y$, the canonical invariant charge density $J(y) := 3\chi(y)\sigma'(y) + \chi'(y)$ satisfies $W_{\mathrm{SUSY}}(z) = \frac{e^{\sigma}J(y)}{2\chi}$. Across any thin tension brane at $y=y_b$ ($z=z_b$) obeying the Israel and scalar junction condition $T_b = -[J]_{y_b}/\kappa_5^2$ (as established for the $\chi_0$-hub pure-tension scalar-kink brane at $\omega(\chi_0) = 0$ where $[\sigma'] = 0$ yet $[\chi'] = -\kappa_5^2 T_b < 0$), the superpotential jumps discontinuously by
+\begin{equation}
+\label{eq:wsusy-delta-jump}
+  [W_{\mathrm{SUSY}}]_{z_b} = -\frac{\kappa_5^2 e^{\sigma_b}}{2\chi_b}\,T_b =: -\gamma_0 < 0 \qquad (T_b > 0).
+\end{equation}
+Consequently, $V_{\mathrm{grav}}(z)$ acquires an attractive Dirac $\delta$-well $-\gamma_0\delta(z-z_b)$ supporting a localized $m_0^2 = 0$ graviton mode, while $V_{\mathrm{rad}}(z)$ acquires a repulsive barrier $+\gamma_0\delta(z-z_b)$ removing the radion zero mode.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_kovacic_susy_potentials.pdf}
+\caption{Kovacic-induced Witten SUSY QM potentials: \textbf{(a)} $\AdS_4$ shape-invariant pair $V_{\mathrm{grav}}$ vs.\ $V_{\mathrm{rad}}$ with Friedrichs $-1/(4x^2)$ vs.\ $+3/(4x^2)$ walls; \textbf{(b)} $\dS_4$ potentials asymptoting to the Garriga--Sasaki edge $\frac{9}{4}H^2$, clear of the Higuchi forbidden band $(0,2H^2)$; \textbf{(c)} smoothed P\"oschl--Teller potentials (reflectionless at $\nu=1,2$, reflective at $\nu=0.5$) vs.\ the thin $\chi_0$-hub $\delta$-well limit ($w_b \to 0$).}
+\label{fig:b1_1_potentials}
+\end{figure}
+
+%======================================================================
+\section{B1.2: Exact SWKB, Langer--WKB, Weyl Law, and K\"all\'en--Lehmann Bridge}
+\label{sec:b1_2}
+%======================================================================
+
+\subsection{SWKB and Langer--WKB Exactness Classes vs.\ Naive WKB Failure}
+
+For an unbroken SUSY QM Hamiltonian $H_- = -\hbar_{\mathrm{eff}}^2 \partial_z^2 + W_{\mathrm{SUSY}}(z)^2 + \hbar_{\mathrm{eff}} W_{\mathrm{SUSY}}'(z)$, the Comtet--Bandrauk--Campbell SWKB condition~\cite{ComtetBandraukCampbell1985} replaces the full potential with $W_{\mathrm{SUSY}}(z)^2$ and sets Maslov index zero:
+\begin{equation}
+\label{eq:swkb}
+  I_{\mathrm{SWKB}}(E_n) := \int_{z_L(E_n)}^{z_R(E_n)} \sqrt{E_n - W_{\mathrm{SUSY}}(z)^2}\,dz = n\pi\hbar_{\mathrm{eff}} \qquad (n = 0, 1, 2, \dots).
+\end{equation}
+
+\begin{theorem}[SWKB and Langer--WKB Exactness on Curved $\AdS_4$ Braneworlds]
+\label{thm:swkb-langer}
+\leavevmode On every vacuum running-$\omega(\chi)$ $\AdS_4$ braneworld ($W_{\mathrm{SUSY}}(z) = -\frac{\alpha}{2}\tan(\alpha z)$):
+\begin{enumerate}
+  \item[(i)] \textbf{Exact SWKB Quantization:} Evaluating~\eqref{eq:swkb} gives $I_{\mathrm{SWKB}}(E) = \frac{\pi}{\alpha}\bigl(\sqrt{E + \alpha^2/4} - \alpha/2\bigr)$ (verified to $5.35\times 10^{-51}$ in 50-digit \texttt{mpmath}), yielding at $\hbar_{\mathrm{eff}} = 1$ the exact graviton spectrum $E_n^{\mathrm{SWKB}} = n(n+1)\alpha^2 = m_n^2$ for all $n \ge 0$.
+  \item[(ii)] \textbf{Langer--WKB Restoration vs.\ Naive WKB Breakdown:} Near $x = \frac{\pi}{2\alpha} - |z| \to 0^+$, $V_{\mathrm{grav}} \sim -\frac{1}{4x^2}$ has no real classical turning points for $E \ge 0$ (naive WKB fails completely), while $V_{\mathrm{rad}} \sim +\frac{3}{4x^2}$ causes naive WKB to underpredict $m_\ell^2/\alpha^2$ ($1.616$ vs.\ $2$ at $\ell=1$; $54.008$ vs.\ $56$ at $\ell=7$). Applying Langer's $+\frac{1}{4x^2}$ endpoint shift~\cite{Langer1937} maps $V_{\mathrm{grav}}$ to a flat box $-\alpha^2/4$ and $V_{\mathrm{rad}}$ to $\alpha^2\sec^2(\alpha z) - \alpha^2/4$, recovering the \emph{exact} spectra $m_\ell^2 = \ell(\ell+1)\alpha^2$ for both graviton ($\ell \ge 0$) and radion ($\ell \ge 1$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Broken Shape Invariance, Weyl-Law Recovery, and Transmission}
+
+To test regimes where exact shape invariance fails, we glue a positive-tension $\chi_0$-hub $\delta$-brane on $\AdS_4$ at $|z|=0$ via $Z_-(z) = \kappa_-^{-1}\cos(\alpha(|z| + z_0))$ on $|z| < L_{\mathrm{half}} := \frac{\pi}{2\alpha} - z_0/\alpha$ (benchmark $z_0 = 0.45$, $\gamma_0 = 2\tan(0.45) = 0.9661\alpha$). Even-parity modes satisfy $P_\nu'(\sin z_0) = 0$ with $m^2 = \nu(\nu+1)\alpha^2$. As summarized in Table~\ref{tab:swkb-delta} and Figure~\ref{fig:b1_2_swkb}(a), the $\delta$-kink breaks exact SWKB/Langer finiteness by a nearly constant $O(1)$ offset ($\approx +0.21\alpha^2$), whose relative error shrinks from $1.77\%$ at $k=1$ ($n=2$) to $0.070\%$ at $k=6$ ($n=12$).
+
+In the semiclassical limit $\hbar_{\mathrm{eff}} \to 0$ on the fixed potential $V_{\mathrm{rad}}(z) = \frac{\alpha^2}{4}(3\sec^2(\alpha z)-1)$, the exact bound-state count below $E = 25\alpha^2$ obeys Weyl's phase-space law $N_{\mathrm{Weyl}}(E) = \frac{1}{\pi\hbar_{\mathrm{eff}}}\int_{V_{\mathrm{rad}}\le E}\sqrt{E - V_{\mathrm{rad}}(z)}\,dz = 4.15891/\hbar_{\mathrm{eff}}$: from $\hbar_{\mathrm{eff}} = 1.0$ ($N_{\mathrm{exact}} = 4$, $3.97\%$ error) down to $\hbar_{\mathrm{eff}} = 0.01$ ($N_{\mathrm{exact}} = 416$, $N_{\mathrm{Weyl}} = 415.891$, $2.61\times 10^{-4}$ error), confirming clean $O(\hbar_{\mathrm{eff}})$ convergence (Figure~\ref{fig:b1_2_swkb}(b)).
+
+For continuum scattering (Figure~\ref{fig:b1_2_swkb}(c)), both the thin $\chi_0$-hub $\delta$-well ($V_- = -\gamma_0\delta(z)$) and its repulsive partner ($V_+ = +\gamma_0\delta(z)$) yield identical SUSY-isospectral transmission $|T_\pm(E)|^2 = \frac{4k^2}{4k^2+\gamma_0^2} < 1$, whereas the smoothed P\"oschl--Teller family $|T(E)|^2 = \frac{\sinh^2(\pi k/\alpha)}{\sinh^2(\pi k/\alpha) + \sin^2(\pi\nu)}$ (verified against 4th-order Runge--Kutta transfer integration across 12 parameter points to $<2.3\times 10^{-8}$) becomes identically reflectionless ($|T|^2 \equiv 1$) at integer $\nu \in \Z_{\ge 1}$.
+
+\begin{table}[t]
+\centering
+\caption{Exact vs.\ SWKB, Langer--WKB, and naive WKB eigenvalues ($m^2/\alpha^2$) for smooth $\AdS_4$ Janus ($z_0=0$) and the $\chi_0$-hub $\delta$-brane even-parity sector ($z_0=0.45$, $\gamma_0/\alpha = 0.9661$).}
+\label{tab:swkb-delta}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+\multicolumn{4}{c|}{Smooth $\AdS_4$ Janus ($z_0 = 0$)} & \multicolumn{4}{c}{$\chi_0$-Hub $\delta$-Brane ($z_0 = 0.45$, even $n=2k$)} \\
+$\ell$ & Exact / SWKB / Langer & Radion Naive WKB & Err (Naive) & $k$ & Exact $P_\nu'(\sin z_0)=0$ & SWKB & Langer--WKB \\
+\midrule
+0 & 0.000 & --- & --- & 0 & 0.0000 & 0.0000 & 0.0000 \\
+1 & 2.000 & 1.6160 & $-0.3840$ & 1 & 11.7107 & 11.9177 & 11.9350 \\
+2 & 6.000 & 5.3481 & $-0.6519$ & 2 & 39.2044 & 39.4171 & 39.4338 \\
+3 & 12.000 & 11.0801 & $-0.9199$ & 3 & 82.4156 & 82.6297 & 82.6463 \\
+4 & 20.000 & 18.8122 & $-1.1878$ & 4 & 141.3412 & 141.5558 & 141.5724 \\
+5 & 30.000 & 28.5442 & $-1.4558$ & 5 & 215.9806 & 216.1956 & 216.2121 \\
+6 & 42.000 & 40.2763 & $-1.7237$ & 6 & 306.3338 & 306.5489 & 306.5654 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_swkb_langer_weyl_transmission.pdf}
+\caption{\textbf{(a)} Quantization residuals $(m_{\mathrm{approx}}^2 - m_{\mathrm{exact}}^2)/\alpha^2$: SWKB and Langer--WKB are exact on $\AdS_4$, naive radion WKB drifts linearly negative, and the $\chi_0$-hub $\delta$-brane shifts SWKB/Langer by $O(1)\approx +0.21\alpha^2$. \textbf{(b)} $\hbar_{\mathrm{eff}} \to 0$ Weyl-law convergence on $V_{\mathrm{rad}}$ ($E \le 25\alpha^2$). \textbf{(c)} Exact hypergeometric vs.\ ODE transmission $|T(E)|^2$ across reflectionless ($\nu=1,2$), reflective ($\nu=1.25,1.5$), and $\delta$-well potentials.}
+\label{fig:b1_2_swkb}
+\end{figure}
+
+\subsection{K\"all\'en--Lehmann Spectral Bridge to Classical Short-Range Gravity}
+
+On a 4D brane slice at separation $r$, the quantum KK graviton spectral measure $\rho(m^2) = \sum_\ell |\phi_\ell(0)/\phi_0(0)|^2 \delta(m^2 - m_\ell^2) + \rho_{\mathrm{cont}}(m^2)$ yields the static Newtonian potential $V(r) = -\frac{G_N M_1 M_2}{r}[1 + \Delta_{\mathrm{KK}}(r)]$. On the $\AdS_4$ Janus throat ($z=0$), odd Legendre modes vanish ($P_{2k+1}(0)=0$) while even modes contribute
+\begin{equation}
+\label{eq:kl-ads4}
+  \Delta_{\mathrm{KK}}^{\AdS_4}(r) = \sum_{k=1}^{\infty} (4k+1)\bigl[P_{2k}(0)\bigr]^2 e^{-\alpha\sqrt{2k(2k+1)}\,r}
+  \;\sim\;
+  \begin{cases}
+    \dfrac{2}{\pi\alpha r} & (\alpha r \ll 1,\text{ 5D }1/r^2\text{ regime}),\\[0.8em]
+    \dfrac{5}{4}e^{-\sqrt{6}\alpha r} & (\alpha r \gg 1,\text{ gapped 4D GR}).
+  \end{cases}
+\end{equation}
+As shown in Figure~\ref{fig:b1_3_kl}(a), $\Delta_{\mathrm{KK}}^{\AdS_4}(0.02/\alpha) = 30.854$ closely approaches the 5D UV asymptote $2/(\pi\cdot 0.02) = 31.831$ (converting $V(r) \propto 1/r^2$), while at $\alpha r = 5$ it decays exponentially to $5.997\times 10^{-6}$, matching the leading $k=1$ gap term $\frac{5}{4}e^{-5\sqrt{6}}$ to four digits. Meanwhile, the SUSY spin-0 radion fifth force starts at $m_1 = \sqrt{2}\alpha$ and is automatically Yukawa-gapped. Conversely, for an isolated massive WEKK--SUT scalar pole $\rho_\psi(m^2) = \alpha_{\mathrm{Yuk}}\delta(m^2 - m_\psi^2)$ with $m_\psi = 3.40\,\mathrm{meV}$ ($\ell = \hbar c/m_\psi = 58.04\,\mu\mathrm{m}$ CODATA 2022) and $S = 1$ ($\alpha_{\mathrm{Yuk}} = 1/(3+S) = 1/4$)~\cite{PaperE1II,Kapner2007,Lee2020}, the classical correction $\frac{1}{4}e^{-r/\ell}$ equals $0.1368$ at the proposed $35\,\mu\mathrm{m}$ Casimir-shielded torsion-balance gap (Figure~\ref{fig:b1_3_kl}(b)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_kallen_lehmann_newton_crossover.pdf}
+\caption{\textbf{(a)} K\"all\'en--Lehmann spectral bridge~\eqref{eq:kl-ads4} interpolating between short-range 5D $1/r^2$ gravity ($\alpha r \ll 1$) and exponentially gapped 4D Einstein gravity ($\alpha r \gg 1$). \textbf{(b)} Isolated $3.40\,\mathrm{meV}$ ($\ell=58.04\,\mu\mathrm{m}$) WEKK--SUT scalar Yukawa pole across $S \in \{1,5,20\}$ relative to the $35\,\mu\mathrm{m}$ experimental gap~\cite{PaperE1II}.}
+\label{fig:b1_3_kl}
+\end{figure}
+
+%======================================================================
+\section{B1.3: Graded-Index Photonic and Acoustic Waveguide Analogs}
+\label{sec:b1_3}
+%======================================================================
+
+\subsection{Exact Refractive-Index and Acoustic Webster-Horn Maps}
+
+Monochromatic TE waves $E_y(x,z) = \psi(z)e^{i\beta x}$ in a planar graded-index (GRIN) slab of background index $n_0$ and wavenumber $k_0 = 2\pi n_0/\lambda_0$ obey $-\psi''(z) + k_0^2(1 - n_{\mathrm{eff}}^2(z))\psi(z) = (k_0^2 - \beta^2)\psi(z)$. Comparing directly with $H_{\mathrm{grav}}\psi = m^2\psi$ gives the exact photonic dictionary:
+\begin{equation}
+\label{eq:grin-map}
+  n_{\mathrm{eff}}^2(z) := \frac{n(z)^2}{n_0^2} = 1 - \frac{V_{\mathrm{KK}}(z)}{k_0^2}, \qquad m^2 = k_0^2 - \beta^2.
+\end{equation}
+Simultaneously, in a variable-area acoustic duct of cross-sectional area $S_{\mathrm{duct}}(z) \propto Z(z)$ and specific acoustic impedance $Z_{\mathrm{ac}}(z) = \rho_0 c_0 / S_{\mathrm{duct}}(z) \propto Z(z)^{-1}$, Webster's horn equation~\cite{Webster1919}
+\begin{equation}
+\label{eq:webster}
+  -\frac{1}{S_{\mathrm{duct}}(z)}\frac{d}{dz}\left(S_{\mathrm{duct}}(z)\frac{dp}{dz}\right) = \frac{\omega_{\mathrm{ac}}^2}{c_0^2}\,p(z)
+\end{equation}
+is \emph{algebraically identical} to the conformal Sturm--Liouville equation $-\frac{1}{Z}(Z\phi')' = m^2\phi$ with $\omega_{\mathrm{ac}}/c_0 = m$! Table~\ref{tab:waveguide-specs} lists concrete, fabrication-ready specifications for both platforms:
+\begin{itemize}
+  \item \textbf{Photonic $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$ $\chi_0$-Hub $\delta$-Well ($\lambda_0 = 1.55\,\mu\mathrm{m}$):} A $d_{\mathrm{core}} = 40\,\mathrm{nm}$ thin $\mathrm{Si}_3\mathrm{N}_4$ layer ($n_{\mathrm{core}} = 1.996$) embedded in $\mathrm{SiO}_2$ ($n_0 = 1.444$, $k_0 = 5.8535\,\mu\mathrm{m}^{-1}$) realizes $-\gamma_0\delta(z)$ with $\gamma_0 = k_0^2 d_{\mathrm{core}}[(n_{\mathrm{core}}/n_0)^2 - 1] = 1.2481\,\mu\mathrm{m}^{-1}$ and fundamental guided index $n_{\mathrm{mode}} = 1.45218$. For a smoothed reflectionless $\nu = 2$ P\"oschl--Teller GRIN core ($w_b = 1.50\,\mu\mathrm{m}$, $\Delta n_{\mathrm{peak}} = 0.05514$), two bound modes appear at $n_{\mathrm{mode},0} = 1.48099$ and $n_{\mathrm{mode},1} = 1.45334$. (Note: realizing $V_{\mathrm{grav}}^{\AdS_4} < 0$ directly in optics requires either shifting the baseline $n_0$ or truncating at cladding walls $|z| \le z_{\max} < \frac{\pi}{2\alpha}$, whereas $V_{\mathrm{rad}}^{\AdS_4} > 0$, P\"oschl--Teller $\sech^2$, and acoustic Webster horns require no truncation.)
+  \item \textbf{Acoustic Webster Horn Cavity ($L = 0.50\,\mathrm{m}$ in Air, $c_0 = 343\,\mathrm{m/s}$):} A cosine-profile resonator $S_{\mathrm{duct}}(z) = S_0\cos(\alpha z)$ ($\alpha = 2\pi\,\mathrm{m}^{-1}$) supports a uniform $f_0 = 0\,\mathrm{Hz}$ graviton zero mode and Legendre pressure harmonics at $f_\ell = 343\sqrt{\ell(\ell+1)}\,\mathrm{Hz}$ ($f_1 = 485.1\,\mathrm{Hz}$, $f_2 = 840.2\,\mathrm{Hz}$, $f_3 = 1188.2\,\mathrm{Hz}$). Crucially, a $\dS_4$ hyperbolic flare horn $S_{\mathrm{duct}}(z) = S_0\sinh(\alpha z)$ turns the Garriga--Sasaki continuum gap $m_{\mathrm{gap}}^2 = \frac{9}{4}H^2$ directly into the \emph{classical Webster horn cutoff frequency} $f_{\mathrm{cut}} = 171.5\,\mathrm{Hz}$ (above the $161.7\,\mathrm{Hz}$ Higuchi scale).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative experimental blueprints for the photonic GRIN / $\chi_0$-hub $\delta$-well waveguide ($\lambda_0=1.55\,\mu\mathrm{m}$) and the acoustic Webster horn resonator ($L=0.50\,\mathrm{m}$, air $c_0=343\,\mathrm{m/s}$).}
+\label{tab:waveguide-specs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Platform & Geometric / Material Parameters & Predicted Spectral / Optical Observables \\
+\midrule
+Photonic $\chi_0$-hub $\delta$-well & $\mathrm{SiO}_2$ ($n_0=1.444$), $\mathrm{Si}_3\mathrm{N}_4$ ($n_c=1.996$, $d=40\,\mathrm{nm}$) & $\gamma_0 = 1.2481\,\mu\mathrm{m}^{-1}$, $\kappa_0 = 0.6241\,\mu\mathrm{m}^{-1}$, $n_{\mathrm{mode}} = 1.45218$ \\
+Photonic PT ($\nu=2$) GRIN & $w_b = 1.50\,\mu\mathrm{m}$, $\Delta n_{\mathrm{peak}} = 0.05514$ & $n_{\mathrm{mode},0} = 1.48099$, $n_{\mathrm{mode},1} = 1.45334$, $|T|^2 \equiv 1$ \\
+Photonic Ray vs.\ BPM & $\nu=5$, $w_{\mathrm{grin}}=4.0\,\mu\mathrm{m}$, $w_{\mathrm{beam}}=6.0\,\mu\mathrm{m}$ & Paraxial caustic $x_f = 26.86\,\mu\mathrm{m}$ vs.\ BPM peak $x_w = 40.20\,\mu\mathrm{m}$ \\
+Acoustic $\AdS_4$ Cosine Duct & $L=0.50\,\mathrm{m}$, $S(z)=S_0\cos(2\pi z)$ & $f_1=485.1\,\mathrm{Hz}$, $f_2=840.2\,\mathrm{Hz}$, $f_3=1188.2\,\mathrm{Hz}$ \\
+Acoustic $\dS_4$ Flare Horn & $S(z)=S_0\sinh(2\pi z)$ & Cutoff $f_{\mathrm{cut}} = 171.5\,\mathrm{Hz} > f_{\mathrm{Higuchi}} = 161.7\,\mathrm{Hz}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Ray-Caustic vs.\ Full-Wave Beam-Propagation Comparison}
+
+To resolve the classical geometric-optics limit against full wave physics, we launch a broad collimated Gaussian beam ($w_{\mathrm{beam}} = 6.0\,\mu\mathrm{m}$) into a multimode ($\nu = 5$, $w_{\mathrm{grin}} = 4.0\,\mu\mathrm{m}$) P\"oschl--Teller GRIN waveguide ($n_{\mathrm{eff}}^2(z) = 1 + \frac{30}{k_0^2 w_{\mathrm{grin}}^2}\sech^2(z/w_{\mathrm{grin}})$). Integrating the eikonal ray ODE $z''(x) = -\frac{1}{2k_0^2}\frac{dV_{\mathrm{KK}}}{dz}$ predicts a sharp paraxial fold/cusp caustic at $x_f = \frac{\pi}{2\omega_{\mathrm{ray}}} = 26.86\,\mu\mathrm{m}$ (Figure~\ref{fig:b1_3_wg}(b)). By contrast, solving the full-wave paraxial equation $2ik_0\partial_x\Psi = (-\partial_z^2 + V_{\mathrm{KK}}(z))\Psi$ via split-step Fourier beam propagation (conserving total norm to $<6.1\times 10^{-6}$ over $180\,\mu\mathrm{m}$) replaces the singular ray caustic with smooth diffractive interference fringes and shifts the first axial intensity maximum downstream by $\Delta x = +13.34\,\mu\mathrm{m}$ to $x_w = 40.20\,\mu\mathrm{m}$ (Figure~\ref{fig:b1_3_wg}(b)--(c)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_waveguide_ray_caustic_vs_fullwave.pdf}
+\caption{\textbf{(a)} Photonic GRIN index contrast $\Delta n(z)$ and dual $\AdS_4$ acoustic Webster horn area $S_{\mathrm{duct}}(z)/S_0$. \textbf{(b)} Classical ray trajectories and caustic ($x_f=26.86\,\mu\mathrm{m}$) overlaid on full-wave split-step BPM intensity $|\Psi(x,z)|^2$ (peak $x_w=40.20\,\mu\mathrm{m}$). \textbf{(c)} Transverse intensity slice at focus compared against the exact $\nu=5$ ground mode $|\psi_0|^2$.}
+\label{fig:b1_3_wg}
+\end{figure}
+
+%======================================================================
+\section{Scope Fences, Reproducibility, and Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+Several physical scope boundaries keep every claim exact: (i) on $\dS_4$ slices, no discrete normalizable 4D graviton bound state exists because $Z_+ \propto \sinh(\alpha z)$ diverges asymptotically; (ii) naive WKB fails on critical $-1/(4x^2)$ potentials unless repaired by SWKB factorization or Langer's $+\frac{1}{4x^2}$ shift; and (iii) optical realization of $V_{\mathrm{grav}}^{\AdS_4}$ requires cladding truncation or an index-baseline shift, unlike the untruncated radion, $\sech^2$ GRIN, and acoustic Webster-horn realizations. All symbolic proofs, 50-digit \texttt{mpmath} quadratures, ODE scattering checks, and split-step BPM simulations are self-contained in \texttt{quantum\_classical\_bridge/track1\_spectral/run\_track1\_spectral.py} with deterministic outputs in \texttt{results\_track1.json} and structured step-by-step derivation logs in \texttt{NOTE\_01\_spectral\_kovacic\_susy\_wkb.md} (noting transparently that the \texttt{sequential-thinking} MCP tool ran at the coordinator level, while worker-side reasoning milestones were documented inline).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

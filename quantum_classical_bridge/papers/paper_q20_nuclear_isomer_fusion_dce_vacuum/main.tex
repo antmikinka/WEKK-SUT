@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkPurple}{HTML}{5B3A70}
+\definecolor{wekkTeal}{HTML}{0D9488}
+\definecolor{wekkBgBlue}{HTML}{EBF8FF}
+\definecolor{wekkBgGreen}{HTML}{E6FFFA}
+\definecolor{wekkBgRed}{HTML}{FFF5F5}
+\definecolor{wekkBgSlate}{HTML}{EDF2F7}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{Zero-Point Energy No-Go Theorems and Buildable Clarke-Threshold Nuclear, Fusion-Diagnostic, and Quantum-Vacuum Systems (\texttt{SYS-20})}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Claims of free-energy extraction from zero-point fluctuations, Casimir cavities, or low-energy nuclear isomers persist in popular discourse despite rigid conservation laws. We first establish $13/13$ machine-checked exact zero-residual no-go and engineering identities in \texttt{SymPy}, anchored read-only to WEKK-SUK Theorems~72, 74, and 90--94 and the Lean~4 corpus: (i) static Casimir--Lifshitz forces derive from a conservative potential $U_{\mathrm{Cas}}(d,A) = -\pi^2\hbar c A/(720 d^3)$ with zero $2$D curl and $\oint \mathbf{F}_{\mathrm{Cas}}\cdot d\mathbf{r} = 0$ over closed separation--area and permittivity-switching cycles; (ii) the QED vacuum $|0\rangle\langle 0|$ is strictly passive with zero ergotropy ($\mathcal{E}(|0\rangle)=0$) across every $SU(2)/SU(3)$ Fock unitary and Bogoliubov squeezer $S(r)$; and (iii) any cyclical single-bath vacuum engine or feedback rectifier obeys $W_{\mathrm{net}} \le 0$ under the Second Law and Landauer's erasure bound. Having fenced off perpetual-motion claims, we architect and simulate two buildable Clarke-threshold systems (\texttt{SYS-20A} and \texttt{SYS-20B}). In \texttt{SYS-20A}, we model a solid-state $^{229}\mathrm{Th}:\mathrm{CaF}_2$ vacuum-ultraviolet (VUV) nuclear clock ($8.3557\,\mathrm{eV}$, $148.38\,\mathrm{nm}$, radiative ceiling $Q_{\mathrm{nat}} = 8.00\times 10^{18}$, VUV-comb $\sigma_y(1\,\mathrm{s}) = 3.15\times 10^{-17}$, $\dot{\alpha}/\alpha$ reach $5.34\times 10^{-23}\,\mathrm{yr}^{-1}$ via $K_{\mathrm{Th}}=5900$), proving why $^{229}\mathrm{Th}:\mathrm{CaF}_2$ ($42.1\,\mathrm{J/kg}$) is a precision timepiece rather than a compact battery and why $^{178\mathrm{m2}}\mathrm{Hf}$ X-ray triggering lacks net gain ($\eta \le 1.2\times 10^{-5} \ll 1$). Pairing Q8/Q12's $-109.57\,\mathrm{dB}$ reflectionless $\mathrm{Si}_3\mathrm{N}_4$ optical bus with Q15's macroscopic quantum tunneling (MQT) cryo-thermometry detects $20\,\mathrm{T}$ REBCO fusion-magnet quenches in $12.5\,\mathrm{ms}$ ($14.4\times$ faster than $180\,\mathrm{ms}$ voltage taps), holding peak hotspot temperature to $34.9\,\mathrm{K}$ versus $214.4\,\mathrm{K}$ delamination failure at $34.2\,\mathrm{dB}$ SNR. In \texttt{SYS-20B}, a flux-pumped Nb rf-SQUID resonator ($f_0=5.0\,\mathrm{GHz}$, $f_p=10.0\,\mathrm{GHz}$, $v_{\mathrm{eff}}=0.10c$) generates $8.42\,\mathrm{dB}$ two-mode squeezing ($6.95\times$ readout speedup) at $\eta_{\mathrm{wall}} = 4.02\times 10^{-20} \ll 1$, alongside a birefringent calcite/$\mathrm{Si}_3\mathrm{N}_4$ Casimir-torque nanobearing ($2.20\times 10^{-19}\,\mathrm{N\cdot m}$ median torque, $94.7\%$ anti-stiction yield over $300$ Monte Carlo runs). All deliverables reconcile to a $\$428{,}600.00$ itemized BOM and conclude with a Societal Impact and Consumer-Protection analysis.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Read-Only Anchors}
+\label{sec:intro}
+%======================================================================
+
+Frontier discussions of nuclear energy, quantum metrology, and vacuum electrodynamics are frequently clouded by two opposite errors: dismissing genuinely buildable quantum-vacuum hardware as science fiction, or promoting perpetual-motion ``zero-point energy (ZPE) generators'' and unverified nuclear-isomer batteries that violate basic thermodynamics. Establishing an honest engineering boundary requires separating exact mathematical impossibilities from Clarke-threshold instruments that operate strictly within conservation laws.
+
+Building read-only upon the verified hardware modules of Papers~Q8, Q10, Q12, and Q15~\cite{PaperQ8,PaperQ10,PaperQ12,PaperQ15}, the WEKK-SUK mathematical honesty locks (Theorems~72, 74, and 90--94), and the Lean~4 verification corpus (\texttt{Foundations.lean}, \texttt{S4TraceAndOnshell.lean}, \texttt{ClockInterferometerTorsionProtocol.lean}, \texttt{SubmmDarkMatterCasimir.lean}, and \texttt{CuspWedgePhaseTransitions.lean}), \texttt{SYS-20} unifies:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Formal ZPE \& Overunity No-Go Fence (\S\ref{sec:nogo}):} $13/13$ exact zero-residual \texttt{SymPy} identities proving zero Casimir cycle work, zero QED vacuum ergotropy, and Second-Law/Landauer limits on any cyclic vacuum machine.
+  \item \textbf{Buildable \texttt{SYS-20A} (\S\ref{sec:sys20a}):} Solid-state $^{229}\mathrm{Th}:\mathrm{CaF}_2$ VUV nuclear clock metrology~\cite{Tiedau2024Th229,Zhang2024VUVComb} paired with an honest isomer energy-storage audit, plus radiation-hard $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ + MQT cryo-diagnostics for $20\,\mathrm{T}$ REBCO fusion magnets~\cite{Marchevsky2021REBCO}.
+  \item \textbf{Buildable \texttt{SYS-20B} (\S\ref{sec:sys20b}):} Wall-plug-audited Dynamical Casimir Effect (DCE) flux-pumped Nb rf-SQUID squeezed-photon microwave source~\cite{Wilson2011DCE,Lahteenmaki2013DCE} and $300$-run Monte Carlo birefringent calcite/$\mathrm{Si}_3\mathrm{N}_4$ Casimir-torque nanobearing~\cite{Somers2018CasimirTorque}.
+\end{enumerate}
+
+All computations, $9/9$ read-only \texttt{data/MANIFEST.sha256} checks, itemized BOM export (\texttt{sys20\_bom.csv}), and $300$-DPI figures execute deterministically from \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track20\_\allowbreak nuclear\_\allowbreak zpe\_\allowbreak systems/\allowbreak sim\_nuclear\_zpe\_systems.py} (\texttt{seed=20262001}).
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={draw, dashed, rounded corners=4pt, inner sep=9pt, line width=0.9pt},
+  blk/.style={draw, rounded corners=3pt, align=center, fill=white, line width=0.8pt, minimum height=2.15cm, text width=6.5cm},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt}
+]
+% Top No-Go Fence Node
+\node[blk, draw=wekkRed, fill=wekkBgRed, text width=14.4cm, minimum height=1.35cm] (nogo)
+  {\textbf{IMPOSSIBLE LANE --- FORMAL ZPE \& OVERUNITY NO-GO FENCE (\texttt{13/13} SymPy $0$-Residual)}\\
+   Casimir Loop $\oint \mathbf{F}_{\mathrm{Cas}}\cdot d\mathbf{r}=0$ \quad|\quad QED Passivity $\mathcal{E}(|0\rangle)=0$ \quad|\quad 2nd Law + Landauer $W_{\mathrm{net}}\le 0$ \quad|\quad WEKK Thm~72/74/90--94};
+
+% SYS-20A Left Column (strictly relative positioning)
+\node[blk, draw=wekkBlue, fill=wekkBgBlue, below=0.65cm of nogo.south west, anchor=north west] (clk)
+  {\textbf{\texttt{SYS-20A (1)}: $^{229}\mathrm{Th}:\mathrm{CaF}_2$ Nuclear Clock}\\
+   $8.3557\,\mathrm{eV}$ ($148.38\,\mathrm{nm}$), $Q_{\mathrm{nat}}=8.00\times 10^{18}$\\
+   VUV Comb $\sigma_y(1\,\mathrm{s})=3.15\times 10^{-17}$ ($K_{\mathrm{Th}}=5900$)\\
+   Audit: $42.1\,\mathrm{J/kg}$ crystal; $^{178\mathrm{m2}}\mathrm{Hf}$ $\eta\le 1.2\times 10^{-5}$};
+
+\node[blk, draw=wekkTeal, fill=wekkBgGreen, below=0.55cm of clk] (fus)
+  {\textbf{\texttt{SYS-20A (2)}: $20\,\mathrm{T}$ \mbox{REBCO} Fusion Cryo-Diag}\\
+   Q8/Q12 $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ ($34.2\,\mathrm{dB}$ SNR)\\
+   Q15 MQT $T_0=195.88\,\mathrm{mK}$ ($80\,\mathrm{fF}$ stage)\\
+   $12.5\,\mathrm{ms}$ quench trip ($34.9\,\mathrm{K}$ vs.\ $214.4\,\mathrm{K}$ V-tap)};
+
+% SYS-20B Right Column (strictly relative positioning)
+\node[blk, draw=wekkGreen, fill=wekkBgGreen, below=0.65cm of nogo.south east, anchor=north east] (dce)
+  {\textbf{\texttt{SYS-20B (1)}: Nb rf-SQUID DCE Squeezer}\\
+   $f_0=5\,\mathrm{GHz}$, $f_p=10\,\mathrm{GHz}$, $v_{\mathrm{eff}}=0.10c$ ($\xi=0.45$)\\
+   $8.42\,\mathrm{dB}$ squeezing ($6.95\times$ readout speedup)\\
+   $26.4\,\mathrm{aW}$ out $\ll 658\,\mathrm{W}$ wall ($\eta_{\mathrm{wall}}=4.02\times 10^{-20}$)};
+
+\node[blk, draw=wekkPurple, fill=wekkBgSlate, below=0.55cm of dce] (brg)
+  {\textbf{\texttt{SYS-20B (2)}: Calcite/$\mathrm{Si}_3\mathrm{N}_4$ Nanobearing}\\
+   $d_0=80\,\mathrm{nm}$, $R=50\,\mu\mathrm{m}$, $k_z=8.0\,\mathrm{N/m}$\\
+   $300$-run MC median $\tau=2.20\times 10^{-19}\,\mathrm{N\cdot m}$\\
+   $94.7\%$ stiction-free yield ($\oint \tau\,d\theta = 0$ spring)};
+
+% Stage bounding boxes
+\node[stage, draw=wekkBlue, fit=(clk)(fus), label={[text=wekkBlue]below:\textbf{\texttt{SYS-20A} Subtotal: $\$275{,}200.00$}}] (boxA) {};
+\node[stage, draw=wekkGreen, fit=(dce)(brg), label={[text=wekkGreen]below:\textbf{\texttt{SYS-20B} Subtotal: $\$153{,}400.00$}}] (boxB) {};
+
+% Routing arrows
+\draw[arr, wekkRed] (nogo.south -| clk.north) -- (clk.north);
+\draw[arr, wekkRed] (nogo.south -| dce.north) -- (dce.north);
+\draw[arr, wekkBlue] (clk.south) -- (fus.north);
+\draw[arr, wekkGreen] (dce.south) -- (brg.north);
+\end{tikzpicture}}
+\caption{Native vector schematic of \texttt{SYS-20} separating the formally closed ZPE/overunity lane from buildable nuclear-metrology, fusion-diagnostic, and quantum-vacuum systems.}
+\label{fig:tikz-sys20}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_sys20_architecture.png}
+  \caption{\textbf{\texttt{SYS-20} Integrated Architecture (Dynamically Populated).} All banners, metrics, and subtotals are rendered directly from \texttt{results.json} and \texttt{sys20\_bom.csv}.}
+  \label{fig:sys20-arch}
+\end{figure}
+
+%======================================================================
+\section{Formal ZPE \& Overunity No-Go Proofs (\texttt{SymPy} Exact Zero Residual)}
+\label{sec:nogo}
+%======================================================================
+
+Figures~\ref{fig:tikz-sys20} and~\ref{fig:sys20-arch} place a formal thermodynamic boundary above all hardware designs. In \texttt{sim\_nuclear\_zpe\_systems.py}, we verify $13/13$ symbolic identities to exact zero residual (\texttt{"0"}) in \texttt{SymPy}.
+
+\begin{theorem}[Conservative Casimir--Lifshitz Cycle Work Nullity]
+\label{thm:casimir-nogo}
+For parallel plates of separation $d > 0$ and overlap area $A > 0$, the static Casimir--Lifshitz interaction potential $U_{\mathrm{Cas}}(d,A) = -\frac{\pi^2 \hbar c A}{720 d^3}$~\cite{Casimir1948} generates generalized forces $F_d = -\partial_d U_{\mathrm{Cas}} = -\frac{\pi^2\hbar c A}{240 d^4}$ and $F_A = -\partial_A U_{\mathrm{Cas}}$. Across any closed $(d,A)$ cycle—both a $4$-leg rectangular cycle $[d_1,d_2]\times[A_1,A_2]$ and any smooth periodic loop $(d(\theta),A(\theta))$—the curl vanishes identically ($\partial_A F_d - \partial_d F_A = 0$) and the cycle work integral is exact zero:
+\begin{equation}
+\oint_{\Gamma} \mathbf{F}_{\mathrm{Cas}} \cdot d\mathbf{r}
+= \int_0^{2\pi} \left( F_d \frac{dd}{d\theta} + F_A \frac{dA}{d\theta} \right) d\theta = 0.
+\end{equation}
+Even if dielectric reflectivity is modulated $\eta_1 \leftrightarrow \eta_2$ between $d_1$ and $d_2$, the actuator switching energy satisfies $W_{\mathrm{mech,ext}} - W_{\mathrm{switch,sup}} = 0$ identically (Figure~\ref{fig:nogo-dce}(a)).
+\end{theorem}
+
+\begin{theorem}[QED Vacuum Passivity and Zero Ergotropy]
+\label{thm:ergotropy-nogo}
+Let $H = \hbar\omega(a^\dagger a + \frac{1}{2})$ denote a quantized electromagnetic mode with ground state $\rho_0 = |0\rangle\langle 0|$ ($E_0 = \frac{1}{2}\hbar\omega$). Because $\rho_0$ is passive in the sense of Pusz--Woronowicz~\cite{PuszWoronowicz1978,Allahverdyan2004Ergotropy}, the extractable work $\mathcal{E}(\rho_0) = \mathrm{Tr}(\rho_0 H) - \min_{U} \mathrm{Tr}(U \rho_0 U^\dagger H)$ vanishes identically:
+\begin{equation}
+\Delta W_{\mathrm{Bog}}(r) = \langle 0|H|0\rangle - \langle 0|S^\dagger(r) H S(r)|0\rangle = -\hbar\omega\sinh^2 r \le 0,
+\end{equation}
+and similarly $\Delta W_{SU(2)}(\theta) = -(E_1 - E_0)\sin^2(\theta/2) \le 0$ and $\Delta W_{SU(3)}(u) = -\hbar\omega(|u_1|^2 + 2|u_2|^2) \le 0$ (Figure~\ref{fig:nogo-dce}(b)). Any unitary pump injects energy into the field rather than extracting work from $|0\rangle$.
+\end{theorem}
+
+\begin{theorem}[Second-Law, Landauer, and WEKK-SUK Consistency Locks]
+\label{thm:secondlaw-nogo}
+A cyclic machine coupled to a single bath at $T_b \ge 0$ satisfies $\eta_{\mathrm{Carnot}}(T_h \to T_c) = 0$ and $W_{\mathrm{cyc}} = -T_b \Delta S_{\mathrm{univ}} \le 0$. Any measurement-feedback rectifier attempting to sort vacuum fluctuations per bit $W_{\mathrm{Szilard}} = k_B T_{\mathrm{op}}\ln 2$ incurs Landauer erasure cost~\cite{Landauer1961} $W_{\mathrm{erase}} = (1+\epsilon_{\mathrm{irr}})k_B T_{\mathrm{op}}\ln 2$, leaving net work $W_{\mathrm{net}} = -\epsilon_{\mathrm{irr}} k_B T_{\mathrm{op}}\ln 2 \le 0$. Consistent with WEKK-SUK Theorems~72 ($F_s \sim 10^{-29}\,\mathrm{N}$ capacitor is not a gate), 74 (brochure honesty), 90/91 (zero hot-fusion/LENR overunity extra in $S_4$), 92 (dual-lane element test is not a new-$Z$ factory), and 93/94 (Casimir sensors yield zero vacuum watts), perpetual ZPE extraction is mathematically impossible.
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_zpe_nogo_and_dce_squeezing.png}
+  \caption{\textbf{ZPE No-Go Proofs and \texttt{SYS-20B} DCE Squeezed Source.} \textbf{(a)} Exact cancellation across a $4$-leg $(d,A)$ Casimir cycle ($\oint \mathbf{F}_{\mathrm{Cas}}\cdot d\mathbf{r}=0$). \textbf{(b)} Strictly non-positive extracted work under $SU(2)$ and Bogoliubov squeezing unitaries ($\mathcal{E}(|0\rangle)=0$). \textbf{(c)} \texttt{SYS-20B} DCE squeezing ($8.42\,\mathrm{dB}$) and atto-watt output ($26.4\,\mathrm{aW}$) versus pump strength $\xi$.}
+  \label{fig:nogo-dce}
+\end{figure}
+
+%======================================================================
+\section{\texttt{SYS-20A}: Nuclear Isomer Clock and HTS Fusion Cryo-Diagnostics}
+\label{sec:sys20a}
+%======================================================================
+
+\subsection{Solid-State $^{229}\mathrm{Th}:\mathrm{CaF}_2$ Metrology vs.\ Isomer Energy-Storage Audit}
+
+Anchored to experimental VUV comb spectroscopy of $^{229}\mathrm{Th}:\mathrm{CaF}_2$~\cite{Tiedau2024Th229,Zhang2024VUVComb}, the nuclear clock transition at $E_{\mathrm{Th}} = 8.3557\,\mathrm{eV}$ ($\nu_0 = 2.0204\times 10^{15}\,\mathrm{Hz}$, $\lambda_0 = 148.38\,\mathrm{nm}$, \texttt{SymPy} residual $0$) exhibits a solid-state radiative lifetime $\tau_{\mathrm{CaF}_2} = 630\,\mathrm{s}$ ($n_{\mathrm{CaF}_2}=1.584$, vs.\ $1{,}740\,\mathrm{s}$ in vacuum), corresponding to natural linewidth $\Delta\nu_{\mathrm{nat}} = 0.2526\,\mathrm{mHz}$ and an upper radiative quality ceiling of $Q_{\mathrm{nat}} = 8.00\times 10^{18}$.
+
+To avoid conflating this theoretical ceiling with practical solid-state performance, Figure~\ref{fig:clock-fusion}(a) compares three regimes:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Raw Solid $^{229}\mathrm{Th}:\mathrm{CaF}_2$ ($\Delta\nu = 10\,\mathrm{kHz}$):} $^{19}\mathrm{F}$ dipolar crystal broadening caps $Q_{\mathrm{eff}} = 2.02\times 10^{11}$, yielding $\sigma_y(1\,\mathrm{s}) = 3.94\times 10^{-15}$ for $N_{\mathrm{det}}=10^6$/cycle ($C=0.40$).
+  \item \textbf{\texttt{SYS-20A} VUV-Comb Locked ($\Delta\nu = 100\,\mathrm{Hz}$):} Narrow-line $7$th-harmonic Xe/Kr comb interrogation ($Q_{\mathrm{eff}} = 2.02\times 10^{13}$, $C=0.50$) reaches $\sigma_y(1\,\mathrm{s}) = 3.15\times 10^{-17}$ and $\mathbf{\sigma_y(10^4\,\mathrm{s}) = 3.15\times 10^{-19}}$. With nuclear enhancement $K_{\mathrm{Th}} = 5900 \pm 2300$, this provides $\dot{\alpha}/\alpha$ sensitivity of $5.34\times 10^{-23}\,\mathrm{yr}^{-1}$.
+  \item \textbf{Decoupled Narrow Limit ($\Delta\nu = 1\,\mathrm{Hz}$):} Dynamic decoupling pushes $\sigma_y(1\,\mathrm{s}) = 8.30\times 10^{-19}$ toward the $Q_{\mathrm{nat}}$ floor.
+\end{itemize}
+
+Conversely, Figure~\ref{fig:clock-fusion}(b) audits nuclear-isomer energy storage claims. Pure $^{229\mathrm{m}}\mathrm{Th}$ at $100\%$ inversion stores $3.52\,\mathrm{MJ/kg}$ (chemical-grade), while a realistically doped $^{229}\mathrm{Th}:\mathrm{CaF}_2$ crystal ($10^{17}\,\mathrm{cm}^{-3}$) stores just $\mathbf{42.10\,\mathrm{J/kg}}$ ($4.21\times 10^{-5}\,\mathrm{MJ/kg}$)---$21{,}378\times$ lower than Li-ion ($0.90\,\mathrm{MJ/kg}$). While $^{178\mathrm{m2}}\mathrm{Hf}$ ($2.446\,\mathrm{MeV}$) holds $1{,}325.86\,\mathrm{GJ/kg}$ theoretically, off-resonant X-ray atomic photoabsorption ($\sim 10^{-20}\,\mathrm{cm}^2$) overwhelms nuclear resonant cross-sections ($\sim 10^{-24}\,\mathrm{cm}^2$), capping X-ray trigger efficiency at $\eta \le 1.2\times 10^{-5} \ll 1$ with no verified net energy gain~\cite{Carroll2004Hf178}. Thus $^{229}\mathrm{Th}:\mathrm{CaF}_2$ is strictly a precision clock and fundamental-constant probe, not a compact battery.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_th229_nuclear_clock_and_fusion_diag.png}
+  \caption{\textbf{\texttt{SYS-20A} Nuclear Clock Metrology, Energy Audit, and $20\,\mathrm{T}$ REBCO Quench Protection.} \textbf{(a)} Realistic Allan deviation $\sigma_y(\tau)$ across crystal linewidths. \textbf{(b)} Specific energy audit proving $^{229}\mathrm{Th}:\mathrm{CaF}_2$ is not a battery and $^{178\mathrm{m2}}\mathrm{Hf}$ trigger gain $\eta \ll 1$. \textbf{(c)} $12.5\,\mathrm{ms}$ optical+MQT quench arrest ($34.9\,\mathrm{K}$) versus $180\,\mathrm{ms}$ V-tap delamination ($214.4\,\mathrm{K}$).}
+  \label{fig:clock-fusion}
+\end{figure}
+
+\subsection{HTS REBCO $20\,\mathrm{T}$ Fusion Magnet Quench \& Divertor Cryo-Diagnostics}
+
+Compact fusion magnets wound with $20\,\mathrm{T}$ REBCO tape ($I_{\mathrm{op}} = 40\,\mathrm{kA}$, $T_{\mathrm{op}} = 20.0\,\mathrm{K}$) exhibit slow normal-zone propagation ($v_{\mathrm{NZP}} = 0.08\,\mathrm{m/s}$), concentrating Joule heating locally while $\pm 45\,\mathrm{V}$ inductive transients blind conventional voltage taps for $\tau_{\mathrm{filt}} = 180.0\,\mathrm{ms}$~\cite{Marchevsky2021REBCO}. Chaining Q8/Q12's $-109.57\,\mathrm{dB}$ Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ optical bus~\cite{PaperQ8,PaperQ12} (immune to $dB/dt$ EMI and tolerant to $10^{18}\,\mathrm{n/cm}^2$ neutron fluence) with Q15's Nb rf-SQUID MQT cryo-thermometry ($T_0 = 195.88\,\mathrm{mK}$ at $80\,\mathrm{fF}$, $89.25\%$ divertor cryo-load margin~\cite{PaperQ15}) triggers energy dump in $\tau_{\mathrm{det}} = 12.5\,\mathrm{ms}$ ($14.4\times$ faster). As Figure~\ref{fig:clock-fusion}(c) shows, peak hotspot temperature is arrested at $\mathbf{34.9\,\mathrm{K}}$ (well below the $200\,\mathrm{K}$ REBCO delamination ceiling), whereas $180\,\mathrm{ms}$ voltage taps reach $\mathbf{214.4\,\mathrm{K}}$ and fail. Moreover, the $-109.57\,\mathrm{dB}$ taper preserves $34.2\,\mathrm{dB}$ net SNR under $6\,\mathrm{dB}$ radiation-induced attenuation, whereas an abrupt $-20.55\,\mathrm{dB}$ taper collapses SNR to $12.0\,\mathrm{dB}$ via multipath interference.
+
+%======================================================================
+\section{\texttt{SYS-20B}: DCE Squeezed-Photon Source and Casimir Nanobearing}
+\label{sec:sys20b}
+%======================================================================
+
+\subsection{Wall-Plug-Audited Nb rf-SQUID Dynamical Casimir Squeezer}
+
+Replacing a moving mirror with a flux-modulated Nb rf-SQUID terminating a $5.0\,\mathrm{GHz}$ coplanar waveguide resonator ($Q_L = 500$, $\kappa/2\pi = 10.0\,\mathrm{MHz}$) pumped at $f_p = 2f_0 = 10.0\,\mathrm{GHz}$ produces an effective boundary velocity $v_{\mathrm{eff}} = 0.10c$ ($\delta L_{\mathrm{eff}} = 0.477\,\mathrm{mm}$)~\cite{Wilson2011DCE,Lahteenmaki2013DCE}. Operating below threshold at normalized pump strength $\xi = 2g_p/\kappa = 0.45$ (Figure~\ref{fig:nogo-dce}(c)) generates $\mathbf{8.42\,\mathrm{dB}}$ of two-mode vacuum squeezing ($6.95\times$ variance suppression) and an output flux of $7.98\times 10^6\,\mathrm{photons/s}$, corresponding to $P_{\mathrm{DCE}} = 26.43\,\mathrm{aW}$. Crucially, this requires $P_{\mathrm{pump}} = 100\,\mathrm{nW}$ at $20\,\mathrm{mK}$ and $658\,\mathrm{W}$ total dilution-fridge and RF synthesizer wall-plug power:
+\begin{equation}
+\eta_{\mathrm{DCE}} = \frac{P_{\mathrm{DCE}}}{P_{\mathrm{pump}}} = 2.64\times 10^{-10}, \qquad
+\eta_{\mathrm{wall}} = \frac{P_{\mathrm{DCE}}}{P_{\mathrm{wall}}} = 4.02\times 10^{-20} \ll 1.
+\end{equation}
+Zero free energy is created; the real engineering utility is accelerating quantum-limited qubit readout and axion/dark-matter haloscope scans by \textbf{$6.95\times$} in integration time.
+
+\subsection{Birefringent Calcite/$\mathrm{Si}_3\mathrm{N}_4$ Casimir-Torque Nanobearing (300-Run MC)}
+
+Pairing a birefringent calcite ($\mathrm{CaCO}_3$, $n_o=1.658, n_e=1.486$) stator with a $\mathrm{Si}_3\mathrm{N}_4$/birefringent nanodisk ($R=50\,\mu\mathrm{m}$, $t=500\,\mathrm{nm}$, nominal gap $d_0=80\,\mathrm{nm}$) produces a conservative Casimir torque $\tau(\theta) = \tau_{\max}\sin(2\theta)$~\cite{Somers2018CasimirTorque} with nominal $\tau_{\max} = 2.20\times 10^{-19}\,\mathrm{N\cdot m}$ ($f_{\mathrm{rot}} = 0.856\,\mathrm{Hz}$, $\oint \tau\,d\theta = 0$ proved in \texttt{SymPy}---a passive torsional spring, never a perpetual motor). Against a $87.25\,\mathrm{nN}$ attractive Casimir load, a $k_z = 8.0\,\mathrm{N/m}$ MEMS flexure holds a $1.83\times$ nominal pull-in stability margin. Propagating $N=300$ fabrication Monte Carlo draws (\texttt{seed=20262001}: $\sigma_d = 4.0\,\mathrm{nm}$, PFA roughness $1.5$--$3.5\,\mathrm{nm}$, patch potential $1$--$5\,\mathrm{mV}$, angle error $1.5^\circ$) yields a median torque of $2.20\times 10^{-19}\,\mathrm{N\cdot m}$ ($[p_{05},p_{95}] = [1.76,2.83]\times 10^{-19}\,\mathrm{N\cdot m}$) and $\mathbf{94.7\%}$ stiction-free yield (minimum stability ratio $0.74\times$ in the $d < 73\,\mathrm{nm}$ tail, motivating $k_z \ge 11\,\mathrm{N/m}$ or mechanical stoppers in production; Figure~\ref{fig:brg-bom}(a)--(b)).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_casimir_nanobearing_and_bom.png}
+  \caption{\textbf{\texttt{SYS-20B} Casimir Nanobearing Monte Carlo and Itemized BOM.} \textbf{(a)} $300$-run fabrication torque distribution. \textbf{(b)} Anti-stiction pull-in stability ratio ($94.7\%$ safe). \textbf{(c)} Itemized BOM breakdown totaling $\$428{,}600.00$.}
+  \label{fig:brg-bom}
+\end{figure}
+
+%======================================================================
+\section{Itemized \texttt{SYS-20} Bill of Materials (\texttt{sys20\_bom.csv})}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:sys20-bom} and Figure~\ref{fig:brg-bom}(c) match \texttt{sys20\_bom.csv} to the cent across $8$ line items (TRL~4--7), separating capital/NRE metrology benches from recurring chip/crystal modules.
+
+\begin{table}[t]
+\centering
+\caption{Itemized \texttt{SYS-20} Bill of Materials Reconciled to \texttt{sys20\_bom.csv}.}
+\label{tab:sys20-bom}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrccrl@{}}
+\toprule
+Part ID & Component & Qty & Unit [\$] & Ext [\$] & TRL & Key Verified Specification \\
+\midrule
+\texttt{SYS20A-CLK-01} & $^{229}\mathrm{Th}:\mathrm{CaF}_2$ VUV Crystal ($10^{17}\,\mathrm{cm}^{-3}$) & $1$ & $42{,}000.00$ & $42{,}000.00$ & $4$ & $8.3557\,\mathrm{eV}$ ($148.38\,\mathrm{nm}$), $630\,\mathrm{s}$, $Q_{\mathrm{nat}}=8.00\times 10^{18}$ \\
+\texttt{SYS20A-CLK-02} & $7$th-Harmonic $148.38\,\mathrm{nm}$ VUV Comb (Cap.) & $1$ & $185{,}000.00$ & $185{,}000.00$ & $4$ & $\Delta\nu=100\,\mathrm{Hz}$, $\sigma_y(1\,\mathrm{s})=3.15\times 10^{-17}$ \\
+\texttt{SYS20A-FUS-01} & Rad-Hard $\mathrm{Si}_3\mathrm{N}_4$ Kovacic--SUSY Bus & $4$ & $4{,}800.00$ & $19{,}200.00$ & $5$ & $-109.57\,\mathrm{dB}$ taper, $10^{18}\,\mathrm{n/cm}^2$, $34.2\,\mathrm{dB}$ SNR \\
+\texttt{SYS20A-FUS-02} & Q15 MQT Nb rf-SQUID Cryo Kit & $2$ & $14{,}500.00$ & $29{,}000.00$ & $5$ & $T_0=195.88\,\mathrm{mK}$ ($80\,\mathrm{fF}$), $12.5\,\mathrm{ms}$ quench trip \\
+\midrule
+\textbf{\texttt{SYS-20A}} & \textbf{Nuclear Clock \& Fusion Cryo-Diag Subtotal} & \textbf{---} & \textbf{---} & \textbf{$\$275{,}200.00$} & \textbf{4--5} & \textbf{Timepiece + $14.4\times$ faster quench safety} \\
+\midrule
+\texttt{SYS20B-DCE-01} & Flux-Pumped Nb rf-SQUID CPW DCE Die & $2$ & $9{,}200.00$ & $18{,}400.00$ & $5$ & $5/10\,\mathrm{GHz}$, $v_{\mathrm{eff}}=0.10c$, $8.42\,\mathrm{dB}$ squeezing \\
+\texttt{SYS20B-DCE-02} & $20\,\mathrm{mK}$ DR Pump \& Cryo-HEMT Slice (Cap.) & $1$ & $95{,}000.00$ & $95{,}000.00$ & $6$ & $100\,\mathrm{nW}$ pump, $658\,\mathrm{W}$ wall, $\eta_{\mathrm{wall}}=4.02\times 10^{-20}$ \\
+\texttt{SYS20B-BRG-01} & Calcite/$\mathrm{Si}_3\mathrm{N}_4$ Casimir Nanobearing Die & $5$ & $3{,}100.00$ & $15{,}500.00$ & $4$ & $d_0=80\,\mathrm{nm}$, $2.20\times 10^{-19}\,\mathrm{N\cdot m}$, $94.7\%$ MC safe \\
+\texttt{SYS20B-BRG-02} & Heterodyne Optical Torsion Bench & $1$ & $24{,}500.00$ & $24{,}500.00$ & $7$ & $1550\,\mathrm{nm}$ QPD readout, $<0.2\,\mathrm{nm}$ noise \\
+\midrule
+\textbf{\texttt{SYS-20B}} & \textbf{DCE Squeezer \& Nanobearing Subtotal} & \textbf{---} & \textbf{---} & \textbf{$\$153{,}400.00$} & \textbf{4--7} & \textbf{$6.95\times$ readout speedup; passive spring} \\
+\midrule
+\textbf{Total} & \textbf{Complete \texttt{SYS-20} Integrated Suite} & \textbf{---} & \textbf{---} & \textbf{$\$428{,}600.00$} & \textbf{4--7} & \textbf{Zero pseudoscience; verified Clarke hardware} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Societal Impact and Consumer-Protection Analysis}
+\label{sec:societal}
+%======================================================================
+
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{Precision Nuclear Timekeeping and Relativistic Geodesy:} Solid-state $^{229}\mathrm{Th}:\mathrm{CaF}_2$ clocks combine $10^{-19}$ stability at $10^4\,\mathrm{s}$ with rugged solid-crystal packaging, enabling fieldable chronometric leveling, GNSS-free navigation, and $5.34\times 10^{-23}\,\mathrm{yr}^{-1}$ searches for fine-structure constant drift.
+  \item \textbf{Commercial Fusion Reactor Safety:} Eliminating inductive $L\,dI/dt$ blindness in $20\,\mathrm{T}$ REBCO coils prevents catastrophic $214\,\mathrm{K}$ delamination quenches, protecting multi-hundred-million-dollar fusion magnets from irreversible damage during plasma disruptions.
+  \item \textbf{Quantum-Limited Microwave Sensing:} \texttt{SYS-20B}'s $8.42\,\mathrm{dB}$ DCE squeezer compresses integration times for superconducting qubit multiplexing, low-photon quantum radar, and axion/dark-matter haloscopes by $6.95\times$, while Casimir nanobearings enable ultra-low-stiction MEMS torsion sensors.
+  \item \textbf{Consumer and Investor Protection Against ZPE/Isomer Fraud:} By supplying machine-checked $13/13$ \texttt{SymPy} zero-residual proofs alongside WEKK-SUK Theorems~72/74/90--94, \texttt{SYS-20} equips regulators, grant agencies, and investors with rigorous mathematical criteria to reject ``Casimir watt generators,'' ``cold-fusion overunity cells,'' and unverified $^{178\mathrm{m2}}\mathrm{Hf}$ battery claims.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+Across $13/13$ exact zero-residual \texttt{SymPy} identities, read-only WEKK-SUK theorems, and deterministic hardware simulations, \texttt{SYS-20} draws an unambiguous physical boundary: static Casimir cycles ($\oint \mathbf{F}_{\mathrm{Cas}}\cdot d\mathbf{r}=0$), passive QED vacuum states ($\mathcal{E}(|0\rangle)=0$), Second-Law/Landauer limits, and $^{178\mathrm{m2}}\mathrm{Hf}$ atomic photoabsorption cross-sections prohibit free-energy extraction. Within those laws, however, buildable systems deliver transformative value: a $\$275{,}200.00$ \texttt{SYS-20A} suite achieving $3.15\times 10^{-17}$ nuclear-clock stability at $1\,\mathrm{s}$ and $12.5\,\mathrm{ms}$ fusion-quench protection, paired with a $\$153{,}400.00$ \texttt{SYS-20B} suite delivering $8.42\,\mathrm{dB}$ DCE vacuum squeezing and $94.7\%$ stiction-free Casimir nanobearing yield.
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

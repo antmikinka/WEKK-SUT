@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids external geometry.sty dependency)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids external booktabs.sty dependency)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\coloneqq}{\mathrel{\mathop:}=}
+
+\title{\textbf{SYS-15: Autonomous Quantum Cryo-Lab-on-a-Chip via Self-Calibrating MQT Thermometry, Co-Located AQFP Multiplexing, and Fisher-Zero Adaptive Autotuning}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Operating millikelvin quantum processors and precision cryogenic detectors today requires continuous manual retuning of flux biases, secondary resistance thermometers, and room-temperature microwave racks that saturate dilution-refrigerator (DR) cooling budgets. Here we architect, prove symbolically ($14/14$ zero-residual \texttt{SymPy} theorems), and simulate end-to-end \textbf{SYS-15}, an autonomous quantum cryo-lab-on-a-chip instrumentation stack unifying five companion theoretical and engineering anchors: Paper~Q2/Q10's SI-traceable Whitney $A_3$-cusp $\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ rf-SQUID primary thermometry, Q10's $4.2\;\mathrm{K}$/$20\;\mathrm{mK}$ Adiabatic Quantum Flux Parametron (AQFP) cryo-logic, Q5/Q10's Laplace Fisher-Zero avoidance ($x_*=1.19967864\ldots$, $\coth x_*=x_*$), Q9's $4.2\;\mathrm{K}$ tensioned $\mathrm{BeCu}/\mathrm{Au}$ Faraday shield, and Q11's singularity-safe \texttt{wekk\_bridge\_kernels.py} solver suite. First, a three-unit capacitive shunt ladder ($C\in\{80\;\mathrm{fF}, 2.0\;\mathrm{pF}, 20.0\;\mathrm{pF}\}$, $T_0\in\{195.88, 39.18, 12.39\}\;\mathrm{mK}$) achieves $0.004\%\text{--}0.860\%$ primary SI-traceable accuracy across $20\text{--}360\;\mathrm{mK}$. Second, in a $25$-seed Monte Carlo closed-loop benchmark subject to a $24\to 68\;\mathrm{mK}$ thermal step, $1.4\;\mathrm{Hz}$ pulse-tube ripple, and coupling drift directly across $x_*$, coupling the dual-range MQT Kalman thermometer to a temperature-compensated Bayesian tracker and closed-loop AQFP flux-bias lock ($\delta_{\mathrm{bias},t}=x_{\mathrm{opt}}-\hat{x}_{t|t-1}\pm 0.12$) attains $T_{\mathrm{RMSE}}=0.252\;\mathrm{mK}$ ($0.484\%$), $x_{\mathrm{RMSE}}=0.0225$ ($33.65\times$ better than blind fixed-bias and $31.73\times$ better than uncalibrated single-point EKF), and $100\%$ Fisher-Zero trap escape ($0\%$ for both baselines). Third, an honest five-stage DR Carnot/wall-plug audit ($300\;\mathrm{K}\to 50\;\mathrm{K}\to 4.2\;\mathrm{K}\to 800\;\mathrm{mK}\to 100\;\mathrm{mK}\to 20\;\mathrm{mK}$) demonstrates that $128\to 8$ multiplexed $\mathrm{NbTi}$/optical links plus co-located AQFP logic slash $20\;\mathrm{mK}$ mixing-chamber heat load from $17.60\;\mu\mathrm{W}$ to $2.15\;\mu\mathrm{W}$ ($8.19\times$ reduction, $89.25\%$ cooling margin), paired with a $\$64{,}450\;\mathrm{USD}$ retrofit instrumentation Bill of Materials (\texttt{sys15\_bom.csv}) and a candid societal-impact assessment.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Multi-Track Architecture}
+\label{sec:intro}
+%======================================================================
+
+Laboratory-scale quantum processors and sub-kelvin fundamental-physics detectors are bottlenecked less by single-qubit coherence than by classical cryogenic control overhead. Brute-force $300\;\mathrm{K}\to 20\;\mathrm{mK}$ coaxial harnesses impose steep passive conductive and active RF attenuation heat loads onto $20\;\mu\mathrm{W}$-class mixing chambers~\cite{Krinner2019CryoSetup}, secondary $\mathrm{RuO}_2$ thermometers drift across thermal cycles, and naive gradient-based qubit-coupler calibration stalls whenever parameter maps cross non-monotonic Fisher-Zero blind spots.
+
+SYS-15 resolves these coupled bottlenecks by integrating five verified WEKK-SUT tracks into a single closed-loop autonomous instrumentation stack (\texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track15\_\allowbreak autonomous\_\allowbreak cryo\_\allowbreak lab\_\allowbreak system/}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{SI-Traceable Dual-Range Primary Thermometry (Q2 + Q10):} Extending Paper~Q2~\cite{PaperQ2} and Paper~Q10~\cite{PaperQ10}'s $80\;\mathrm{fF}$ $\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ rf-SQUID benchmark ($T_0=195.88\;\mathrm{mK}$) with $2.0\;\mathrm{pF}$ and $20.0\;\mathrm{pF}$ on-chip capacitive shunts scales $T_0\propto C^{-1/2}$ down to $12.39\;\mathrm{mK}$, delivering $<0.86\%$ primary accuracy across $20\text{--}360\;\mathrm{mK}$ via $3$-rate Kurkij\"arvi ramp statistics~\cite{Kurkijarvi1972,FultonDunkleberger1974}.
+  \item \textbf{Closed-Loop Fisher-Zero Adaptive Autotuning (Q5 + Q10):} Combining Paper~Q5~\cite{PaperQ5} and Paper~Q10~\cite{PaperQ10}'s dissipative $2\times 4$ qubit-resonator Symmetric Logarithmic Derivative (SLD) QFI engine~\cite{BraunsteinCaves1994,Blais2021cQED} with an AQFP flux-bias lock eliminates the Laplace Fisher-Zero trap at $x_*=1.19967864\ldots$ ($\coth x_*=x_*$).
+  \item \textbf{Co-Located AQFP Cryo-Logic \& Honest Carnot DR Budget (Q10):} Using reversible $20\;\mathrm{mK}$ ($0.0232\;\mathrm{zJ/op}$) and $4.2\;\mathrm{K}$ ($12.0\;\mathrm{zJ/op}$) $A_3$-cusp AQFP cells~\cite{Takeuchi2013,Takeuchi2014Rev} strictly where multiplexing cuts coaxial heat load, while honoring the $\mathrm{COP}_{\mathrm{real}}^{-1}=5\times 10^8$ wall-plug penalty at $20\;\mathrm{mK}$.
+  \item \textbf{4.2\,K Shielded Metrology Stage (Q9):} Integrating Paper~Q9~\cite{PaperQ9}'s $10\;\mu\mathrm{m}$ tensioned ($100\;\mathrm{N/m}$) $\mathrm{BeCu}/\mathrm{Au}$ Faraday shield ($g_{\mathrm{sub}}=12.5\;\mu\mathrm{m}$) with full Lifshitz--Matsubara + Speake--Trenkel~\cite{SpeakeTrenkel2003} bowing-leakage verification.
+  \item \textbf{Singularity-Safe Scientific-Computing Core (Q11):} Importing \texttt{LangerSWKBEigensolver}, \texttt{CrankNicolsonFDSolver}, \texttt{BesselSpectralPropagator}, and \texttt{MUSCLKTHyperbolicSolver} directly from Paper~Q11's \texttt{wekk\_bridge\_kernels.py}~\cite{PaperQ11,KurganovTadmor2000} for barrier quantization, unitary MQT wavepacket checks, and DR capillary thermal-transient simulation.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    >=Latex,
+    box/.style={draw, rounded corners=3pt, align=left, font=\scriptsize, inner sep=5pt, line width=0.9pt},
+    stage/.style={draw=wekkBlue, fill=wekkBlue!5, rounded corners=3pt, align=center, font=\scriptsize\bfseries, inner sep=4pt, line width=0.8pt}
+  ]
+    % Top row: 300K, 50K->4.2K, 800mK->100mK
+    \node[box, draw=wekkBlue, fill=wekkBlue!8, minimum width=4.8cm, minimum height=1.85cm] (host) at (0, 3.6) {
+      \textbf{\textcolor{wekkBlue}{300\,K Host Rack \& Q11 Core}}\\
+      $\bullet$ RFSoC Bayesian/Kalman Filter\\
+      $\bullet$ Dual-Range MQT $T(t)$ Tracker\\
+      $\bullet$ Fisher-Zero Guard ($x_*=1.1997$)\\
+      $\bullet$ Q11: CN, Langer-SWKB, MUSCL-KT
+    };
+    \node[box, draw=wekkGreen, fill=wekkGreen!8, minimum width=5.2cm, minimum height=1.85cm] (fourk) at (5.6, 3.6) {
+      \textbf{\textcolor{wekkGreen}{50\,K $\to$ 4.2\,K Shielded Mux Stage}}\\
+      $\bullet$ 8\,NbTi + 4\,FO Mux (vs.\ 128 coax)\\
+      $\bullet$ 4.2\,K AQFP 8:1 Mux ($12\;\mathrm{zJ/op}$)\\
+      $\bullet$ Q9 $10\,\mu\mathrm{m}$ BeCu/Au Shield ($100\,\mathrm{N/m}$)\\
+      $\bullet$ 4.2\,K Load: $145\;\mathrm{mW} / 1.50\;\mathrm{W}$ cap
+    };
+    \node[box, draw=wekkGold, fill=wekkGold!8, minimum width=4.6cm, minimum height=1.85cm] (still) at (11.1, 3.6) {
+      \textbf{\textcolor{wekkGold}{800\,mK Still \& 100\,mK CP}}\\
+      $\bullet$ Still NbTi/Optical Intercepts\\
+      $\bullet$ Unit A MQT ($C=80\;\mathrm{fF}$)\\
+      $\bullet$ $T_0=195.88\;\mathrm{mK}$ ($0.03\text{--}0.09\%$)\\
+      $\bullet$ In-situ $I_c=2.000\;\mu\mathrm{A}$ Self-Cal
+    };
+
+    % Bottom 20 mK Mixing Chamber Container
+    \draw[draw=wekkBlue, fill=wekkBlue!3, rounded corners=4pt, line width=1.1pt] (-2.45, -1.55) rectangle (13.45, 1.35);
+    \node[fill=white, draw=wekkBlue, rounded corners=2pt, font=\scriptsize\bfseries, text=wekkBlue, inner sep=2.5pt] at (5.5, 1.35)
+      {20\,mK Mixing Chamber ($P_{\mathrm{cap}}=20\;\mu\mathrm{W}$ $\mid$ Load $=2.15\;\mu\mathrm{W}$ [$8.19\times$ Cut, $89.3\%$ Margin])};
+
+    \node[box, draw=wekkRed, fill=white, minimum width=4.45cm, minimum height=2.15cm] (mqt) at (-0.1, -0.25) {
+      \textbf{\textcolor{wekkRed}{Unit B/C Primary MQT Array}}\\
+      $\bullet$ Nb/Al-AlO$_x$-Al ($L=250\;\mathrm{pH}$)\\
+      $\bullet$ Unit B ($2.0\;\mathrm{pF}$): $T_0=39.18\;\mathrm{mK}$\\
+      $\bullet$ Unit C ($20\;\mathrm{pF}$): $T_0=12.39\;\mathrm{mK}$\\
+      $\bullet$ $<0.86\%$ Primary ($20\text{--}360\;\mathrm{mK}$)
+    };
+    \node[box, draw=wekkGreen, fill=white, minimum width=4.75cm, minimum height=2.15cm] (aqfp) at (5.5, -0.25) {
+      \textbf{\textcolor{wekkGreen}{20\,mK AQFP Bias Modulator}}\\
+      $\bullet$ $A_3$-Cusp Rev.\ AQFP ($0.0232\;\mathrm{zJ/op}$)\\
+      $\bullet$ Flux Lock: $x_{\mathrm{eff}}\to x_{\mathrm{opt}}\pm 0.12$\\
+      $\bullet$ $100\%$ Fisher-Zero Trap Escape\\
+      $\bullet$ Justified for Cryo-Ctrl ($\mathrm{COP}^{-1}=5\times 10^8$)
+    };
+    \node[box, draw=wekkBlue, fill=white, minimum width=4.55cm, minimum height=2.15cm] (qpu) at (11.0, -0.25) {
+      \textbf{\textcolor{wekkBlue}{64-Qubit QPU + Readout}}\\
+      $\bullet$ Pullback $\vartheta(x)=[f(x)+\tilde\lambda]^{-1}$\\
+      $\bullet$ Thermal Dephasing $p_{\mathrm{deph}}(T(t))$\\
+      $\bullet$ SLD QFI Preserved: $F_Q^{\mathrm{eff}}>0.50$\\
+      $\bullet$ Muxed 4.2\,K HEMT Return
+    };
+
+    % Interconnect arrows (routed clear of the centered 20 mK banner pill)
+    \draw[->, line width=1.1pt, color=wekkBlue] (host.east) -- (fourk.west);
+    \draw[->, line width=1.1pt, color=wekkGreen] (fourk.east) -- (still.west);
+    \draw[->, line width=1.1pt, color=wekkRed] (-1.35, 0.82) -- node[right, font=\tiny\bfseries, align=left] {3-Rate MQT\\[-2pt]Kalman $T(t)$} (-1.35, 2.67);
+    \draw[->, line width=1.1pt, color=wekkGreen] (5.5, 2.67) -- node[right, font=\tiny\bfseries, align=left] {Adaptive Bias\\[-2pt]\& Dither} (5.5, 1.62);
+    \draw[->, line width=1.1pt, color=wekkBlue] (12.15, 0.82) -- node[left, font=\tiny\bfseries, align=right] {SLD Qubit\\[-2pt]Readout} (12.15, 2.67);
+    \draw[->, line width=1.1pt, color=wekkGreen] (aqfp.east) -- (qpu.west);
+  \end{tikzpicture}
+  \caption{\textbf{Native vector TikZ schematic of the SYS-15 autonomous cryo-lab stack.} Five thermal stages ($300\;\mathrm{K}\to 50\;\mathrm{K}\to 4.2\;\mathrm{K}\to 800\;\mathrm{mK}\to 100\;\mathrm{mK}\to 20\;\mathrm{mK}$) couple primary MQT thermometry, co-located AQFP bias locking, Q9's $4.2\;\mathrm{K}$ Faraday shield, and the Q11 solver engine.}
+  \label{fig:tikz-cryostat}
+\end{figure}
+
+Figure~\ref{fig:tikz-cryostat} shows the native vector hardware stack, complemented by the system-level dataflow schematic in Figure~\ref{fig:sys15-arch}. All $14$ symbolic proofs and numerical benchmarks run deterministically from \texttt{run\_track15\_all.py} using CODATA 2018/2022 constants ($\hbar=1.054571817\times 10^{-34}\;\mathrm{J\,s}$, $\kB=1.380649\times 10^{-23}\;\mathrm{J/K}$, $\Phi_0=2.067833848\times 10^{-15}\;\mathrm{Wb}$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys15_architecture_schematic.png}
+  \caption{\textbf{SYS-15 system architecture and closed-loop performance summary.} Multiplexed $\mathrm{NbTi}$/optical links, dual-range MQT sensors, and co-located AQFP flux locking deliver $33.65\times$ coupling tracking improvement and $8.19\times$ mixing-chamber heat reduction on a $\$64{,}450$ retrofit kit.}
+  \label{fig:sys15-arch}
+\end{figure}
+
+%======================================================================
+\section{Symbolic Foundations and Dual-Range Primary MQT Thermometry}
+\label{sec:sympy-mqt}
+%======================================================================
+
+\begin{theorem}[SYS-15 Unified Symbolic Ledger ($14/14$ Zero-Residual Proofs)]
+\label{thm:sys15}
+Let $U_{\mathrm{SQ}}(\phi)=E_J[(\phi-\phi_{\mathrm{ext}})^2/(2\beta_L)-\cos\phi]$ denote the rf-SQUID potential with $M_{\mathrm{SQ}}=C(\Phi_0/2\pi)^2$ and $T_0=\hbar\omega_{\mathrm{top}}/(2\pi\kB)$, and let $\vartheta(x)=[f(x)+\tilde\lambda]^{-1}$ with $f(x)=\tanh x+x\sech^2 x$. Then:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{A$_3$ Cusp \& Capacitive $T_0$ Ladder:} $U'=U''=U'''=0$ and $U^{(4)}=E_J$ at $(\beta_L=1,\phi_{\mathrm{ext}}=\pi,\phi=\pi)$, while shunting from $C_1$ to $C_2$ lowers the quantum--thermal crossover exactly as $T_0(C_2)/T_0(C_1)=\sqrt{C_1/C_2}$, and two-rate Kurkij\"arvi differences satisfy $T=(E_J C_{\mathrm{SQ}}/\kB)(X_1-X_2)/\ln(r_2/r_1)$ independently of $\Gamma_0$.
+  \item \textbf{Laplace Fisher-Zero \& Modulation Lift:} $\partial_x\vartheta=-2(1-x\tanh x)\sech^2 x/(f+\tilde\lambda)^2$ vanishes at $x_*\tanh x_*=1$ ($f''(x_*)=-2(x_*^2-1)/x_*\neq 0$), whereas symmetric modulation $F_{\mathrm{mod}}=(\vartheta''(x_*)\delta x)^2 F_v>0$ restores positive Bayesian precision gain $\Delta\sigma^{-2}=F_{\mathrm{eff}}>0$.
+  \item \textbf{DR Carnot, Mux, Shield \& Q11 Kernels:} Stage wall-plug power obeys $W=\dot{Q}(T_h-T_c)/(T_c\eta_{2\mathrm{nd}})$; $N_{\mathrm{coax}}\to N_{\mathrm{mux}}$ cuts Fourier heat by $N_{\mathrm{mux}}/N_{\mathrm{coax}}$; Q9 shield leakage scales as $\delta P_{\mathrm{leak}}=\varepsilon_0^2 V_p^4/(k_{\mathrm{area}} g_{\mathrm{sub}}^5)$; and Q11's Langer shift satisfies $(l+\frac{1}{2})^2-\frac{1}{4}=l(l+1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $14$ algebraic identities reduce identically to \texttt{0} in \texttt{SymPy} (\texttt{verify\_sys15\_sympy()} in \texttt{t15\_1\_sympy\_and\_physics.py}).
+\end{proof}
+
+To overcome Paper~Q10's sub-$T_0$ MQT saturation floor ($1.495\%$ error at $120\;\mathrm{mK}$ for a single $80\;\mathrm{fF}$ junction with $T_0=195.88\;\mathrm{mK}$), SYS-15 deploys three $\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ rf-SQUID units ($I_c=2.0\;\mu\mathrm{A}, L=250\;\mathrm{pH}, \beta_L=1.51927$) with on-chip shunt capacitances $C=80\;\mathrm{fF}$ ($T_0=195.88\;\mathrm{mK}$), $2.0\;\mathrm{pF}$ ($T_0=39.18\;\mathrm{mK}$), and $20.0\;\mathrm{pF}$ ($T_0=12.39\;\mathrm{mK}$). Using $3$ Kurkij\"arvi ramp rates $\{5,50,500\}\;\mathrm{rad/s}$ ($2{,}000$ shots/rate) and joint interval-normalized survival MLE (Figure~\ref{fig:mqt-bom}(a)), primary accuracy remains strictly $<1\%$ across the entire $20\text{--}360\;\mathrm{mK}$ span: $0.860\%$ ($20\;\mathrm{mK}$), $0.745\%$ ($30\;\mathrm{mK}$), $0.255\%$ ($45\;\mathrm{mK}$), $0.004\%$ ($60\;\mathrm{mK}$), $0.100\%$ ($100\;\mathrm{mK}$), $0.091\%$ ($150\;\mathrm{mK}$), $0.027\%$ ($210\;\mathrm{mK}$), $0.045\%$ ($280\;\mathrm{mK}$), and $0.069\%$ ($360\;\mathrm{mK}$).
+
+%======================================================================
+\section{Closed-Loop Bayesian/Kalman Cryostat \& Fisher-Zero Autotuning}
+\label{sec:closed-loop}
+%======================================================================
+
+In \texttt{t15\_2\_closed\_loop\_controller.py}, we simulate $25$ seeded Monte Carlo closed-loop trajectories ($100$ cycles at $4\;\mathrm{Hz}$, $400$ qubit shots and $400$ MQT shots per cycle) where the mixing chamber undergoes a $24\to 68\;\mathrm{mK}$ thermal step load at $t=8\;\mathrm{s}$ plus $1.4\;\mathrm{Hz}$ pulse-tube ripple, raising qubit dephasing $p_{\mathrm{deph}}(T)=0.05+0.14(T/100\;\mathrm{mK})^2$, while the unknown coupling parameter $x_{\mathrm{true}}(t)$ drifts smoothly from $0.55$ directly across the Laplace Fisher-Zero $x_*=1.19967864\ldots$ to $1.65$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_sys15_closed_loop_autotuning.png}
+  \caption{\textbf{Closed-loop autotuning benchmark across a thermal step and Fisher-Zero crossing.} \textbf{(a)}~SYS-15 dual-range MQT Kalman filter tracks the $24\to 68\;\mathrm{mK}$ step and $1.4\;\mathrm{Hz}$ ripple to $0.252\;\mathrm{mK}$ RMSE ($0.484\%$). \textbf{(b)}~Blind fixed-bias jumps erratically across double-valued branches and uncalibrated EKF stalls at the $x_*=1.1997$ Fisher-Zero wall, whereas SYS-15's adaptive AQFP flux lock tracks $x(t)$ cleanly inside its $\pm 1\sigma$ credible band. \textbf{(c)}~Effective SLD QFI stays $>0.50$ throughout.}
+  \label{fig:closed-loop}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Closed-loop autotuning performance averaged over $25$ Monte Carlo seeds ($100$ cycles/seed).}
+  \label{tab:closed-loop}
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrrrrc@{}}
+    \toprule
+    Controller Architecture & $T_{\mathrm{RMSE}}$ [mK] & $T_{\mathrm{rel}}$ [\%] & $x_{\mathrm{RMSE}}$ & Post-Trap $|e_x|$ & Fisher Escape & $x_{\mathrm{RMSE}}$ Gain \\
+    \midrule
+    Blind Fixed-Bias ($24\;\mathrm{mK}$, $\delta=0$) & $33.63$ & $51.05$ & $0.7576$ & $1.0394$ & $0\%$ & $1.00\times$ \\
+    Uncalibrated Single-Point EKF & $33.63$ & $51.05$ & $0.7143$ & $1.0696$ & $0\%$ & $1.06\times$ \\
+    \textbf{SYS-15 Autonomous Adaptive} & \textbf{0.252} & \textbf{0.484} & \textbf{0.0225} & \textbf{0.0115} & \textbf{100\%} & \textbf{33.65$\times$ / 31.73$\times$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As shown in Figure~\ref{fig:closed-loop} and Table~\ref{tab:closed-loop}, uncalibrated single-point EKF fails completely at $x_*$ because $\partial P_1/\partial x|_{x_*}=0$ collapses the Kalman gain $K_x\to 0$, trapping $\hat{x}_t$ permanently below $x_*$ ($0\%$ escape, post-trap error $1.0696$). Importantly, during development we discovered that naive fixed-step $\pm 0.45$ modulation around $x_{\mathrm{true}}=1.65$ inadvertently places the lower probe $1.65-0.45=1.20$ back onto $x_*$. Replacing fixed-step modulation with \textbf{closed-loop AQFP flux-bias locking} ($\delta_{\mathrm{bias},t}=x_{\mathrm{opt}}-\hat{x}_{t|t-1}\pm 0.12$, $x_{\mathrm{opt}}=0.45$) keeps $x_{\mathrm{eff}}$ on the steep monotonic branch outside $[0.800, 2.175]$, achieving \textbf{100\%} trap escape, \textbf{33.65$\times$} RMSE reduction vs.\ blind fixed-bias, and \textbf{92.90$\times$} post-trap error reduction vs.\ EKF.
+
+%======================================================================
+\section{5-Stage DR Thermal Budget, Q9 Shield, Q11 Kernels \& BOM}
+\label{sec:thermal-bom}
+%======================================================================
+
+Table~\ref{tab:thermal-budget} and Figure~\ref{fig:thermal-q11} audit every thermal stage of a $10\;\mathrm{kW}$ pulse-tube DR ($P_{\mathrm{cap}}(20\;\mathrm{mK})=20\;\mu\mathrm{W}$, $\mathrm{COP}_{\mathrm{real}}^{-1}=5.0\times 10^8$) serving $64$ qubits. Replacing $128$ room-temperature-to-$20\;\mathrm{mK}$ coaxial cables with $8$ multiplexed $\mathrm{NbTi}$/optical links plus $4.2\;\mathrm{K}$/$20\;\mathrm{mK}$ AQFP demux/bias switching cuts $20\;\mathrm{mK}$ heat load by \textbf{8.19$\times$} ($17.60\to 2.15\;\mu\mathrm{W}$, expanding thermal margin from $12.0\%$ to $89.25\%$) and dynamic cryocooler load from $12.15\;\mathrm{kW}$ to $1.96\;\mathrm{kW}$. Consistent with Paper~Q10, $4.2\;\mathrm{K}$ AQFP ($16.9\;\mathrm{aJ}$ wall-plug) beats $300\;\mathrm{K}$ CMOS ($300\;\mathrm{aJ}$) by $17.75\times$, whereas $20\;\mathrm{mK}$ AQFP ($11.6\;\mathrm{fJ}$ wall-plug) is used strictly for co-located bias locking where coax removal saves scarce mixing-chamber cooling capacity.
+
+\begin{table}[t]
+  \centering
+  \caption{Honest five-stage DR thermal, Carnot, and real-DR wall-plug budget ($64$-qubit payload).}
+  \label{tab:thermal-budget}
+  \scriptsize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    DR Stage ($T_{\mathrm{stage}}$) & $P_{\mathrm{cap}}$ & $\mathrm{COP}_{\mathrm{Carnot}}^{-1}$ & $\mathrm{COP}_{\mathrm{real}}^{-1}$ & $Q_{\mathrm{conv}}$ & $Q_{\mathrm{SYS15}}$ & Margin$_{\mathrm{SYS15}}$ & Reduction \\
+    \midrule
+    PT-1 ($50\;\mathrm{K}$) & $45.0\;\mathrm{W}$ & $5.00$ & $41.7$ & $26.5\;\mathrm{W}$ & $11.2\;\mathrm{W}$ & $75.1\%$ & $2.37\times$ \\
+    PT-2 ($4.2\;\mathrm{K}$) & $1.50\;\mathrm{W}$ & $70.4$ & $1{,}409$ & $0.720\;\mathrm{W}$ & $0.145\;\mathrm{W}$ & $90.3\%$ & $4.97\times$ \\
+    Still ($800\;\mathrm{mK}$) & $30.0\;\mathrm{mW}$ & $374$ & $2.49\times 10^4$ & $14.8\;\mathrm{mW}$ & $2.90\;\mathrm{mW}$ & $90.3\%$ & $5.10\times$ \\
+    Cold Plate ($100\;\mathrm{mK}$) & $400\;\mu\mathrm{W}$ & $2{,}999$ & $4.00\times 10^6$ & $215\;\mu\mathrm{W}$ & $36.0\;\mu\mathrm{W}$ & $91.0\%$ & $5.97\times$ \\
+    MXC ($20\;\mathrm{mK}$) & $20.0\;\mu\mathrm{W}$ & $14{,}999$ & $5.00\times 10^8$ & $17.6\;\mu\mathrm{W}$ & $2.15\;\mu\mathrm{W}$ & $89.3\%$ & $8.19\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_sys15_thermal_budget_carnot.png}
+  \caption{\textbf{Five-stage DR thermal budget, wall-plug logic fence, and Q11 kernel verification.} \textbf{(a)}~SYS-15 cuts MXC heat load $8.19\times$ vs.\ conventional $128$-coax wiring. \textbf{(b)}~Honest chip vs.\ wall-plug logic fence. \textbf{(c)}~Q11 \texttt{wekk\_bridge\_kernels.py} outperforms naive baselines by orders of magnitude.}
+  \label{fig:thermal-q11}
+\end{figure}
+
+At the $4.2\;\mathrm{K}$ stage, Paper~Q9's Lifshitz--Matsubara + Speake--Trenkel module verifies that the $10\;\mu\mathrm{m}$ tensioned ($100\;\mathrm{N/m}$) $\mathrm{BeCu}/\mathrm{Au}$ Faraday shield ($g_{\mathrm{sub}}=12.5\;\mu\mathrm{m}$, $k_{\mathrm{eff}}=8.461\times 10^6\;\mathrm{N/m^3}$) suffers only $0.0595\;\mathrm{pm}$ bowing deflection, $\delta P_{\mathrm{leak}}=9.55\times 10^{-15}\;\mathrm{Pa}$ leakage, and a $2.64\times 10^7\times$ anti-stiction safety factor. Simultaneously, Paper~Q11's \texttt{wekk\_bridge\_kernels.py} achieves $6.69\times 10^{-6}$ max relative error on singular $l=1$ radial eigenvalues (\texttt{LangerSWKBEigensolver}, vs.\ $3.43\%$ naive WKB), $2.66\times 10^{-14}$ unitarity drift on the rf-SQUID phase wavepacket (\texttt{CrankNicolsonFDSolver}, vs.\ explicit Euler divergence), $3.69\times 10^{-14}$ drift in \texttt{BesselSpectralPropagator}, and $\mathrm{TVD}=1.00000067$ with $1.39\times 10^{-17}$ mass error on a DR capillary thermal pulse (\texttt{MUSCLKTHyperbolicSolver}, vs.\ $2.265$ TVD and $+0.107$ Gibbs overshoot in Lax--Wendroff).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_sys15_bom_and_mqt_fusion.png}
+  \caption{\textbf{Dual-range MQT primary thermometry and SYS-15 instrumentation BOM.} \textbf{(a)}~Three-unit shunt ladder maintains $<0.860\%$ primary error across $20\text{--}360\;\mathrm{mK}$. \textbf{(b)}~Itemized $\$64{,}450$ retrofit instrumentation kit breakdown.}
+  \label{fig:mqt-bom}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Itemized SYS-15 Bill of Materials matching \texttt{sys15\_bom.csv} ($\$64{,}450$ Kit; $\$449{,}450$ Turnkey).}
+  \label{tab:bom}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    ID & Stage & Component \& Key Specification & Qty & Unit [\$] & Total [\$] \\
+    \midrule
+    \multicolumn{6}{l}{\textbf{Subsystem A: \texttt{SYS15\_Autocalib\_Kit} (Push-Button Upgrade for Existing DRs)}} \\
+    SYS15-01 & 20/100\,mK & Dual-Range Nb rf-SQUID MQT Array ($80\;\mathrm{fF}, 2\;\mathrm{pF}, 20\;\mathrm{pF}$) & 2 & $3{,}200$ & $6{,}400$ \\
+    SYS15-02 & 20\,mK & Reversible AQFP Fast-Bias \& Fisher-Zero Modulator IC & 1 & $4{,}800$ & $4{,}800$ \\
+    SYS15-03 & 4.2\,K & 4.2\,K AQFP 8:1 Mux \& High-$Q$ Tank Resonator ($Q=2000$) & 2 & $5{,}500$ & $11{,}000$ \\
+    SYS15-04 & 4.2\,K & Q9 Tensioned BeCu/Au Shield ($10\;\mu\mathrm{m}$, $100\;\mathrm{N/m}$, $12.5\;\mu\mathrm{m}$ gap) & 1 & $12{,}500$ & $12{,}500$ \\
+    SYS15-05 & 300\,K--20\,mK & Multiplexed 8-Ch NbTi Coax + 4-Ch Optical Fiber Loom & 1 & $9{,}800$ & $9{,}800$ \\
+    SYS15-06 & 300\,K & RFSoC Bayesian/Kalman Host + 16-bit DAC + Q11 Firmware & 1 & $11{,}450$ & $11{,}450$ \\
+    SYS15-07 & 4.2\,K & 4.2\,K Cryogenic HEMT LNA ($T_n<2.2\;\mathrm{K}$) \& Dual Isolator & 2 & $4{,}250$ & $8{,}500$ \\
+    \multicolumn{5}{r}{\textbf{Subtotal \texttt{SYS15\_Autocalib\_Kit}:}} & \textbf{\$64,450} \\
+    \midrule
+    \multicolumn{6}{l}{\textbf{Subsystem B: \texttt{DR\_Base\_Platform} (Greenfield Turnkey Cryostat)}} \\
+    DR-01 & 300\,K--20\,mK & Dry Pulse-Tube Dilution Refrigerator ($20\;\mu\mathrm{W}$ @ $20\;\mathrm{mK}$, $10\;\mathrm{kW}$) & 1 & $340{,}000$ & $340{,}000$ \\
+    DR-02 & 300\,K & Vibration Isolation Frame \& Closed-Cycle $^3\mathrm{He}/^4\mathrm{He}$ Gas Rack & 1 & $45{,}000$ & $45{,}000$ \\
+    \multicolumn{5}{r}{\textbf{Grand Total (Turnkey Greenfield SYS-15):}} & \textbf{\$449,450} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, Deployment Pathways, and Honest Barriers}
+\label{sec:societal-impact}
+%======================================================================
+
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+  \item \textbf{Push-Button Quantum Labs for Universities, Hospitals \& Startups:} Today, maintaining a sub-kelvin quantum processor or biomedical SQUID/TES imager consumes specialized postdoc-weeks per cooldown for manual bias tuning and thermal calibration. Separating the $\$64{,}450$ \texttt{SYS15\_Autocalib\_Kit} from the $\$385{,}000$ base DR enables existing university, medical-imaging, and startup laboratories to retrofit hand-tuned refrigerators into autonomous push-button quantum testbeds that self-calibrate $I_c$ and $T(t)$ within seconds and recover automatically from thermal excursions.
+  \item \textbf{SI-Traceable Primary Millikelvin Standards for NMIs \& Foundries:} Because the $3$-unit rf-SQUID ladder anchors $T(t)$ directly to defining SI constants $(\Phi_0, \hbar, \kB)$ via $T_0=\hbar\omega_{\mathrm{top}}/(2\pi\kB)$ with $<0.86\%$ accuracy across $20\text{--}360\;\mathrm{mK}$, national metrology institutes (NIST, PTB, NMIJ) and superconducting foundries gain an on-chip primary thermometry standard immune to secondary-sensor magnetic-field and thermal-cycle drift.
+  \item \textbf{Autonomous Fundamental-Physics Observatories:} Combining Q9's $4.2\;\mathrm{K}$ dark Faraday shield ($\delta P_{\mathrm{leak}}=9.55\times 10^{-15}\;\mathrm{Pa}$) with multiplexed AQFP readout supports long-duration, unattended cryogenic searches for sub-millimeter Yukawa deviations, axion haloscopes, and X-ray TES astrophysics arrays without thermal-budget saturation.
+  \item \textbf{Honest Economic, Cryogenic \& Modeling Barriers:} SYS-15 does not eliminate cryogenic capital or energy barriers: a greenfield DR still costs $\sim\$385\;\mathrm{k}$, draws $\sim 10\;\mathrm{kW}$ continuous compressor power, and relies on constrained $^3\mathrm{He}$ isotope supplies and multi-layer $\mathrm{Nb}/\mathrm{Al\text{-}AlO}_x\text{-}\mathrm{Al}$ foundry lithography. Furthermore, our closed-loop simulator models Markovian thermal dephasing without $1/f$ flux noise or stochastic two-level-system (TLS) frequency jumps, requiring hardware-in-the-loop validation on physical qubits.
+\end{itemize}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

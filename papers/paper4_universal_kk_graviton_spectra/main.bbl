@@ -1,0 +1,96 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperM2I}
+Anthony Mikinka.
+\newblock Exact integrability, differential-galois sensitivity, and
+  inverse-kovacic design of five-dimensional scalar--tensor braneworlds
+  (series~m2-i).
+\newblock \texttt{papers/\allowbreak paper\_\allowbreak m2\_\allowbreak
+  1\_\allowbreak 5d\_\allowbreak kovacic\_\allowbreak inverse\_\allowbreak
+  braneworlds/\allowbreak main.pdf}, 2026.
+
+\bibitem{PaperM2III}
+Anthony Mikinka.
+\newblock {Two-Brane Goldberger--Wise Stabilization, Laplace Page-Time
+  Extremality, and Holographic $\mathrm{AdS}_5/\mathrm{CFT}_4$ Entanglement
+  (Series~M2-III)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{BransDicke1961}
+Carl Brans and Robert~H. Dicke.
+\newblock Mach's principle and a relativistic theory of gravitation.
+\newblock {\em Physical Review}, 124(3):925--935, 1961.
+
+\bibitem{Bergmann1968}
+Peter~G. Bergmann.
+\newblock Comments on the scalar-tensor theory.
+\newblock {\em International Journal of Theoretical Physics}, 1(1):25--36,
+  1968.
+
+\bibitem{Wagoner1970}
+Robert~V. Wagoner.
+\newblock Scalar-tensor theory and gravitational waves.
+\newblock {\em Physical Review D}, 1(12):3209--3216, 1970.
+
+\bibitem{RandallSundrum1999b}
+Lisa Randall and Raman Sundrum.
+\newblock An alternative to compactification.
+\newblock {\em Physical Review Letters}, 83(23):4690--4693, 1999.
+
+\bibitem{DeWolfeFreedmanGubserKarch2000}
+Oliver DeWolfe, Daniel~Z. Freedman, Steven~S. Gubser, and Andreas Karch.
+\newblock Modeling the fifth dimension with scalars and gravity.
+\newblock {\em Physical Review D}, 62(4):046008, 2000.
+
+\bibitem{KarchRandall2001}
+Andreas Karch and Lisa Randall.
+\newblock Locally localized gravity.
+\newblock {\em Journal of High Energy Physics}, 05:008, 2001.
+
+\bibitem{CsakiErlichHollowoodShirman2000}
+Csaba Cs{\'a}ki, Joshua Erlich, Timothy~J. Hollowood, and Yuri Shirman.
+\newblock Universal aspects of gravity localized on thick branes.
+\newblock {\em Nuclear Physics B}, 581:309--338, 2000.
+
+\bibitem{CooperKhareSukhatme1995}
+Fred Cooper, Avinash Khare, and Uday Sukhatme.
+\newblock Supersymmetry and quantum mechanics.
+\newblock {\em Physics Reports}, 251:267--385, 1995.
+
+\bibitem{GarrigaSasaki2000}
+Jaume Garriga and Misao Sasaki.
+\newblock Brane-world creation and black holes.
+\newblock {\em Physical Review D}, 62:043523, 2000.
+
+\bibitem{Higuchi1987}
+Atsushi Higuchi.
+\newblock Forbidden mass range for spin-2 field theory in de {Sitter}
+  space-time.
+\newblock {\em Nuclear Physics B}, 282:397--436, 1987.
+
+\bibitem{KofmanMartinPeloso2004}
+Lev Kofman, J{\'e}r{\^o}me Martin, and Marco Peloso.
+\newblock Exact identification of the radion and its coupling to the observable
+  sector.
+\newblock {\em Physical Review D}, 70:085015, 2004.
+
+\bibitem{Kovacic1986}
+Jerald~J. Kovacic.
+\newblock An algorithm for solving second order linear homogeneous differential
+  equations.
+\newblock {\em Journal of Symbolic Computation}, 2(1):3--43, 1986.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\end{thebibliography}

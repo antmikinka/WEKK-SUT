@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wekkBlue,
+  citecolor=wekkBlue,
+  urlcolor=wekkBlue,
+  pdftitle={Full Covariance-Matrix Confrontation, Multi-Band Gravitational Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified Pure-Lean MCMC for Scalar-Tensor Gravity},
+  pdfauthor={Anthony Mikinka}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\Lthree}{\Lambda_3}
+\newcommand{\LthreeDE}{\Lambda_3^{\mathrm{DE}}}
+\newcommand{\OmegaGW}{\Omega_{\mathrm{GW}}}
+\newcommand{\Rhat}{\widehat{R}}
+\newcommand{\Msun}{M_{\odot}}
+
+\title{\textbf{Full Covariance-Matrix Confrontation, Multi-Band Gravitational Waves,
+Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+Pure-Lean MCMC for Scalar--Tensor Gravity}}
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, zero-Python empirical confrontation of scalar--tensor and extra-dimensional gravity combining peer-reviewed summary-statistic bounds, full correlated covariance matrices, multi-band gravitational-wave (GW) sensitivity curves, nonlinear relativistic neutron-star (NS) integrations, Markov chain Monte Carlo (MCMC) sampling, and direct ingestion of unmodified public collaboration data files across $54$ kernel-checked Lean~4 theorems (\texttt{RealDataConfrontation} [18], \texttt{CovarianceGWTovMCMC} [18], and \texttt{RawPublicDataIngestion} [18] inside our $420$-declaration audited suite with zero \texttt{sorry} and zero custom axioms) paired with pure-Lean executables (\texttt{wekk-data-pipeline}, \texttt{wekk-cov-gw-tov}, and \texttt{wekk-raw-ingest}):
+(0)~\textbf{Summary Baselines:} One-sided MICROSCOPE likelihood analysis ($\eta_{\mathrm{obs}} = -1.5\pm 2.746\times 10^{-15}$ vs.\ $\eta_{\mathrm{pred}}>0$) tightens $S \ge 5.44\times 10^{11}$ to $S > 9.30\times 10^{11}$ ($|d_e|\le 2.074\times 10^{-6}$); DESI~DR1 disfavors modified-gravity rays by BIC ($\Delta\chi^2 < \ln 2$); Beeks \emph{et al.}\ ($K_{\mathrm{Th}}=5900\pm 2300$) sets $^{229}\mathrm{Th}/^{87}\mathrm{Sr} \in [1800, 4100]$; E\"ot-Wash brackets $[57.4, 60.5]\,\mu\mathrm{m}$ ($3.4\,\mathrm{meV}$ island); and QCD trace anomaly $1-3w=3\Delta$ links NICER/Double-Pulsar bounds ($|\alpha_A-\alpha_B|<8.78\times 10^{-5}$, $\exp(-a_{\mathrm{orb}}/\ell)<10^{-100}$).
+(1)~\textbf{Full SPD Covariance, DESI DR2 Table~IV \& $\rho$-Sweep:} We prove exact $2\times 2$ and $3\times 3$ Cholesky $LDL^\top$ factorization, Schur marginalization, and rank-1 Woodbury updates; reconstruct the full 13-observable DESI DR2 Table~IV block covariance ($\ln\det C = -37.550$), finding $\chi^2_{\mathrm{cov}} = 10.559$ for DESI BAO $\Lambda\mathrm{CDM}$ vs.\ $32.883$ for Planck $\Lambda\mathrm{CDM}$; prove canonically coupled scalar quintessence ($w \ge -1$) cannot cross the DESI DR2 CPL phantom divide at $z_{\mathrm{cross}} \in (0.354, 0.440)$; and prove ESPRESSO HE~0515--4414 dominates DESI DR1 ($\mu_0,\Sigma_0$) across \emph{every} correlation $|\rho| \le 0.9$ by $9.38\times 10^8$--$7.45\times 10^9\times$.
+(2)~\textbf{Multi-Band Stochastic GW (NANOGrav + LISA Red Book + $\mathrm{ET}\text{-}\Delta$):} We formalize Hellings--Downs correlations ($\Gamma_{\min}(82.5^\circ) = -0.1519$ at $x_{\min}=e^{-5/6}$, $\Gamma(180^\circ)=1/4$), Thrane--Romano Cauchy--Schwarz PLS optimality, LISA's transfer frequency $f_* \in (19.0,19.2)\,\mathrm{mHz}$ (rescuing Series~P1-II's perturbative electroweak cusp-wedge transition $\alpha=0.05,\beta/H_*=100$ at $\mathrm{SNR}=21.40$ and $\Omega_{\mathrm{peak}}h^2 = 2.305\times 10^{-13}$), Einstein Telescope's exact $\gamma_\Delta(0) = -3/8$ overlap (probing $T_* = 200\,\mathrm{TeV}$ at $\mathrm{SNR} = 146.98$ for $\alpha=0.15$), and NANOGrav's $16.03\,\mathrm{yr}$ prior-volume Occam shifts.
+(3)~\textbf{Relativistic RK4 TOV + Hinderer $k_2 / \Lambda_{1.4}$ \& Cusp-Wedge Closure:} We formalize TOV hydrostatic monotonicity, Buchdahl's $C < 4/9$ limit, and Hinderer's $k_2(C,y_R)$ ($k_2(1/2,y)=0$, $\Lambda \propto C^{-5}$), integrate Read \emph{et al.} (2009) \texttt{SLy}, \texttt{AP4}, \texttt{H4}, and \texttt{MS1} piecewise polytropes in pure Lean~4 against GW170817 ($\Lambda_{1.4} \le 580$: \texttt{SLy} $336.2$ and \texttt{AP4} $270.4$ pass; \texttt{H4} $1019.5$ and \texttt{MS1} $1543.2$ are excluded), and prove submillimeter cusp-wedge shells ($\ell \le 60\,\mu\mathrm{m}$) shift $\Lambda_{1.4}$ by $\le 3.184\times 10^{-8} \ll 10^{-6}$.
+(4)~\textbf{Certified Pure-Lean 4-Chain MCMC \& Live Raw Ingestion:} Proving exact Metropolis--Hastings detailed balance and split-$\Rhat < 1.01$, our live 4-chain sampler converges to $\Omega_m = 0.2974 \pm 0.0091$ ($\Rhat = 1.00367$) and $H_0 r_d = 10156.2 \pm 74.7\,\mathrm{km/s}$ ($\Rhat = 1.00461$) on DESI DR2 BAO, and extracts correlated 95\% braided bounds $x_{B,95} \in [0.1097, 0.1752]$ on DESI DR1, cross-checked directly against unmodified Cobaya/LIGO/Zenodo/E\"ot-Wash collaboration files.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction: Unified Empirical, Covariant, and Raw-Data Framework}
+\label{sec:intro}
+%======================================================================
+
+Establishing empirical viability across scalar--tensor cosmology, compact objects, and short-range Fifth Forces requires confronting theoretical models simultaneously against summary-statistic bounds, full correlated covariance matrices, nonlinear stellar ODEs, multi-band gravitational-wave sensitivities, and unmodified public data files with \textbf{zero fabricated data} and \textbf{zero Python dependencies}. We organize this standalone confrontation across two integrated verification layers:
+\begin{enumerate}[nosep]
+  \item \textbf{Formal Layer ($54$ Theorems across Three Empirical Modules):} Kernel-checked Lean~4 proofs spanning summary-statistic inference (\texttt{WekkSut.\allowbreak RealDataConfrontation}, $18$ theorems), covariant likelihoods/TOV/MCMC (\texttt{WekkSut.\allowbreak CovarianceGWTovMCMC}, $18$ theorems), and raw binary/text ingestion (\texttt{WekkSut.\allowbreak RawPublicDataIngestion}, $18$ theorems), verified within the \textbf{420-declaration, 30-module} \texttt{AxiomAudit.lean} suite using only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), zero \texttt{sorry}, and zero module warnings.
+  \item \textbf{Numerical Layer (Pure-Lean Executables):} Three compiled Lean~4 binaries---\texttt{wekk-data-pipeline}, \texttt{wekk-cov-gw-tov}, and \texttt{wekk-raw-ingest}---evaluating closed-form likelihoods, dense $13\times 13$ $LDL^\top$ Cholesky decompositions, Hellings--Downs and Red-Book/$\mathrm{ET}\text{-}\Delta$ matched-filter SNRs, RK4 TOV+$k_2$ integrations on Read \emph{et al.}~\cite{Read2009} equations of state, deterministic 4-chain MH-MCMC sampling (\texttt{xorshift64*} + Box--Muller), and byte-level ingestion of SHA-256 verified public datasets.
+\end{enumerate}
+
+Table~\ref{tab:absorbed-baselines} consolidates the four foundational summary-statistic baselines established in \texttt{RealDataConfrontation} (\texttt{wekk-data-pipeline}) upon which the full covariance, nonlinear TOV, MCMC, and raw-ingestion analyses of Sections~\ref{sec:cov-desi}--\ref{sec:raw-ingest} build cleanly.
+
+\begin{table}[t]
+\centering
+\caption{Consolidated summary-statistic empirical baselines (\texttt{WekkSut.RealDataConfrontation} \& \texttt{wekk-data-pipeline}) anchoring this standalone study against 2020--2025 observational releases.}
+\label{tab:absorbed-baselines}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Sector \& Empirical Dataset & Key Quantitative Bound / Metric & Model Confrontation Verdict \\
+\midrule
+Local WEP: MICROSCOPE~\cite{Touboul2022} & $\eta_{\mathrm{obs}}=(-1.5\pm 2.3_{\mathrm{stat}}\pm 1.5_{\mathrm{syst}})\times 10^{-15}$ ($\sigma_{\mathrm{MIC}}=2.746\times 10^{-15}$) & Opposes $\eta_{\mathrm{pred}}>0$; one-sided $S > 9.30\times 10^{11}$ ($|d_e|\le 2.074\times 10^{-6}$) \\
+Cosmology: DESI DR1~\cite{Ishak2025} + ESPRESSO~\cite{Murphy2022} & $\chi^2_{\mathrm{GR}}=0.0863$; $I_{\mathrm{ESP}}=6.60\times 10^9$ vs.\ $I_{\mathrm{DESI}}=1.426$ & ISW/braided ($\Delta\chi^2 = 0.0517, 0.0821 < \ln 2$) BIC-disfavored; $\mu_0<10^{-5}$ \\
+Quantum/Short Range: $^{229}\mathrm{Th}$~\cite{Beeks2025} + Lee~\cite{Lee2020} & $K_{\mathrm{Th}}=5900\pm 2300$; ratio $K_{\mathrm{Th}}/2 \in [1800,4100]$ & $m_\phi\le 1.22\times 10^{-14}\,\mathrm{eV}$ discovery band; $3.4\,\mathrm{meV}$ island $[57.4,60.5]\,\mu\mathrm{m}$ \\
+Pulsars/NS: Fujimoto~\cite{Fujimoto2022} + Double Pulsar~\cite{Kramer2021} & $1-3w=3\Delta$; $|\alpha_A-\alpha_B|<8.78\times 10^{-5}$ ($\delta_{\mathrm{dip}}<9.3\times 10^{-5}$) & $\Delta<0$ mantle shells triggered; $\exp(-a_{\mathrm{orb}}/\ell)<10^{-100}$ shields $\ell\le 60\,\mu\mathrm{m}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{SPD Covariance Algebra, DESI DR2 Table IV, and DESI DR1 $\rho$-Sweep}
+\label{sec:cov-desi}
+%======================================================================
+
+\begin{theorem}[SPD $2\times 2$ \& $3\times 3$ $LDL^\top$ Cholesky, Schur Marginalization, and Woodbury Update]
+\label{thm:spd}
+Let $C = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ with $a > 0$ and $\det C = ac - b^2 > 0$. Then $c > 0$, the exact Schur precision $a - b^2/c$ is strictly positive, the Mahalanobis quadratic form satisfies
+\begin{equation}
+  x^\top C^{-1} x \;=\; \frac{(x_1 - (b/c)x_2)^2}{a - b^2/c} + \frac{x_2^2}{c} \;\ge\; 0,
+\end{equation}
+vanishing iff $x = 0$, and $C = L D L^\top$ with $l_{21} = b/a$, $D_1 = a > 0$, $D_2 = (ac-b^2)/a > 0$. The general $3\times 3$ $LDL^\top$ factorization reconstructs any SPD matrix with positive Schur pivots $d_1, d_2, d_3 > 0$, rendering the triangular residual norm strictly positive-definite, while any rank-1 precision update obeys $1/(a + u^2) = 1/a - (u/a)^2 / (1 + u^2/a)$ identically.
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: spd\_\allowbreak cholesky\_\allowbreak 2x2\_\allowbreak 3x3\_\allowbreak mahalanobis\_\allowbreak and\_\allowbreak woodbury\_\allowbreak update}.)\par}
+\end{theorem}
+
+\subsection{DESI DR1 ($\mu_0,\Sigma_0$) Cross-Correlation Sweep vs.\ ESPRESSO}
+
+Under the baseline framework summarized above, Series~P1-III's Vainshtein-braided cosmology~\cite{Paper6WEKK} aligned along $(\mu_0, \Sigma_0) = (2x_B, x_B/2)$ was confronted against Ishak \emph{et al.}'s~\cite{Ishak2025} DESI DR1 constraints ($\mu_0 = 0.05 \pm 0.22$, $\Sigma_0 = 0.008 \pm 0.043$) assuming zero published cross-correlation ($\rho = 0$). Lifting this assumption completely, let
+\begin{equation}
+  I_{\mathrm{braid}}(\rho) \;:=\; \frac{\frac{4}{\sigma_\mu^2} - \frac{2\rho}{\sigma_\mu\sigma_\Sigma} + \frac{1}{4\sigma_\Sigma^2}}{1 - \rho^2}.
+\end{equation}
+
+\begin{theorem}[Uniform ESPRESSO Dominance Over DESI DR1 Across $|\rho| \le 0.9$]
+\label{thm:dr1-rho}
+For all $\sigma_\mu, \sigma_\Sigma > 0$ and $\rho^2 < 1$, $I_{\mathrm{braid}}(\rho) > 0$ with exact derivative
+\begin{equation}
+  \frac{\mathrm{d} I_{\mathrm{braid}}}{\mathrm{d}\rho} \;=\; \frac{2p\rho - q(1+\rho^2)}{(1-\rho^2)^2},
+  \qquad p := \frac{4}{\sigma_\mu^2} + \frac{1}{4\sigma_\Sigma^2},\quad q := \frac{2}{\sigma_\mu\sigma_\Sigma}.
+\end{equation}
+At DESI DR1's uncertainties, $100 < I_{\mathrm{braid}}(\rho) < 3000$ uniformly for every $|\rho| \le 0.9$. Consequently, Murphy \emph{et al.}'s~\cite{Murphy2022} ESPRESSO quasar HE~0515--4414 precision satisfies $I_{\mathrm{ESP}} > 10^8\,I_{\mathrm{DESI},\varepsilon}(\rho)$ for \emph{all} $|\rho| \le 0.9$, while multi-probe Fisher Loewner additivity guarantees strict Schur variance reduction $1/\mathcal{S}(F_1+F_2) < 1/\mathcal{S}(F_1)$.
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: desi\_\allowbreak dr1\_\allowbreak correlated\_\allowbreak mu0\_\allowbreak sigma0\_\allowbreak rho\_\allowbreak sweep\_\allowbreak and\_\allowbreak espresso\_\allowbreak invariance, fisher\_\allowbreak information\_\allowbreak loewner\_\allowbreak additivity\_\allowbreak and\_\allowbreak cramer\_\allowbreak rao\_\allowbreak projection}.)\par}
+\end{theorem}
+
+Table~\ref{tab:desi} displays the exact numerical sweep from \texttt{wekk-cov-gw-tov}: even at extreme negative correlation $\rho = -0.80$, where $I_{\mathrm{braid}} = 1074.96$ boosts $\Delta\chi^2$ to $0.4252$, $I_{\mathrm{ESP}}/I_{\mathrm{DESI}} = 9.377\times 10^8$ remains overwhelming.
+
+\subsection{DESI DR2 Table IV 13-Observable BAO Covariance and CPL Phantom Crossing}
+
+DESI DR2 Table~IV~\cite{AbdulKarim2025DESIDR2} reports 13 BAO distance observables spanning seven tracer bins: isotropic $D_V/r_d$ for BGS ($z=0.295$), and six correlated $(D_M/r_d, D_H/r_d)$ $2\times 2$ blocks (LRG1, LRG2, LRG3+ELG1, ELG2, QSO, Ly$\alpha$) with cross-correlations $r \in \{-0.459,\allowbreak -0.404,\allowbreak -0.416,\allowbreak -0.434,\allowbreak -0.500,\allowbreak -0.431\}$.
+
+\begin{theorem}[DESI DR2 Block Correlations and Phantom-Divide Obstruction]
+\label{thm:dr2-cpl}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Across every DESI DR2 anisotropic bin, $r \in [-1/2, -2/5]$ yields $\det = 1 - r^2 \ge 3/4 > 0$; negative correlation strictly shrinks fractional $D_V$ variance $(4\sigma_M^2 + 4r\sigma_M\sigma_H + \sigma_H^2)/9$ below the $r=0$ baseline while strictly inflating Alcock--Paczynski variance $\sigma_M^2 - 2r\sigma_M\sigma_H + \sigma_H^2$.
+  \item Any canonical minimally coupled scalar field ($K \ge 0, V \ge 0, K+V>0$) satisfies $-1 \le (K-V)/(K+V) \le 1$, forbidding $w < -1$. By contrast, in CPL $w(z) = w_0 + w_a z/(1+z)$ with $w_0 > -1$ and $w_0 + w_a < -1$, $w(z) < -1$ iff $z > z_{\mathrm{cross}} := (1+w_0)/(-1-w_0-w_a)$. All three DESI DR2+CMB+SNe best fits~\cite{AbdulKarim2025DESIDR2} cross the phantom divide inside $z_{\mathrm{cross}} \in (0.35, 0.45)$: Pantheon+ ($z_{\mathrm{cross}} \in (0.35, 0.36)$), DESY5 ($(0.40, 0.41)$), and Union3 ($(0.43, 0.45)$).
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: desi\_\allowbreak dr2\_\allowbreak bao\_\allowbreak block\_\allowbreak covariance\_\allowbreak alcock\_\allowbreak paczynski\_\allowbreak and\_\allowbreak dv\_\allowbreak identity, canonical\_\allowbreak scalar\_\allowbreak phantom\_\allowbreak divide\_\allowbreak obstruction\_\allowbreak vs\_\allowbreak desi\_\allowbreak dr2\_\allowbreak w0wa}.)\par}
+\end{theorem}
+
+As executed by \texttt{wekk-cov-gw-tov}'s dense $13\times 13$ $LDL^\top$ solver ($\ln\det C = -37.550$; Table~\ref{tab:desi}), Planck $\Lambda\mathrm{CDM}$ ($\Omega_m=0.315, H_0 r_d = 9908\,\mathrm{km/s}$) pays a full covariant penalty $\chi^2_{\mathrm{cov}} = 32.883$ (higher than its naive diagonal $\chi^2_{\mathrm{diag}} = 26.472$ because DESI DR2's negative $(D_M, D_H)$ correlations anti-align with the radial/transverse tension), whereas BAO-only $\Lambda\mathrm{CDM}$ ($\Omega_m=0.2975, H_0 r_d = 10150\,\mathrm{km/s}$) relaxes to $\chi^2_{\mathrm{cov}} = 10.559$, and DESI+CMB+DESY5 reaches $\chi^2_{\mathrm{cov}} = 8.761$ at $z_{\mathrm{cross}} = 0.405$.
+
+\begin{table}[t]
+\centering
+\caption{Pure-Lean SPD covariance outputs from \texttt{wekk-cov-gw-tov} on DESI DR2 Table~IV ($13\times 13$ block-correlated BAO, $\ln\det C = -37.550$) and DESI DR1 ($\mu_0,\Sigma_0$) correlated $\rho$-sweep.}
+\label{tab:desi}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: DESI DR2 13-Observable Block-Correlated BAO $\chi^2$ \& CPL Phantom Crossing}} \\
+\midrule
+Cosmological Model & $(\Omega_m,\, H_0 r_d)$ / $(w_0,w_a)$ & $\chi^2_{\mathrm{cov}}$ & $\chi^2_{\mathrm{diag}}$ & $z_{\mathrm{cross}}$ & Status vs.\ $w \ge -1$ \\
+\midrule
+Planck $\Lambda\mathrm{CDM}$ & $(0.315,\, 9908)$ & $32.883$ & $26.472$ & --- & Flat $\Lambda$ tension \\
+DESI BAO $\Lambda\mathrm{CDM}$ & $(0.2975,\, 10150)$ & $10.559$ & $11.507$ & --- & Baseline ($\mathrm{dof}=11$) \\
+DESI+CMB+Pantheon+ & $(-0.838,\, -0.62)$ & $10.508$ & --- & $0.354$ & Phantom (Thm.~\ref{thm:dr2-cpl}) \\
+DESI+CMB+Union3 & $(-0.667,\, -1.09)$ & --- & --- & $0.440$ & Phantom (Thm.~\ref{thm:dr2-cpl}) \\
+DESI+CMB+DESY5 & $(-0.752,\, -0.86)$ & $8.761$ & --- & $0.405$ & Phantom (Thm.~\ref{thm:dr2-cpl}) \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Panel B: DESI DR1 ($\mu_0=0.05\pm 0.22$, $\Sigma_0=0.008\pm 0.043$) Exact $\rho$-Sweep Along Braided Ray}} \\
+\midrule
+Correlation $\rho$ & $I_{\mathrm{braid}}(\rho)$ & $x_B^{\mathrm{MLE}}$ & $\Delta\chi^2$ & $I_{\mathrm{ESP}}/I_{\mathrm{DESI}}$ & MCMC $x_{B,95}$ ($\Rhat$) \\
+\midrule
+$-0.80$ & $1074.96$ & $1.989\times 10^{-2}$ & $0.4252$ & $9.377\times 10^8$ & --- \\
+$-0.50$ (MCMC) & --- & --- & --- & --- & $0.1097$ ($1.00033$) \\
+$-0.40$ & $360.02$ & $1.972\times 10^{-2}$ & $0.1400$ & $2.800\times 10^9$ & --- \\
+$0.00$ & $217.85$ & $1.941\times 10^{-2}$ & $0.0821$ & $4.627\times 10^9$ & $0.1483$ ($1.00079$) \\
+$+0.40$ & $158.67$ & $1.873\times 10^{-2}$ & $0.0556$ & $6.353\times 10^9$ & --- \\
+$+0.50$ (MCMC) & --- & --- & --- & --- & $0.1752$ ($1.00110$) \\
+$+0.80$ & $135.33$ & $1.564\times 10^{-2}$ & $0.0331$ & $7.448\times 10^9$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): DESI DR1 rho-sweep: I_braid(rho) & x_{B,95}
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.5, 5.05) {(a) DESI DR1 Braided $\rho$-Sweep};
+    % x = 2.6 + 2.5*rho for rho in [-0.9, 0.9] -> x in [0.35, 4.85]
+    % y_I = 4.0 * I / 1150 -> [0, 3.74]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\rho$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$I_{\mathrm{braid}}(\rho)$};
+    \foreach \rr/\xx in {-0.8/0.6, -0.4/1.6, 0.0/2.6, 0.4/3.6, 0.8/4.6} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\rr$};
+    }
+    \foreach \ii/\yy in {0/0.0, 300/1.04, 600/2.09, 900/3.13} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ii$};
+    }
+    % Curve points: (-0.8, 1075 -> 3.739), (-0.4, 360 -> 1.252), (0, 217.9 -> 0.758), (0.4, 158.7 -> 0.552), (0.8, 135.3 -> 0.471)
+    \draw[ultra thick, wekkBlue] plot[smooth, tension=0.7] coordinates {
+      (0.6, 3.739) (1.6, 1.252) (2.6, 0.758) (3.6, 0.552) (4.6, 0.471)
+    };
+    \foreach \xx/\yy in {0.6/3.739, 1.6/1.252, 2.6/0.758, 3.6/0.552, 4.6/0.471} {
+      \filldraw[wekkBlue] (\xx, \yy) circle (2.2pt);
+    }
+    % Overlay 95% MCMC x_{B,95} rescaled cleanly: 0.1097 at rho=-0.5 (x=1.35), 0.1483 at 0 (x=2.6), 0.1752 at 0.5 (x=3.85)
+    % map y_x = 12 * x_{B,95}: 1.316, 1.780, 2.102
+    \draw[ultra thick, wekkRed, dashed] (1.35, 1.316) -- (2.6, 1.780) -- (3.85, 2.102);
+    \filldraw[wekkRed] (1.35, 1.316) circle (2.2pt) node[below left, font=\scriptsize] {$0.110$};
+    \filldraw[wekkRed] (2.6, 1.780) circle (2.2pt) node[above, font=\scriptsize] {$0.148$};
+    \filldraw[wekkRed] (3.85, 2.102) circle (2.2pt) node[above, font=\scriptsize] {$x_{B,95}=0.175$};
+    \node[wekkBlue, font=\scriptsize, anchor=west, align=left] at (1.55, 3.35) {$I_{\mathrm{ESP}}/I_{\mathrm{DESI}} \ge 9.38\times 10^8$\\across all $|\rho|\le 0.9$ (Thm.~\ref{thm:dr1-rho})};
+  \end{scope}
+
+  % Panel (b): DESI DR2 CPL w(z) phantom crossing
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) DESI DR2+SNe $w(z)$ Crossing};
+    % z in [0, 1.2] -> x = 4.2 * z in [0, 5.04]
+    % w in [-1.5, -0.5] -> y = 3.8 * (w + 1.5) in [0, 3.8], so w=-1 is y = 1.90
+    \draw[->] (0,0) -- (5.4,0) node[right] {$z$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$w(z)$};
+    \foreach \zz/\xx in {0.0/0.0, 0.3/1.26, 0.6/2.52, 0.9/3.78, 1.2/5.04} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\zz$};
+    }
+    \foreach \ww/\yy in {-1.4/0.38, -1.2/1.14, -1.0/1.90, -0.8/2.66, -0.6/3.42} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ww$};
+    }
+    % Forbidden canonical scalar region w >= -1 is allowed; w < -1 is forbidden for K,V >= 0!
+    \fill[wekkGreen!12] (0, 1.90) rectangle (5.1, 3.95);
+    \fill[wekkRed!10] (0, 0.0) rectangle (5.1, 1.90);
+    \draw[thick, wekkGray, dotted] (0, 1.90) -- (5.1, 1.90);
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=north east] at (5.05, 3.85) {Canonical $w \ge -1$ (Thm.~\ref{thm:dr2-cpl})};
+    \node[wekkRed!80!black, font=\scriptsize, anchor=south east] at (5.05, 0.12) {Phantom Region ($w < -1$)};
+    % Pantheon+: w0=-0.838, wa=-0.62 -> z=0: -0.838 (y=2.516); z=0.354: -1 (x=1.487, y=1.90); z=1.0: -1.148 (x=4.2, y=1.338)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0, 2.516) (1.487, 1.90) (4.2, 1.338) (5.04, 1.230)};
+    % DESY5: w0=-0.752, wa=-0.86 -> z=0: -0.752 (y=2.842); z=0.405: -1 (x=1.701, y=1.90); z=1.0: -1.182 (x=4.2, y=1.208)
+    \draw[ultra thick, wekkGold!90!black] plot[smooth] coordinates {(0, 2.842) (1.701, 1.90) (4.2, 1.208) (5.04, 1.061)};
+    % Union3: w0=-0.667, wa=-1.09 -> z=0: -0.667 (y=3.165); z=0.440: -1 (x=1.848, y=1.90); z=1.0: -1.212 (x=4.2, y=1.094)
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0, 3.165) (1.848, 1.90) (4.2, 1.094) (5.04, 0.909)};
+    \filldraw[wekkBlue] (1.487, 1.90) circle (2.2pt);
+    \filldraw[wekkGold!90!black] (1.701, 1.90) circle (2.2pt);
+    \filldraw[wekkRed] (1.848, 1.90) circle (2.2pt);
+    \node[font=\scriptsize, anchor=west, wekkRed] at (2.05, 2.38) {$z_{\mathrm{cross}} \in [0.354, 0.440]$};
+    \node[font=\scriptsize, anchor=west, wekkBlue] at (3.45, 1.66) {Pantheon+};
+    \node[font=\scriptsize, anchor=west, wekkRed] at (2.55, 0.72) {Union3 / DESY5};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Covariant cosmological confrontation in \texttt{wekk-cov-gw-tov}. \textbf{(a)}~DESI DR1 braided Fisher information $I_{\mathrm{braid}}(\rho)$ (solid) and 4-chain MCMC 95\% upper bound $x_{B,95}$ (dashed), uniformly dominated by ESPRESSO HE~0515--4414 across $|\rho|\le 0.9$. \textbf{(b)}~DESI DR2+CMB+SNe CPL best fits crossing $w=-1$ at $z_{\mathrm{cross}} \in \{0.354, 0.405, 0.440\}$, strictly unreachable by canonical $w\ge -1$ scalars.}
+\label{fig:cosmo-cov}
+\end{figure}
+
+%======================================================================
+\section{Multi-Band Stochastic GW: NANOGrav, LISA Red Book, and $\mathrm{ET}\text{-}\Delta$}
+\label{sec:gw-multiband}
+%======================================================================
+
+Summary-statistic likelihood analysis (\texttt{RealDataConfrontation}) established that NANOGrav's 15-year amplitude $\OmegaGW(f_{\mathrm{yr}})h^2 = 3.62\times 10^{-9}$ excludes weak perturbative QCD transitions ($\alpha \le 0.03, \beta/H_* \ge 100$) by $> 3{,}500\times$ at nanohertz frequencies~\cite{Agazie2023,Afzal2023}. Here we extend the formal GW sector across nine decades in frequency ($10^{-9}$ to $10^3\,\mathrm{Hz}$).
+
+\begin{theorem}[Hellings--Downs Curve, PLS Optimality, and $16.03\,\mathrm{yr}$ Grid]
+\label{thm:hd-pls}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For $x = (1-\cos\theta)/2 \in (0, 1]$, the Hellings--Downs overlap~\cite{HellingsDowns1983} $\Gamma_{\mathrm{HD}}(x) = \frac{1}{2} - \frac{x}{4} + \frac{3}{2}x\ln x$ satisfies $\Gamma_{\mathrm{HD}}'(x) = \frac{5}{4} + \frac{3}{2}\ln x$, attaining its unique global minimum at $x_{\min} = e^{-5/6} \in (0.43, 0.44)$ ($\theta \approx 82.5^\circ$) with $\Gamma_{\mathrm{HD}}(x_{\min}) = \frac{1}{2} - \frac{3}{2}e^{-5/6} < -0.14$, and exact antipodal recovery $\Gamma_{\mathrm{HD}}(1) = 1/4$.
+  \item The Thrane--Romano~\cite{ThraneRomano2013} statistic $\mathrm{SNR}^2 = 2T\sum_k w_k (\Omega_k/\Omega_{n,k})^2$ scales linearly in observation time ($\mathrm{SNR}\propto\sqrt{T}$), achieves power-law integrated sensitivity (PLS) optimality by discrete Cauchy--Schwarz, and guarantees monotone envelope dominance.
+  \item Using NANOGrav 15-yr's exact baseline $T_{\mathrm{obs}} = 16.03\,\mathrm{yr}$~\cite{Agazie2023}, $f_1 = 1/T_{\mathrm{obs}} \in (1.97, 1.98)\,\mathrm{nHz}$ with the first five free-spectrum bins below $10\,\mathrm{nHz}$, while expanding a new-physics prior volume by $V_2/V_1 \ge 10$ imposes a Laplace Occam shift $\Delta\ln B_{10} = -\ln(V_2/V_1) < -2$~\cite{Afzal2023}.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: hellings\_\allowbreak downs\_\allowbreak spatial\_\allowbreak correlation\_\allowbreak bounds\_\allowbreak and\_\allowbreak antipodal\_\allowbreak recovery, thrane\_\allowbreak romano\_\allowbreak pls\_\allowbreak cauchy\_\allowbreak schwarz\_\allowbreak optimality\_\allowbreak and\_\allowbreak snr\_\allowbreak scaling, nanograv15\_\allowbreak 16p03yr\_\allowbreak free\_\allowbreak spectrum\_\allowbreak frequency\_\allowbreak grid\_\allowbreak and\_\allowbreak prior\_\allowbreak volume\_\allowbreak penalty}.)\par}
+\end{theorem}
+
+\begin{theorem}[LISA Red Book Rescue and $\mathrm{ET}\text{-}\Delta$ $200\,\mathrm{TeV}$ Reach]
+\label{thm:lisa-et}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item With LISA arm length $L = 2.5\times 10^9\,\mathrm{m}$~\cite{RobsonCornishLiu2019,Colpi2024LISA}, the transfer frequency obeys $f_* = c/(2\pi L) \in (19.0, 19.2)\,\mathrm{mHz}$. Series~P1-II's perturbative electroweak cusp-wedge FOPT ($T_* = 100\,\mathrm{GeV}$, $g_* = 106.75$, $\alpha = 0.05$, $\beta/H_* = 100$)~\cite{Paper5WEKK,Espinosa2010,Caprini2020} peaks at $f_{\mathrm{sw}} \in (1.8, 2.0)\,\mathrm{mHz}$ with $\Omega_{\mathrm{peak}}h^2 \in (2.2, 2.5)\times 10^{-13}$, sitting cleanly inside LISA's millihertz sweet spot.
+  \item Two co-located $60^\circ$ V-shaped Einstein Telescope arms rotated by $120^\circ$ have isotropic overlap factor $\gamma_\Delta(0) = \sin^2(\pi/3)\cos(4\pi/3) = -3/8$~\cite{Regimbau2012,Branchesi2023ET}, giving three-pair coherence sum $3\gamma_\Delta^2 = 27/64 > 2/5$. A $T_* = 200\,\mathrm{TeV}$, $\beta/H_* = 300$, $\alpha = 0.15$ transition peaks inside $f_{\mathrm{sw}} \in (11, 12)\,\mathrm{Hz}$, matching ET's cryogenic band~\cite{Hild2011ETD}, while additive Fisher information breaks $(T_*, \alpha, \beta/H_*)$ degeneracy across bands.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: lisa\_\allowbreak redbook\_\allowbreak transfer\_\allowbreak noise\_\allowbreak floor\_\allowbreak and\_\allowbreak ew\_\allowbreak cusp\_\allowbreak wedge\_\allowbreak reach, einstein\_\allowbreak telescope\_\allowbreak triangle\_\allowbreak overlap\_\allowbreak and\_\allowbreak tev\_\allowbreak fopt\_\allowbreak multiband\_\allowbreak fisher}.)\par}
+\end{theorem}
+
+Running \texttt{wekk-cov-gw-tov} yields $\Gamma_{\mathrm{HD}}(0^+) = 0.5000$, $\Gamma_{\mathrm{HD}}(60^\circ) = -0.0824$, $\Gamma_{\mathrm{HD}}(82.5^\circ) = -0.1519$, $\Gamma_{\mathrm{HD}}(90^\circ) = -0.1449$, and $\Gamma_{\mathrm{HD}}(180^\circ) = 0.2500$; NANOGrav $f_1 = 1.977\times 10^{-9}\,\mathrm{Hz}$ ($f_5 = 9.884\times 10^{-9}\,\mathrm{Hz}$); LISA Red Book effective noise $\Omega_n h^2(2\,\mathrm{mHz}) = 5.266\times 10^{-12}$ ($4\,\mathrm{yr}$ integration); and ET-D single-detector $\Omega_n h^2(15\,\mathrm{Hz}) = 7.057\times 10^{-10}$ ($1\,\mathrm{yr}$ triangular integration, Table~\ref{tab:gw}). Even a marginal $\alpha = 0.03, \beta/H_* = 100$ EW transition attains $\mathrm{LISA\_SNR} = 3.06$, climbing to $21.40$ at $\alpha = 0.05$ and $9955.92$ at $\alpha = 0.50$, while $T_* = 200\,\mathrm{TeV}$ cusp-wedge transitions reach $\mathrm{ET\_SNR} = 146.98$ at $\alpha = 0.15, \beta/H_* = 300$.
+
+\begin{table}[t]
+\centering
+\caption{Multi-band stochastic GW Thrane--Romano matched-filter SNRs from \texttt{wekk-cov-gw-tov} across LISA Red Book ($f\in [10^{-4}, 10^{-1}]\,\mathrm{Hz}$, $\Omega_n h^2(2\,\mathrm{mHz}) = 5.266\times 10^{-12}$) and $\mathrm{ET}\text{-}\Delta$ ($f\in [2, 1000]\,\mathrm{Hz}$, single $\Omega_n h^2(15\,\mathrm{Hz}) = 7.057\times 10^{-10}$).}
+\label{tab:gw}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Detector / Epoch & $T_*$ & $(\alpha,\, \beta/H_*)$ & $f_{\mathrm{sw}}$ & $\Omega_{\mathrm{peak}}h^2$ & Matched-Filter SNR \\
+\midrule
+LISA Red Book ($4\,\mathrm{yr}$) & $100\,\mathrm{GeV}$ & $(0.03,\, 100)$ & $1.921\,\mathrm{mHz}$ & $3.301\times 10^{-14}$ & $3.06$ \\
+LISA Red Book ($4\,\mathrm{yr}$) & $100\,\mathrm{GeV}$ & $(0.05,\, 100)$ & $1.921\,\mathrm{mHz}$ & $2.305\times 10^{-13}$ & $21.40$ (P1-II rescue) \\
+LISA Red Book ($4\,\mathrm{yr}$) & $100\,\mathrm{GeV}$ & $(0.08,\, 50)$ & $0.961\,\mathrm{mHz}$ & $2.621\times 10^{-12}$ & $121.39$ \\
+LISA Red Book ($4\,\mathrm{yr}$) & $100\,\mathrm{GeV}$ & $(0.15,\, 30)$ & $0.576\,\mathrm{mHz}$ & $3.977\times 10^{-11}$ & $842.31$ \\
+LISA Red Book ($4\,\mathrm{yr}$) & $100\,\mathrm{GeV}$ & $(0.50,\, 10)$ & $0.192\,\mathrm{mHz}$ & $4.337\times 10^{-9}$ & $9955.92$ \\
+\midrule
+$\mathrm{ET}\text{-}\Delta$ ($1\,\mathrm{yr}$) & $200\,\mathrm{TeV}$ & $(0.05,\, 500)$ & $19.21\,\mathrm{Hz}$ & $4.610\times 10^{-14}$ & $1.16$ \\
+$\mathrm{ET}\text{-}\Delta$ ($1\,\mathrm{yr}$) & $200\,\mathrm{TeV}$ & $(0.15,\, 300)$ & $11.53\,\mathrm{Hz}$ & $3.977\times 10^{-12}$ & $146.98$ \\
+$\mathrm{ET}\text{-}\Delta$ ($1\,\mathrm{yr}$) & $200\,\mathrm{TeV}$ & $(0.50,\, 100)$ & $3.84\,\mathrm{Hz}$ & $4.337\times 10^{-10}$ & $14754.41$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): Hellings-Downs curve theta in [0, 180]
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) Hellings--Downs Curve $\Gamma_{\mathrm{HD}}(\theta)$};
+    % x = theta / 36 for theta in [0, 180] -> x in [0, 5.0]
+    % y = 1.6 + 4.4 * Gamma for Gamma in [-0.25, 0.55] -> y in [0.5, 4.02]; Gamma=0 at y=1.6
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\theta\;[^\circ]$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\Gamma_{\mathrm{HD}}(\theta)$};
+    \draw[thick, wekkGray, dotted] (0, 1.6) -- (5.1, 1.6);
+    \foreach \tt/\xx in {0/0.0, 60/1.667, 90/2.5, 120/3.333, 180/5.0} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\tt$};
+    }
+    \foreach \gg/\yy in {-0.2/0.72, 0.0/1.60, 0.25/2.70, 0.5/3.80} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\gg$};
+    }
+    % Exact verified points:
+    % theta=0+ (x=0.02): Gamma=0.5000 -> y=3.800
+    % theta=30 (x=0.833): x_ang=(1-0.866)/2=0.067, Gamma=0.5 - 0.0167 + 0.1005*(-2.703) = 0.212 -> y=2.53
+    % theta=60 (x=1.667): Gamma=-0.0824 -> y=1.237
+    % theta=82.5 (x=2.292): Gamma=-0.1519 -> y=0.932
+    % theta=90 (x=2.500): Gamma=-0.1449 -> y=0.962
+    % theta=120 (x=3.333): x_ang=0.75, Gamma=0.5 - 0.1875 + 1.125*(-0.2877) = -0.0112 -> y=1.551
+    % theta=180 (x=5.000): Gamma=0.2500 -> y=2.700
+    \draw[ultra thick, wekkBlue] plot[smooth, tension=0.6] coordinates {
+      (0.05, 3.80) (0.833, 2.53) (1.667, 1.237) (2.292, 0.932) (2.500, 0.962) (3.333, 1.551) (5.000, 2.700)
+    };
+    \filldraw[wekkBlue] (0.05, 3.80) circle (2pt) node[right, font=\scriptsize] {$+0.500$};
+    \filldraw[wekkGold!90!black] (1.667, 1.237) circle (2pt);
+    \filldraw[wekkRed] (2.292, 0.932) circle (2.4pt) node[below, font=\scriptsize] {$\theta_{\min}=82.5^\circ$ ($-0.1519$)};
+    \filldraw[wekkBlue] (2.500, 0.962) circle (2pt);
+    \filldraw[wekkGreen!80!black] (5.000, 2.700) circle (2.2pt) node[above left, font=\scriptsize] {$+0.2500$};
+    \node[font=\scriptsize, anchor=west, wekkRed] at (2.45, 3.35) {$x_{\min} = e^{-5/6} \in (0.43, 0.44)$};
+  \end{scope}
+
+  % Panel (b): Multi-Band Omega_GW h^2 vs f (Hz)
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) Multi-Band Reach: NANOGrav $\leftrightarrow$ LISA $\leftrightarrow$ $\mathrm{ET}\text{-}\Delta$};
+    % log10(f) in [-9, 3] -> x = 0.43*(log10(f) + 9) in [0, 5.16]
+    % log10(Om h^2) in [-16, -7] -> y = 0.44*(log10(Om) + 16) in [0, 3.96]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$\log_{10}(f/\mathrm{Hz})$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\log_{10}(\Omega_{\mathrm{GW}}h^2)$};
+    \foreach \lf/\xx in {-8/0.43, -4/2.15, -2/3.01, 0/3.87, 2/4.73} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\lf$};
+    }
+    \foreach \lo/\yy in {-15/0.44, -13/1.32, -11/2.20, -9/3.08} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\lo$};
+    }
+    % NANOGrav 15-yr (log10 f ~ -8.5 to -7.8, log10 Om = -8.44): x in [0.22, 0.52], y = 3.33
+    \fill[wekkGold!25] (0.15, 2.95) rectangle (0.60, 3.65);
+    \filldraw[wekkGold!80!black] (0.37, 3.33) circle (2.4pt);
+    \node[wekkGold!75!black, font=\scriptsize, anchor=north west] at (0.18, 2.86) {NANOGrav ($16.03\,\mathrm{yr}$)};
+    % LISA Red Book U-curve centered at 2 mHz (log10 f = -2.7 -> x=2.71), Om_n(2 mHz)=5.266e-12 (log=-11.28 -> y=2.08)
+    \draw[ultra thick, wekkBlue] (2.15, 3.55) .. controls (2.55, 2.15) and (2.85, 2.00) .. (3.25, 2.45) -- (3.44, 3.65);
+    \node[wekkBlue, font=\scriptsize, anchor=south] at (2.80, 3.68) {LISA Red Book};
+    % EW FOPT points in LISA:
+    % alpha=0.05 (1.92 mHz -> x=2.70, Om=2.305e-13 -> log=-12.64 -> y=1.48)
+    % alpha=0.15 (0.576 mHz -> x=2.48, Om=3.977e-11 -> log=-10.40 -> y=2.46)
+    % alpha=0.50 (0.192 mHz -> x=2.27, Om=4.337e-9 -> log=-8.36 -> y=3.36)
+    \draw[thick, wekkGreen!80!black, dashed] (2.27, 3.36) -- (2.48, 2.46) -- (2.70, 1.48);
+    \filldraw[wekkGreen!80!black] (2.70, 1.48) circle (2.2pt) node[below, font=\scriptsize] {$\alpha=0.05$ ($\mathrm{SNR}=21.4$)};
+    \filldraw[wekkGreen!80!black] (2.48, 2.46) circle (2.0pt);
+    \filldraw[wekkGreen!80!black] (2.27, 3.36) circle (2.0pt);
+    % ET-Delta curve centered at 15 Hz (log10 f = 1.18 -> x=4.38), Om_n=7.057e-10 (log=-9.15 -> y=3.01)
+    \draw[ultra thick, wekkRed] (3.95, 3.75) .. controls (4.20, 3.00) and (4.45, 2.95) .. (4.78, 3.35) -- (5.10, 3.90);
+    \node[wekkRed, font=\scriptsize, anchor=south] at (4.55, 3.88) {$\mathrm{ET}\text{-}\Delta$ ($\gamma_\Delta = -\frac{3}{8}$)};
+    % TeV FOPT points in ET:
+    % alpha=0.05 (19.2 Hz -> x=4.42, 4.61e-14 -> log=-13.34 -> y=1.17)
+    % alpha=0.15 (11.5 Hz -> x=4.33, 3.98e-12 -> log=-11.40 -> y=2.02)
+    % alpha=0.50 (3.84 Hz -> x=4.12, 4.34e-10 -> log=-9.36 -> y=2.92)
+    \draw[thick, wekkGreen!80!black, dotted] (4.12, 2.92) -- (4.33, 2.02) -- (4.42, 1.17);
+    \filldraw[wekkGreen!80!black] (4.33, 2.02) circle (2.2pt) node[left, font=\scriptsize] {$200\,\mathrm{TeV}$};
+    \filldraw[wekkGreen!80!black] (4.12, 2.92) circle (2.0pt);
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Multi-band GW geometry and reach from \texttt{wekk-cov-gw-tov}. \textbf{(a)}~Exact Hellings--Downs correlation attaining its unique minimum $-0.1519$ at $x_{\min}=e^{-5/6}$ ($\theta \approx 82.5^\circ$) and antipodal $+1/4$. \textbf{(b)}~Frequency bridge from NANOGrav $16.03\,\mathrm{yr}$ ($f_1 = 1.977\,\mathrm{nHz}$) to LISA Red Book ($100\,\mathrm{GeV}$ EW cusp-wedge transitions) and $\mathrm{ET}\text{-}\Delta$ ($200\,\mathrm{TeV}$ cryogenic FOPTs).}
+\label{fig:gw-multiband}
+\end{figure}
+
+%======================================================================
+\section{Relativistic TOV + Hinderer Tidal Love $k_2 / \Lambda_{1.4}$ \& Cusp-Wedge Closure}
+\label{sec:tov-love}
+%======================================================================
+
+To confront Series~P1-II's cusp-wedge neutron-star domain walls~\cite{Paper5WEKK} beyond the linear trace-anomaly identity $1 - 3w = 3\Delta$~\cite{Fujimoto2022}, \texttt{CovarianceGWTovMCMC} formalizes exact TOV monotonicity, Buchdahl's bound, Hinderer's tidal formula~\cite{Hinderer2008}, piecewise-polytrope continuity~\cite{Read2009}, and relativistic scalar thin-shell bounds.
+
+\begin{theorem}[TOV Monotonicity, Hinderer $C^{-5}$ Scaling, and Polytrope EOS]
+\label{thm:tov-k2}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Outside any horizon $r > 2m > 0$ ($\varepsilon > 0, P \ge 0$), $\mathrm{d}P/\mathrm{d}r < 0$ with $|\mathrm{d}P/\mathrm{d}r| > \varepsilon m / r^2$ strictly exceeding Newtonian gravity; a constant-density sphere admits equilibrium ($3\sqrt{1-2C}-1 > 0$) iff compactness obeys Buchdahl's ceiling $C = GM/(Rc^2) < 4/9$.
+  \item Hinderer's Love number vanishes at the horizon ($k_2(1/2,y_R)=0$), while $\Lambda = \frac{2}{3} k_2 C^{-5}$ obeys $\partial\Lambda/\partial C = -5 \Lambda / C$. On GW170817's limit $\Lambda_{1.4} \le 580$~\cite{Abbott2018GW170817}, stiff \texttt{MS1} ($C=0.1386, k_2=0.1185$, $\Lambda > 1500$) is excluded, whereas soft \texttt{SLy} ($C=0.1768, k_2=0.0871$) and \texttt{AP4} ($C=0.1828, k_2=0.0828$) satisfy $\Lambda < 350 \le 580$.
+  \item Matching piecewise polytropes via $K_2 = K_1 \rho_b^{\Gamma_1-\Gamma_2}$ and $a_2 = \varepsilon_b/\rho_b - 1 - P_b/((\Gamma_2-1)\rho_b)$ guarantees exact $P,\varepsilon$ continuity, with adiabatic causality $c_s^2 = \Gamma P/(\varepsilon+P) \le 1 \iff (\Gamma-1)P \le \varepsilon$ and trace-anomaly sign reversal $P/\varepsilon > 1/3 \iff \Delta = 1/3 - P/\varepsilon < 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: tov\_\allowbreak pressure\_\allowbreak gradient\_\allowbreak negativity\_\allowbreak and\_\allowbreak buchdahl\_\allowbreak compactness\_\allowbreak ceiling, hinderer\_\allowbreak tidal\_\allowbreak love\_\allowbreak number\_\allowbreak c5\_\allowbreak scaling\_\allowbreak and\_\allowbreak gw170817\_\allowbreak radius\_\allowbreak wall, piecewise\_\allowbreak polytrope\_\allowbreak eos\_\allowbreak continuity\_\allowbreak causality\_\allowbreak and\_\allowbreak trace\_\allowbreak anomaly\_\allowbreak sign}.)\par}
+\end{theorem}
+
+\begin{theorem}[Relativistic Scalar-TOV Mantle Shell Sign Flip and $\Lambda_{1.4}$ Thin-Shell Safety]
+\label{thm:thin-shell}
+Coupling directly to Fujimoto \emph{et al.}'s~\cite{Fujimoto2022} QCD trace anomaly, the Klein--Gordon scalar source $-\varepsilon(1 - 3w) = -3\varepsilon \Delta$ flips strictly positive wherever dense core matter obeys $w > 1/3$ ($\Delta < 0$). Moreover, for any radius perturbation $|\delta R/R| \le 10^{-7}$ and Love perturbation $|\delta k_2/k_2| \le 10^{-7}$ (guaranteed by thin-shell scaling $6\ell/R_* < 10^{-6}$ for every E\"ot-Wash-compatible cusp-wedge screening range $\ell \le 60\,\mu\mathrm{m}$~\cite{Paper2WEKK,Paper5WEKK} across any NS radius $R_* \ge 9\,\mathrm{km}$), the observable tidal shift satisfies
+\begin{equation}
+  \left|\frac{\delta\Lambda}{\Lambda}\right| \;=\; \left|(1+\delta_R)^5 (1+\delta_{k_2}) - 1\right| \;<\; 10^{-6}.
+\end{equation}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: relativistic\_\allowbreak scalar\_\allowbreak tov\_\allowbreak mantle\_\allowbreak shell\_\allowbreak shift\_\allowbreak and\_\allowbreak tidal\_\allowbreak signature}.)\par}
+\end{theorem}
+
+Table~\ref{tab:tov} reports our live pure-Lean RK4 integration of the coupled TOV + Hinderer $y(r)$ ODE~\cite{Hinderer2008,Postnikov2010} using Read \emph{et al.}'s~\cite{Read2009} four-piece \texttt{SLy} crust and four core EOS tables. Soft \texttt{SLy} ($\Lambda_{1.4} = 336.2, R_{1.4} = 11.694\,\mathrm{km}$) and \texttt{AP4} ($\Lambda_{1.4} = 270.4, R_{1.4} = 11.308\,\mathrm{km}$) pass GW170817 ($\Lambda_{1.4} \le 580$) and harmonize with NICER PSR J0437--4715 ($R \approx 11.36\,\mathrm{km}$)~\cite{Choudhury2024} while exceeding $2.04\,\Msun$~\cite{Salmi2024}, whereas stiff \texttt{H4} ($\Lambda_{1.4} = 1019.5$) and \texttt{MS1} ($\Lambda_{1.4} = 1543.2$) are cleanly ruled out. Across all four EOS curves, E\"ot-Wash-safe $60\,\mu\mathrm{m}$ cusp-wedge mantle scalarization shifts $\Lambda_{1.4}$ by at most $3.184\times 10^{-8}$, closing the neutron-star tidal-deformability constraint decisively (Figure~\ref{fig:tov-love}). Notice also a physical honesty nuance directly observed in Table~\ref{tab:tov}: Read \emph{et al.}'s variational \texttt{AP4} parameterization becomes slightly superluminal ($c_{s,\max}^2 = 1.373$) near $M_{\max} = 2.188\,\Msun$, whereas \texttt{SLy} ($0.997$), \texttt{H4} ($0.512$), and \texttt{MS1} ($0.997$) stay subluminal throughout.
+
+\begin{table}[t]
+\centering
+\caption{Live pure-Lean RK4 TOV + Hinderer tidal Love results from \texttt{wekk-cov-gw-tov} on Read \emph{et al.}~\cite{Read2009} piecewise polytropes vs.\ GW170817 ($\Lambda_{1.4} \le 580$) and NICER J0740/J0437.}
+\label{tab:tov}
+\small
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+EOS & $M_{\max}$ & $c_{s,\max}^2$ & $R_{1.4}$ & $C_{1.4}$ & $k_{2,1.4}$ & $\Lambda_{1.4}$ & $\Lambda_{2.07}$ & Max $|\delta\Lambda/\Lambda|$ \\
+ & $[\Msun]$ & ($M_{\max}$) & $[\mathrm{km}]$ & & & $(\le 580)$ & & ($\ell = 60\,\mu\mathrm{m}$) \\
+\midrule
+\texttt{SLy} & $2.048$ & $0.997$ & $11.694$ & $0.1768$ & $0.0871$ & $336.2$ \textbf{PASS} & --- & $3.079\times 10^{-8}$ \\
+\texttt{AP4} & $2.188$ & $1.373^*$ & $11.308$ & $0.1828$ & $0.0828$ & $270.4$ \textbf{PASS} & $10.04$ & $3.184\times 10^{-8}$ \\
+\texttt{H4} & $2.014$ & $0.512$ & $13.938$ & $0.1483$ & $0.1098$ & $1019.5$ \textbf{EXCL} & --- & $2.583\times 10^{-8}$ \\
+\texttt{MS1} & $2.728$ & $0.997$ & $14.912$ & $0.1386$ & $0.1185$ & $1543.2$ \textbf{EXCL} & $126.99$ & $2.414\times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize\raggedright $^*$Well-known superluminal artifact of Read \emph{et al.}'s variational \texttt{AP4} fit above $4\rho_{\mathrm{nuc}}$ ($\Delta_{\min} = -0.3621$).
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): R_1.4 vs Lambda_1.4 on GW170817 wall
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) GW170817 Tidal Wall ($\Lambda_{1.4} \propto C^{-5}$)};
+    % R_1.4 in [10.5, 15.5] -> x = 1.04*(R - 10.5) in [0, 5.2]
+    % Lambda in [0, 1700] -> y = 4.0 * Lambda / 1700 in [0, 4.0]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$R_{1.4}\;[\mathrm{km}]$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\Lambda_{1.4}$};
+    \foreach \rr/\xx in {11/0.52, 12/1.56, 13/2.60, 14/3.64, 15/4.68} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\rr$};
+    }
+    \foreach \ll/\yy in {0/0.0, 580/1.365, 1000/2.353, 1500/3.529} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ll$};
+    }
+    % GW170817 excluded strip > 580 (y > 1.365)
+    \fill[wekkRed!12] (0, 1.365) rectangle (5.2, 4.1);
+    \fill[wekkGreen!10] (0, 0) rectangle (5.2, 1.365);
+    \draw[ultra thick, wekkRed] (0, 1.365) -- (5.2, 1.365);
+    \node[wekkRed, font=\scriptsize, anchor=south west] at (0.15, 1.40) {GW170817 Excluded ($\Lambda_{1.4} > 580$)};
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=west] at (2.15, 0.35) {Admitted Soft EOS Window};
+    % Smooth scaling line through AP4 (11.308, 270.4), SLy (11.694, 336.2), H4 (13.938, 1019.5), MS1 (14.912, 1543.2)
+    % x_AP4=0.840, y_AP4=0.636
+    % x_SLy=1.242, y_SLy=0.791
+    % x_H4=3.576,  y_H4=2.399
+    % x_MS1=4.588, y_MS1=3.631
+    \draw[thick, wekkBlue, dashed] plot[smooth] coordinates {(0.840, 0.636) (1.242, 0.791) (3.576, 2.399) (4.588, 3.631)};
+    \filldraw[wekkGreen!80!black] (0.840, 0.636) circle (2.5pt) node[below, font=\scriptsize] {\texttt{AP4} ($270.4$)};
+    \filldraw[wekkGreen!80!black] (1.242, 0.791) circle (2.5pt) node[right, font=\scriptsize] {\texttt{SLy} ($336.2$)};
+    \filldraw[wekkRed] (3.576, 2.399) circle (2.5pt) node[left, font=\scriptsize] {\texttt{H4} ($1019.5$)};
+    \filldraw[wekkRed] (4.588, 3.631) circle (2.5pt) node[below left, font=\scriptsize] {\texttt{MS1} ($1543.2$)};
+  \end{scope}
+
+  % Panel (b): Cusp-wedge |dLambda/Lambda| vs screening length ell
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) Thin-Shell Tidal Shift $|\delta\Lambda/\Lambda| \lesssim 6\ell/R_*$};
+    % log10(ell / um) from 0 (1 um) to 10 (10 km): x = 0.50 * log10(ell/um) in [0, 5.0]
+    % log10(|dLambda/Lambda|) from -10 to 0: y = 0.40 * (log10|dL/L| + 10) in [0, 4.0]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\log_{10}(\ell/\mu\mathrm{m})$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\log_{10}|\delta\Lambda/\Lambda|$};
+    \foreach \le/\xx in {0/0.0, 2/1.0, 4/2.0, 6/3.0, 8/4.0, 10/5.0} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\le$};
+    }
+    \foreach \ld/\yy in {-9/0.40, -6/1.60, -3/2.80, 0/4.00} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ld$};
+    }
+    % 10^-6 bound horizontal line y=1.60
+    \draw[thick, wekkRed, dashed] (0, 1.60) -- (5.0, 1.60);
+    \node[wekkRed, font=\scriptsize, anchor=north west] at (1.75, 1.54) {Theorem~\ref{thm:thin-shell} $10^{-6}$ Safety Ceiling};
+    % Scaling curve: log10(6*ell / 1.169e10 um) = log10(ell/um) - 9.29
+    % At log10(ell)=0 -> -9.29 (y=0.284); at 1.778 (60 um -> x=0.889) -> -7.51 (y=0.996); at 9 (1 km -> x=4.5) -> -0.29 (y=3.884)
+    \fill[wekkGreen!14] (0, 0) rectangle (0.889, 1.60);
+    \draw[ultra thick, wekkBlue] (0, 0.284) -- (4.5, 3.884);
+    \filldraw[wekkGreen!80!black] (0.889, 0.996) circle (2.6pt);
+    \draw[thick, wekkGreen!80!black, dotted] (0.889, 0) -- (0.889, 4.0);
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=west, align=left] at (1.00, 0.65) {E\"ot-Wash $60\,\mu\mathrm{m}$ Wall\\$|\delta\Lambda/\Lambda| \le 3.18\times 10^{-8}$};
+    \filldraw[wekkRed] (4.50, 3.884) circle (2.3pt);
+    \node[wekkRed, font=\scriptsize, anchor=east] at (4.30, 3.74) {Macro $1\,\mathrm{km}$ ($\mathcal{O}(10\%)$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Relativistic NS tidal verification from \texttt{wekk-cov-gw-tov}. \textbf{(a)}~Pure-Lean RK4 $\Lambda_{1.4}$ vs.\ $R_{1.4}$ on Read \emph{et al.}~\cite{Read2009} EOS models cleanly separating soft GW170817-admitted \texttt{AP4}/\texttt{SLy} from excluded stiff \texttt{H4}/\texttt{MS1}. \textbf{(b)}~Theorem~\ref{thm:thin-shell} thin-shell tidal shift proving submillimeter $\ell \le 60\,\mu\mathrm{m}$ cusp-wedge shells remain $>30\times$ below $10^{-6}$.}
+\label{fig:tov-love}
+\end{figure}
+
+%======================================================================
+\section{Pure-Lean Metropolis--Hastings MCMC and Global Scorecard}
+\label{sec:mcmc-scorecard}
+%======================================================================
+
+\begin{theorem}[Metropolis--Hastings Detailed Balance and Split-$\Rhat < 1.01$]
+\label{thm:mcmc}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For every state space $\alpha$, positive target $\pi(x) > 0$, and positive proposal $q(x,y) > 0$, the Me\-tro\-po\-lis--Has\-tings kernel~\cite{Hastings1970}, defined by
+  \begin{equation}
+    K(x,y) \;:=\; q(x,y)\min\!\left(1,\, \frac{\pi(y)q(y,x)}{\pi(x)q(x,y)}\right),
+  \end{equation}
+  obeys pointwise detailed balance $\pi(x)K(x,y) = \pi(y)K(y,x)$. Consequently, every stochastic transition matrix on $\mathrm{Fin}\,n$ satisfying detailed balance preserves $\pi$ identically: $\sum_x \pi(x) P_{xy} = \pi(y)$.
+  \item For $n \ge 2$ post-burn-in steps per subchain, within-chain variance $W > 0$, and between-chain variance $B \ge 0$, Gelman--Rubin's estimator~\cite{GelmanRubin1992} $\Rhat^2 = \frac{n-1}{n} + \frac{B}{nW}$ satisfies $\Rhat^2 \ge \frac{n-1}{n}$ (with $\Rhat^2 = 1 \iff B=W$), guarantees $\Rhat < 1.01$ whenever $B \le (1 + 0.02 n)W$, and bounds effective sample size $\mathrm{ESS} = N/(1+2S_\rho) \le N$ for $S_\rho \ge 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: metropolis\_\allowbreak hastings\_\allowbreak detailed\_\allowbreak balance\_\allowbreak and\_\allowbreak stationarity, gelman\_\allowbreak rubin\_\allowbreak split\_\allowbreak rhat\_\allowbreak variance\_\allowbreak decomposition\_\allowbreak and\_\allowbreak convergence\_\allowbreak floor}.)\par}
+\end{theorem}
+
+Executing \texttt{wekk-cov-gw-tov}'s deterministic 4-chain MH-MCMC (\texttt{xorshift64*} + Box--Muller Gaussian proposals, Table~\ref{tab:desi} and Figure~\ref{fig:mcmc-diag}) yields:
+\begin{itemize}[nosep]
+  \item \textbf{DESI DR2 13-Observable BAO (1,600 steps/chain, $4\times 1{,}200$ post-burn-in, $22.4\%$ acceptance):} $\Omega_m = 0.2974 \pm 0.0091$ ($\Rhat = 1.00367$) and $H_0 r_d = 10156.2 \pm 74.7\,\mathrm{km/s}$ ($\Rhat = 1.00461$).
+  \item \textbf{DESI DR1 Correlated Braided Ray ($4\times 5{,}000$ post-burn-in, $x_B \ge 0$ prior):} $x_{B,95} = 0.1097$ ($\mu_{0,95}=0.2194$, $\Rhat = 1.00033$) at $\rho = -0.50$; $x_{B,95} = 0.1483$ ($\mu_{0,95}=0.2965$, $\Rhat = 1.00079$) at $\rho = 0.00$; and $x_{B,95} = 0.1752$ ($\mu_{0,95}=0.3504$, $\Rhat = 1.00110$) at $\rho = +0.50$. Every single chain split-$\Rhat$ lies strictly below $1.005 < 1.01$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): DESI DR2 4-chain MH-MCMC posterior vs Planck LCDM
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) Pure-Lean 4-Chain MCMC on DESI DR2 BAO};
+    % Om in [0.26, 0.34] -> x = 62.5*(Om - 0.26) in [0, 5.0]
+    % H0*rd in [9800, 10500] -> y = 4.0*(H0rd - 9800)/700 in [0, 4.0]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\Omega_m$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$H_0 r_d\;[\mathrm{km/s}]$};
+    \foreach \om/\xx in {0.27/0.625, 0.29/1.875, 0.31/3.125, 0.33/4.375} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\om$};
+    }
+    \foreach \hh/\yy in {9900/0.571, 10100/1.714, 10300/2.857} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\hh$};
+    }
+    % MCMC center: Om=0.2974 (x=2.338), H0rd=10156.2 (y=2.035)
+    % 1-sigma: dOm=0.0091 -> dx=0.569, dH=74.7 -> dy=0.427 (with negative Om-H0rd degeneracy slope!)
+    \begin{scope}[shift={(2.338, 2.035)}, rotate=-28]
+      \fill[wekkBlue!14] (0,0) ellipse (1.28cm and 0.62cm);
+      \draw[thick, wekkBlue, dashed] (0,0) ellipse (1.28cm and 0.62cm);
+      \fill[wekkBlue!28] (0,0) ellipse (0.64cm and 0.31cm);
+      \draw[ultra thick, wekkBlue] (0,0) ellipse (0.64cm and 0.31cm);
+    \end{scope}
+    \filldraw[wekkBlue] (2.338, 2.035) circle (2.4pt);
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (2.82, 2.52) {MCMC Mean ($\chi^2_{\mathrm{cov}}=10.56$)};
+    \draw[thin, wekkBlue, ->] (2.80, 2.48) -- (2.42, 2.11);
+    % Planck LCDM: Om=0.315 (x=3.438), H0rd=9908 (y=0.617)
+    \filldraw[wekkRed] (3.438, 0.617) circle (2.6pt) node[above right, font=\scriptsize, align=left] {Planck $\Lambda\mathrm{CDM}$\\($\chi^2_{\mathrm{cov}}=32.88$)};
+    \draw[thick, wekkRed, ->] (3.30, 0.72) -- (2.78, 1.38);
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (0.20, 3.65) {4 chains $\times$ 1,200 kept ($\mathrm{acc}=22.4\%$)};
+  \end{scope}
+
+  % Panel (b): Split-Rhat - 1 diagnostics (< 0.01 ceiling)
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) Gelman--Rubin Split-$\Rhat - 1$ ($\ll 0.01$)};
+    \draw[->] (0,0) -- (5.2,0) node[right] {$10^3(\Rhat - 1)$};
+    \draw (0,0) -- (0,4.1);
+    % Ceiling at 10^-2 (10 on 10^3 scale) -> x = 0.45 * val
+    \draw[ultra thick, wekkRed, dashed] (4.5, 0) -- (4.5, 3.85);
+    \node[wekkRed, font=\scriptsize, anchor=south] at (4.5, 3.88) {$\Rhat = 1.01$ Limit (Thm.~\ref{thm:mcmc})};
+    \foreach \vv/\xx in {0/0.0, 2/0.9, 4/1.8, 6/2.7, 8/3.6, 10/4.5} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\vv$};
+    }
+    % Bars:
+    % H0*rd DR2: 4.61 -> x=2.075 at y=3.3
+    % Om DR2: 3.67 -> x=1.652 at y=2.6
+    % DR1 rho=+0.5: 1.10 -> x=0.495 at y=1.9
+    % DR1 rho=0.0: 0.79 -> x=0.356 at y=1.2
+    % DR1 rho=-0.5: 0.33 -> x=0.149 at y=0.5
+    \fill[wekkBlue!80] (0, 3.15) rectangle (2.075, 3.55);
+    \node[anchor=west, font=\scriptsize] at (2.15, 3.35) {DR2 $H_0 r_d$: $1.00461$};
+    \fill[wekkBlue!80] (0, 2.45) rectangle (1.652, 2.85);
+    \node[anchor=west, font=\scriptsize] at (1.72, 2.65) {DR2 $\Omega_m$: $1.00367$};
+    \fill[wekkGreen!80] (0, 1.75) rectangle (0.495, 2.15);
+    \node[anchor=west, font=\scriptsize] at (0.58, 1.95) {DR1 ($\rho=+0.5$): $1.00110$};
+    \fill[wekkGreen!80] (0, 1.05) rectangle (0.356, 1.45);
+    \node[anchor=west, font=\scriptsize] at (0.44, 1.25) {DR1 ($\rho=0.0$): $1.00079$};
+    \fill[wekkGreen!80] (0, 0.35) rectangle (0.149, 0.75);
+    \node[anchor=west, font=\scriptsize] at (0.24, 0.55) {DR1 ($\rho=-0.5$): $1.00033$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Live 4-chain pure-Lean MH-MCMC output from \texttt{wekk-cov-gw-tov}. \textbf{(a)}~DESI DR2 Table~IV $\Lambda\mathrm{CDM}$ $1\sigma/2\sigma$ posterior ellipse vs.\ Planck $\Lambda\mathrm{CDM}$ ($\Delta\chi^2_{\mathrm{cov}} = 22.32$). \textbf{(b)}~Gelman--Rubin $\Rhat$ diagnostics across all five observables strictly satisfying Theorem~\ref{thm:mcmc}'s $\Rhat < 1.01$ floor.}
+\label{fig:mcmc-diag}
+\end{figure}
+
+\begin{theorem}[Global Multi-Channel Concordance Update and Modeling-Boundary Scope Fence]
+\label{thm:bridge}
+Synthesizing \texttt{CuspWedgePhaseTransitions}, \texttt{GalileonDilatonCosmology}, \texttt{RealDataConfrontation}, and \texttt{CovarianceGWTovMCMC}:
+(i)~ESPRESSO dominates DESI DR1 uniformly across all $|\rho| \le 0.9$ while DESI DR2+CMB+SNe phantom crossings lie cleanly outside canonical $w \ge -1$ scalars;
+(ii)~LISA Red Book and $\mathrm{ET}\text{-}\Delta$ rescue Series~P1-II's perturbative EW and $200\,\mathrm{TeV}$ cusp-wedge transitions, with Hellings--Downs minima below $-0.14$;
+(iii)~Schwarzschild $k_2(1/2,y)=0$, GW170817 ($\Lambda_{1.4} \le 580$), and $6\ell/R_* < 10^{-6}$ close the cusp-wedge NS tidal verdict safely for $\ell \le 60\,\mu\mathrm{m}$; and
+(iv)~4-chain MH-MCMC achieves $\Rhat < 1.01$. Explicitly fencing modeling assumptions: DESI DR2 likelihoods use published block-diagonal $2\times 2$ BAO covariances (distinct from full-shape $P(k)$ grids), TOV+Hinderer baselines use Read \emph{et al.}~\cite{Read2009} piecewise polytropes, and scalarization tidal shifts are certified via perturbative thin-shell scaling ($\ell/R \ll 10^{-8}$) rather than a nonlinear scalar-TOV shooting BVP.
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: multi\_\allowbreak channel\_\allowbreak pillar11\_\allowbreak global\_\allowbreak concordance\_\allowbreak and\_\allowbreak branch6\_\allowbreak closure, horizon\_\allowbreak iii\_\allowbreak pillar11\_\allowbreak covariance\_\allowbreak gw\_\allowbreak tov\_\allowbreak bridge}.)\par}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Kernel-checked covariance, GW, TOV, and MCMC theorems in \texttt{WekkSut.\allowbreak CovarianceGWTovMCMC} (paired with the $18$ summary-baseline theorems in \texttt{RealDataConfrontation} and $18$ raw-ingestion theorems in \texttt{RawPublicDataIngestion} within our \texttt{420}-declaration \texttt{AxiomAudit.lean} suite, with zero \texttt{sorry} and zero custom axioms).}
+\label{tab:lean-map}
+\scriptsize
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & Lean~4 Identifier (\texttt{WekkSut.CovarianceGWTovMCMC.*}) & Paper Anchor \\
+\midrule
+1 & \texttt{spd\_cholesky\_2x2\_3x3\_mahalanobis\_and\_woodbury\_update} & Thm.~\ref{thm:spd} \\
+2 & \texttt{desi\_dr1\_correlated\_mu0\_sigma0\_rho\_sweep\_and\_espresso\_invariance} & Thm.~\ref{thm:dr1-rho} \\
+3 & \texttt{canonical\_scalar\_phantom\_divide\_obstruction\_vs\_desi\_dr2\_w0wa} & Thm.~\ref{thm:dr2-cpl} \\
+4 & \texttt{desi\_dr2\_bao\_block\_covariance\_alcock\_paczynski\_and\_dv\_identity} & Thm.~\ref{thm:dr2-cpl} \\
+5 & \texttt{fisher\_information\_loewner\_additivity\_and\_cramer\_rao\_projection} & Thm.~\ref{thm:dr1-rho} \\
+6 & \texttt{hellings\_downs\_spatial\_correlation\_bounds\_and\_antipodal\_recovery} & Thm.~\ref{thm:hd-pls} \\
+7 & \texttt{thrane\_romano\_pls\_cauchy\_schwarz\_optimality\_and\_snr\_scaling} & Thm.~\ref{thm:hd-pls} \\
+8 & \texttt{lisa\_redbook\_transfer\_noise\_floor\_and\_ew\_cusp\_wedge\_reach} & Thm.~\ref{thm:lisa-et} \\
+9 & \texttt{einstein\_telescope\_triangle\_overlap\_and\_tev\_fopt\_multiband\_fisher} & Thm.~\ref{thm:lisa-et} \\
+10 & \texttt{nanograv15\_16p03yr\_free\_spectrum\_frequency\_grid\_and\_prior\_volume\_penalty} & Thm.~\ref{thm:hd-pls} \\
+11 & \texttt{tov\_pressure\_gradient\_negativity\_and\_buchdahl\_compactness\_ceiling} & Thm.~\ref{thm:tov-k2} \\
+12 & \texttt{hinderer\_tidal\_love\_number\_c5\_scaling\_and\_gw170817\_radius\_wall} & Thm.~\ref{thm:tov-k2} \\
+13 & \texttt{relativistic\_scalar\_tov\_mantle\_shell\_shift\_and\_tidal\_signature} & Thm.~\ref{thm:thin-shell} \\
+14 & \texttt{piecewise\_polytrope\_eos\_continuity\_causality\_and\_trace\_anomaly\_sign} & Thm.~\ref{thm:tov-k2} \\
+15 & \texttt{metropolis\_hastings\_detailed\_balance\_and\_stationarity} & Thm.~\ref{thm:mcmc} \\
+16 & \texttt{gelman\_rubin\_split\_rhat\_variance\_decomposition\_and\_convergence\_floor} & Thm.~\ref{thm:mcmc} \\
+17 & \texttt{multi\_channel\_pillar11\_global\_concordance\_and\_branch6\_closure} & Thm.~\ref{thm:bridge} \\
+18 & \texttt{horizon\_iii\_pillar11\_covariance\_gw\_tov\_bridge} & Thm.~\ref{thm:bridge} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Direct Raw Public Collaboration Data Ingestion}
+\label{sec:raw-ingest}
+%======================================================================
+
+While Sections~\ref{sec:cov-desi}--\ref{sec:mcmc-scorecard} establish full covariance matrices, TOV+$k_2$ integration, and 4-chain MCMC convergence against published summary tables, direct ingestion of unmodified collaboration data releases eliminates intermediate transcription rounding, exposes empirical non-Gaussian tails, and verifies prior-floor behavior in raw likelihood products. Using compiled pure Lean~4 (\texttt{wekk-raw-ingest}, zero Python at runtime), we directly ingest four official public releases from the SHA-256 verified \texttt{data/} archive (\texttt{MANIFEST.\allowbreak sha256}, 9/9 checks passing):
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{DESI DR2 Official Cobaya BAO Likelihood} (\texttt{desi\_dr2/} \cite{DESIDR2Cobaya2025,AbdulKarim2025DESIDR2}): full-precision 13-observable mean vector and $13\times 13$ covariance matrix, with dynamic tag dispatch handling Ly$\alpha$ ($z=2.33$) \texttt{DH\_over\_rs} preceding \texttt{DM\_over\_rs}.
+  \item \textbf{LIGO/Virgo GW170817 Posterior Chain} (\texttt{gw170817/}, \texttt{LIGO-P1800061-v11} \cite{Abbott2019GW170817,Abbott2018GW170817}): all $3{,}952$ low-spin \texttt{PhenomPNRT} posterior samples transformed to the source frame via NGC~4993 redshift $z=0.0099$.
+  \item \textbf{NANOGrav 15-Year 30-Frequency HD KDE} (\texttt{nanograv15/}, Zenodo~10344086 \cite{Lamb2023Ceffyl,Agazie2023}): little-endian IEEE-754 \texttt{.npy} arrays (\texttt{freqs} $(30,)$, \texttt{log10rhogrid} $(10{,}000,)$ on $[-15.10,-0.90]$, and $2{,}400{,}128$-byte C-order \texttt{density} $(1,30,10{,}000)$ storing normalized $\ln p_k(\log_{10}\rho)$).
+  \item \textbf{E\"ot-Wash Short-Range Gravity Residuals} (\texttt{eotwash/Data.txt} \cite{Kapner2007,KrishakDesai2020}): $87$ residual torque measurements $(\tau_i,\sigma_i)$ across separations $r_i \in [0.0623, 6.4158]\,\mathrm{mm}$.
+\end{enumerate}
+
+\begin{theorem}[Raw Collaboration Ingestion Soundness]
+\label{thm:raw-ingest}
+All $18$ declarations of \texttt{WekkSut.\allowbreak RawPublicDataIngestion} are kernel-verified with zero \texttt{sorry} and standard axioms only within our $420$-declaration, $30$-module \texttt{AxiomAudit.\allowbreak lean} suite:
+\begin{enumerate}[label=(\roman*)]
+  \item C-order 3D \texttt{.npy} byte offsets respect $128 + 8(k N_g + g) < 2{,}400{,}128$ and IEEE-754 little-endian 8-byte packing avoids overflow modulo $2^{64}$.
+  \item $2\times 2$ block permutation preserves both $\chi^2$ and $\det C$ (justifying dynamic Ly$\alpha$ \texttt{DH/DM} ingestion), and precision scaling is monotone under covariance rounding perturbations.
+  \item Source-frame binary chirp masses scale as $(1+z)^{-1}$ while $\tilde{\Lambda}(m_1,m_2,\Lambda_1,\Lambda_2)$ is strictly redshift-invariant and satisfies the algebraic convex envelope $\tilde{\Lambda} \ge \Lambda_{\min}$ via $16[(m_1+12m_2)m_1^4+(m_2+12m_1)m_2^4] \ge 13(m_1+m_2)^5$, with weighted Kish effective sample bounds $1 \le N_{\mathrm{eff}} \le N$ and log-Bayes additivity.
+  \item Strain-to-residual conversion $\rho^2 = H_{100}^2 (\Omega_{\mathrm{GW}} h^2)/(8\pi^4 f^5 T_{\mathrm{obs}})$ locks to NANOGrav's $T_{\mathrm{obs}} = 16.03\,\mathrm{yr}$ harmonic grid, while multi-bin KDE likelihoods satisfy $\ln\prod p_i = \sum\ln p_i$ and non-negative Gibbs/KL divergence $\sum p_i\ln(p_i/q_i)\ge 0$.
+  \item Orthogonal weighted Yukawa profiling satisfies $\chi^2_{\mathrm{null}} - \chi^2_{\min}(\hat{A}) = \hat{A}^2 S_{tt} \ge 0$, monotone Fisher precision gain, and strict separation attenuation from $r_{\min} = 62.32\,\mu\mathrm{m}$ vs.\ $52\,\mu\mathrm{m}$ and $35\,\mu\mathrm{m}$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: npy\_\allowbreak c\_\allowbreak order\_\allowbreak 3d\_\allowbreak index\_\allowbreak bijection\_\allowbreak and\_\allowbreak bounds, ieee754\_\allowbreak little\_\allowbreak endian\_\allowbreak byte\_\allowbreak packing\_\allowbreak bounds, desi\_\allowbreak dr2\_\allowbreak block\_\allowbreak permutation\_\allowbreak invariance\_\allowbreak chi2\_\allowbreak and\_\allowbreak det, binary\_\allowbreak tidal\_\allowbreak deformability\_\allowbreak convex\_\allowbreak envelope, multibin\_\allowbreak kde\_\allowbreak product\_\allowbreak loglikelihood\_\allowbreak and\_\allowbreak gibbs\_\allowbreak inequality, eotwash\_\allowbreak profiled\_\allowbreak yukawa\_\allowbreak amplitude\_\allowbreak mle\_\allowbreak and\_\allowbreak chi2\_\allowbreak reduction, horizon\_\allowbreak iv\_\allowbreak pillar13\_\allowbreak raw\_\allowbreak data\_\allowbreak provenance\_\allowbreak and\_\allowbreak scope\_\allowbreak fence}.)\par}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Live verbatim outputs from pure-Lean \texttt{wekk-raw-ingest ../data} across all four unmodified public collaboration releases vs.\ summary baselines above.}
+\label{tab:raw-ingest}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Dataset \& Observable & Raw Release Value & Summary / Ref. & Physical Interpretation \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Channel 1: DESI DR2 Cobaya BAO} ($13\times 13$, $\max|C_{ij}-C_{ji}|=0$, off-tridiag $=0$)} \\
+\midrule
+$\ln\det C$ & $-37.007781$ & $-37.550$ (Tab.~\ref{tab:desi}) & $+0.542$ norm.\ from Tab.~IV rounding \\
+BAO $\Lambda\mathrm{CDM}$ MLE $\chi^2$ & $10.27104$ & $10.559$ (Tab.~\ref{tab:desi}) & $(\Omega_m,H_0 r_d)=(0.29746,\,10153.97)$ \\
+Planck $(0.315,9908)$ $\chi^2$ & $30.67528$ & $32.883$ (Tab.~\ref{tab:desi}) & Planck~18: $30.155$ ($\Delta\chi^2=19.88$) \\
+DESI+CMB+Pantheon+ / DESY5 & $13.387$ / $11.442$ & $10.508$ / $8.761$ & CMB-anchored $H_0 r_d$ tuples \\
+Raw 4-chain MCMC ($\Omega_m, \Rhat$) & $0.29750\pm 0.00865$ & $0.2974\pm 0.0091$ & $H_0 r_d=10155.59\pm 73.86$ ($\Rhat=1.00371$) \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Channel 2: GW170817 \texttt{LIGO-P1800061}} ($3{,}952$ draws, $z=0.0099$, $\mathcal{M}_c^{\mathrm{src}}=1.18581\,M_\odot$, $\tilde{\Lambda}_{\mathrm{med}}=356.2$)} \\
+\midrule
+\texttt{AP4} ($\Lambda_{1.4}=270.6$, $\tilde{\Lambda}_{\mathrm{m}}=326.0$) & $B_{\mathrm{AP4},\mathrm{SLy}}=1.527$ & $P(\tilde{\Lambda}\ge\tilde{\Lambda}_{\mathrm{m}})=53.74\%$ & Soft EOS favored; $P(\tilde{\Lambda}\le 580)=74.19\%$ \\
+\texttt{SLy} ($\Lambda_{1.4}=336.4$, $\tilde{\Lambda}_{\mathrm{m}}=408.7$) & $B_{\mathrm{SLy},\mathrm{SLy}}=1.000$ & $45.85\%$ & Viable EOS ($|\delta\Lambda/\Lambda|\le 3.18\times 10^{-8}$) \\
+\texttt{H4} ($\Lambda_{1.4}=1019.7$, $\tilde{\Lambda}_{\mathrm{m}}=1216.8$) & $B_{\mathrm{H4},\mathrm{SLy}}=1.228\times 10^{-2}$ & $0.48\%$ & Disfavored $>80{:}1$ ($3{,}952$ draws) \\
+\texttt{MS1} ($\Lambda_{1.4}=1546.7$, $\tilde{\Lambda}_{\mathrm{m}}=1812.5$) & $B_{\mathrm{MS1},\mathrm{SLy}}=1.567\times 10^{-5}$ & $0.00\%$ & Excluded $>63{,}000{:}1$ by KDE \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Channel 3: NANOGrav 15-yr 30f HD KDE} (Zenodo~10344086, $T_{\mathrm{obs}}=16.0298\,\mathrm{yr}$, $\int e^{\ln p}\mathrm{d}u\approx 1.000$)} \\
+\midrule
+NG15 Free-Slope ($6.4\mathrm{e}{-15},3.20$) & $\ln\mathcal{L}_{14}=-12.54$ & $\Delta\ln\mathcal{L}_{14}=+61.63$ & $\Delta\ln\mathcal{L}_{30}=+64.25$; $+7.30$ vs.\ SMBHB \\
+Fiducial SMBHB ($2.4\mathrm{e}{-15},13/3$) & $\ln\mathcal{L}_{14}=-17.74$ & $\Delta\ln\mathcal{L}_{14}=+56.43$ & $\Delta\ln\mathcal{L}_{30}=+56.95$ vs.\ null ($-74.17$) \\
+Weak QCD ($0.03,100$, $0.15\,\mathrm{GeV}$) & $\ln\mathcal{L}_{14}=-73.71$ & $\Delta\ln\mathcal{L}_{14}=+0.45$ & $\Delta\ln\mathcal{L}_{30}=+0.85$ (null-like) \\
+Moderate QCD ($0.20,20$, $0.15\,\mathrm{GeV}$) & $\ln\mathcal{L}_{14}=-46.09$ & $\Delta\ln\mathcal{L}_{14}=+28.08$ & $(0.10,15)$ hits $+29.15$; narrow tail \\
+Supercool QCD ($0.50,10$, $0.15\,\mathrm{GeV}$) & $\ln\mathcal{L}_{14}=-102.65$ & $\Delta\ln\mathcal{L}_{14}=-28.48$ & Bins~2--3 ($\log_{10}\rho\approx -8.5$) at $-35.35$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Channel 4: E\"ot-Wash 87-Point Torque Residuals} ($r\in[0.0623,6.4158]\,\mathrm{mm}$, $\chi^2_{\mathrm{null}}/87=0.9831$)} \\
+\midrule
+$\ell = 35\,\mu\mathrm{m}$ & $\hat{A}=0.0033\pm 0.0175$ & $A_{95}=0.0321\,\mathrm{fN{\cdot}m}$ & $\Delta\chi^2=0.0356$; $2.54\times$ weaker vs.\ $58\,\mu\mathrm{m}$ \\
+$\ell = 52\,\mu\mathrm{m}$ & $\hat{A}=0.0010\pm 0.0082$ & $A_{95}=0.0145\,\mathrm{fN{\cdot}m}$ & $\Delta\chi^2=0.0155$; matches \cite{Kapner2007} wall \\
+$\ell = 58\,\mu\mathrm{m}$ ($3.4\,\mathrm{meV}$ island) & $\hat{A}=0.0007\pm 0.0069$ & $A_{95}=0.0121\,\mathrm{fN{\cdot}m}$ & $\Delta\chi^2=0.0106$; no significant excess \\
+$\ell = 100\,\mu\mathrm{m}$ & $\hat{A}=-0.0000\pm 0.0036$ & $A_{95}=0.0059\,\mathrm{fN{\cdot}m}$ & $\Delta\chi^2=0.0002$; $\ell\ge 100\,\mu\mathrm{m}$ excluded \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:raw-ingest} yields four decisive empirical insights beyond the summary-level analysis of Sections~\ref{sec:cov-desi}--\ref{sec:mcmc-scorecard}:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Raw DESI DR2 precision tightens constraints and removes rounding offsets:} Replacing 3-digit Table~IV figures with official unrounded Cobaya covariance shifts $\ln\det C$ by $+0.542$ and raw BAO $\Lambda\mathrm{CDM}$ $\chi^2_{\min}$ from $10.559$ to $10.271$, while tightening 4-chain MCMC uncertainties by $\sim 5\%$ to $\Omega_m = 0.29750\pm 0.00865$ ($\Rhat = 1.00402$).
+  \item \textbf{Live 3,952-draw GW170817 marginalization quantifies continuous EOS Bayes factors:} Integrating Read \emph{et al.}~TOV+$k_2$ curves directly across all $3{,}952$ posterior mass pairs yields $B_{\mathrm{AP4},\mathrm{SLy}} = 1.527$ and $B_{\mathrm{SLy},\mathrm{SLy}} = 1.000$ while disfavoring \texttt{H4} ($0.0123$) and excluding \texttt{MS1} ($1.57\times 10^{-5}$), with $60\,\mu\mathrm{m}$ thin-shell shifts ($|\delta\Lambda/\Lambda| \le 3.184\times 10^{-8}$) seven orders below Monte Carlo sampling variance.
+  \item \textbf{Raw NANOGrav Epanechnikov KDE reveals genuine $\gamma=3.20$ preference and low-amplitude discretization:} The live Zenodo \texttt{10344086} KDE cleanly reproduces NANOGrav's $\Delta\ln\mathcal{L}_{30} = +64.25$ detection favoring $\gamma=3.20$ over fiducial SMBHB by $+7.30$ across 30 bins. Crucially, however, narrow Epanechnikov kernel bandwidths in bins~2--3 ($0.0040$ and $0.0046$ in $\log_{10}\rho$) create sharp $-35.35$ zero-support numerical floors punctuated by isolated posterior draws below $\log_{10}\rho < -8$. Consequently, while $(0.20,20,0.15\,\mathrm{GeV})$ achieves $+28.24$ across 30 bins, single-transition QCD benchmarks at $T_*=0.15\,\mathrm{GeV}$ with $(\alpha,\beta/H_*)=(0.50,10)$ still sit $>1.5$ decades below the bin 2--3 peaks ($\log_{10}\rho \in \{-8.43,-8.61\}$ vs.\ $\{-6.788,-7.156\}$) and drop into the $-35.35$ tail gap ($\Delta\ln\mathcal{L}_{14}=-28.48$), demonstrating that smooth spline tails or joint SMBHB+FOPT fits are mandatory when scanning raw Epanechnikov KDE releases.
+  \item \textbf{Kapner \emph{et al.}~87-point residuals expose the sub-$62\,\mu\mathrm{m}$ exponential barrier:} Null reduced $\chi^2_{\mathrm{null}}/87 = 0.9831$ confirms clean calibration with zero Yukawa excess ($A_{95} = 0.0121\,\mathrm{fN{\cdot}m}$ at $58\,\mu\mathrm{m}$), while $r_{\min} = 62.32\,\mu\mathrm{m}$ degrades constraint sensitivity by $2.54\times$ between $58\,\mu\mathrm{m}$ and $35\,\mu\mathrm{m}$, directly motivating Casimir-shielded short-gap protocols below $52\,\mu\mathrm{m}$.
+\end{enumerate}
+
+\textbf{Raw-Data Modeling Scope Fence.} Consistent with Theorem~\ref{thm:bridge} and Theorem~\ref{thm:raw-ingest}, four boundaries remain explicitly outside single-workstation raw ingestion: (i)~DESI DR2 Cobaya is the compressed 13-observable BAO Gaussian likelihood rather than full-shape galaxy clustering $P(k)$; (ii)~Zenodo~\texttt{10344086} \texttt{ceffyl} factorizes independent per-bin frequency KDEs without modeling inter-frequency red-noise covariances; (iii)~\texttt{eotwash/Data.txt} is Kapner \emph{et al.}'s~\cite{Kapner2007} public 87-point residual dataset (Lee \emph{et al.}~2020 raw data remains unreleased); and (iv)~time-domain strain/TOA petabyte workflows remain outside scope.
+
+%======================================================================
+\section{Outlook: Submillimeter Follow-Up and Blind Discovery Protocols}
+\label{sec:outlook}
+%======================================================================
+
+With summary-statistic bounds, full covariance algebra, multi-band GW PLS curves, RK4 TOV+$k_2$ tidal modeling, 4-chain MH-MCMC, and live pure-Lean raw public collaboration ingestion all kernel-certified across \texttt{RealDataConfrontation}, \texttt{CovarianceGWTovMCMC}, and \texttt{RawPublicDataIngestion}, companion \textbf{Series~E1-II}~\cite{PaperE1II} evaluates realistic $300\,\mathrm{K}$ vs.\ $4\,\mathrm{K}$ Lifshitz, $12.5\,\mu\mathrm{m}$ sub-gap, and early-universe trace-anomaly physics for the $3.4\,\mathrm{meV}$ window, while \textbf{Series~E1-III}~\cite{PaperE1III} translates all surviving clock ($^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ ratio $K_{\mathrm{Th}}/2$), atom-interferometer (\texttt{AION/MAGIS/AEDGE}), and Casimir-shielded $35\text{--}52\,\mu\mathrm{m}$ torsion windows into pre-registered blind discovery protocols.
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

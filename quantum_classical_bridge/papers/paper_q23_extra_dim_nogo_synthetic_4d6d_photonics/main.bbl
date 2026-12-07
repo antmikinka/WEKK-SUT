@@ -1,0 +1,120 @@
+\begin{thebibliography}{10}
+
+\bibitem{Ehrenfest1917Dimensions}
+Paul Ehrenfest.
+\newblock In what way does it become manifest in the fundamental laws of
+  physics that space has three dimensions?
+\newblock {\em Proceedings of the Koninklijke Nederlandse Akademie van
+  Wetenschappen}, 20:200--209, 1917.
+
+\bibitem{Lee2020SubmmGravity}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel.
+\newblock New test of the gravitational $1/r^2$ law at separations down to
+  $52\,\mu\mathrm{m}$.
+\newblock {\em Physical Review Letters}, 124:101101, 2020.
+
+\bibitem{Witten1981SearchRealisticKK}
+Edward Witten.
+\newblock Search for a realistic {Kaluza}--{Klein} theory.
+\newblock {\em Nuclear Physics B}, 186:412--428, 1981.
+
+\bibitem{QiHughesZhang2008}
+Xiao-Liang Qi, Taylor~L. Hughes, and Shou-Cheng Zhang.
+\newblock Topological field theory of time-reversal invariant insulators.
+\newblock {\em Physical Review B}, 78:195424, 2008.
+
+\bibitem{Price2015FourDQuantumHall}
+Hannah~M. Price, Oded Zilberberg, Tomoki Ozawa, Iacopo Carusotto, and Nathan
+  Goldman.
+\newblock Four-dimensional quantum {Hall} effect with ultracold atoms.
+\newblock {\em Physical Review Letters}, 115:195303, 2015.
+
+\bibitem{OzawaPrice2019Synthetic}
+Tomoki Ozawa and Hannah~M. Price.
+\newblock Topological quantum matter in synthetic dimensions.
+\newblock {\em Nature Reviews Physics}, 1:349--357, 2019.
+
+\bibitem{Lustig2019SyntheticTI}
+Eran Lustig, Steffen Weimann, Yonatan Plotnik, Yaakov Lumer, Miguel~A. Bandres,
+  Alexander Szameit, and Mordechai Segev.
+\newblock Photonic topological insulator in synthetic dimensions.
+\newblock {\em Nature}, 567:356--360, 2019.
+
+\bibitem{Dutt2020SingleRingSynthetic}
+Avik Dutt, Qian Lin, Luqi Yuan, Momchil Minkov, Meng Xiao, and Shanhui Fan.
+\newblock A single photonic cavity with two independent physical synthetic
+  dimensions.
+\newblock {\em Science}, 367:59--64, 2020.
+
+\bibitem{PaperQ3}
+Anthony Mikinka.
+\newblock {Paper Q3}: Quantum {Fisher} information, {Lifshitz}--{Casimir}
+  submillimeter bounds, and nanosphere decoherence, 2026.
+\newblock {WEKK}--{SUK} Quantum--Classical Bridge Series,
+  \texttt{paper\_q3\_quantum\_metrology\_casimir\_gravity}.
+
+\bibitem{PaperQ4}
+Anthony Mikinka.
+\newblock {Paper Q4}: Quantum {Hall} flux isomorphisms, de {Sitter} flux-vacuum
+  instanton crossovers, and eleven-dimensional {Witten} $m^{m,n}$ coupling
+  confrontation, 2026.
+\newblock {WEKK}--{SUK} Quantum--Classical Bridge Series,
+  \texttt{paper\_q4\_6d\_11d\_quantum\_hall\_flux\_witten}.
+
+\bibitem{PaperQ7}
+Anthony Mikinka.
+\newblock {Paper Q7}: Classical {5D} ${C}^0$ inextendability versus quantum
+  {Horowitz}--{Marolf} essential self-adjointness, hyperelastic cavitation, and
+  unitary wavepacket bounce, 2026.
+\newblock {WEKK}--{SUK} Quantum--Classical Bridge Series,
+  \texttt{paper\_q7\_c0\_quantum\_selfadjoint\_elasticity\_vortex}.
+
+\bibitem{PaperQ8}
+Anthony Mikinka.
+\newblock {Paper Q8}: {Kovacic}--{SUSY} foundry $\mathrm{Si}_3\mathrm{N}_4$
+  reflectionless photonic couplers, $10\,\mathrm{GHz}$ topological {YIG}
+  {Chern} isolators, and $<\$30$ {3D}-printed acoustic {Webster} horns, 2026.
+\newblock {WEKK}--{SUK} Quantum--Classical Bridge Series,
+  \texttt{paper\_q8\_kovacic\_susy\_photonic\_chern\_rf}.
+
+\bibitem{KayMoses1956}
+Irvin Kay and Harry~E. Moses.
+\newblock Reflectionless transmission through dielectrics and scattering
+  potentials.
+\newblock {\em Journal of Applied Physics}, 27:1503--1508, 1956.
+
+\bibitem{Miri2013SUSYOptics}
+Mohammad-Ali Miri, Matthias Heinrich, Ramy El-Ganainy, and Demetrios~N.
+  Christodoulides.
+\newblock Supersymmetric optical structures.
+\newblock {\em Physical Review Letters}, 110:233902, 2013.
+
+\bibitem{Tangherlini1963Schwarzschild}
+Frank~R. Tangherlini.
+\newblock Schwarzschild field in $n$ dimensions and the dimensionality of space
+  problem.
+\newblock {\em Il Nuovo Cimento}, 27:636--651, 1963.
+
+\bibitem{Hu2022TFLNComb}
+Yaowen Hu, Mengjie Yu, Brandon Buscaino, Neil Sinclair, Di~Zhu, Rebecca Cheng,
+  Amirhassan Shams-Ansari, Linbo Shao, Mian Zhang, Joseph~M. Kahn, and Marko
+  Lon{\v{c}}ar.
+\newblock High-efficiency and broadband electro-optic frequency combs enabled
+  by coupled micro-resonators.
+\newblock {\em Nature Photonics}, 16:679--685, 2022.
+
+\bibitem{Zilberberg2018FourDPump}
+Oded Zilberberg, Sheng Huang, Jonathan Guglielmon, Mohan Wang, Kevin~P. Chen,
+  and Mikael~C. Rechtsman.
+\newblock Photonic topological boundary pumping as a probe of {4D} quantum
+  {Hall} physics.
+\newblock {\em Nature}, 553:59--62, 2018.
+
+\bibitem{Lohse2018FourDQHE}
+Michael Lohse, Christian Schweizer, Hannah~M. Price, Oded Zilberberg, and
+  Immanuel Bloch.
+\newblock Exploring {4D} quantum {Hall} physics with a {2D} topological charge
+  pump.
+\newblock {\em Nature}, 553:55--58, 2018.
+
+\end{thebibliography}

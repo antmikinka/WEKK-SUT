@@ -1,0 +1,187 @@
+\begin{thebibliography}{10}
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381, 2020.
+
+\bibitem{Peik2021}
+Ekkehard Peik, Thorsten Schumm, M.~S. Safronova, Adriana P\'alffy, Johannes
+  Weitenberg, and Peter~G. Thirolf.
+\newblock Nuclear clocks for testing fundamental physics.
+\newblock {\em Quantum Science and Technology}, 6(3):034002, 2021.
+
+\bibitem{Tiedau2024}
+Johannes Tiedau, M.~V. Okhapkin, K.~Zhang, J.~Thielking, G.~Zitzer, E.~Peik,
+  F.~Schaden, T.~Pronebner, I.~Morawetz, L.~T. De~Col, F.~Schneider,
+  A.~Leitner, M.~Pressler, G.~A. Kazakov, K.~Beeks, T.~Sikorsky, and T.~Schumm.
+\newblock Laser excitation of the {Th-229} nucleus.
+\newblock {\em Physical Review Letters}, 132:182501, 2024.
+
+\bibitem{Zhang2024JILA}
+Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
+  Kjeld Beeks, Adrian Leitner, Georgy~A. Kazakov, Peng Li, Peter~G. Thirolf,
+  Thorsten Schumm, and Jun Ye.
+\newblock Frequency ratio of the $^{229\text{m}}${Th} nuclear isomeric
+  transition and the $^{87}${Sr} atomic clock.
+\newblock {\em Nature}, 633:63--70, 2024.
+
+\bibitem{Arvanitaki2018}
+Asimina Arvanitaki, Peter~W. Graham, Jason~M. Hogan, Surjeet Rajendran, and Ken
+  Van~Tilburg.
+\newblock Search for light scalar dark matter with atomic gravitational wave
+  detectors.
+\newblock {\em Physical Review D}, 97:075020, 2018.
+
+\bibitem{Badurina2020AION}
+L.~Badurina, E.~Bentine, D.~Blas, K.~Bongs, D.~Bortoletto, T.~Bowcock,
+  K.~Bridges, W.~Bowden, O.~Buchmueller, C.~Burrage, et~al.
+\newblock {AION}: an atom interferometer observatory and network.
+\newblock {\em Journal of Cosmology and Astroparticle Physics}, 2020(05):011,
+  2020.
+
+\bibitem{Abe2021MAGIS}
+Mahiro Abe, Philip Adamson, Marcel Borcean, Daniela Bortoletto, Kieran Bridges,
+  Samuel~P. Carman, Swapan Chattopadhyay, Jonathon Coleman, Noah~M. Curfman,
+  Kenneth DeRose, et~al.
+\newblock Matter-wave atomic gradiometer interferometric sensor ({MAGIS-100}).
+\newblock {\em Quantum Science and Technology}, 6(4):044003, 2021.
+
+\bibitem{ElNeaj2020AEDGE}
+Yousef~Abou El-Neaj, Cristiano Alpigiani, Soheila Amole, Christian Anders,
+  Stefano Ansoldi, Gianluigi Arduini, Peter Asenbaum, et~al.
+\newblock {AEDGE}: Atomic experiment for dark matter and gravity exploration in
+  space.
+\newblock {\em EPJ Quantum Technology}, 7:6, 2020.
+
+\bibitem{SeriesM1I}
+Anthony Mikinka.
+\newblock {Compensated-Compactness and Lorentzian $C^0$-Inextendability of
+  Finite-Volume Five-Dimensional Scalar--Tensor Singularities (Series~M1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesM1II}
+Anthony Mikinka.
+\newblock {Frontier Sobolev--Orlicz, Fractional-Dimension, and Non-Compact
+  $C^0$ Inextendability Obstructions in Five-Dimensional Scalar--Tensor Gravity
+  (Series~M1-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesM2I}
+Anthony Mikinka.
+\newblock {Differential-Galois Non-Integrability and Curved-Braneworld
+  Classification in Five-Dimensional Running Brans--Dicke Gravity
+  (Series~M2-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesM2II}
+Anthony Mikinka.
+\newblock {Universal Kaluza--Klein Graviton Towers, Tensor Sound Speeds, and
+  Supersymmetric Goldberger--Wise Stabilization in Curved Braneworlds
+  (Series~M2-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesM2III}
+Anthony Mikinka.
+\newblock {Goldberger--Wise Holographic Entanglement, Massless-vs.-Massive
+  Gravity Island Page Curves, and Entanglement $c$-Theorems (Series~M2-III)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesP1I}
+Anthony Mikinka.
+\newblock {Cusp-Catastrophe Screening, Equivalence-Principle Confrontation, and
+  Viable Completions of Non-Minimal Dilaton--Maxwell Scalar--Tensor Gravity
+  (Series~P1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesP1II}
+Anthony Mikinka.
+\newblock {First-Order Scalar Phase Transitions Inside the $p_* = 48/23$ Cusp
+  Wedge: Relativistic Neutron-Star Domain Walls, Stochastic Gravitational
+  Waves, and Early-Universe Thermal QED Destabilization (Series~P1-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesP1III}
+Anthony Mikinka.
+\newblock {Cosmological Dynamics, Bellini--Sawicki Stability, ISW Interference,
+  Quasar $\Delta\alpha/\alpha$ Confrontation, and Lunar Laser Ranging in
+  Luminal Cubic Galileon--Dilaton Gravity (Series~P1-III)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesE1I}
+Anthony Mikinka.
+\newblock {Full Covariance-Matrix Confrontation, Multi-Band Gravitational
+  Waves, Relativistic Neutron-Star Tidal Deformability, and Kernel-Certified
+  Pure-Lean MCMC for Scalar--Tensor Gravity (Series~E1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesE1II}
+Anthony Mikinka.
+\newblock {Early-Universe Trace-Anomaly Stabilization, Realistic
+  $20$--$52\,\mu\mathrm{m}$ Casimir Systematics, and the $3.4\,\mathrm{meV}$
+  Submillimeter Misalignment Dark-Matter Map (Series~E1-II)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesE1III}
+Anthony Mikinka.
+\newblock {Pre-Registered Optical/Nuclear Clock Cross-Correlation,
+  Long-Baseline Atom Gradiometer, and Casimir-Shielded Submillimeter Discovery
+  Protocols for Scalar--Tensor Gravity (Series~E1-III)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{SeriesH1I}
+Anthony Mikinka.
+\newblock {Six-Dimensional Monopole Flux Stabilization, Green--Schwarz Chiral
+  Anomaly Cancellation, and Eleven-Dimensional Witten $M^{m,n}$ Geometry
+  (Series~H1-I)}.
+\newblock Preprint; Lean~4 verification suite at
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{Kovacic1986}
+Jerald~J. Kovacic.
+\newblock An algorithm for solving second order linear homogeneous differential
+  equations.
+\newblock {\em Journal of Symbolic Computation}, 2(1):3--43, 1986.
+
+\bibitem{DamourEF1992}
+Thibault Damour and Gilles Esposito-Far\`ese.
+\newblock Tensor-multi-scalar theories of gravitation.
+\newblock {\em Classical and Quantum Gravity}, 9(9):2093--2176, 1992.
+
+\bibitem{DamourDonoghue2010}
+Thibault Damour and John~F. Donoghue.
+\newblock Equivalence principle violations and couplings of a light dilaton.
+\newblock {\em Physical Review D}, 82:084033, 2010.
+
+\bibitem{Centers2021}
+Gary~P. Centers, John~W. Blanchard, Jan Conrad, Nataniel~L. Figueroa, Antoine
+  Garcon, Alexander~V. Gramolin, Derek F.~Jackson Kimball, Matthew Lawson, Bart
+  Pelssers, Joseph~A. Smiga, Yevgeny~V. Stadnik, Alexander~O. Sushkov, Arne
+  Wickenbrock, Dmitry Budker, and Andrei Derevianko.
+\newblock Stochastic fluctuations of bosonic dark matter.
+\newblock {\em Nature Communications}, 12:7321, 2021.
+
+\bibitem{FosterRoddSafdi2018}
+Joshua~W. Foster, Nicholas~L. Rodd, and Benjamin~R. Safdi.
+\newblock Revealing the dark matter halo with axion direct detection.
+\newblock {\em Physical Review D}, 97:123006, 2018.
+
+\end{thebibliography}

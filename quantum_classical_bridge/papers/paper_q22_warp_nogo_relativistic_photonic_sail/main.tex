@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkPurple}{HTML}{5B3A70}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{SYS-22: Exact Warp-Drive and Traversable-Wormhole Physical No-Go Theorems and Buildable Relativistic Kovacic--SUSY Laser-Sail Propulsion}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Proposals for faster-than-light (FTL) Alcubierre warp bubbles and traversable Lorentzian wormholes repeatedly encounter severe general-relativistic, semiclassical, and quantum-field-theoretic obstructions, whereas directed-energy photonic propulsion respects exact relativistic causality while reaching $0.15c$--$0.20c$ using foundry nanophotonics. Synthesizing the formal \texttt{WEKK-SUK} corpus (\texttt{WarpDynamics.lean}, \texttt{OpenAndBeyondPaths.lean}, \texttt{GalileonDilatonCosmology.lean}, and owner retraction~\texttt{c1} of \texttt{W-SSS}) with companion Series~Q6 (Galileon effective field theory [EFT] positivity), Q8/Q12 ($-109.57\,\mathrm{dB}$ reflectionless $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ Kovacic--SUSY photonic couplers), and Q17 (chip-scale photonic gyroscope and optical-clock deep-space navigation), we establish two complementary results verified by $8/8$ exact zero-residual symbolic proofs in \texttt{SymPy} inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track22\_\allowbreak relativistic\_\allowbreak photonic\_\allowbreak sail/}.
+(1)~\emph{Exact Warp and Wormhole No-Go Fence (\S\ref{sec:nogo}):} Full 4D Einstein-tensor evaluation proves Alcubierre Eulerian energy density $T_{00}^{\mathrm{Euler}} = -\frac{c^4}{8\pi G}\frac{\beta_s^2(y^2+z^2)}{4r_s^2}(f')^2 \le 0$ and strict Null Energy Condition (NEC) violation $\frac{1}{2}(G_{\mu\nu}k_+^\mu k_+^\nu + G_{\mu\nu}k_-^\mu k_-^\nu) = -\frac{\beta_s^2(y^2+z^2)}{r_s^2}(f')^2 \le 0$. Coupling this wall density to the 4D Ford--Roman Quantum Inequality bounds wall thickness to $\Delta_{\max} = \sqrt{3/\pi}\,(\beta_s/\alpha^2)\ell_P = 3.16\times 10^{-31}\,\mathrm{m}$ ($\beta_s=2,\alpha=10^{-2}$), forcing negative exotic mass $|M_{\mathrm{neg}}| = 2.13\times 10^{61}\,\mathrm{kg} = 1.42\times 10^8\,M_{\mathrm{obs}}$ for a $100\,\mathrm{m}$ bubble alongside comoving horizon causal disconnection ($g_{tt}^{\mathrm{comov}}=0$) and exponential Hawking-like blue-shift instability ($\omega(t)=\omega_0 e^{\kappa_H t}$). Full 4D Morris--Thorne analysis proves throat flare-out $b'(r_0)<1$ strictly violates NEC, while \texttt{WEKK-SUK} theorems block modified-gravity workarounds via~\texttt{W-SSS (c1)} (\texttt{STRUCTURAL NO}), \texttt{W1} impossibility, the \texttt{W2c} floor $\omega\ge -4/3$, and the $\omega < -4$ Einstein-frame ghost instability ($c_{\mathrm{kin}}=(\omega+4)/16 < 0$).
+(2)~\emph{Buildable SYS-22 Relativistic Laser-Sail Architecture (\S\ref{sec:sys22}--\S\ref{sec:societal}):} Replacing unphysical warp metrics with $1550\,\mathrm{nm}$ Kovacic--SUSY $\nu=1$ coherent beam combining ($|R|^2 = -109.57\,\mathrm{dB}$ by 400-slice TMM) cuts $100\,\mathrm{kW}$ combiner-bus backscatter from $316.2\,\mathrm{W}$ (at $-25\,\mathrm{dB}$ abrupt tapers) to $1.11\,\mu\mathrm{W}$ ($84.57\,\mathrm{dB}$ suppression). Paired with a 21-layer chirped $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$--$\mathrm{TiO}_2$ dielectric reflector ($R_{\min} = 0.9774$, $R_{\mathrm{mean}} = 0.9974$ across $1550$--$1876\,\mathrm{nm}$ Doppler redshift) and coupled relativistic Doppler-thermal ODE integration, \textbf{SYS-22} achieves a $10.57\,\mathrm{day}$ $10\,\mathrm{kg}$ Mars Express ($85.9\,\mathrm{km/s}$, $19.9\times$ faster than Hohmann), a $60.50\,\mathrm{day}$ ($1.99\,\mathrm{month}$) $10\,\mathrm{kg}$ Europa flyby ($120.3\,\mathrm{km/s}$), and a $0.1886c$ ($23.17\,\mathrm{yr}$ to Alpha Centauri) $3.0\,\mathrm{g}$ precursor nanocraft at $T_{\mathrm{peak}} = 1{,}008.8\,\mathrm{K} < 2{,}173\,\mathrm{K}$, with $100.0\%$ thermal survival across 300 Monte Carlo runs and transparent two-tier BOM separation ($\$142{,}400.00$ demonstrator vs.\ $\$16.627\,\mathrm{B}$ full-scale array NRE).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Scientific Integrity Fence}
+\label{sec:intro}
+%======================================================================
+
+Rapid interplanetary logistics and interstellar precursor exploration require propulsion physics that simultaneously respects general-relativistic energy conditions, quantum-inequality bounds, and foundry hardware limits. Speculative concepts such as the Alcubierre warp bubble~\cite{Alcubierre1994} and Morris--Thorne traversable wormholes~\cite{MorrisThorne1988} evade special-relativistic speed limits only by invoking macroscopic negative energy densities that collapse under semiclassical backreaction~\cite{PfenningFord1997,FinazziLiberatiBarcelo2009}. Conversely, beamed photonic propulsion~\cite{Lubin2016,Parkin2018} accelerates low-mass dielectric sails without propellant mass penalty, provided two real engineering bottlenecks are solved: (i)~catastrophic optical backscatter inside multi-channel coherent beam combining (CBC) laser arrays, and (ii)~broadband Doppler-shifted reflectance paired with sub-$10^{-5}$ optical absorption to prevent radiative melting~\cite{Atwater2018,Ilic2018}.
+
+Track~22 (\textbf{SYS-22}) resolves both sides of this boundary inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track22\_\allowbreak relativistic\_\allowbreak photonic\_\allowbreak sail/}:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Formal No-Go Fence (\S\ref{sec:nogo}):} Six exact zero-residual \texttt{SymPy} theorems prove Alcubierre WEC/NEC violation, Ford--Roman wall-thickness collapse~\cite{FordRoman1995,PfenningFord1997}, comoving horizon causal isolation and exponential blue-shift divergence~\cite{FinazziLiberatiBarcelo2009}, Morris--Thorne throat NEC violation~\cite{MorrisThorne1988}, and \texttt{WEKK-SUK} scalar-tensor exclusions (\texttt{W-SSS (c1)}, \texttt{W1}, \texttt{W2c}, $\omega < -4$ ghost, and Q6 Galileon EFT bounds~\cite{PaperQ6WEKK,WekkSutLean2026}).
+  \item \textbf{Buildable SYS-22 Propulsion (\S\ref{sec:sys22}--\S\ref{sec:missions}):} Synthesizes Q8/Q12's $-109.57\,\mathrm{dB}$ $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ Kovacic--SUSY reflectionless coupler~\cite{Kovacic1986,PaperQ8WEKK}, a 21-layer chirped $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$--$\mathrm{TiO}_2$ dielectric sail, adaptive phased-array diffraction optics, and Q17's photonic-gyro/optical-clock flyby navigation core~\cite{PaperQ17WEKK}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.75cm and 0.90cm,
+  box/.style={draw,thick,rounded corners=3pt,align=center,font=\scriptsize,inner sep=5pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick}
+]
+  % Top Core Layer
+  \node[box,draw=wekkRed,fill=wekkRed!8,text width=4.6cm] (nogo) {%
+    \textbf{\color{wekkRed}1. FTL Warp \& Wormhole No-Go Fence}\\
+    Alcubierre $T_{00}^{\mathrm{Euler}}\le 0$ (WEC/NEC fail)\\
+    Ford--Roman $\Delta_{\max}\sim\ell_P$; $|M_{\mathrm{neg}}|\gg M_{\mathrm{obs}}$\\
+    Horizon $e^{\kappa_H t}$ blow-up; \texttt{W-SSS (c1)} / $\omega<-4$
+  };
+  \node[box,draw=wekkBlue,fill=wekkBlue!8,text width=4.8cm,right=of nogo] (cbc) {%
+    \textbf{\color{wekkBlue}2. Kovacic--SUSY CBC Array (Q8/Q12)}\\
+    $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ $\nu=1$ ($1550\,\mathrm{nm}$ C-band)\\
+    $|R|^2 = -109.57\,\mathrm{dB}$ ($1.11\,\mu\mathrm{W}$ / $100\,\mathrm{kW}$ bus)\\
+    vs.\ $316.2\,\mathrm{W}$ at $-25\,\mathrm{dB}$ abrupt taper
+  };
+  \node[box,draw=wekkGreen,fill=wekkGreen!8,text width=4.6cm,right=of cbc] (sail) {%
+    \textbf{\color{wekkGreen}3. PhC Sail \& Q17 Flyby Nav}\\
+    21-layer chirped $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$--$\mathrm{TiO}_2$ mirror\\
+    $R\ge 0.9774$ ($1550$--$1876\,\mathrm{nm}$ Doppler)\\
+    $T_{\mathrm{peak}}=1{,}008.8\,\mathrm{K}<2{,}173\,\mathrm{K}$; Q17 $79.7''/30\,\mathrm{m}$
+  };
+
+  % Middle Coupled Relativistic Physics Layer
+  \node[box,draw=wekkPurple,fill=wekkPurple!8,text width=7.4cm,below=0.65cm of cbc] (ode) {%
+    \textbf{\color{wekkPurple}Coupled Relativistic Doppler Momentum, Diffraction \& Radiative Thermal Solver}\\
+    $\frac{d(\gamma\beta)}{dt} = \frac{2R(\lambda_{\mathrm{sail}})P_{\mathrm{inc}}(x)}{m_{\mathrm{tot}}c^2}\frac{1-\beta}{1+\beta}$ $|$ adaptive $w(x)$ $|$ $2\varepsilon_{\mathrm{IR}}A_{\mathrm{sail}}\sigma_{\mathrm{SB}}T^4$\\
+    $8/8$ \texttt{SymPy} zero-residual proofs $|$ $300$-run MC survival $= 100.0\%$ ($T_{p95}=1{,}290.5\,\mathrm{K}$)
+  };
+
+  % Bottom Mission & BOM Layer
+  \node[box,draw=wekkGold,fill=wekkGold!8,text width=6.9cm,below left=0.70cm and -1.8cm of ode] (miss) {%
+    \textbf{\color{wekkGold}Verified Mission Benchmarks}\\
+    Mars Express ($10\,\mathrm{kg},25\,\mathrm{GW}$): $85.9\,\mathrm{km/s} \Rightarrow \mathbf{10.57\,\mathrm{days}}$ ($19.9\times$)\\
+    Europa Flyby ($10\,\mathrm{kg},35\,\mathrm{GW}$): $120.3\,\mathrm{km/s} \Rightarrow \mathbf{60.50\,\mathrm{days}}$ ($1.99\,\mathrm{mo}$)\\
+    Alpha Centauri ($3.0\,\mathrm{g},100\,\mathrm{GW}$): $\mathbf{0.1886c} \Rightarrow \mathbf{23.17\,\mathrm{yr}}$ ($4.37\,\mathrm{ly}$)
+  };
+  \node[box,draw=wekkBlue,fill=wekkBlue!8,text width=6.9cm,below right=0.70cm and -1.8cm of ode] (bom) {%
+    \textbf{\color{wekkBlue}Two-Tier BOM \& Treaty Governance}\\
+    \textbf{SYS-22D} Lab Demonstrator ($6$ items, TRL~$4$--$8$): \textbf{\$142,400.00}\\
+    \textbf{SYS-22F} Full-Scale $100\,\mathrm{GW}$ Array NRE (TRL~$2$--$4$): \textbf{\$16.627\,B}\\
+    Asteroid recon, fast Mars/Europa, UN/OST beam-safety treaties
+  };
+
+  \draw[arr,wekkRed] (nogo.east) -- node[above,font=\tiny]{Blocked} (cbc.west);
+  \draw[arr,wekkBlue] (cbc.east) -- (sail.west);
+  \draw[arr,wekkBlue] (cbc.south) -- (ode.north);
+  \draw[arr,wekkGreen] (sail.south) |- (ode.east);
+  \draw[arr,wekkGold] (ode.south -| miss.north) -- (miss.north);
+  \draw[arr,wekkBlue] (ode.south -| bom.north) -- (bom.north);
+\end{tikzpicture}}
+\caption{\textbf{Native vector schematic of the SYS-22 no-go fence and relativistic photonic-sail architecture.} Unphysical warp and wormhole geometries are blocked by $6/6$ exact \texttt{SymPy} theorems and \texttt{WEKK-SUK} invariants, directing engineering into a $-109.57\,\mathrm{dB}$ Kovacic--SUSY coherent beam combiner, chirped dielectric sail, and Q17 flyby navigation core.}
+\label{fig:tikz_sys22}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_sys22_architecture.png}
+  \caption{\textbf{SYS-22 architecture and single-source-of-truth ledger.} Every quantitative banner is dynamically populated from \texttt{results.json} and \texttt{sys22\_bom.csv}.}
+  \label{fig:sys22_arch}
+\end{figure}
+
+%======================================================================
+\section{Exact Warp-Drive and Traversable-Wormhole No-Go Theorems}
+\label{sec:nogo}
+%======================================================================
+
+Figure~\ref{fig:tikz_sys22}, Figure~\ref{fig:sys22_arch}, and Figure~\ref{fig:warp_nogo} summarize the six symbolic no-go proofs verified to exact zero residual in \texttt{SymPy} inside \texttt{sim\_\allowbreak relativistic\_\allowbreak photonic\_\allowbreak sail.py}, complemented by read-only \texttt{Lean 4} theorems in \texttt{WEKK-SUK}~\cite{WekkSutLean2026}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_warp_wormhole_nogo.png}
+  \caption{\textbf{Physical no-go proofs against Alcubierre warp drives and traversable wormholes.} \textbf{(a)}~Normalized Alcubierre Eulerian energy density $T_{00}^{\mathrm{Euler}}\le 0$ concentrated in a toroidal wall. \textbf{(b)}~Ford--Roman Quantum Inequality maximum wall thickness $\Delta_{\max}$ collapsing below nuclear/Planck scales. \textbf{(c)}~Exponential blue-shift blow-up $\omega(t)/\omega_0 = e^{\kappa_H t}$ at the superluminal bubble horizon. \textbf{(d)}~\texttt{WEKK-SUK} \texttt{W2c} reality floor $\omega \ge -4/3$ and $\omega < -4$ ghost regime ($c_{\mathrm{kin}} < 0$).}
+  \label{fig:warp_nogo}
+\end{figure}
+
+\begin{theorem}[Alcubierre WEC/NEC, Quantum Inequality, and Horizon Instability]
+\label{thm:warp_nogo}
+Consider the time-dependent 4D Alcubierre warp-drive spacetime~\cite{Alcubierre1994} in coordinates $(x^0 = ct, x, y, z)$,
+\begin{equation}
+  ds^2 = -c^2 dt^2 + \bigl(dx - v_s f(r_s)\,dt\bigr)^2 + dy^2 + dz^2, \qquad r_s = \sqrt{(x - v_s t)^2 + y^2 + z^2}, \qquad \beta_s = \frac{v_s}{c},
+\end{equation}
+with smooth top-hat profile $f(0)=1$, $f(\infty)=0$. Evaluating the full 4D Einstein tensor $G_{\mu\nu}$ yields:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Strict Weak Energy Condition (WEC) Violation (\texttt{P1}):} For Eulerian observers $u_\mu = (-1,0,0,0)$, $u^\mu = (1,\beta_s f,0,0)$, the local energy density is non-positive everywhere:
+  \begin{equation}
+    T_{00}^{\mathrm{Euler}} = \frac{c^4}{8\pi G} G^{00} = -\frac{c^4}{8\pi G}\,\frac{\beta_s^2 (y^2 + z^2)}{4 r_s^2}\left(\frac{df}{dr_s}\right)^2 \le 0.
+  \end{equation}
+  \item \textbf{Strict Null Energy Condition (NEC) Violation (\texttt{P2}):} Along axial null rays $k_\pm^\mu = (1, \beta_s f \pm 1, 0, 0)$ satisfying $g_{\mu\nu}k_\pm^\mu k_\pm^\nu = 0$, the average null contraction is
+  \begin{equation}
+    \frac{1}{2}\bigl(G_{\mu\nu}k_+^\mu k_+^\nu + G_{\mu\nu}k_-^\mu k_-^\nu\bigr) = -\frac{\beta_s^2 (y^2 + z^2)}{r_s^2}\left(\frac{df}{dr_s}\right)^2 \le 0,
+  \end{equation}
+  proving NEC violation everywhere off-axis in the bubble wall.
+  \item \textbf{Ford--Roman Quantum Inequality (QI) Collapse (\texttt{P3}):} Enforcing the 4D Lorentzian QI floor $\langle T_{00}^{\mathrm{Euler}}\rangle_{\tau_0} \ge -\frac{3\hbar}{32\pi^2 c^3 \tau_0^4}$~\cite{FordRoman1995,PfenningFord1997} over local curvature-valid sampling time $\tau_0 = \alpha\Delta / v_s$ ($\alpha \ll 1$) forces
+  \begin{equation}
+    \Delta_{\max} = \sqrt{\frac{3}{\pi}}\,\frac{\beta_s}{\alpha^2}\,\ell_P, \qquad |M_{\mathrm{neg}}| = \frac{c^2 \beta_s^2 R_b^2}{8 G \Delta_{\max}},
+  \end{equation}
+  where $\ell_P = \sqrt{\hbar G/c^3} = 1.616\times 10^{-35}\,\mathrm{m}$. At $\beta_s = 2$, $\alpha = 10^{-2}$, and $R_b = 100\,\mathrm{m}$, $\Delta_{\max} = 3.16\times 10^{-31}\,\mathrm{m}$ and $|M_{\mathrm{neg}}| = 2.13\times 10^{61}\,\mathrm{kg} = 1.42\times 10^8\,M_{\mathrm{obs}}$.
+  \item \textbf{Horizon Causality \& Blue-Shift Blow-Up (\texttt{P4}):} In comoving $\tilde{x} = x - v_s t$, superluminal $\beta_s > 1$ creates an event horizon at $f(r_H) = 1 - 1/\beta_s$ where $g_{tt}^{\mathrm{comov}}(r_H) = -c^2[1 - \beta_s^2(1-f)^2] = 0$ and outgoing forward null rays stall ($\frac{d\tilde{x}}{dt}|_{r_H} = 0$, $<0$ outside), preventing causal steering of the front wall while semiclassical modes blue-shift exponentially as $\omega(t) = \omega_0 e^{\kappa_H t}$ ($\langle T_{\mu\nu}\rangle_{\mathrm{ren}} \propto e^{4\kappa_H t}$)~\cite{FinazziLiberatiBarcelo2009}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Morris--Thorne Throat NEC and WEKK--SUK Obstructions]
+\label{thm:wormhole_wekksuk}
+Traversable wormholes and modified-gravity warp workarounds are likewise physically obstructed:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Morris--Thorne Throat Flare-Out (\texttt{P5}):} For $ds^2 = -e^{2\Phi(r)}c^2 dt^2 + [1 - b(r)/r]^{-1}dr^2 + r^2 d\Omega^2$~\cite{MorrisThorne1988}, evaluating the full 4D Einstein tensor at the throat $b(r_0) = r_0$ yields
+  \begin{equation}
+    (\rho c^2 + p_r)\big|_{r_0} = \frac{c^4}{8\pi G}(G^r{}_r - G^t{}_t)\big|_{r_0} = \frac{c^4}{8\pi G r_0^2}\bigl(b'(r_0) - 1\bigr) < 0 \iff b'(r_0) < 1.
+  \end{equation}
+  \item \textbf{WEKK--SUK Formal Retraction and Ghost Exclusion (\texttt{P6}):} Read-only inspection of \texttt{WEKK-SUK} establishes four independent blocks: (i)~\texttt{W-SSS} ($\sigma=+, n=1/2, m=3$) is formally retracted by owner correction~\texttt{c1} as \texttt{[STRUCTURAL NO]} (``two-sheet + pole non-joinable is the opposite of a bridge''); (ii)~\texttt{theorem\_W1\_exponential\_ansatz\_nogo\_corrected} in \texttt{WarpDynamics.lean} forces $\omega=20 \land \omega=-20 \land \omega=20/9 \implies \bot$; (iii)~\texttt{theorem\_W2c\_reality\_floor} enforces $\omega(s) + 4/3 = \frac{4}{3}(s+3)^2/s^2 \ge 0$; and (iv)~\texttt{omega\_lt\_neg4\_ghost\_classification} in \texttt{OpenAndBeyondPaths.lean} proves that evading the $\omega > -4$ NEC fence requires $c_{\mathrm{kin}}(\omega) = (\omega + 4)/16 < 0$, triggering an unbounded-below ghost Hamiltonian~\cite{WekkSutLean2026}, while Q6 cubic Galileons incur a $>3{,}333\times$ EFT cutoff collapse to preserve Bellini--Sawicki $D > 0$~\cite{PaperQ6WEKK}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All six symbolic identities (\texttt{P1}--\texttt{P6}) evaluate to exact \texttt{0} residual in \texttt{SymPy} inside \texttt{sim\_relativistic\_photonic\_sail.py}. Even volume-minimized warp geometries~\cite{VanDenBroeck1999} or subluminal constant-velocity shells~\cite{BobrickMartire2021} either retain macroscopic negative-energy requirements or remain strictly subluminal ($v_s < c$).
+\end{proof}
+
+%======================================================================
+\section{SYS-22 Architecture: Kovacic--SUSY CBC Array and Photonic-Crystal Sail}
+\label{sec:sys22}
+%======================================================================
+
+Rather than pursuing impossible metric-engineering claims, \textbf{SYS-22} engineers genuinely buildable relativistic laser-sail propulsion at the eye-safer telecom wavelength $\lambda_0 = 1550\,\mathrm{nm}$:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Kovacic--SUSY Coherent Beam Combining (Q8/Q12 Synthesis):} On Q8's foundry $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ $\nu=1$ P\"oschl--Teller profile ($L=8.0\,\mu\mathrm{m}$, $a=0.40\,\mu\mathrm{m}$, $n_{\mathrm{bg}}=1.500$), \texttt{SymPy} verifies exact reflectionless scattering $(-\partial_x^2 - 2a^{-2}\operatorname{sech}^2(x/a))\psi = k^2\psi$ (\texttt{P8}, \texttt{0} residual), and exact 400-slice 1D Helmholtz Transfer-Matrix Method (TMM) yields $|R|^2 = -109.57\,\mathrm{dB}$ at $1550\,\mathrm{nm}$ ($\le -85.91\,\mathrm{dB}$ across $1530$--$1565\,\mathrm{nm}$, unitarity error $\le 6.00\times 10^{-15}$), vs.\ $-34.71\,\mathrm{dB}$ (equal-area linear taper) and $-21.19\,\mathrm{dB}$ (abrupt TMM step; $-25.0\,\mathrm{dB}$ reference)~\cite{PaperQ8WEKK}. On a $100\,\mathrm{kW}$ combiner optical bus, a $-25\,\mathrm{dB}$ abrupt taper injects $316.2\,\mathrm{W}$ of backward light into master oscillators and phase modulators---exceeding the $1\,\mathrm{mW}$ phase-locking/SBS damage threshold by $>3\times 10^5\times$---whereas Kovacic--SUSY reduces backscatter by $84.57\,\mathrm{dB}$ down to $1.11\,\mu\mathrm{W}$ (Fig.~\ref{fig:trajectories}a).
+  \item \textbf{Broadband Chirped Dielectric Sail:} As a sail accelerates to $\beta = 0.1886$, relativistic redshift shifts the incident laser to $\lambda_{\mathrm{sail}} = \lambda_0\sqrt{(1+\beta)/(1-\beta)} = 1876.1\,\mathrm{nm}$. Multi-layer optical TMM of a 21-layer chirped $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$--$\mathrm{TiO}_2$ Bragg-Fano mirror ($\lambda_c \in [1.52, 1.98]\,\mu\mathrm{m}$) achieves $R_{\min} = 0.9774$ and $R_{\mathrm{mean}} = 0.9974$ across the full $1550$--$1876\,\mathrm{nm}$ band, whereas an unchirped 9-layer Bragg control collapses near $1940\,\mathrm{nm}$ (Fig.~\ref{fig:trajectories}b).
+  \item \textbf{Q17 Flyby Navigation Core:} Integrating Q17's $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ Sagnac gyroscope ($0.0313\,\mathrm{deg/\sqrt{hr}}$ ARW, $2.63\times 10^{-6}\,\mathrm{deg/hr}$ facet bias) and compact optical clock~\cite{PaperQ17WEKK} bounds 30-min terminal flyby attitude drift to $79.7\,\mathrm{arcsec}$ ($0.0221^\circ$) while compensating $10.87^\circ$ relativistic stellar aberration and $1.80\%$ time dilation ($\gamma = 1.0183$) at $0.1886c$.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_relativistic_sail_trajectories.png}
+  \caption{\textbf{SYS-22 coherent beam combining, Doppler optics, and mission trajectories.} \textbf{(a)}~400-slice TMM return loss showing $-109.57\,\mathrm{dB}$ Kovacic--SUSY suppression ($1.11\,\mu\mathrm{W}$ per $100\,\mathrm{kW}$ bus) vs.\ abrupt and linear tapers. \textbf{(b)}~21-layer chirped dielectric reflector vs.\ unchirped Bragg across the $1550$--$1876\,\mathrm{nm}$ Doppler band. \textbf{(c)}~3.0\,g Alpha Centauri nanocraft velocity $\beta(t)$ and range $x(t)$ vs.\ diffraction scale $x_{\mathrm{diff}}$. \textbf{(d)}~Mars ($10.6\,\mathrm{d}$) and Europa ($60.5\,\mathrm{d}$) transits vs.\ Hohmann baselines.}
+  \label{fig:trajectories}
+\end{figure}
+
+%======================================================================
+\section{Relativistic Doppler ODE, Mission Benchmarks, and 300-Run Monte Carlo}
+\label{sec:missions}
+%======================================================================
+
+In \texttt{SymPy} (\texttt{P7}--\texttt{P8}, exact \texttt{0} residual), Lorentz transformation between the lab frame and instantaneous sail rest frame yields the exact photon-momentum ODE coupled to adaptive phased-array diffraction $w(x) = \sqrt{(0.65 R_{\mathrm{sail}})^2 + (1.22\lambda_0 x/D_{\mathrm{tx}})^2}$ and two-sided Stefan--Boltzmann radiative cooling:
+\begin{align}
+  \frac{d(\gamma\beta)}{dt} &= \frac{2 R(\lambda_{\mathrm{sail}}) P_{\mathrm{inc}}(x)}{m_{\mathrm{tot}} c^2}\,\frac{1-\beta}{1+\beta}, \qquad P_{\mathrm{inc}}(x) = P_{\mathrm{arr}} S_{\mathrm{Strehl}} e^{-2(x\sigma_\theta/w)^2}\!\left(1 - e^{-2(R_{\mathrm{sail}}/w)^2}\right), \\
+  m_{\mathrm{sail}} c_p \frac{dT_{\mathrm{sail}}}{dt} &= \alpha_{\mathrm{abs}} P_{\mathrm{inc}}(x) - 2\varepsilon_{\mathrm{IR}} A_{\mathrm{sail}} \sigma_{\mathrm{SB}}\bigl(T_{\mathrm{sail}}^4 - T_{\mathrm{CMB}}^4\bigr).
+\end{align}
+
+\begin{table}[t]
+\centering
+\caption{SYS-22 coupled relativistic Doppler-thermal mission benchmarks and 300-run Monte Carlo summary.}
+\label{tab:missions}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Mission Benchmark & Array & $m_{\mathrm{tot}}$ / $D_{\mathrm{sail}}$ & $\beta_f$ ($v_f$) & Transit Time & Peak $T_{\mathrm{sail}}$ & Baseline Comparison \\
+\midrule
+Mars Express & $25\,\mathrm{GW}, 3.5\,\mathrm{km}$ & $10.0\,\mathrm{kg}$ / $60.0\,\mathrm{m}$ & $2.87\times 10^{-4}c$ ($85.9\,\mathrm{km/s}$) & \textbf{10.57 days} & $300.0\,\mathrm{K}$ & $19.9\times$ faster than $210\,\mathrm{d}$ Hohmann \\
+Europa Flyby & $35\,\mathrm{GW}, 3.5\,\mathrm{km}$ & $10.0\,\mathrm{kg}$ / $60.0\,\mathrm{m}$ & $4.01\times 10^{-4}c$ ($120.3\,\mathrm{km/s}$) & \textbf{60.50 days} & $300.0\,\mathrm{K}$ & $1.99\,\mathrm{mo}$ vs.\ $2.7$--$6.0\,\mathrm{yr}$ \\
+Alpha Centauri Nominal & $100\,\mathrm{GW}, 4.0\,\mathrm{km}$ & $3.0\,\mathrm{g}$ / $4.2\,\mathrm{m}$ & \textbf{0.1886}$c$ ($56{,}549\,\mathrm{km/s}$) & \textbf{23.17 yr} & \textbf{1,008.8\,K} & $1{,}164\,\mathrm{K}$ below $\mathrm{Si}_3\mathrm{N}_4$ melt \\
+Alpha Centauri 300-MC & $100\,\mathrm{GW}, 4.0\,\mathrm{km}$ & $3.0\,\mathrm{g}$ / $4.2\,\mathrm{m}$ & $0.1758c$ ($p_5$: $0.1368c$) & $24.86\,\mathrm{yr}$ ($23.3$--$32.0$) & $T_{p95}=1{,}290.5\,\mathrm{K}$ & \textbf{100.0\% survival} ($T_{\max}=1{,}556\,\mathrm{K}$) \\
+Dirty-Film Control ($\alpha=5\times 10^{-5}$) & $100\,\mathrm{GW}, 4.0\,\mathrm{km}$ & $3.0\,\mathrm{g}$ / $4.2\,\mathrm{m}$ & --- & Thermal failure & $2{,}255.7\,\mathrm{K}$ & \texttt{FAIL} ($>2{,}173\,\mathrm{K}$ $\mathrm{Si}_3\mathrm{N}_4$ melt) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:missions}, Figure~\ref{fig:trajectories}c--d, and Figure~\ref{fig:thermal_bom}a--c establish all three mission classes and the 300-run Monte Carlo (log-normal $\alpha_{\mathrm{abs}}$ centered at $2.2\times 10^{-6}$, Rayleigh pointing jitter $\sigma_\theta \sim 0.14\,\mathrm{nrad}$, seed \texttt{20262201}). Across all 300 stochastic runs, thermal survival below $2{,}173\,\mathrm{K}$ is $100.0\%$, whereas raising $\alpha_{\mathrm{abs}}$ to unpurified $5\times 10^{-5}$ spikes $T_{\mathrm{peak}}$ to $2{,}255.7\,\mathrm{K}$ and destroys the sail.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_thermal_survival_and_bom.png}
+  \caption{\textbf{Thermal survival, 300-run Monte Carlo, and itemized demonstrator BOM.} \textbf{(a)}~Radiative thermal balance showing survival for $\alpha_{\mathrm{abs}}\le 8\times 10^{-6}$ vs.\ meltdown at $5\times 10^{-5}$ ($2{,}256\,\mathrm{K}$). \textbf{(b)}~300-run MC scatter ($100.0\%$ survival, $T_{p95}=1{,}290.5\,\mathrm{K}$). \textbf{(c)}~Alpha Centauri transit time histogram (median $24.86\,\mathrm{yr}$). \textbf{(d)}~\textbf{SYS-22D} demonstrator BOM breakdown ($\$142.4\mathrm{k}$ vs.\ $\$16.627\,\mathrm{B}$ full-scale NRE).}
+  \label{fig:thermal_bom}
+\end{figure}
+
+%======================================================================
+\section{Itemized Two-Tier Bill of Materials}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:bom} reproduces \texttt{sys22\_bom.csv} identically to the cent, cleanly separating the immediately buildable benchtop demonstrator (\textbf{SYS-22D}, $\$142{,}400.00$) from the conceptual utility-scale array and flight probe NRE (\textbf{SYS-22F}, $\$16{,}627{,}000{,}000.00$).
+
+\begin{table}[t]
+\centering
+\caption{Itemized two-tier SYS-22 Bill of Materials matching \texttt{sys22\_bom.csv} to the cent.}
+\label{tab:bom}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llllcrrr@{}}
+\toprule
+Part ID & Subsystem & Component & Verified Specification / NRE Scope & Qty & Unit [USD] & Ext [USD] & TRL \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Tier 1: SYS-22D Lab/Cleanroom Demonstrator Testbed (Buildable Unit Hardware)}} \\
+\midrule
+\texttt{SYS22D-01} & \texttt{CBC\_PIC\_Combiner} & $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ Kovacic--SUSY $\nu=1$ Die & $1550\,\mathrm{nm}$, $|R|^2=-109.57\,\mathrm{dB}$, $1.11\,\mu\mathrm{W}$ @ $100\,\mathrm{kW}$ eq. & $2$ & $\$4{,}800.00$ & $\$9{,}600.00$ & $5$ \\
+\texttt{SYS22D-02} & \texttt{Seed\_Laser\_MOPA} & $1550\,\mathrm{nm}$ Seed + $1\,\mathrm{kW}$ Er/Yb Fiber MOPA & $1\,\mathrm{kW}$ CW, $<10\,\mathrm{kHz}$ linewidth, $>40\,\mathrm{dB}$ PM iso. & $1$ & $\$38{,}500.00$ & $\$38{,}500.00$ & $8$ \\
+\texttt{SYS22D-03} & \texttt{Phase\_Lock\_LOCSET} & 16-ch $\mathrm{LiNbO}_3$ Phase Modulator + FPGA & $100\,\mathrm{MHz}$ loop, $<\lambda/50$ jitter ($\mathrm{Strehl}>0.985$) & $1$ & $\$24{,}000.00$ & $\$24{,}000.00$ & $7$ \\
+\texttt{SYS22D-04} & \texttt{PhC\_Sail\_Coupon} & Low-Loss $\mathrm{Si}_3\mathrm{N}_4/\mathrm{SiO}_2$--$\mathrm{TiO}_2$ Sail ($10\times 10\,\mathrm{cm}$) & $\alpha_{\mathrm{abs}}=2\times 10^{-6}$, $R_{\min}=0.9774$ ($1550$--$1876\,\mathrm{nm}$) & $4$ & $\$3{,}200.00$ & $\$12{,}800.00$ & $4$ \\
+\texttt{SYS22D-05} & \texttt{Vac\_Torsion\_Chamber} & High-Vacuum Sail Chamber + IR Pyrometer & $10^{-6}\,\mathrm{Torr}$, $300$--$2{,}200\,\mathrm{K}$ pyrometry, nN torsion & $1$ & $\$29{,}500.00$ & $\$29{,}500.00$ & $7$ \\
+\texttt{SYS22D-06} & \texttt{Q17\_Flyby\_Nav\_Core} & Q17 $\mathrm{Si}_3\mathrm{N}_4$ Sagnac Gyro + Optical Clock & $-109.57\,\mathrm{dB}$ gyro ($79.7''/30\,\mathrm{m}$), $10.87^\circ$ aberration & $1$ & $\$28{,}000.00$ & $\$28{,}000.00$ & $5$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{SYS-22D Demonstrator Subtotal (6 Line Items)}} & --- & --- & \textbf{\$142,400.00} & \textbf{4--8} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Tier 2: SYS-22F Full-Scale 100\,GW Array \& Flight Probe NRE (Conceptual Scale Reference)}} \\
+\midrule
+\texttt{SYS22F-01} & \texttt{GW\_Laser\_Farm\_NRE} & $100\,\mathrm{GW}$ $1550\,\mathrm{nm}$ Phased-Array Modules & $10^6\times 100\,\mathrm{kW}$ CBC modules ($\sim\$0.12/\mathrm{W}$ NRE) & $1$ & $\$12{,}000{,}000{,}000.00$ & $\$12{,}000{,}000{,}000.00$ & $3$ \\
+\texttt{SYS22F-02} & \texttt{Array\_Optics\_Storage} & $4.0\,\mathrm{km}$ Telescope Grid + $120\,\mathrm{TJ}$ Energy Bank & $D_{\mathrm{tx}}=4.0\,\mathrm{km}$, $20\,\mathrm{min}$ pulsed Li-cap bank & $1$ & $\$4{,}500{,}000{,}000.00$ & $\$4{,}500{,}000{,}000.00$ & $3$ \\
+\texttt{SYS22F-03} & \texttt{Interstellar\_Nanocraft} & $3.0\,\mathrm{g}$ StarChip Wafercraft + $4.2\,\mathrm{m}$ PhC Sail & $0.1886c$, $23.17\,\mathrm{yr}$ Alpha Centauri ($4.37\,\mathrm{ly}$) & $1$ & $\$85{,}000{,}000.00$ & $\$85{,}000{,}000.00$ & $2$ \\
+\texttt{SYS22F-04} & \texttt{Mars\_Europa\_Probe\_10kg} & $10\,\mathrm{kg}$ Solar-System Fast-Express Probe & $60\,\mathrm{m}$ sail, $10.57\,\mathrm{d}$ Mars / $60.50\,\mathrm{d}$ Europa & $1$ & $\$42{,}000{,}000.00$ & $\$42{,}000{,}000.00$ & $4$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{SYS-22F Full-Scale Array \& Flight NRE Subtotal (4 Line Items)}} & --- & --- & \textbf{\$16,627,000,000.00} & \textbf{2--4} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, Dual-Use Beam-Safety Governance, and Physical Fences}
+\label{sec:societal}
+%======================================================================
+
+Establishing an unyielding physical fence against FTL pseudoscience while fielding buildable Kovacic--SUSY photonic propulsion yields four high-impact capabilities:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Rapid Planetary-Defense Asteroid Reconnaissance:} Dispatching $10\,\mathrm{kg}$ spectral/mass-mapping probes at $86$--$120\,\mathrm{km/s}$ enables sub-2-week intercept characterization of newly discovered near-Earth objects when chemical missions require months of launch-window alignment.
+  \item \textbf{Fast Mars and Outer-Planet Logistics:} Cutting one-way $10\,\mathrm{kg}$ Mars transits to $10.57\,\mathrm{days}$ ($19.9\times$ Hohmann) and Europa plume flybys to $60.50\,\mathrm{days}$ ($1.99\,\mathrm{months}$) accelerates astrobiology sample-scouting, space-weather warning, and emergency medical/sensor resupply.
+  \item \textbf{First Interstellar Precursor Within a Human Career:} Accelerating a $3.0\,\mathrm{g}$ Q17-guided wafercraft to $0.1886c$ brings Proxima/Alpha Centauri ($4.37\,\mathrm{ly}$) within a $23.17\,\mathrm{yr}$ transit ($24.86\,\mathrm{yr}$ MC median).
+  \item \textbf{International Dual-Use Beam-Safety Treaties:} A $25$--$100\,\mathrm{GW}$ phased array poses inherent dual-use risks---satellite optical blinding, orbital-debris perturbation, and directed-energy weaponization. Deployment therefore mandates binding Outer Space Treaty / UN COPUOS beam-corridor transponders, multi-nation cryptographic firing interlocks, public predictive ephemerides, and eye-safe $1550\,\mathrm{nm}$ astronomical-avoidance protocols.
+\end{enumerate}
+
+\paragraph{Honest Physical \& Engineering Fences.}
+(1)~One-way laser-sail boosts carry no deceleration beam at the target star unless magnetic/electric sails or stellar photon braking are added at lower speeds; (2)~full-scale $100\,\mathrm{GW}$ infrastructure remains a multi-decade $\$16.63\,\mathrm{B}$ NRE commitment whose immediate actionable step is the $\$142.4\mathrm{k}$ \textbf{SYS-22D} combiner and vacuum-sail testbed; and (3)~beam-sail stability against transverse radiation-pressure drift requires closed-loop sail curvature or active beam-dithering control validated in vacuum chamber testing.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

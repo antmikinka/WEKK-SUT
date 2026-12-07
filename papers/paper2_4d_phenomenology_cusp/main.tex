@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=1.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\MPl}{M_{\mathrm{Pl,red}}}
+\newcommand{\Geff}{G_{\mathrm{eff}}}
+\newcommand{\aPPN}{\alpha_{\mathrm{PPN}}}
+\newcommand{\aYuk}{\alpha_{\mathrm{Yuk}}}
+\newcommand{\auniv}{\alpha_{\mathrm{univ}}}
+\newcommand{\Veff}{\tilde{V}_{\mathrm{eff}}}
+\newcommand{\rhotilde}{\tilde{\rho}}
+\newcommand{\gtilde}{\tilde{g}}
+\newcommand{\Rtilde}{\tilde{R}}
+\newcommand{\Ftilde}{\tilde{F}}
+\newcommand{\omeff}{\omega_{\mathrm{eff}}}
+\newcommand{\omBD}{\omega_{\mathrm{BD}}}
+
+\title{\textbf{Cusp-Catastrophe Screening, Equivalence-Principle Confrontation, and Viable Completions of Non-Minimal Dilaton--Maxwell Scalar--Tensor Gravity}\\[0.4em]
+\large With Machine-Checked Lean~4 Formalization}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained analytical, empirical, and machine-checked Lean~4 study of four-dimensional non-minimal dilaton--Maxwell scalar--tensor gravity,
+\[
+  S_4 = \int d^4x\,\sqrt{-g}\Bigl[\varphi R - \frac{\sigma}{2\varphi^2}(\nabla\varphi)^2 - \frac{\kappa}{4}\varphi F_{\mu\nu}F^{\mu\nu} - V(\varphi)\Bigr] + S_m[\psi_m, g],
+\]
+parametrized by the dimensionless kinetic constant $S := \sigma/\varphi_0 > -3$, universal Einstein-frame conformal factor $A^2(\varphi) = \varphi_0/\varphi$, and scalar gravitational coupling $\aPPN^2 = 1/(3+S)$.
+First, we determine the exact phase structure of convex self-interaction potentials $V(\varphi) = c(\varphi - \varphi_v)^p$ ($p > 1$) in the presence of conserved Einstein-frame dust density $\rhotilde$. Retaining the exact Einstein-frame conformal factor $A^4(\varphi) = (\varphi_0/\varphi)^2$ in $\Veff(\varphi)$ yields an equilibrium law $F_p(x) = (x-1)^{p-1}[(p-2)x+2]/x^{3/2} = R$ whose stability quadratic $Q_p(x) = (p-2)(2p-3)x^2 + (5p-12)x + 6$ has discriminant $\Delta(p) = p(48 - 23p)$. This establishes an exact \emph{cusp catastrophe at $(p_* = 48/23, x_* = 23/3)$}: finite-density saddle-node destabilization for $1 < p \le 2$ (in particular, a quadratic dilaton mass $p=2$ destabilizes at $x_{\mathrm{sn}} = 3$, $R_{\mathrm{crit}} = 4/(3\sqrt{3})$, corresponding to $\rhotilde_{\mathrm{crit}}^{1/4} \approx 3.5\;\mathrm{TeV}$ at torsion-balance-safe range $\ell = 50\;\mu\mathrm{m}$), a first-order bistable hysteresis window on $2 < p < 48/23$, and globally unique monotonic tracking for $p \ge 48/23$ with asymptotic scaling $\varphi_m \propto \rhotilde^{1/(p-3/2)}$. Combined with universal conformal anti-screening ($d\aPPN^2/d\rhotilde > 0$) and the Damour--Esposito-Far\`ese (DEF) spontaneous-scalarization bound ($\beta_0(\mathrm{bg}) \ge -1/12 > -4.3$), pure conformal screening is rigorously excluded.
+Second, deriving the exact gravitational fine-structure coupling $k_\alpha(S) = 2/(4+S) = 1 - \gamma(S)$ confronts the massless theory ($V \equiv 0$) directly with precision experiments: PTB $\mathrm{Yb}^+$ optical clocks (Filzinger \emph{et al.}~2023) exclude the Cassini Shapiro-delay boundary ($S = 86{,}953$) by $2{,}738\times$ ($S \ge 2.38\times 10^8$), while MICROSCOPE final Weak Equivalence Principle bounds (Touboul \emph{et al.}~2022) via nuclear Coulomb binding energy ($\eta(\mathrm{Pt,Ti}) = 3.8\times 10^{-3}/(4+S)$) exclude it by $6.25\times 10^6\times$, forcing $S \ge 5.44\times 10^{11}$. For the massive quadratic theory ($p = 2$, $S = 1$), MICROSCOPE excludes Yukawa ranges down to $\ell_{\mathrm{MIC}} = 34.3\;\mathrm{km}$ and submillimeter torsion balances (Lee/Tan~2020) bracket $\ell_{\mathrm{excl}} \in [57.4, 60.5]\;\mu\mathrm{m}$ ($m_{\psi,\min} \approx 3.3\text{--}3.4\;\mathrm{meV}$).
+Third, we establish exact non-adiabatic Kaluza--Klein frame-reduction formulas for $\beta_0$, covariant stress-energy conservation for charged matter, and linearized gravitomagnetic $0k$ cancellation.
+Fourth, we construct five concrete completions beyond pure conformal five-dimensional $U(1)$ gravity: cosmological misalignment dilaton dark matter (viable at $m_\psi \approx 3.4\;\mathrm{meV}$ with fixed $|d_e| = 2|\auniv|$ and testable by $^{229}\mathrm{Th}$ nuclear clocks at $10^{-18}\;\mathrm{eV}$), Horndeski disformal screening, a $c_T = 1$ cubic Galileon/Vainshtein operator whose dark-energy benchmark $\Lambda_3^{\mathrm{DE}} = 1.72\times 10^{-13}\;\mathrm{eV}$ clears static solar-system tests (Cassini $8.4\times 10^6\times$, optical clocks $3.1\times 10^3\times$, MICROSCOPE $7.1\times 10^3\times$) while subsequent FLRW, Lunar Laser Ranging, and ESPRESSO quasar analyses~\cite{PaperP1III} restrict cosmological viability to $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}} \lesssim 3.6\times 10^{-17}\;\mathrm{eV}$, six-dimensional $S^2$ monopole Freund--Rubin flux stabilization, and Witten's $D_{\min} = 11$ non-Abelian Kaluza--Klein bound.
+All core algebraic, calculus, experimental-exclusion, and completion theorems are formally verified in Lean~4 (\texttt{v4.14.0} + Mathlib) with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Scalar--tensor theories of gravity coupled non-minimally to electromagnetism arise generically from Kaluza--Klein dimensional reduction and low-energy string dilaton effective actions~\cite{BransDicke1961,Bergmann1968,Wagoner1970,DamourPolyakov1994,DamourDonoghue2010}. When a five-dimensional gravitational theory is reduced to four dimensions, the four-dimensional Maxwell field strength naturally acquires a linear scalar prefactor alongside the non-minimal Jordan-frame Ricci scalar coupling. Motivated by this structure, we consider the four-dimensional non-minimal dilaton--Maxwell scalar--tensor action
+\begin{equation}
+\label{eq:S4-action}
+  S_4 = \int d^4x\,\sqrt{-g}\left[\varphi R - \frac{\sigma}{2\varphi^2}\,g^{\mu\nu}\nabla_\mu\varphi\nabla_\nu\varphi - \frac{\kappa}{4}\varphi F_{\mu\nu}F^{\mu\nu} - V(\varphi)\right] + S_m[\psi_m, g],
+\end{equation}
+where $\varphi(x) > 0$ is a dimensionless dilaton field with asymptotic vacuum value $\varphi_0 > 0$, $\sigma$ is a constant kinetic parameter, $S := \sigma/\varphi_0 > -3$ is the dimensionless kinetic ratio, $\kappa > 0$ normalizes the gauge sector, and electrically neutral or charged matter fields $\psi_m$ couple minimally to the Jordan-frame metric $g_{\mu\nu}$. Action~\eqref{eq:S4-action} lies within the Bergmann--Wagoner scalar--tensor family~\cite{Bergmann1968,Wagoner1970} with field-dependent Brans--Dicke parameter $\omBD(\varphi) = \sigma/(2\varphi)$, taking the vacuum value $\omeff := \sigma/(2\varphi_0) = S/2$.
+
+Transforming to the physical Einstein frame via $\gtilde_{\mu\nu} = (\varphi/\varphi_0) g_{\mu\nu}$ ($g_{\mu\nu} = A^2(\varphi)\gtilde_{\mu\nu}$ with universal conformal factor $A^2(\varphi) = \varphi_0/\varphi$) yields
+\begin{equation}
+\label{eq:S4-EF}
+  S_4 = \int d^4x\,\sqrt{-\gtilde}\left[\varphi_0 \Rtilde - \frac{1}{2}\varphi_0\Bigl(3 + \frac{\sigma}{\varphi}\Bigr)(\tilde{\partial}\ln\varphi)^2 - \frac{\kappa}{4}\varphi \Ftilde_{\mu\nu}\Ftilde^{\mu\nu} - A^4(\varphi)\,V(\varphi)\right] + S_m\bigl[\psi_m, A^2(\varphi)\gtilde\bigr],
+\end{equation}
+where $\varphi_0 = \frac{1}{16\pi\tilde{G}} = \frac{1}{2}\MPl^2$ ($\MPl = 2.4353\times 10^{18}\;\mathrm{GeV}$), the kinetic term is positive-definite (ghost-free) if and only if $S > -3$, and the canonically normalized scalar perturbation $\psi_{\mathrm{phys}}$ and post-Newtonian scalar coupling $\aPPN^2(\varphi)$ satisfy
+\begin{equation}
+\label{eq:canonical-psi}
+  d\psi_{\mathrm{phys}} = \sqrt{\varphi_0\Bigl(3 + \frac{\sigma}{\varphi}\Bigr)}\,d\ln\varphi, \qquad
+  \aPPN^2(\varphi) := \left(\frac{d\ln A}{d(\psi_{\mathrm{phys}}/\sqrt{2\varphi_0})}\right)^2 = \frac{1}{3 + \sigma/\varphi}.
+\end{equation}
+Evaluated at the asymptotic vacuum $\varphi = \varphi_0$, the Eddington parametrized post-Newtonian (PPN) parameters and effective Newtonian constant are
+\begin{align}
+\label{eq:bg-observables}
+  \aPPN^2(S) &= \frac{1}{3 + S}, &
+  \gamma(S) &= \frac{1 - \aPPN^2}{1 + \aPPN^2} = \frac{2 + S}{4 + S}, \nonumber\\
+  \beta_{\mathrm{PPN}}(S) - 1 &= -\frac{S}{2(3 + S)(4 + S)^2}, &
+  \Geff &= \frac{4 + S}{16\pi\varphi_0(3 + S)}.
+\end{align}
+Note in particular that $\beta_{\mathrm{PPN}}(S) - 1$ is strictly negative for all $S > 0$ (for example, $\beta_{\mathrm{PPN}} - 1 = -1/200$ at $S = 1$), rather than vanishing. Moreover, in the Damour--Esposito-Far\`ese (DEF) strong-field convention~\cite{DamourEspositoFarese1993}, the quadratic matter--scalar coupling $\beta_0(\mathrm{bg}) := d\alpha_A/d\varphi_{\mathrm{DEF}}$ at $\varphi_0$ is
+\begin{equation}
+\label{eq:beta0-bg}
+  \beta_0(\mathrm{bg}) = -\frac{S}{(3 + S)^2} \ge -\frac{1}{12} > -4.3 \qquad (\forall S > -3),
+\end{equation}
+achieving its unique global minimum $-1/12$ at $S = 3$ and rigorously excluding DEF spontaneous scalarization in neutron stars (which requires $\beta_0 \lesssim -4.3$).
+
+Within pure conformal coupling, two baseline regimes arise naturally from~\eqref{eq:S4-action}:
+\begin{itemize}[nosep]
+  \item \textbf{Massless dilaton regime ($V \equiv 0$):} Long-range scalar exchange is suppressed only for large $S$. Cassini solar-system Shapiro time-delay measurements ($|\gamma - 1| \le 2.3\times 10^{-5}$~\cite{Bertotti2003}) require $S \ge 86{,}953$.
+  \item \textbf{Massive quadratic dilaton regime ($V(\varphi) = \frac{1}{2}\lambda(\varphi - \varphi_0)^2$):} Retains natural $O(1)$ kinetic normalization (such as $S = 1$, $\aPPN^2 = 1/4$) while suppressing long-range fifth forces via a Yukawa mass $m_\psi^2 = \varphi_0\lambda/(3 + S)$ of Compton wavelength $\ell = \hbar c / m_\psi$.
+\end{itemize}
+
+This paper provides a complete analytical and empirical characterization of~\eqref{eq:S4-action} across four fronts: (i) an exact four-phase and cusp-catastrophe theorem for convex self-interaction potentials $V(\varphi) = c(\varphi - \varphi_v)^p$ in ambient matter density (Section~\ref{sec:cusp}); (ii) precision confrontation of both the massless and massive regimes with optical atomic clocks, final MICROSCOPE space Weak Equivalence Principle data, and submillimeter torsion balances (Section~\ref{sec:experiments}); (iii) exact non-adiabatic Kaluza--Klein frame-matching formulas, charged-matter covariant conservation, and linearized gravitomagnetic $0k$ balance (Section~\ref{sec:internal}); and (iv) five quantitative completions beyond pure conformal five-dimensional $U(1)$ gravity (Section~\ref{sec:phase2}). Section~\ref{sec:lean} documents our machine-checked Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020}.
+
+%======================================================================
+\section{\texorpdfstring{Exact Four-Phase Convex Screening and the $p_* = 48/23$ Cusp Catastrophe}{Exact Four-Phase Convex Screening and the p* = 48/23 Cusp Catastrophe}}
+\label{sec:cusp}
+%======================================================================
+
+\subsection{Inverse-Power Runaway and Universal Conformal Anti-Screening}
+
+In the presence of conserved Einstein-frame pressureless dust of rest-mass density $\rhotilde = A^3(\varphi)\rho_J = (\varphi_0/\varphi)^{3/2}\rho_J$, the exact static Einstein-frame effective potential governing $\varphi$ in~\eqref{eq:S4-EF} is
+\begin{equation}
+\label{eq:Veff-exact}
+  \Veff(\varphi) = \left(\frac{\varphi_0}{\varphi}\right)^2 V(\varphi) + \rhotilde\left(\frac{\varphi_0}{\varphi}\right)^{1/2}.
+\end{equation}
+Because $A(\varphi) = (\varphi_0/\varphi)^{1/2}$ is strictly decreasing in $\varphi$, two general no-screening results hold prior to choosing a specific convex potential:
+
+\begin{proposition}[Inverse-Power Chameleon Runaway]
+\label{prop:runaway}
+For any decreasing power-law potential $V(\varphi) = M^4(\varphi_0/\varphi)^n$ with $M > 0$ and $n > 0$, the effective potential~\eqref{eq:Veff-exact} satisfies $\Veff'(\varphi) < 0$ for all $\varphi > 0$ and $\rhotilde \ge 0$, admitting no static equilibrium at any matter density.
+\end{proposition}
+
+\begin{proposition}[Universal Conformal Anti-Screening]
+\label{prop:anti-screening}
+For $\sigma > 0$ and any smooth potential $V(\varphi)$, let $\varphi_m(\rhotilde) > 0$ be a family of locally stable equilibria satisfying $\Veff'(\varphi_m) = 0$ and $\Veff''(\varphi_m) > 0$. Then
+\[
+  \frac{d\varphi_m}{d\rhotilde} = \frac{\varphi_0^{1/2}}{2\varphi_m^{3/2}\,\Veff''(\varphi_m)} > 0, \qquad
+  \frac{d\aPPN^2}{d\varphi} = \frac{\sigma}{\varphi^2(3 + \sigma/\varphi)^2} > 0, \qquad
+  \frac{d\aPPN^2(\varphi_m(\rhotilde))}{d\rhotilde} > 0.
+\]
+Thus increasing ambient matter density strictly \emph{increases} the conformal scalar coupling $\aPPN^2$: environmental suppression in~\eqref{eq:S4-action} can occur only through Yukawa mass growth ($m_{\psi,\mathrm{phys}}$), never through conformal coupling weakening.
+\end{proposition}
+
+\subsection{Equilibrium Function, Stability Quadratic, and Cusp Catastrophe}
+
+We now analyze the convex self-interaction family $V(\varphi) = c(\varphi - \varphi_v)^p$ with $c > 0$, $\varphi_v > 0$, and $p > 1$ (at $p = 1$, $V'(\varphi_v) = c \neq 0$ fails to support a vacuum minimum at $\varphi_v$). Introducing the dimensionless field ratio $x := \varphi/\varphi_v > 1$ and dimensionless density
+\begin{equation}
+\label{eq:R-def}
+  R := \frac{\rhotilde}{2 c\,\varphi_0^{3/2}\,\varphi_v^{p - 3/2}} > 0
+  \qquad \Bigl(\text{for } p=2,\; c=\frac{\lambda}{2},\; \varphi_v=\varphi_0:\; R = \frac{\rhotilde}{\lambda\varphi_0^2}\Bigr),
+\end{equation}
+the exact stationarity condition $d\Veff/d\varphi = 0$ (which is equivalent to the trace-eliminated Jordan-frame equilibrium equation $\varphi^2 V'(\varphi) - 2\varphi V(\varphi) = \frac{1}{2}\varphi\rho_J$) reduces without approximation to
+\begin{equation}
+\label{eq:Fp-eq}
+  F_p(x) := \frac{(x - 1)^{p - 1}\bigl[(p - 2)x + 2\bigr]}{x^{3/2}} = R \qquad (x > 1).
+\end{equation}
+
+\begin{theorem}[Convex-Family Four-Phase and Cusp-Catastrophe Theorem]
+\label{thm:cusp-catastrophe}
+For all $p > 1$ and $x > 1$, the equilibrium function~\eqref{eq:Fp-eq} has exact derivative
+\begin{equation}
+\label{eq:Fp-deriv}
+  F_p'(x) = \frac{(x - 1)^{p - 2}}{2 x^{5/2}}\,Q_p(x), \qquad
+  Q_p(x) := (p - 2)(2p - 3)x^2 + (5p - 12)x + 6,
+\end{equation}
+and the physical canonical mass squared at an equilibrium $R = F_p(x)$ satisfies
+\begin{equation}
+\label{eq:mphys-sq}
+\begin{split}
+  m_{\psi,\mathrm{phys}}^2(x) &= \frac{c\varphi_0\varphi_v^{p-2}}{3 + (\sigma/\varphi_v)/x}\,\frac{(x - 1)^{p-2}}{2x^2}\,Q_p(x) \\
+  &\Longrightarrow\quad
+  m_{\psi,\mathrm{phys}}^2(x) > 0 \iff Q_p(x) > 0 \iff F_p'(x) > 0.
+\end{split}
+\end{equation}
+The discriminant of $Q_p(x)$ simplifies identically to
+\begin{equation}
+\label{eq:Qp-disc}
+  \Delta(p) := (5p - 12)^2 - 24(p - 2)(2p - 3) = p(48 - 23p).
+\end{equation}
+Consequently, the $(p, R)$ parameter plane divides into four exact phases organized by a cusp catastrophe at $(p_*, x_*) = \bigl(\frac{48}{23}, \frac{23}{3}\bigr)$:
+\begin{enumerate}[label=\textbf{Phase \Roman*:}]
+  \item \textbf{Finite-Ceiling Destabilization ($1 < p < 2$).} $F_p(x) > 0$ only on $(1, x_{\max})$ with finite field ceiling $x_{\max} = \frac{2}{2 - p}$. $F_p$ achieves a unique maximum $R_{\mathrm{crit}}(p)$ at a saddle-node $x_{\mathrm{sn}} \in (1, x_{\max})$; no static equilibrium exists for $R > R_{\mathrm{crit}}(p)$ (for example, at $p = 3/2$: $x_{\max} = 4$, $x_{\mathrm{sn}} = 4/3$, $R_{\mathrm{crit}}(3/2) = 1/2$).
+  \item \textbf{Quadratic-Potential Destabilization ($p = 2$).} $F_2(x) = 2(x - 1)/x^{3/2}$ has $Q_2(x) = 6 - 2x$, attaining its unique global maximum at
+  \begin{equation}
+  \label{eq:p2-saddle}
+    x_{\mathrm{sn}} = 3 \quad (\varphi_{\mathrm{sn}} = 3\varphi_0), \qquad R_{\mathrm{crit}}(2) = \frac{4}{3\sqrt{3}} \approx 0.769800.
+  \end{equation}
+  For $R > 4/(3\sqrt{3})$, \emph{no static equilibrium exists}: a purely quadratic mass potential undergoes finite-density saddle-node runaway rather than high-density chameleon tracking.
+  \item \textbf{First-Order Bistable Hysteresis ($2 < p < 48/23$).} Since $(p-2)(2p-3) > 0$, $5p - 12 < 0$, and $\Delta(p) > 0$, $Q_p(x)$ has two real roots $1 < x_1(p) < x_2(p)$. For $R \in (F_p(x_2), F_p(x_1))$, three equilibria coexist: two locally stable minima ($1 < x < x_1$ and $x > x_2$) separated by an unstable barrier ($x_1 < x < x_2$), generating a first-order density-driven phase transition with hysteresis (e.g.\ at $p = 2.04$: $x_1 = 3.6537$, $R_{\mathrm{hi}} = 0.84794$; $x_2 = 38.0129$, $R_{\mathrm{lo}} = 0.64239$).
+  \item \textbf{Globally Unique Monotonic Tracking ($p \ge 48/23$).} At the cusp exponent $p_* = \frac{48}{23} \approx 2.08696$, $Q_{p_*}(x) = \frac{6}{23^2}(3x - 23)^2$ has a double root at $x_* = \frac{23}{3}$ ($R_* \approx 0.987670$). For all $p > 48/23$, $\Delta(p) < 0$ so $Q_p(x) > 0$ for all $x \in \R$: a unique stable minimum $x_m(R)$ exists for every $R > 0$, obeying the high-density ($R \gg 1$) scaling laws
+  \begin{equation}
+  \label{eq:asymptotic-tracking}
+    x_m \propto \rhotilde^{\frac{1}{p - 3/2}}, \qquad
+    m_{\psi,\mathrm{phys}}^2 \propto \rhotilde^{\frac{p - 2}{p - 3/2}}, \qquad
+    \ell(\rhotilde) \propto \rhotilde^{-\frac{p - 2}{2p - 3}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $F_p(x) = (x-1)^{p-1}((p-2)x+2)x^{-3/2}$ yields
+\begin{align*}
+  F_p'(x) &= \frac{(x-1)^{p-2}}{2x^{5/2}}\Bigl[2x(p-1)\bigl((p-2)x+2\bigr) + 2x(x-1)(p-2) - 3(x-1)\bigl((p-2)x+2\bigr)\Bigr] \\
+          &= \frac{(x-1)^{p-2}}{2x^{5/2}}\bigl[(p-2)(2p-3)x^2 + (5p-12)x + 6\bigr].
+\end{align*}
+Expanding $\Delta(p) = (5p-12)^2 - 24(p-2)(2p-3) = (25p^2 - 120p + 144) - (48p^2 - 168p + 144) = p(48-23p)$. At $p = 2$, $F_2(x) = 2(x-1)x^{-3/2}$ satisfies
+\[
+  \frac{4}{3\sqrt{3}} - \frac{2(x-1)}{x^{3/2}} = \frac{2\bigl(\sqrt{x} - \sqrt{3}\bigr)^2\bigl(2\sqrt{x} + \sqrt{3}\bigr)}{3\sqrt{3}\,x^{3/2}} \ge 0 \qquad (\forall x > 0),
+\]
+with equality if and only if $x = 3$. For $p > 48/23$, $(p-2)(2p-3) > 0$ and $\Delta(p) < 0$, so completing the square proves $Q_p(x) > 0$ everywhere; since $F_p(1) = 0$ and $F_p(x) \sim (p-2) x^{p - 3/2} \to +\infty$ as $x \to \infty$, $F_p$ is a smooth bijection $(1,\infty) \to (0,\infty)$ with asymptotic scaling~\eqref{eq:asymptotic-tracking}. Figure~\ref{fig:cusp-phase} displays the equilibrium curves and exact $(p, R)$ phase diagram.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_convex_cusp_catastrophe.pdf}
+\caption{\textbf{(a)} Exact equilibrium curves $R = F_p(x)$ across all four phases of Theorem~\ref{thm:cusp-catastrophe}: finite-ceiling destabilization ($p = 3/2$), quadratic-mass runaway ($p = 2$ at $x_{\mathrm{sn}} = 3$), first-order bistable hysteresis ($p = 2.04$, dashed unstable branch), the cusp curve ($p_* = 48/23$, $x_* = 23/3$), and globally unique monotonic tracking ($p = 2.30$). \textbf{(b)} Exact $(p, R)$ four-phase and cusp-catastrophe map formed by the spinodal fold curves $R_\pm(p)$ meeting at $(p_* = 48/23, R_* \approx 0.988)$.}
+\label{fig:cusp-phase}
+\end{figure}
+
+\subsection{\texorpdfstring{Physical Destabilization Scale for a Quadratic Dilaton ($p = 2$)}{Physical Destabilization Scale for a Quadratic Dilaton (p = 2)}}
+
+Substituting $\varphi_0 = \frac{1}{2}\MPl^2$ and $m_\psi^2 = \varphi_0\lambda/(3+S)$ into~\eqref{eq:R-def} and~\eqref{eq:p2-saddle} gives the physical critical density above which the quadratic potential $V(\varphi) = \frac{1}{2}\lambda(\varphi - \varphi_0)^2$ loses its static equilibrium:
+\begin{equation}
+\label{eq:rho-crit-B2}
+  \rhotilde_{\mathrm{crit}}(p=2) = \frac{4}{3\sqrt{3}}\,\lambda\varphi_0^2 = \frac{2(3 + S)}{3\sqrt{3}}\,m_\psi^2\,\MPl^2.
+\end{equation}
+Table~\ref{tab:b2-destab} evaluates~\eqref{eq:rho-crit-B2} across representative mass scales at $S = 1$. A submillimeter Yukawa dilaton ($\ell \lesssim 60\;\mu\mathrm{m}$) is completely stable in terrestrial laboratories and neutron stars, but undergoes saddle-node runaway in the early universe if ambient non-relativistic trace density exceeds $\rhotilde_{\mathrm{crit}}^{1/4} \sim 3.5\;\mathrm{TeV}$ unless stabilized by higher-order ($p > 2$) operators. Conversely, any quadratic dilaton lighter than $m_\psi < 1.54\times 10^{-11}\;\mathrm{eV}$ ($\ell > 12.8\;\mathrm{km}$) destabilizes inside neutron-star cores ($\rho_{\mathrm{NS}} \approx 5\times 10^{14}\;\mathrm{g/cm}^3$).
+
+\begin{table}[t]
+\centering
+\caption{Physical saddle-node destabilization thresholds $\rhotilde_{\mathrm{crit}}$ from~\eqref{eq:rho-crit-B2} for a quadratic dilaton potential ($p=2$, $S=1$).}
+\label{tab:b2-destab}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Benchmark ($S = 1$) & $m_\psi$ (eV) & $\lambda$ & $\rhotilde_{\mathrm{crit}}$ ($\mathrm{g/cm}^3$) & $\rhotilde_{\mathrm{crit}}^{1/4}$ (GeV) \\
+\midrule
+Torsion-balance safe ($\ell = 38.6\;\mu\mathrm{m}$) & $5.11\times 10^{-3}$ & $3.53\times 10^{-59}$ & $5.54\times 10^{31}$ & $3.93\times 10^{3}$ \\
+Torsion-balance safe ($\ell = 50\;\mu\mathrm{m}$) & $3.95\times 10^{-3}$ & $2.10\times 10^{-59}$ & $3.30\times 10^{31}$ & $3.45\times 10^{3}$ \\
+Submillimeter ($\ell = 100\;\mu\mathrm{m}$) & $1.97\times 10^{-3}$ & $5.25\times 10^{-60}$ & $8.25\times 10^{30}$ & $2.44\times 10^{3}$ \\
+Neutron-star core ($\rho_{\mathrm{NS}} = 5\times 10^{14}\;\mathrm{g/cm}^3$) & $1.54\times 10^{-11}$ & $3.19\times 10^{-76}$ & $5.00\times 10^{14}$ & $0.215$ \\
+Planetary range ($\ell = 5.9\times 10^7\;\mathrm{m}$) & $3.34\times 10^{-15}$ & $1.51\times 10^{-83}$ & $2.37\times 10^{7}$ & $3.18\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Precision Experimental Confrontation: Optical Clocks, MICROSCOPE WEP, and Short-Range Yukawa Tests}
+\label{sec:experiments}
+%======================================================================
+
+\subsection{\texorpdfstring{Exact Gravitational Fine-Structure Coupling $k_\alpha(S)$ and Equivalence-Principle Lock}{Exact Gravitational Fine-Structure Coupling and Equivalence-Principle Lock}}
+
+Around a static spherical body of mass $M$ in the massless theory ($V \equiv 0$), the linearized scalar field equation yields $\delta\ln\varphi(r) = \frac{M}{8\pi\varphi_0(3+S)r}$. Comparing directly with the Newtonian gravitational potential $|\Phi(r)|/c^2 = \Geff M/(c^2 r)$ using $\Geff$ from~\eqref{eq:bg-observables} gives the exact identity
+\begin{equation}
+\label{eq:dlnphi-Phi}
+  \frac{\delta\ln\varphi(r)}{\Geff M/(c^2 r)} = \frac{2}{4 + S} = \frac{2\aPPN^2}{1 + \aPPN^2} = 1 - \gamma(S).
+\end{equation}
+Because the non-minimal Maxwell term $-\frac{\kappa}{4}\varphi F_{\mu\nu}F^{\mu\nu}$ in~\eqref{eq:S4-action} sets the effective fine-structure constant as $\alpha_{\mathrm{EM}} = e_{\mathrm{eff}}^2/(4\pi) \propto \varphi^{-1}$, small scalar perturbations shift $\alpha_{\mathrm{EM}}$ by $\delta\alpha/\alpha = -\delta\ln\varphi$. With $\Phi = -\Geff M/r < 0$, the local-position-invariance clock coupling $k_\alpha$ is locked parameter-freely to $1 - \gamma$:
+\begin{equation}
+\label{eq:k-alpha}
+  k_\alpha(S) \equiv \frac{c^2}{\alpha}\frac{d\alpha}{d\Phi} = +\frac{2}{4 + S} = 1 - \gamma(S).
+\end{equation}
+
+In the standard Damour--Donoghue~\cite{DamourDonoghue2010} and Berg\'e \emph{et al.}~\cite{Berge2018} dilaton normalization ($M_P := (4\pi\tilde{G})^{-1/2} = 2\sqrt{\varphi_0} = 3.444\times 10^{18}\;\mathrm{GeV}$), the universal gravitational scalar coupling and electromagnetic coupling of~\eqref{eq:S4-EF} read
+\begin{equation}
+\label{eq:alpha-de}
+  \auniv(S) = -\frac{1}{\sqrt{3 + S}}, \qquad d_e(S) = -\frac{2}{\sqrt{3 + S}} = 2\,\auniv(S).
+\end{equation}
+Because nuclear Coulomb binding energy contributes fractionally to atomic rest masses ($\partial\ln m_i / \partial\ln\alpha = Q'_{e,i}$, with $[Q'_e]_{\mathrm{Pt}} - [Q'_e]_{\mathrm{Ti}} = 0.0038 - 0.0019 = 1.9\times 10^{-3}$~\cite{DamourDonoghue2010,Berge2018}), the E\"otv\"os parameter measuring Weak Equivalence Principle (WEP) violation between platinum and titanium test masses is rigidly determined by $S$:
+\begin{equation}
+\label{eq:eta-Pt-Ti}
+  \eta(\mathrm{Pt, Ti}) = \frac{\auniv\,d_e}{1 + \auniv^2}\bigl([Q'_e]_{\mathrm{Pt}} - [Q'_e]_{\mathrm{Ti}}\bigr)
+  = \frac{2}{4 + S}\bigl([Q'_e]_{\mathrm{Pt}} - [Q'_e]_{\mathrm{Ti}}\bigr)
+  = \frac{3.8\times 10^{-3}}{4 + S}.
+\end{equation}
+
+\subsection{Massless Dilaton Exclusion Ladder}
+
+Table~\ref{tab:b1-ladder} confronts~\eqref{eq:k-alpha} and~\eqref{eq:eta-Pt-Ti} with peer-reviewed bounds from Cassini~\cite{Bertotti2003}, PTB $\mathrm{Yb}^+$ optical atomic clocks~\cite{Lange2021,Filzinger2023}, and the final MICROSCOPE satellite WEP experiment~\cite{Touboul2022}. Both optical clocks and MICROSCOPE decisively exclude the Cassini-threshold massless model ($S = 86{,}953$): PTB clocks rule it out by $2{,}738\times$ ($6{,}389\times$ one-sided), while MICROSCOPE rules it out by \textbf{$6.25 \times 10^6\times$} (two-sided; accounting for the negative central E\"otv\"os residual $\eta_{\mathrm{obs}} = -1.5\times 10^{-15}$ against $\eta_{\mathrm{pred}} > 0$ in a one-sided likelihood test~\cite{PaperE1I} further tightens $S \ge 5.44\times 10^{11}$ to $S > 9.30\times 10^{11}$), forcing
+\begin{equation}
+\label{eq:S-microscope}
+  S \ge 5.44 \times 10^{11} \qquad (\omeff \ge 2.72 \times 10^{11}).
+\end{equation}
+If~\eqref{eq:S4-action} descends from a five-dimensional running-Brans--Dicke theory $\int d^5x\sqrt{-\hat{g}}[\chi\hat{R} - (\omega(\chi)/\chi)(\hat{\nabla}\chi)^2]$ with asymptotic bulk coupling $\omega_\infty := \lim_{\chi\to\infty}\omega(\chi)$, bound~\eqref{eq:S-microscope} forces $\omega_\infty > 4.35\times 10^{12}$ under purely four-dimensional conformal frame reduction ($\omBD = (\omega - 20)/16$) or $\omega_\infty > 1.93\times 10^{12}$ under five-dimensional Weyl reduction with radion mixing ($\omBD = (9\omega - 60)/64$).
+
+\begin{table}[t]
+\centering
+\caption{Massless dilaton ($V \equiv 0$) exclusion ladder using conservative $2\sigma$ experimental limits.}
+\label{tab:b1-ladder}
+\resizebox{\textwidth}{!}{%
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Experimental Probe & Conservative $2\sigma$ Bound & Prediction at $S=86{,}953$ & Violation & Forced $S$ Lower Bound \\
+\midrule
+Cassini Shapiro delay~\cite{Bertotti2003} & $|\gamma - 1| \le 2.3\times 10^{-5}$ & $2.300\times 10^{-5}$ & $1.0\times$ (edge) & $S \ge 8.695\times 10^{4}$ \\
+PTB $\mathrm{Yb}^+$ clocks~\cite{Lange2021} & $|k_\alpha| \le 3.6\times 10^{-8}$ & $2.300\times 10^{-5}$ & $639\times$ & $S \ge 5.56\times 10^{7}$ \\
+PTB $\mathrm{Yb}^+$ clocks~\cite{Filzinger2023} & $|k_\alpha| \le 8.4\times 10^{-9}$ & $2.300\times 10^{-5}$ & $2{,}738\times$ & $S \ge 2.38\times 10^{8}$ \\
+MICROSCOPE WEP~\cite{Touboul2022} & $|\eta(\mathrm{Ti,Pt})| \le 6.99\times 10^{-15}$ & $4.370\times 10^{-8}$ & $6.25\times 10^{6}\times$ & $S \ge 5.44\times 10^{11}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{\texorpdfstring{Massive Quadratic Dilaton Contour ($\aYuk = \aPPN^2 = 1/(3+S)$)}{Massive Quadratic Dilaton Contour}}
+
+For a massive Yukawa potential $V(r) = V_N(r)(1 + \aYuk e^{-r/\ell})$, matching Einstein-frame exchange gives $\aYuk = \aPPN^2 = 1/(3+S)$ (so $\aYuk = 1/4$ at $S = 1$).
+\begin{itemize}[nosep]
+  \item \textbf{MICROSCOPE finite-range WEP tail~\cite{Berge2018}:} Including the Earth spherical form factor $\Phi(R_E/\ell) = 3(x\cosh x - \sinh x)/x^3$ at orbital altitude $h = 710\;\mathrm{km}$ ($R_E = 6371\;\mathrm{km}$) excludes $S = 1$ down to $\ell_{\mathrm{MIC}} = 34.3\;\mathrm{km}$ ($m_\psi > 5.75\times 10^{-12}\;\mathrm{eV}$), $1{,}720\times$ shorter than Cassini's $59{,}000\;\mathrm{km}$ reach.
+  \item \textbf{Submillimeter torsion-balance contour~\cite{Lee2020,Tan2020,Kapner2007}:} Scaling planar-attractor Yukawa torque $T_{\mathrm{Yuk}}(\ell) \propto \ell^2 e^{-s_{\mathrm{eff}}/\ell}$ ($s_{\mathrm{eff}} \in [52, 70]\;\mu\mathrm{m}$) against Lee \emph{et al.}~(2020) ($|\aYuk| \le 1$ for $\ell > 38.6\;\mu\mathrm{m}$, minimum separation $52\;\mu\mathrm{m}$) and Tan \emph{et al.}~(2020) ($|\aYuk| \le 1$ for $\ell > 48\;\mu\mathrm{m}$) yields Table~\ref{tab:b2-contour}. At $S = 1$, $\ell_{\mathrm{excl}} \in [57.4, 60.5]\;\mu\mathrm{m}$, requiring $m_{\psi,\min}(S=1) \approx 3.26\text{--}3.44\;\mathrm{meV}$ and $\lambda_{\min}(S=1) \approx (1.44\text{--}1.60)\times 10^{-59}$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Short-range Yukawa exclusion brackets for a massive dilaton anchored to Lee \emph{et al.}~(2020)~\cite{Lee2020} and Tan \emph{et al.}~(2020)~\cite{Tan2020}.}
+\label{tab:b2-contour}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$S$ & $\aYuk = 1/(3+S)$ & $\ell_{\mathrm{excl}}$ ($\mu\mathrm{m}$) & $m_{\psi,\min}$ (meV) & $\lambda_{\min}(S)$ \\
+\midrule
+$1$ & $0.2500$ & $57.4\text{--}60.5$ & $3.26\text{--}3.44$ & $(1.44\text{--}1.60)\times 10^{-59}$ \\
+$10$ & $0.0769$ & $84.9\text{--}93.7$ & $2.11\text{--}2.32$ & $(1.95\text{--}2.37)\times 10^{-59}$ \\
+$100$ & $0.0097$ & $190\text{--}224$ & $0.88\text{--}1.04$ & $(2.69\text{--}3.74)\times 10^{-59}$ \\
+$1000$ & $0.0010$ & $528\text{--}649$ & $0.30\text{--}0.37$ & $(3.13\text{--}4.73)\times 10^{-59}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Kaluza--Klein Frame Matching, Charged Conservation, and Gravitomagnetic Balance}
+\label{sec:internal}
+%======================================================================
+
+We record three exact structural identities governing frame reductions, charged-matter conservation, and linearized gravitomagnetic balance in~\eqref{eq:S4-action}:
+
+\begin{proposition}[Non-Adiabatic Kaluza--Klein $\beta_0$ Reduction and Sign Obstruction]
+\label{prop:R-B0n}
+Consider a four-dimensional Einstein-frame reduction $\mathcal{L}_{\mathrm{EF}} = \hat{R} - \frac{\omega(\chi)+4}{16}(\hat{\partial}\ln f(\chi))^2$ derived from a five-dimensional running-Brans--Dicke scalar $\chi$ with an arbitrary smooth positive frame map $\varphi = f(\chi)$ of pointwise logarithmic slope $n_b := \chi_b f'(\chi_b)/f(\chi_b) \neq 0$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item Reversing the algebraic conformal transformation $\hat{g}_{\mu\nu} = \varphi\, g_{\mu\nu}$ introduces \emph{zero} $\omega'(\chi)$ derivative terms, giving exact non-adiabatic running Jordan-frame couplings $\omBD^{(1)}(\chi) = (\omega(\chi) - 20)/16$ (purely 4D conformal frame) and $\omBD^{(2)}(\chi) = (9\omega(\chi) - 60)/64$ (5D Weyl-rescaled frame).
+  \item At any background point $\chi_b$, the DEF quadratic coupling $\beta_0 = 4\,d\alpha_{\mathrm{can}}/d\psi$ depends strictly on the pointwise slope $n_b$ (and never on $f''(\chi_b)$), requiring no power-law or adiabatic approximation.
+  \item For $\omega(\chi) = a/\chi - b$ with $\omega_\infty = -b$ exceeding the vacuum value $\omega(\chi_b)$ and $S > 0$, every positive-slope frame map $n_b > 0$ (including standard Kaluza--Klein $f(\chi) = \chi^4$) yields $\beta_0 > 0$ in both reductions, whereas constant-$\sigma$ $S_4$ has $\beta_0(\mathrm{bg}) = -S/(3+S)^2 < 0$. Matching $\beta_0$ to constant-$\sigma$ $S_4$ in this regime holds if and only if $n_b < 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Exact On-Shell Stress-Energy Conservation for Charged Matter]
+\label{prop:M5}
+Coupling~\eqref{eq:S4-action} to a gauged complex scalar field $S_\Psi = \int d^4x\sqrt{-g}[-g^{\mu\nu}(D_\mu\Psi)^\dagger(D_\nu\Psi) - \bar{m}^2\Psi^\dagger\Psi]$ ($D_\mu = \partial_\mu - iqA_\mu$, $J^\mu = iq[\Psi^\dagger D^\mu\Psi - (D^\mu\Psi)^\dagger\Psi]$, with modified Maxwell equation $\nabla_\mu(\varphi F^{\mu\rho}) = \kappa^{-1} J^\rho$) yields on-shell:
+\[
+  \nabla^\mu T^{(\Psi)}_{\mu\nu} = -F_{\nu\rho} J^\rho, \qquad
+  \nabla^\mu T^{(\mathrm{EM})}_{\mu\nu} = -\frac{\kappa}{4}F^2\nabla_\nu\varphi + F_{\nu\rho} J^\rho, \qquad
+  \nabla^\mu T^{(\varphi)}_{\mu\nu} = \Bigl(-R + \frac{\kappa}{4}F^2\Bigr)\nabla_\nu\varphi.
+\]
+Summing all three sectors cancels both the Lorentz-force exchange $F_{\nu\rho}J^\rho$ and the dilaton--Maxwell exchange $\frac{\kappa}{4}F^2\nabla_\nu\varphi$ identically, satisfying $\nabla^\mu(T^{(\mathrm{EM})} + T^{(\Psi)} + T^{(\varphi)})_{\mu\nu} = -R\nabla_\nu\varphi = -G^{\mu\nu}g_{\mu\nu}\nabla_\nu\varphi$ consistently with $\nabla^\mu(\varphi G_{\mu\nu})$.
+\end{proposition}
+
+\begin{proposition}[Linearized Conformal-Metric Gravitomagnetic $0k$ Cancellation]
+\label{prop:R-C1}
+Expanding the Jordan-frame metric around Minkowski space as $g_{\mu\nu} = \eta_{\mu\nu} + \tilde{h}_{\mu\nu} - \varepsilon\eta_{\mu\nu}$ ($\varepsilon := \delta\ln\varphi = \delta\varphi/\varphi_0$), the conformal perturbation $h^{\mathrm{conf}}_{\mu\nu} = -\varepsilon\eta_{\mu\nu}$ contributes $\delta G_{0k}[h^{\mathrm{conf}}] = +\partial_0\partial_k\varepsilon$ to the off-diagonal $0k$ Einstein tensor. Hence the linearized Jordan-frame $0k$ field equation simplifies identically to
+\[
+  \varphi_0\delta G_{0k}[h] - \partial_0\partial_k\delta\varphi = \varphi_0\delta\tilde{G}_{0k}[\tilde{h}] + \underbrace{\bigl(\varphi_0\partial_0\partial_k\varepsilon - \partial_0\partial_k\delta\varphi\bigr)}_{\equiv\,0} = \frac{1}{2}T^{(m)}_{0k},
+\]
+ensuring exact gravitomagnetic momentum balance around moving sources.
+\end{proposition}
+
+%======================================================================
+\section{\texorpdfstring{Five Viable Completions Beyond Pure Conformal 5D $U(1)$ Gravity}{Five Viable Completions Beyond Pure Conformal 5D U(1) Gravity}}
+\label{sec:phase2}
+%======================================================================
+
+Each no-go or exclusion theorem in Sections~\ref{sec:cusp}--\ref{sec:experiments} pinpoints the exact physical assumption whose relaxation opens a viable, testable completion.
+
+\subsection{Cosmological Misalignment Dilaton Dark Matter (Zero Additional Fields)}
+
+Keeping the massive quadratic action ($S_4 + \frac{1}{2}\lambda(\varphi - \varphi_0)^2$, with zero new fields), replacing static laboratory sourcing by coherent cosmological misalignment oscillations $\varphi(t) = \varphi_0 + \delta\varphi_0\cos(m_\psi t)$ accounting for the local dark-matter density $\rho_{\mathrm{DM}} = 0.4\;\mathrm{GeV/cm}^3$ yields a parameter-free coupling relation~\eqref{eq:alpha-de}: $|d_e(S)| = 2|\auniv(S)| = 2/\sqrt{3+S}$ and photon coupling $g_{\phi\gamma\gamma}(S) = 2/(M_P\sqrt{3+S})$. Table~\ref{tab:uldm} summarizes four representative mass benchmarks:
+\begin{itemize}[nosep]
+  \item At torsion-balance-safe $m_\psi = 3.4\;\mathrm{meV}$ ($S = 1$), the quadratic dilaton is a \emph{viable} sub-Planckian misalignment dark-matter candidate ($\psi_i = 1.96\times 10^{12}\;\mathrm{GeV}$, initial fractional displacement $\delta\ln\varphi_i = 5.7\times 10^{-7} \ll x_{\mathrm{sn}} - 1 = 2$, and $g_{\phi\gamma\gamma} = 2.9\times 10^{-19}\;\mathrm{GeV}^{-1}$, eight orders of magnitude below horizontal-branch stellar cooling bounds).
+  \item In the ultralight regime, $m_\psi = 10^{-20}\;\mathrm{eV}$ at $S = 5.5\times 10^{11}$ is already excluded by $\sim 65\times$ by PTB optical clocks~\cite{Filzinger2023} (requiring $S \gtrsim 2\times 10^{15}$ for 100\% dark matter), whereas $m_\psi = 10^{-18}\;\mathrm{eV}$ sits directly on the discovery frontier of next-generation optical and $^{229}\mathrm{Th}$ nuclear clocks.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Cosmological misalignment dilaton dark-matter benchmarks ($\rho_{\mathrm{DM}} = 0.4\;\mathrm{GeV/cm}^3$, $\Omega h^2 = 0.12$).}
+\label{tab:uldm}
+\resizebox{\textwidth}{!}{%
+\footnotesize
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+Benchmark & $|d_e|$ & $f_{\mathrm{osc}}$ (Hz) & Local $\delta\alpha/\alpha$ & $\psi_i$ (GeV) & Empirical Status \\
+\midrule
+Submillimeter ($S=1, m_\psi=3.4\;\mathrm{meV}$) & $1.00$ & $8.22\times 10^{11}$ & $2.12\times 10^{-28}$ & $1.96\times 10^{12}$ & Viable (sub-Planckian) \\
+Sub-meV ($S=100, m_\psi=1.0\;\mathrm{meV}$) & $0.197$ & $2.42\times 10^{11}$ & $1.42\times 10^{-28}$ & $2.67\times 10^{12}$ & Viable \\
+Ultralight ($S=5.5\times 10^{11}, 10^{-20}\;\mathrm{eV}$) & $2.70\times 10^{-6}$ & $2.42\times 10^{-6}$ & $1.94\times 10^{-16}$ & $4.74\times 10^{16}$ & Excluded $\sim 65\times$~\cite{Filzinger2023} \\
+Ultralight ($S=5.5\times 10^{11}, 10^{-18}\;\mathrm{eV}$) & $2.70\times 10^{-6}$ & $2.42\times 10^{-4}$ & $1.94\times 10^{-18}$ & $1.50\times 10^{16}$ & Live nuclear-clock target \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Horndeski Disformal Coupling and High-Density Screening}
+
+Retaining $A^2(\varphi) = \varphi_0/\varphi$ while generalizing the matter metric to a ghost-free Horndeski disformal coupling $g^{\mathrm{matter}}_{\mu\nu} = A^2(\varphi)\gtilde_{\mu\nu} + B(\varphi)\,\partial_\mu\varphi\,\partial_\nu\varphi$ ($B > 0$)~\cite{Koivisto2012,Sakstein2014} modifies the effective scalar kinetic normalization inside ambient density $\rho$ to $Z_{\mathrm{eff}}(\rho) = (3 + S) + \beta_D\rho$ ($\beta_D \propto B_0 > 0$). Consequently,
+\begin{equation}
+\label{eq:disformal-screen}
+  \alpha_{\mathrm{eff}}^2(\rho) = \frac{1}{(3 + S) + \beta_D\rho}, \qquad
+  \frac{d\alpha_{\mathrm{eff}}^2}{d\rho} = -\frac{\beta_D}{\bigl[(3+S) + \beta_D\rho\bigr]^2} < 0, \qquad
+  \lim_{\rho\to\infty} \alpha_{\mathrm{eff}}^2(\rho) = 0,
+\end{equation}
+reversing Proposition~\ref{prop:anti-screening} and restoring genuine high-density coupling suppression.
+
+\subsection{\texorpdfstring{Cubic Galileon Vainshtein Screening at Natural $S = 1$ Coupling}{Cubic Galileon Vainshtein Screening at Natural S = 1 Coupling}}
+
+Augmenting~\eqref{eq:S4-EF} with a single Horndeski cubic Galileon derivative self-interaction $\mathcal{L}_3 = -\frac{1}{\Lambda_3^3}(\tilde{\partial}\psi)^2\tilde{\Box}\psi$~\cite{Vainshtein1972,Deffayet2009} preserves luminal gravitational-wave propagation $c_T = 1$ identically. Around a source of mass $M$ ($r_g = 2GM/c^2$) at natural $S = 1$ ($\aPPN = 1/2$, $\aPPN^2 = 1/4$), the Vainshtein radius and fifth-force ratio are
+\begin{equation}
+\label{eq:vainshtein}
+  r_V(M) = \left(\frac{4\aPPN\,r_g\,\MPl}{\Lambda_3^3}\right)^{1/3}, \qquad
+  \frac{a_5(r)}{a_N(r)} = \aPPN^2\left(\frac{r}{r_V}\right)^{3/2} \quad (r \ll r_V).
+\end{equation}
+At the cosmological Galileon scale $\Lambda_3^{\mathrm{DE}} = (\MPl H_0^2)^{1/3} = 1.716\times 10^{-13}\;\mathrm{eV}$ ($r_V(M_\odot) = 155.7\;\mathrm{pc}$, $r_V(M_\oplus) = 2.25\;\mathrm{pc}$), natural $S = 1$ massless gravity passes \emph{all three} precision bounds simultaneously without fine-tuning $S$:
+\begin{itemize}[nosep]
+  \item \textbf{Cassini Shapiro delay:} $|\gamma - 1| = 2.75\times 10^{-12}$ (passes by $8.4\times 10^6\times$; requires $\Lambda_3 \le 7.07\times 10^{-9}\;\mathrm{eV}$).
+  \item \textbf{PTB optical clocks~\cite{Filzinger2023}:} $k_\alpha = 2.75\times 10^{-12}$ (passes by $3.1\times 10^3\times$; requires $\Lambda_3 \le 3.61\times 10^{-11}\;\mathrm{eV}$).
+  \item \textbf{MICROSCOPE WEP~\cite{Touboul2022}:} $\eta(\mathrm{Pt,Ti}) = 9.81\times 10^{-19}$ (passes by $7.1\times 10^3\times$; requires $\Lambda_3 \le 6.36\times 10^{-11}\;\mathrm{eV}$).
+\end{itemize}
+Notably, under Vainshtein screening, $1\;\mathrm{AU}$ solar-potential clock comparisons constrain $\Lambda_3$ nearly $2\times$ more tightly than low-Earth-orbit equivalence-principle tests. Figure~\ref{fig:exp-and-rescues} illustrates both the massless exclusion ladder with the cubic Galileon local rescue and the massive dilaton parameter space.
+
+\begin{remark}[Cosmological \& Lunar Laser Ranging Constraint on $\Lambda_3^{\mathrm{DE}}$]
+\label{rem:lambda3-p1iii}
+Although $\Lambda_3^{\mathrm{DE}} = 1.716\times 10^{-13}\;\mathrm{eV}$ clears the static Solar System tests above, cosmological Hubble-driven time evolution of the conformal scalar falsifies $\Lambda_3 = \Lambda_3^{\mathrm{DE}}$ at natural $S = 1$ in full FLRW confrontation~\cite{PaperP1III,PaperE1I}: Lunar Laser Ranging precession yields $\delta\dot\varpi_{\mathrm{LLR}} = \frac{3}{32}H_0 > 6.5\times 10^{-12}\;\mathrm{rad/yr}$ ($>6.5\times$ excluded), while ESPRESSO HE~0515--4414 quasar spectroscopy ($|\Delta\alpha/\alpha| \le 10^{-6}$) excludes $\Lambda_3^{\mathrm{DE}}$ by $>1.5\times 10^5\times$ across all DESI~DR1 correlations $|\rho| \le 0.9$. Simultaneous static and cosmological viability selects a strictly subluminal ($c_s^2 < 2/3$) braided Vainshtein window at $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}} \lesssim 3.6\times 10^{-17}\;\mathrm{eV}$.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_experimental_bounds_and_rescues.pdf}
+\caption{\textbf{(a)} Massless dilaton exclusion ladder ($|\gamma-1| = k_\alpha = 2/(4+S)$ and $\eta(\mathrm{Pt,Ti}) = 3.8\times 10^{-3}/(4+S)$) against Cassini~\cite{Bertotti2003}, PTB optical clocks~\cite{Filzinger2023}, and MICROSCOPE final WEP results~\cite{Touboul2022}, alongside the cubic Galileon/Vainshtein rescue of natural $S = 1$ at $\Lambda_3^{\mathrm{DE}} = 1.72\times 10^{-13}\;\mathrm{eV}$ (teal stars). \textbf{(b)} Massive dilaton $(m_\psi, |d_e|)$ parameter space combining MICROSCOPE~\cite{Berge2018,Touboul2022}, submillimeter torsion balances~\cite{Lee2020,Tan2020}, ULDM optical clocks~\cite{Filzinger2023}, and the quadratic $p=2$ neutron-star destabilization boundary, highlighting the viable $3.4\;\mathrm{meV}$ dark-matter region and the $10^{-18}\;\mathrm{eV}$ $^{229}\mathrm{Th}$ nuclear-clock target.}
+\label{fig:exp-and-rescues}
+\end{figure}
+
+\subsection{Six-Dimensional Monopole Flux Stabilization and Higher-Dimensional Unification}
+
+Finally, to stabilize compact extra dimensions without brane singularities or unify non-Abelian Standard Model gauge forces:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \textbf{Six-Dimensional $S^2$ Monopole Freund--Rubin Compactification~\cite{FreundRubin1980}:} While pure-scalar five-dimensional warped reductions forbid smooth compactified Minkowski or de Sitter vacua without brane sources, compactifying $S_6 = \int d^6x\sqrt{-\hat{g}}[\chi_0\hat{R} - \frac{1}{4}\chi_0 F^2 - 2\Lambda_6]$ on $M_4 \times S^2$ of radius $R$ with magnetic monopole flux $F_{\theta\phi} = q_m\sin\theta$ yields the exact Einstein-frame radion potential in $u := 1/R^2 > 0$:
+  \[
+    V_{\mathrm{FR}}(u) = u\Bigl[\frac{1}{2}\chi_0 q_m^2\Bigl(u - \frac{2}{q_m^2}\Bigr)^2 + \Bigl(2\Lambda_6 - \frac{2\chi_0}{q_m^2}\Bigr)\Bigr].
+  \]
+  At $\Lambda_6 = \chi_0/q_m^2$, $V_{\mathrm{FR}}(u) \ge 0$ globally with a stabilized $M_4 \times S^2$ minimum at $R_0^2 = q_m^2/2$ and positive radion mass squared $V_{\mathrm{FR}}''(u_0) = 2\chi_0 > 0$; metastable $\mathrm{dS}_4 \times S^2$ vacua exist across $\frac{\chi_0}{q_m^2} < \Lambda_6 < \frac{4\chi_0}{3q_m^2}$.
+  \item \textbf{Witten's Non-Abelian Kaluza--Klein Dimension Bound~\cite{Witten1981}:} Realizing $G_{\mathrm{SM}} = SU(3)\times SU(2)\times U(1)$ ($12$ generators) as isometries of a compact internal manifold $K_d$ requires at least $K_{\min} = \mathbb{CP}^2 \times S^2 \times S^1$ (or Witten's $M^{p,q,r}$ quotients) of internal dimension $d_{\min} = 4 + 2 + 1 = 7$, forcing total spacetime dimension $D_{\min} = 4 + 7 = 11 > 5$, together with higher-dimensional gauge fluxes or singularities to obtain chiral four-dimensional fermions.
+\end{enumerate}
+
+%======================================================================
+\section{Machine-Checked Formalization in Lean~4}
+\label{sec:lean}
+%======================================================================
+
+Every theorem and quantitative exclusion bound in Sections~\ref{sec:intro}--\ref{sec:phase2} has been formally verified in Lean~4 (\texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) with zero \texttt{sorry} and zero custom axioms. Table~\ref{tab:lean-map-p2} maps each result in this paper to its verified theorem identifier in the companion formalization library (\texttt{lean/WekkSut/}).
+
+\begin{table}[t]
+\centering
+\caption{Correspondence between results in this paper and kernel-verified Lean~4 theorems in the companion formalization library (audited via \texttt{lean/AxiomAudit.lean}).}
+\label{tab:lean-map-p2}
+\resizebox{\textwidth}{!}{%
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Mathematical / Phenomenological Result & Companion Module & Lean~4 Theorem Identifier \\
+\midrule
+DEF bound $\beta_0(\mathrm{bg}) \ge -1/12 > -4.3$ & \texttt{SMBackground} & \texttt{beta0Bg\_ge\_neg\_one\_twelfth}, \\
+ & & \texttt{def\_scalarization\_unreachable} \\
+Cassini threshold $S = 86{,}953$ & \texttt{SMBackground} & \texttt{cassini\_edge\_exact\_integer} \\
+Nonzero $\beta_{\mathrm{PPN}} - 1 < 0$ & \texttt{OpenAndBeyondPaths} & \texttt{defect5\_ppn\_beta\_nonzero} \\
+Propositions~\ref{prop:runaway} \&~\ref{prop:anti-screening} & \texttt{DilatonAndChameleon} & \texttt{theorem\_N1\_runaway\_no\_minimum}, \\
+ & & \texttt{theorem\_T3\_parts\_i\_and\_ii}, \\
+ & & \texttt{theorem\_T3\_part\_iii\_coupling\_strengthens} \\
+Theorem~\ref{thm:cusp-catastrophe} ($F_p'$, $\Delta$, cusp) & \texttt{OptionBPhenomenology} & \texttt{convex\_Fp\_hasDerivAt}, \texttt{convex\_Qp\_discriminant}, \\
+ & & \texttt{convex\_cusp\_and\_global\_monotonicity} \\
+Theorem~\ref{thm:cusp-catastrophe} ($p=2$, $p=3/2$) & \texttt{OptionBPhenomenology} & \texttt{convex\_p2\_b2\_saddle\_node}, \\
+ & & \texttt{convex\_p3half\_witness\_and\_finite\_ceiling} \\
+Eq.~\eqref{eq:k-alpha} \& Table~\ref{tab:b1-ladder} (clock/WEP bounds) & \texttt{OptionBPhenomenology} & \texttt{b1\_exact\_k\_alpha\_and\_gamma\_lock}, \\
+ & & \texttt{b1\_clock\_kills\_cassini\_edge}, \\
+ & & \texttt{b1\_microscope\_wep\_kills\_cassini\_edge} \\
+Proposition~\ref{prop:R-B0n} (non-adiabatic $\beta_0$) & \texttt{OptionBPhenomenology} & \texttt{r\_b0n\_pointwise\_slope\_sufficiency}, \\
+ & & \texttt{r\_b0n\_conformal\_exact\_non\_adiabatic}, \\
+ & & \texttt{r\_b0n\_sign\_split\_against\_s4} \\
+Proposition~\ref{prop:M5} (charged conservation) & \texttt{OptionBPhenomenology} & \texttt{m5\_exact\_total\_conservation\_closure} \\
+Proposition~\ref{prop:R-C1} (gravitomagnetic $0k$) & \texttt{OpenAndBeyondPaths} & \texttt{rc1\_conformal\_metric\_0k\_cancellation} \\
+Section~\ref{sec:phase2} completions (ULDM, disformal, & \texttt{OpenAndBeyondPaths} & \texttt{beyond1\_uldm\_fixed\_coupling\_ratio}, \\
+\quad Galileon/Vainshtein, 6D Freund--Rubin) & & \texttt{beyond2\_disformal\_bypasses\_T3}, \\
+ & & \texttt{beyond3\_vainshtein\_rescues\_natural\_S1}, \\
+ & & \texttt{beyond4\_freund\_rubin\_flux\_stabilization}, \\
+ & & \texttt{beyond4\_freund\_rubin\_ds\_window} \\
+Witten $D_{\min}=11$ bound & \texttt{DeepRelativityAndKK} & \texttt{witten\_1981\_kk\_minimal\_dimension} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+Non-minimal dilaton--Maxwell scalar--tensor gravity~\eqref{eq:S4-action} demonstrates how exact analytical structure and precision experiments sharpen one another. Retaining the Einstein-frame conformal factor $A^4(\varphi)$ in convex screening potentials reveals an exact four-phase cusp catastrophe at $(p_* = 48/23, x_* = 23/3)$ and proves that a purely quadratic mass potential ($p = 2$) undergoes finite-density saddle-node destabilization above $\rhotilde_{\mathrm{crit}}^{1/4} \approx 3.5\;\mathrm{TeV}$ rather than screening monotonically. Simultaneously, the parameter-free lock $k_\alpha(S) = 1 - \gamma(S) = 2/(4+S)$ enables PTB optical clocks and MICROSCOPE space WEP measurements to exclude the Cassini-threshold massless regime by $2.7\times 10^3\times$ and $6.25\times 10^6\times$ respectively, requiring $S \ge 5.44\times 10^{11}$.
+
+At the same time, these exclusions constructively isolate the viable theoretical extensions: the massive quadratic dilaton ($m_\psi \approx 3.4\;\mathrm{meV}$, $S = 1$) already provides a viable sub-Planckian misalignment dark-matter candidate with zero additional fields and a sharp $^{229}\mathrm{Th}$ nuclear-clock target at $10^{-18}\;\mathrm{eV}$ (whose finite-$p$ cusp-wedge domain walls and thermal QED plasma structure are developed in companion Series~P1-II~\cite{PaperP1II}), while a single luminal ($c_T = 1$) cubic Galileon operator rescues natural $S = 1$ massless gravity across Cassini, optical clocks, and MICROSCOPE by $10^3\text{--}10^6\times$ at $\Lambda_3^{\mathrm{DE}} = 1.72\times 10^{-13}\;\mathrm{eV}$ and survives full FLRW cosmology, LLR, and ESPRESSO quasar bounds~\cite{PaperP1III,PaperE1I} across the subluminal braided window $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}} \lesssim 3.6\times 10^{-17}\;\mathrm{eV}$. Paired with the companion five-dimensional differential-Galois and $C^0$-inextendability studies, the Lean~4 formalization provides a reproducible, kernel-checked foundation for future work.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

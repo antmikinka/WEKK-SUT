@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Certified Differential Galois Theory, Scalar-Tensor Observables, 229Th / Atom-Interferometer Pipelines, and Pure-Lean Empirical Verification Libraries},
+  pdfauthor={Anthony Mikinka}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\aPPN}{\alpha_{\mathrm{PPN}}}
+\newcommand{\KTh}{K_{\mathrm{Th}}}
+\newcommand{\ordInf}{\operatorname{ord}_\infty}
+
+\title{\texorpdfstring{\textbf{Certified Differential Galois Theory, Scalar--Tensor Observables, $^{229}\mathrm{Th}$ / Atom-Interferometer Pipelines, and Pure-Lean Empirical Verification Libraries}\\[0.4em]
+\large Standalone Open-Source Lean~4 Packages (\texttt{LeanKovacic}, \texttt{LeanScalarTensor}, \texttt{LeanThClock}) and the 420-Declaration Multi-CLI Verification Suite}{Certified Differential Galois Theory, Scalar-Tensor Observables, 229Th Pipelines, and Pure-Lean Empirical Verification Libraries}}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an open-source, pure-Lean~4 (\texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) formal-verification and scientific-computing ecosystem containing zero Python dependencies and spanning \textbf{420 kernel-audited declarations} across \textbf{30 \texttt{WekkSut} proof modules} ($392$ declarations), \textbf{three genuinely standalone reusable Lake libraries} ($28$ declarations strictly free of \texttt{WekkSut} imports), and \textbf{seven executable pure-Lean CLIs}, all checked with zero \texttt{sorry} and zero custom axioms in \texttt{AxiomAudit.lean}. The three standalone packages are: (1)~\texttt{LeanKovacic}, which replaces manual Kovacic exponent inputs with an automatic partial-fraction differential-Galois engine computing exact rational square roots (\texttt{ratSqrt?}, sound and complete over $\Q$), exact Laurent expansions at infinity ($\ordInf(r)$, $b_\infty$), and exact $\C$-equivalent Case-2 ($D_\infty$) and Case-3 ($A_4, S_4, A_5$) integer exponent sets via kernel-reducible GCD-free fractions (\texttt{Frac}) and structural binary search (\texttt{natSqrtSearch}), alongside \texttt{HasDerivAt} Riccati--Schr\"odinger--Wronskian reductions; (2)~\texttt{LeanScalarTensor}, verifying general Jordan$\leftrightarrow$Einstein kinetic positivity $3(F')^2 + 2FK > 0$, exact $A^4(\varphi)V(\varphi) + \hat\rho A(\varphi)$ effective potentials, exact $4\times 4$ Lorentzian disformal determinants $\det(g_{\mathrm{mat}}) = -A^6(A^2 - 2BX)$ and Sherman--Morrison inverses, Bellini--Sawicki unitary stability and slip locks, and universal PPN/DEF/clock/WEP interlocks ($\beta_{\mathrm{PPN}} - 1 = \beta_0\alpha_0^2/[2(1+\alpha_0^2)^2]$, $k_\alpha = 1 - \gamma_{\mathrm{PPN}}$); and (3)~\texttt{LeanThClock}, providing a formally verified pure-Lean $^{229}\mathrm{Th}$ nuclear-clock~\cite{Peik2021,Tiedau2024,Zhang2024JILA} and $^{87}\mathrm{Sr}$ atom-gradiometer (\texttt{AION/MAGIS/AEDGE}~\cite{Arvanitaki2018,Badurina2020AION,Abe2021MAGIS,ElNeaj2020AEDGE}) ultralight dark-matter (ULDM) pipeline along the rigid coupling line $|d_e(S)| = 2/\sqrt{3+S}$, including exact Maxwell--Boltzmann virial halo peaks, Rayleigh stochastic amplitude bounds, exact \texttt{intervalIntegral} Mach--Zehnder phase responses, and a parameter-free $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ dual-channel ratio $\KTh/2$. Beyond the two standalone CLIs (\texttt{leankovacic} and \texttt{th229-clock-pipeline}), five domain-specific \texttt{WekkSut} executables (\texttt{wekk-data-pipeline}, \texttt{wekk-cov-gw-tov}, \texttt{wekk-discovery-protocol}, \texttt{wekk-raw-ingest}, and \texttt{wekk-submm-dm}) carry the same kernel-verified definitions directly into $13\times 13$ $LDL^\top$ BAO covariances, RK4 neutron-star TOV integration, 4-chain MH-MCMC sampling, 2,000-trial blind discovery simulations, Lifshitz/Casimir submillimeter systematics, and byte-level ingestion of SHA-256 verified public datasets.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Multi-Library Lake Architecture}
+\label{sec:intro}
+%======================================================================
+
+Formal methods in mathematical physics achieve their highest reliability when proof artifacts generalize beyond isolated analytical checks into modular, reusable libraries directly coupled to native executable calculators. Across our broader research corpus spanning 5D $C^0$ mathematical relativity (\textbf{Series~M1}~\cite{SeriesM1I,SeriesM1II}), 5D differential-Galois braneworlds, KK spectroscopy, and $\mathrm{AdS}_5/\mathrm{CFT}_4$ holography (\textbf{Series~M2}~\cite{SeriesM2I,SeriesM2II,SeriesM2III}), 4D cusp-catastrophe phenomenology and cosmology (\textbf{Series~P1}~\cite{SeriesP1I,SeriesP1II,SeriesP1III}), public empirical data confrontation and submillimeter discovery protocols (\textbf{Series~E1}~\cite{SeriesE1I,SeriesE1II,SeriesE1III}), and 6D/11D UV anomaly completions (\textbf{Series~H1}~\cite{SeriesH1I}), early formalizations coupled generic differential-Galois and scalar--tensor definitions directly to model-specific namespaces, while \texttt{WekkSut.\allowbreak LeanKovacicVerifier} required callers to supply Kovacic exponent sets manually.
+
+Replacing ad-hoc Python scripts with pure-Lean~4 libraries and native executables eliminates language-boundary drift: every symbolic certificate, numerical scaling law, stochastic degradation bracket, likelihood covariance, and integral transfer function flows directly from the definitions verified by the Lean~4 typechecker. Figure~\ref{fig:arch} illustrates the strictly stratified multi-library workspace configured in \texttt{lean/lakefile.toml}. Crucially, the three standalone libraries---\texttt{LeanKovacic} ($10$ declarations), \texttt{LeanScalarTensor} ($9$ declarations), and \texttt{LeanThClock} ($9$ declarations)---depend only on Mathlib~\cite{Mathlib2020} with \textbf{zero} \texttt{import WekkSut} dependencies, while \texttt{WekkSut.\allowbreak Pillar5PackagesBridge} ($4$ bridge declarations) instantiates their generic interfaces on WEKK-SUT's specific models alongside the remaining $29$ \texttt{WekkSut} proof modules ($392$ total \texttt{WekkSut} declarations) and $7$ pure-Lean executables.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  pkg/.style={draw, rounded corners=4pt, thick, text width=3.65cm, minimum height=1.10cm, align=center, font=\scriptsize},
+  cli/.style={draw, dashed, rounded corners=4pt, thick, fill=gray!8, text width=3.45cm, minimum height=0.95cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[pkg, fill=blue!7, text width=6.0cm] (mathlib) at (0, 5.25) {\textbf{Mathlib v4.14.0}\\Real Analysis, Matrices, Integrals, Measures};
+
+  \node[pkg, fill=teal!10] (lkov) at (-4.9, 3.45) {\textbf{\texttt{LeanKovacic}} (10 Decls)\\Partial-Frac $\ordInf$, $E_c$, $D_\infty/A_4/S_4/A_5$};
+  \node[pkg, fill=orange!10] (lst) at (0.0, 3.45) {\textbf{\texttt{LeanScalarTensor}} (9 Decls)\\Conformal $A^4V$, $4\times 4$ Disformal, PPN/WEP};
+  \node[pkg, fill=violet!10] (lth) at (4.9, 3.45) {\textbf{\texttt{LeanThClock}} (9 Decls)\\$^{229}\mathrm{Th}$ Halo PSD, Rayleigh, AION/AEDGE};
+
+  \node[cli] (clik) at (-4.9, 1.65) {\textbf{CLI 1:} \texttt{leankovacic}\\(\texttt{LeanKovacic.Main})};
+  \node[pkg, fill=green!9, text width=4.65cm] (wekk) at (0.0, 1.65) {\textbf{\texttt{WekkSut}} (30 Modules, 392 Decls)\\Includes \texttt{Pillar5PackagesBridge} ($4$)};
+  \node[cli] (clit) at (4.9, 1.65) {\textbf{CLI 2:} \texttt{th229-clock-pipeline}\\(\texttt{LeanThClock.Main})};
+
+  \node[cli, text width=6.5cm] (cliw) at (-2.3, -0.15) {\textbf{5 Empirical / Raw-Data / Protocol CLIs}\\ \texttt{wekk-data-pipeline}, \texttt{wekk-cov-gw-tov}, \texttt{wekk-raw-ingest},\\ \texttt{wekk-submm-dm}, \texttt{wekk-discovery-protocol} (+ SHA-256 \texttt{data/})};
+  \node[pkg, fill=yellow!12, text width=4.3cm] (audit) at (4.1, -0.15) {\textbf{\texttt{AxiomAudit.lean}}\\420 Audited Decls ($0$ \texttt{sorry})\\{\tiny Audits \texttt{WekkSut} + 3 Standalone Pkgs}};
+
+  \draw[arr] (mathlib.south) -- (lst.north);
+  \draw[arr] (mathlib.south west) -- (lkov.north);
+  \draw[arr] (mathlib.south east) -- (lth.north);
+  \draw[arr] (lst.east) -- (lth.west);
+  \draw[arr] (lkov.south) -- (clik.north);
+  \draw[arr] (lth.south) -- (clit.north);
+  \draw[arr] (lkov.south east) -- (wekk.north west);
+  \draw[arr] (lst.south) -- (wekk.north);
+  \draw[arr] (lth.south west) -- (wekk.north east);
+  \draw[arr] (wekk.south) -- (cliw.north);
+  \draw[arr] (wekk.south east) -- (audit.north west);
+\end{tikzpicture}%
+}
+\caption{Stratified Lake multi-library workspace in \texttt{lean/lakefile.toml}. Solid arrows indicate compile-time Lean imports. The three standalone packages (\texttt{LeanKovacic}, \texttt{LeanScalarTensor}, \texttt{LeanThClock}) contain zero \texttt{WekkSut} dependencies, while \texttt{WekkSut} ($30$ modules, $392$ audited declarations) binds them back into the $420$-declaration \texttt{AxiomAudit.lean} audit alongside $7$ pure-Lean CLI executables.}
+\label{fig:arch}
+\end{figure}
+
+%======================================================================
+\section{\texttt{LeanKovacic}: Automatic Partial-Fraction Galois Verifier}
+\label{sec:leankovacic}
+%======================================================================
+
+Kovacic's algorithm~\cite{Kovacic1986} determines whether a second-order homogeneous linear ODE $\zeta''(x) = r(x)\zeta(x)$ with $r(x) \in \C(x)$ possesses Liouvillian solutions by sorting its differential Galois group into four mutually exclusive cases: reducible/Borel (Case~1), infinite dihedral $D_\infty$ (Case~2), finite primitive tetrahedral/octahedral/icosahedral $A_4, S_4, A_5$ (Case~3, orders $n \in \{4,6,12\}$), or full $\mathrm{SL}_2(\C)$ (Case~4, non-integrable).
+
+\subsection{Exact Rational Square Roots and Kernel-Reducible \texttt{Frac}}
+
+At any order-$2$ finite pole $r(x) = b_c/(x-c)^2 + \cdots$ or infinity behavior $b_\infty/x^2 + \cdots$, the indicial roots satisfy $\alpha(\alpha-1) = b$, giving discriminant $\sqrt{1 + 4b}$. To make decision procedures kernel-verifiable via \texttt{decide} without sacrificing exactness over $\Q$:
+\begin{enumerate}[nosep]
+  \item For full mathematical soundness over Mathlib's reduced $\Q$, \texttt{ratSqrt? q} tests $q_{\mathrm{num}} \ge 0$, $\lfloor\sqrt{q_{\mathrm{num}}}\rfloor^2 = q_{\mathrm{num}}$, and $\lfloor\sqrt{q_{\mathrm{den}}}\rfloor^2 = q_{\mathrm{den}}$ using \texttt{Nat.Coprime.pow}.
+  \item For instant kernel reflection inside \texttt{by decide} proofs (since Mathlib's $\Q$ reduction invokes \texttt{Nat.gcd} via well-founded recursion), \texttt{LeanKovacic} evaluates partial fractions using GCD-free integer/natural pairs \texttt{Frac} $= (\mathrm{num} \in \Z, \mathrm{den} \in \mathbb{N})$ and a structurally recursive binary search \texttt{natSqrtSearch} bounded by $64$ iterations, verifying exact square divisibility without well-founded kernel blocks.
+\end{enumerate}
+
+\begin{theorem}[Soundness, Completeness, and Automatic Laurent Order at Infinity]
+\label{thm:leankovacic-pf}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For all $q \in \Q$, if $\texttt{ratSqrt?}(q) = \mathrm{some}\, r$ then $r \ge 0$ and $r^2 = q$; conversely, if $\texttt{ratSqrt?}(q) = \mathrm{none}$ then $\forall r \in \Q,\, r^2 \neq q$.
+  \item Given raw factored data $r(x) = \sum_k c_k x^k + \sum_p \sum_{j=1}^{m_p} a_{p,j}(x - c_p)^{-j}$, the exact coefficient of $x^{-n}$ ($n \ge 1$) at infinity is $\sum_p \sum_{j=1}^{\min(n,m_p)} a_{p,j}\binom{n-1}{j-1} c_p^{n-j}$, automatically detecting pole cancellations up to total pole order $M = \sum_p m_p$ to return exact $\ordInf(r)$ and $b_\infty$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: ratSqrt\_\allowbreak sound, ratSqrt\_\allowbreak complete, laurent\_\allowbreak order\_\allowbreak inf\_\allowbreak benchmarks}.)\par}
+\end{theorem}
+
+\subsection{Completeness of Rational Extraction Over $\C$, Case~3 Groups, and Analytic Soundness}
+
+A key subtlety in Kovacic's algorithm is that exponent filters over $\C$ require integer elements of $E_c \subset \Z$. At an order-$2$ pole ($b \in \Q$), any integer element of $\{2 \pm 2\sqrt{1+4b}\}$ satisfies $(m-2)^2 = 4(1+4b) \in \Z_{\ge 0}$. Therefore complex or irrational roots $\sqrt{1+4b} \notin \Q$ (or $1+4b < 0$) can \emph{never} contribute extra integers to $E_c$: inspecting integers via \texttt{intSqrtOfFrac?} is \emph{exact over all of $\C$}. The same mechanism automatically builds the Case-3 exponent sets $E_c^{(n)} = \{6 + \frac{12k}{n}\sqrt{1+4b} \mid |k| \le n/2\} \cap \Z$ for $n \in \{4,6,12\}$.
+
+\begin{theorem}[Automatic Case 1/2/3/4 Classifier and Analytic Engine]
+\label{thm:leankovacic-class}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item An integer $m \in \Z$ satisfies $m = 2 \pm 2w$ for some $w \in \R$ with $w^2 = 1 + 4b$ ($b \in \Q$) if and only if $4(1+4b) = k^2$ for some $k \in \mathbb{N}$ with $m = 2 \pm k$. For every $n > 0$ and $e_\infty < s$, $(n/12)(e_\infty - s) < 0$ is never in $\mathbb{N}$.
+  \item Evaluated directly on raw partial fractions with \texttt{decide}, \texttt{classifyPotential} returns \texttt{CertifiedCase4SL2} for Airy ($x$), odd cubic ($x^3$), pre-repair WEKK-SUT Case~S ($1/4 + 1/x^3$), and Case~G ($1/4 + 1/x^3 + \frac{5/16}{(x-1)^2}$); detects exact $x^{-1},x^{-2}$ cancellation ($\ordInf = 3, c_3 = -6$) and kills both Case~2 and all three Case-3 groups ($n=4,6,12$) on the Fuchsian three-pole potential $x^{-2} + (x-1)^{-2} - 2(x-2)^{-2}$; and accepts Defect-\#8 repaired $-3/(16x^2) + 3/(4x^3)$~\cite{SeriesM2I} as \texttt{Case2Candidate}.
+  \item General \texttt{HasDerivAt} proofs certify Riccati $\leftrightarrow$ damped linear $\leftrightarrow$ Schr\"odinger reductions, Abel--Liouville Wronskian invariance ($W' = 0$), Case-1 $\exp(\Theta)$ soundness, and Case-2 conjugate nonzero Wronskians $-2\sqrt{B}\,\zeta_+\zeta_- \neq 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: case2\_\allowbreak order2\_\allowbreak integer\_\allowbreak exponents\_\allowbreak iff, case3\_\allowbreak degree\_\allowbreak nonneg\_\allowbreak int\_\allowbreak obstruction, certifies\_\allowbreak classic\_\allowbreak sl2\_\allowbreak potentials, certifies\_\allowbreak fuchsian\_\allowbreak case2\_\allowbreak case3\_\allowbreak kill, accepts\_\allowbreak repaired\_\allowbreak wekk\_\allowbreak slot\_\allowbreak and\_\allowbreak bessel\_\allowbreak limits, riccati\_\allowbreak schrodinger\_\allowbreak equivalence\_\allowbreak hasDerivAt, case1\_\allowbreak case2\_\allowbreak liouvillian\_\allowbreak certificate\_\allowbreak sound}.)\par}
+\end{theorem}
+
+Table~\ref{tab:leankovacic-cli} reproduces the live certified output produced by running \texttt{lake env lean --run LeanKovacic/Main.lean} (executable target \texttt{leankovacic}).
+
+\begin{table}[t]
+\centering
+\caption{Exact partial-fraction differential-Galois verdicts computed natively by \texttt{LeanKovacic/Main.lean} (\texttt{leankovacic}, zero manual exponent input).}
+\label{tab:leankovacic-cli}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Potential $r(x)$ & $\ordInf$ & Poles $(c, o(c), E_c^{(2)})$ & C2 / C3 & Certified Verdict \\
+\midrule
+Airy: $x$ & $-1$ & $\varnothing$ & F / F & \texttt{CertifiedCase4SL2} ($\mathrm{SL}_2(\C)$) \\
+Odd Cubic: $x^3$ & $-3$ & $\varnothing$ & F / F & \texttt{CertifiedCase4SL2} ($\mathrm{SL}_2(\C)$) \\
+Bessel ($\nu=1/2$): $1$ & $0$ & $\varnothing$ & T / F & \texttt{Case1Candidate} \\
+Bessel ($\nu=0$): $1 - \frac{1}{4x^2}$ & $0$ & $(0, 2, \{2\})$ & F / F & \texttt{Case1Candidate} (parity pass) \\
+3-Pole: $\frac{1}{x^2} + \frac{1}{(x-1)^2} - \frac{2}{(x-2)^2}$ & $3$ & $(0,2,\{2\}), (1,2,\{2\}), (2,2,\{2\})$ & F / F & \texttt{Case1Candidate} (C2\&C3 killed) \\
+WEKK Case~S (pre): $\frac{1}{4} + \frac{1}{x^3}$ & $0$ & $(0, 3, \{3\})$ & F / F & \texttt{CertifiedCase4SL2} ($\mathrm{SL}_2(\C)$) \\
+WEKK Case~G (pre): $\frac{1}{4} + \frac{1}{x^3} + \frac{5/16}{(x-1)^2}$ & $0$ & $(0,3,\{3\}), (1,2,\{2,5,-1\})$ & F / F & \texttt{CertifiedCase4SL2} ($\mathrm{SL}_2(\C)$) \\
+WEKK Repaired: $-\frac{3}{16x^2} + \frac{3}{4x^3}$ & $2$ & $(0, 3, \{3\})$ & T / F & \texttt{Case2Candidate} ($d=0$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{\texttt{LeanScalarTensor}: General Conformal, Disformal, and Observable Framework}
+\label{sec:leanscalartensor}
+%======================================================================
+
+To make modified-gravity verification independent of any single Lagrangian ansatz, \texttt{LeanScalar\allowbreak Tensor} formalizes smooth conformal frame transformations, general $4\times 4$ Lorentzian disformal metrics, unitary Horndeski stability, and model-independent linearized observables.
+
+\subsection{Conformal Jordan$\leftrightarrow$Einstein Frame and $4\times 4$ Disformal Screening}
+
+Under an arbitrary conformal transformation $\tilde{g}_{\mu\nu} = F(\varphi) g_{\mu\nu}$ ($F > 0$, $A(\varphi) = F^{-1/2}$) with Jordan kinetic term $-\frac{1}{2}K(\varphi)(\partial\varphi)^2$, the Einstein-frame scalar kinetic coefficient is $Z_{\mathrm{EF}} = \frac{3}{2}(F'/F)^2 + K/F$. Coupling a scalar potential $V(\varphi)$ and pressureless matter $\hat\rho$ leaves the Einstein-frame potential $V_{\mathrm{eff}} = A(\varphi)^4 V(\varphi) + \hat\rho A(\varphi)$. Generalizing further to a Horndeski disformal matter metric
+\begin{equation}
+  (g_{\mathrm{mat}})_{\mu\nu} = A^2(\varphi)\eta_{\mu\nu} + B(\varphi)\, v_\mu v_\nu,
+  \qquad X := -\frac{1}{2}\eta^{\mu\nu}v_\mu v_\nu = \frac{v_0^2 - v_1^2 - v_2^2 - v_3^2}{2},
+\end{equation}
+we formalize the exact $4\times 4$ matrix determinant via cofactor expansion and verify its exact Sherman--Morrison matrix inverse over $\R^{4\times 4}$.
+
+\begin{theorem}[Conformal Kinetic/Potential Structure and Exact $4\times 4$ Disformal Inverse]
+\label{thm:st-frames}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item Ghost freedom $Z_{\mathrm{EF}} > 0$ holds iff $3(F')^2 + 2FK > 0$, specializing to $\omega_{\mathrm{BD}} > -3/2$ for $F=\varphi, K=\omega_{\mathrm{BD}}/\varphi$. Exact differentiation gives $\frac{d}{d\varphi}[A^4 V + \hat\rho A] = A^4[V' + 4(A'/A)V] + \hat\rho A'$, with Weyl-flatness iff $A V' + 4 A' V = 0$ ($V \propto A^{-4}$). When $Z(\varphi) = 3 + S\varphi/\varphi_0$ ($S > 0$), $d(\alpha_{\mathrm{can}}^2)/d\varphi = -S/[4\varphi_0(3+S\varphi/\varphi_0)^2] < 0$.
+  \item For arbitrary $A,B \in \R$ and $v \in \R^4$, the $4\times 4$ disformal metric satisfies
+  \begin{equation}
+    \det(g_{\mathrm{mat}}) = -A^6\bigl(A^2 - 2 B X\bigr),
+    \qquad (g_{\mathrm{mat}}^{-1})^{\mu\nu} = \frac{1}{A^2}\left[\eta^{\mu\nu} - \frac{B}{A^2 - 2 B X} v^\mu v^\nu\right],
+  \end{equation}
+  preserving Lorentzian signature ($\det < 0$) for $A \neq 0$ iff $2BX < A^2$, with exact matrix product $g_{\mathrm{mat}}\cdot g_{\mathrm{mat}}^{-1} = I_4$. Moreover, density-dependent kinetic renormalization $\alpha_{\mathrm{eff}}^2(\rho) = (Z_0 + \beta_D \rho)^{-1}$ ($\beta_D > 0$) has strictly negative slope on $\rho \ge 0$ and vanishes as $\rho \to \infty$.
+  \item In Bellini--Sawicki linear Horndeski space, $c_T^2 = 1 + \alpha_T = 1 \iff \alpha_T = 0$, $\alpha_K > 0 \implies D = \alpha_K + \frac{3}{2}\alpha_B^2 > 0$, and the gravitational slip locks to $\eta = 1$ whenever $\gamma_c = 0$ or $\alpha_B + 2\gamma_c = 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: jordan\_\allowbreak to\_\allowbreak einstein\_\allowbreak kinetic\_\allowbreak positivity, einstein\_\allowbreak A4\_\allowbreak effective\_\allowbreak potential\_\allowbreak hasDerivAt, weyl\_\allowbreak invariant\_\allowbreak potential\_\allowbreak exact\_\allowbreak lock, conformal\_\allowbreak anti\_\allowbreak screening\_\allowbreak general\_\allowbreak criterion, disformal\_\allowbreak metric\_\allowbreak det\_\allowbreak and\_\allowbreak sherman\_\allowbreak morrison\_\allowbreak inverse, disformal\_\allowbreak kinetic\_\allowbreak renormalization\_\allowbreak screening, horndeski\_\allowbreak unitary\_\allowbreak stability\_\allowbreak and\_\allowbreak slip\_\allowbreak lock}.)\par}
+\end{theorem}
+
+\subsection{Universal PPN, DEF, Clock, and WEP Observables}
+
+Parameterizing any scalar--tensor theory by $(\alpha_0, \beta_0, d_e)$ in Damour--Esposito-Far\`ese (DEF) conventions~\cite{DamourEF1992}, $\gamma_{\mathrm{PPN}} = (1-\alpha_0^2)/(1+\alpha_0^2)$, $\beta_{\mathrm{PPN}} = 1 + \beta_0\alpha_0^2/[2(1+\alpha_0^2)^2]$, $G_{\mathrm{eff}}/G_* = 1+\alpha_0^2$, $k_\alpha = d_e\alpha_0/(1+\alpha_0^2)$, and $\eta_{\mathrm{WEP}}(\Delta Q_e) = d_e\alpha_0\Delta Q_e/(1+\alpha_0^2)$, \texttt{LeanScalarTensor.\allowbreak Observables} proves global $-1 < \gamma_{\mathrm{PPN}} \le 1$, sign equivalence $\beta_{\mathrm{PPN}} < 1 \iff \beta_0 < 0$ ($\alpha_0 \neq 0$), the universal conformal dilaton lock ($d_e = 2\alpha_0 \implies k_\alpha = 1-\gamma_{\mathrm{PPN}},\, \eta_{\mathrm{WEP}} = (1-\gamma_{\mathrm{PPN}})\Delta Q_e$), and exact inversion of experimental ceilings ($\varepsilon_{\mathrm{Cas}}, \varepsilon_{\mathrm{clk}}, \varepsilon_{\mathrm{WEP}}$) into model bounds (\texttt{ppn\_\allowbreak def\_\allowbreak clock\_\allowbreak wep\_\allowbreak universal\_\allowbreak interlocks}, \texttt{experimental\_\allowbreak exclusion\_\allowbreak ladder\_\allowbreak general}).
+
+%======================================================================
+\section{\texttt{LeanThClock}: $^{229}\mathrm{Th}$ Nuclear-Clock and Atom-Gradiometer Pipeline}
+\label{sec:leanthclock}
+%======================================================================
+
+Precision $^{229}\mathrm{Th}$ nuclear-isomer laser spectroscopy~\cite{Peik2021,Tiedau2024,Zhang2024JILA} ($K_{\mathrm{Th}} \sim 5900$--$10^4$) and long-baseline $^{87}\mathrm{Sr}$ atom gradiometers (\texttt{AION}~\cite{Badurina2020AION}, \texttt{MAGIS-100}~\cite{Abe2021MAGIS}, \texttt{AEDGE}~\cite{ElNeaj2020AEDGE}) directly probe misalignment conformal dilaton dark matter~\cite{DamourDonoghue2010} along the zero-free-parameter rigid coupling line $|d_e(S)| = 2/\sqrt{3+S}$.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth]
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=south, font=\small\bfseries] at (3.0,3.85) {(a) Virial Halo Asymmetric Lineshape};
+    \draw[->, thick] (0,0) -- (6.2,0) node[right] {\small $u = \frac{\omega - m}{\Delta\omega_v}$};
+    \draw[->, thick] (0,0) -- (0,3.2) node[above] {\small PSD $S(u) = \sqrt{u}\,e^{-u}$};
+    \draw[very thick, blue!70!black, domain=0.005:3.4, samples=120]
+      plot ({1.65*\x}, {5.4*sqrt(\x)*exp(-\x)});
+    \draw[dashed, red!70!black] (0.825,0) -- (0.825,2.316) -- (0,2.316);
+    \fill[red!70!black] (0.825,2.316) circle (2.2pt);
+    \node[below, font=\scriptsize] at (0.825,-0.06) {$u = \tfrac{1}{2}$};
+    \node[right, red!70!black, font=\scriptsize, align=left] at (1.05,2.42) {Unique Global Peak\\$\Delta\omega_{\mathrm{peak}} = \tfrac{1}{4}mv_0^2$};
+    \node[blue!70!black, font=\scriptsize, align=left] at (3.9,1.25) {Asymmetric Virial Tail\\$(e^{-\Delta\omega/\Delta\omega_v})$};
+    \foreach \x/\lab in {1.65/1, 3.30/2, 4.95/3} {
+      \draw (\x,0.06) -- (\x,-0.06) node[below, font=\scriptsize] {$\lab$};
+    }
+  \end{scope}
+
+  \begin{scope}[shift={(8.8,0)}]
+    \node[anchor=south, font=\small\bfseries] at (2.9,3.85) {(b) Gradiometer Envelope \& Resonances};
+    \draw[->, thick] (0,0) -- (6.0,0) node[right] {\small $\log_{10} m$};
+    \draw[->, thick] (0,0) -- (0,3.2) node[above] {\small $\log_{10} G(m,T,L)$};
+    \draw[dashed, gray!80, thick] (0.2,0.2) -- (1.8,2.2) -- (4.0,2.2) -- (5.6,0.6);
+    \draw[very thick, teal!70!black, domain=0.25:5.5, samples=160]
+      plot (\x, {(\x < 1.8 ? (0.2 + (\x-0.2)*1.25 - 0.12*(sin(deg(5*\x)))^2) : (\x < 4.0 ? (2.2 - 0.55*(sin(deg(6.2*(\x-1.8))))^2) : (2.2 - (\x-4.0) - 0.35*(sin(deg(6.2*(\x-1.8))))^2)))});
+    \node[font=\scriptsize, rotate=49, gray!60!black] at (0.88,1.38) {$m^2 T^2 L$};
+    \node[font=\scriptsize, above, teal!70!black] at (2.9,2.26) {Ceiling $4L$};
+    \node[font=\scriptsize, rotate=-45, gray!60!black] at (4.85,1.58) {$8/m$};
+    \draw[dotted, thick] (1.8,0) -- (1.8,2.2) node[pos=0, below, font=\scriptsize] {$\pi/T$};
+    \draw[dotted, thick] (4.0,0) -- (4.0,2.2) node[pos=0, below, font=\scriptsize] {$\pi/L$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Exact analytic envelopes proved in \texttt{LeanThClock}: \textbf{(a)} normalized Maxwell--Boltzmann virial halo PSD $S(u) = \sqrt{u}\,e^{-u}$ peaking uniquely at $u = 1/2$ ($\Delta\omega_{\mathrm{peak}} = \frac{1}{4}mv_0^2$) with one-sided high-frequency tail (\texttt{maxwell\_\allowbreak boltzmann\_\allowbreak halo\_\allowbreak psd\_\allowbreak unique\_\allowbreak peak}); \textbf{(b)} Mach--Zehnder atom-gradiometer transfer response $|G(m,T,L)| = \frac{8}{m}\sin^2(mT/2)|\sin(mL/2)|$ bounded universally by $m^2T^2L$, $4L$, and $8/m$ with resonance $G(\pi/T,T,L) = \frac{8T}{\pi}|\sin\frac{\pi L}{2T}|$ (\texttt{gradiometer\_\allowbreak envelope\_\allowbreak and\_\allowbreak resonance\_\allowbreak peaks}).}
+\label{fig:clock-aion}
+\end{figure}
+
+\subsection{Virial Halo Lineshape, Rayleigh Stochastic Penalty, and Exact Integral Transfer}
+
+In the Galactic halo ($v_0 \approx 220\,\mathrm{km/s}$, $\rho_{\mathrm{DM}} = 0.4\,\mathrm{GeV/cm}^3$, Damour--Donoghue~\cite{DamourDonoghue2010} scale $\kappa_{\mathrm{DM}} := \sqrt{2\rho_{\mathrm{DM}}}/M_P \approx 7.20 \times 10^{-31}\,\mathrm{eV}$), superposition of virialized waves yields both an asymmetric one-sided power spectrum $S(u) = \sqrt{u}\,e^{-u}$ ($u = (\omega - m)/\Delta\omega_v$, $\Delta\omega_v = \frac{1}{2}mv_0^2$) and a Rayleigh-distributed local field amplitude $a \in [0,\infty)$ ($p(a) = 2ae^{-a^2}$, $F(a) = 1 - e^{-a^2}$)~\cite{Centers2021,FosterRoddSafdi2018} inside coherence times $T_{\mathrm{int}} < \tau_{\mathrm{coh}} = 2\pi/(mv_0^2)$. Simultaneously, integrating the modulated transition frequency shift $\delta\omega_A(t) = \KTh\text{ or }K_A\omega_A\frac{\delta\alpha}{\alpha}\cos(mt+\phi)$ across two $T$-interrogation Mach--Zehnder gradiometers separated by baseline $L$ evaluates identically via the Fundamental Theorem of Calculus.
+
+\begin{theorem}[Virial Halo PSD, Rayleigh Penalties, Exact Gradiometer Integral, and Benchmarks]
+\label{thm:thclock-all}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For $S > -3$, $d_e(S)^2 = 4/(3+S)$ and $\Delta\nu/\nu|_{\mathrm{Th}} = \frac{2\KTh\sqrt{2\rho_{\mathrm{DM}}}}{m M_P \sqrt{3+S}}$. The virial PSD $S(u) = \sqrt{u}\,e^{-u}$ ($u > 0$) has derivative $\frac{1-2u}{2\sqrt{u}}e^{-u}$ and global maximum at $u = 1/2$ ($\Delta\omega_{\mathrm{peak}} = \frac{1}{4}mv_0^2$).
+  \item The Rayleigh PDF satisfies $\frac{d}{da}[-e^{-a^2}] = p(a)$ ($\int_0^\infty p = 1$) and $\frac{d}{da}[-(a^2+1)e^{-a^2}] = a^2 p(a)$ ($\mathbb{E}[a^2] = 1$), with coherent-integration ($T < \tau_{\mathrm{coh}}$) quantile degradation bounded purely by $e^x > 1 + x$ as $4 < a_{95}^{-1} < 5$ ($95\%\text{ CL}$, numerically $4.415\times$) and $3 < a_{90}^{-1} < 10/3$ ($90\%\text{ CL}$, numerically $3.081\times$), transitioning across $(T\tau_{\mathrm{coh}})^{1/4}/T^{1/2} = (\tau_{\mathrm{coh}}/T)^{1/4}$ for $T > \tau_{\mathrm{coh}}$.
+  \item Via Mathlib \texttt{intervalIntegral}, the two-gradiometer differential cosine integral evaluates identically for all $m \neq 0$ to $\frac{8}{m}\sin^2\frac{mT}{2}\sin\frac{mL}{2}\cos\bigl(m(t_0 + T + \frac{L}{2}) + \phi\bigr)$, respecting global ceilings $\min(m^2 T^2 L,\, 4L,\, 8/m)$ (Figure~\ref{fig:clock-aion}(b)).
+  \item \textbf{Parameter-Free Dual-Channel Discriminator:} Forming the ratio of simultaneous $^{229}\mathrm{Th}$ nuclear and $^{87}\mathrm{Sr}$ optical/gradiometer signals ($K_{\mathrm{Sr}} = 2$) cancels $S$, $\rho_{\mathrm{DM}}$, $m$, $M_P$, and the random local Rayleigh draw $a_{\mathrm{stoch}}$ identically:
+  \begin{equation}
+    \frac{a_{\mathrm{stoch}}\,(\Delta\nu/\nu)_{\mathrm{Th}}}{a_{\mathrm{stoch}}\,(\Delta\nu/\nu)_{\mathrm{Sr}}} = \frac{\KTh}{2} \in \{2950,\, 5000\} \quad (\KTh \in \{5900,\, 10^4\}).
+  \end{equation}
+  \item For $\kappa_{\mathrm{DM}} \in (7.19,7.21)\times 10^{-31}\,\mathrm{eV}$, Series~P1-I's~\cite{SeriesP1I} $S = 5.5\times 10^{11}, m = 10^{-18}\,\mathrm{eV}$ target yields $|\Delta\alpha/\alpha| \in (1.93,1.95)\times 10^{-18}$ and coherent $^{229}\mathrm{Th}$ shift $> 1.1\times 10^{-14}$ ($K_{\mathrm{Th}}=5900$) or $> 1.9\times 10^{-14}$ ($K_{\mathrm{Th}}=10^4$); LMT optical gradiometers ($K_A = 2, \omega_A = 1.775\,\mathrm{eV}, n_{\mathrm{LMT}} = 1000$) yield $\Delta\Phi_{\mathrm{peak}} > 9\times 10^{-9}\,\mathrm{rad}$ at \texttt{AION-100/MAGIS-100} ($m = 1.45\times 10^{-15}\,\mathrm{eV}$) and $\Delta\Phi_{\mathrm{peak}} > 1.5\,\mathrm{rad}$ at space \texttt{AEDGE} ($m = 4\times 10^{-18}\,\mathrm{eV}$).
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: uldm\_\allowbreak rigid\_\allowbreak coupling\_\allowbreak and\_\allowbreak th229\_\allowbreak shift, maxwell\_\allowbreak boltzmann\_\allowbreak halo\_\allowbreak psd\_\allowbreak unique\_\allowbreak peak, rayleigh\_\allowbreak stochastic\_\allowbreak pdf\_\allowbreak and\_\allowbreak unit\_\allowbreak second\_\allowbreak moment, stochastic\_\allowbreak degradation\_\allowbreak and\_\allowbreak incoherent\_\allowbreak crossover, th229\_\allowbreak paper2\_\allowbreak benchmarks\_\allowbreak certified, mach\_\allowbreak zehnder\_\allowbreak gradiometer\_\allowbreak exact\_\allowbreak intervalIntegral, gradiometer\_\allowbreak envelope\_\allowbreak and\_\allowbreak resonance\_\allowbreak peaks, dual\_\allowbreak channel\_\allowbreak th229\_\allowbreak sr87\_\allowbreak parameter\_\allowbreak free\_\allowbreak discriminator, aion\_\allowbreak magis\_\allowbreak aedge\_\allowbreak certified\_\allowbreak benchmarks}.)\par}
+\end{theorem}
+
+Table~\ref{tab:thclock-cli} displays the exact benchmark table output by \texttt{lake env lean --run LeanThClock/\allowbreak Main.\allowbreak lean} (executable target \texttt{th229-\allowbreak clock-\allowbreak pipeline}).
+
+\begin{table}[t]
+\centering
+\caption{Certified $^{229}\mathrm{Th}$ nuclear-clock and $^{87}\mathrm{Sr}$ \texttt{AION/MAGIS/AEDGE} signal benchmarks along $|d_e(S)| = 2/\sqrt{3+S}$ computed directly by \texttt{LeanThClock/Main.lean} (\texttt{th229-clock-pipeline}, pure Lean~4).}
+\label{tab:thclock-cli}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Benchmark / Detector & $m$ (eV) / $f_{\mathrm{osc}}$ (Hz) & $\tau_{\mathrm{coh}}$ (s) & Coherent Signal & $95\%$ CL Stoch ($a_{95}$) \\
+\midrule
+Sub-mm DM ($S=1$) & $3.4\times 10^{-3}$ / $8.22\times 10^{11}$ & $2.26\times 10^{-6}$ & $|\Delta\alpha/\alpha| = 2.12\times 10^{-28}$ & $2.83\times 10^{-25}$ ($\KTh=5900$) \\
+Sub-meV DM ($S=100$) & $1.0\times 10^{-3}$ / $2.42\times 10^{11}$ & $7.68\times 10^{-6}$ & $|\Delta\alpha/\alpha| = 1.42\times 10^{-28}$ & $1.90\times 10^{-25}$ ($\KTh=5900$) \\
+PTB/WEP Edge & $10^{-20}$ / $2.42\times 10^{-6}$ & $7.68\times 10^{11}$ & $|\Delta\nu/\nu|_{\mathrm{Th}} = 1.15\times 10^{-12}$ & $2.59\times 10^{-13}$ ($\KTh=5900$) \\
+$^{229}\mathrm{Th}$ Target ($5.5\times 10^{11}$) & $10^{-18}$ / $2.42\times 10^{-4}$ & $7.68\times 10^{9}$ & $|\Delta\nu/\nu|_{\mathrm{Th}} = 1.15\times 10^{-14}$ & $2.59\times 10^{-15}$ ($\KTh=5900$) \\
+Space Clock ($5.5\times 10^{11}$) & $10^{-17}$ / $2.42\times 10^{-3}$ & $7.68\times 10^{8}$ & $|\Delta\nu/\nu|_{\mathrm{Th}} = 1.15\times 10^{-15}$ & $2.59\times 10^{-16}$ ($\KTh=5900$) \\
+\midrule
+\texttt{AION/MAGIS-100} ($100\,\mathrm{m}$) & $1.45\times 10^{-15}$ / $0.351$ & $5.30\times 10^{6}$ & $\Delta\Phi = 9.64\times 10^{-9}\,\mathrm{rad}$ & $2.18\times 10^{-9}\,\mathrm{rad}$ \\
+\texttt{AION-km} ($1\,\mathrm{km}$) & $1.45\times 10^{-16}$ / $0.0351$ & $5.30\times 10^{7}$ & $\Delta\Phi = 9.64\times 10^{-7}\,\mathrm{rad}$ & $2.18\times 10^{-7}\,\mathrm{rad}$ \\
+Space \texttt{AEDGE} ($4.4\times 10^7\,\mathrm{m}$) & $4.0\times 10^{-18}$ / $9.67\times 10^{-4}$ & $1.92\times 10^{9}$ & $\Delta\Phi = 1.537\,\mathrm{rad}$ & $0.348\,\mathrm{rad}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Pure-Lean Empirical, Raw-Data, and Discovery-Protocol CLI Ecosystem}
+\label{sec:cli-ecosystem}
+%======================================================================
+
+Building directly on the zero-Python architecture pioneered in \texttt{LeanKovacic} and \texttt{LeanThClock}, \texttt{lean/lakefile.toml} compiles \textbf{seven native Lean~4 CLI executables}---two standalone symbolic/signal calculators plus five domain-specific \texttt{WekkSut} executables driving the empirical, raw-data, submillimeter, and blind-protocol results across \textbf{Series~E1}~\cite{SeriesE1I,SeriesE1II,SeriesE1III}. Table~\ref{tab:cli-ecosystem} summarizes every executable target, its root Lean module, numerical kernel, and verified data provenance.
+
+\begin{table}[t]
+\centering
+\caption{Complete $7$-binary pure-Lean CLI ecosystem configured in \texttt{lean/lakefile.toml} (zero Python dependencies at runtime). On macOS toolchains lacking \texttt{\_\_DATA\_CONST} linker flags, every target also executes identically via \texttt{lake env lean --run <Root>.lean}.}
+\label{tab:cli-ecosystem}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Executable Name & Lean Root Module & Symbolic / Numerical Kernel & Corpus Anchor \\
+\midrule
+\texttt{leankovacic} & \texttt{LeanKovacic.Main} & Auto partial-fraction $\ordInf$, $E_c^{(2,3)}$ \& Case 1--4 classifier & \textbf{S1-I}, \textbf{M2-I}~\cite{SeriesM2I} \\
+\texttt{th229-clock-pipeline} & \texttt{LeanThClock.Main} & $^{229}\mathrm{Th}$ virial/Rayleigh \& \texttt{AION/MAGIS/AEDGE} signal tables & \textbf{S1-I}, \textbf{E1-III}~\cite{SeriesE1III} \\
+\midrule
+\texttt{wekk-data-pipeline} & \texttt{WekkSut.RealDataCLI} & 1-sided MICROSCOPE, DESI DR1, ESPRESSO, $^{229}\mathrm{Th}$, E\"ot-Wash, PSR & \textbf{E1-I}~\cite{SeriesE1I} \\
+\texttt{wekk-cov-gw-tov} & \texttt{WekkSut.CovGWTovMCMC\_CLI} & $13\times 13$ $LDL^\top$ DR2, NANOGrav/LISA/ET PLS, RK4 TOV+$k_2$, 4-chain MCMC & \textbf{E1-I}~\cite{SeriesE1I} \\
+\texttt{wekk-raw-ingest} & \texttt{WekkSut.RawPublicDataCLI} & Byte-level IEEE-754 \texttt{.npy}/text ingestion (\texttt{data/\allowbreak MANIFEST.\allowbreak sha256}, 9/9) & \textbf{E1-I}~\cite{SeriesE1I} \\
+\texttt{wekk-submm-dm} & \texttt{WekkSut.SubmmDarkMatterCLI} & Trace-anomaly reheating, $300/4\,\mathrm{K}$ Lifshitz+$12.5\,\mu\mathrm{m}$ sub-gap, $(m_\psi,S)$ map & \textbf{E1-II}~\cite{SeriesE1II} \\
+\texttt{wekk-discovery-protocol} & \texttt{WekkSut.ProtocolSimulatorCLI} & 4-gate pre-registered blind simulator ($n=2{,}000$ trials/ensemble) & \textbf{E1-III}~\cite{SeriesE1III} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Crucially, \texttt{wekk-raw-ingest} parses unmodified public collaboration files directly inside compiled Lean~4 code---\texttt{desi\_dr2/} Cobaya mean and $13\times 13$ covariance matrices, \texttt{gw170817/} \texttt{LIGO-P1800061-v11} ($3{,}952$ posterior samples), \texttt{nanograv15/} Zenodo~\texttt{10344086} little-endian IEEE-754 \texttt{.npy} KDE arrays ($2{,}400{,}128$-byte 3D tensor), and \texttt{eotwash/Data.txt} ($87$ torsion points)---eliminating external parsing libraries while inheriting formal memory-layout and statistical theorems from \texttt{WekkSut.\allowbreak RawPublicDataIngestion}~\cite{SeriesE1I}.
+
+%======================================================================
+\section{WEKK-SUT Integration Bridge and 420-Declaration Kernel Audit Ledger}
+\label{sec:audit}
+%======================================================================
+
+While \texttt{LeanKovacic}, \texttt{LeanScalarTensor}, and \texttt{LeanThClock} depend strictly on Mathlib, \texttt{WekkSut.\allowbreak Pillar5PackagesBridge} formally verifies that WEKK-SUT's minimal conformal coupling, disformal bypass, ULDM coupling line, and pre-repair/repaired Kovacic potentials instantiate their generic interfaces identically. Across the complete repository, \texttt{lean/AxiomAudit.lean} kernel-checks \textbf{$420$ audited declarations}---\textbf{$392$} across \textbf{$30$ \texttt{WekkSut} proof modules}, \textbf{$10$} in \texttt{LeanKovacic}, \textbf{$9$} in \texttt{LeanScalarTensor}, and \textbf{$9$} in \texttt{LeanThClock}---with zero \texttt{sorryAx}, zero custom axioms, and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Tables~\ref{tab:audit-summary} and~\ref{tab:lean-map-p7} summarize the complete 4-library corpus and index the $32$ standalone-package and integration-bridge theorems anchored directly in Theorems~\ref{thm:leankovacic-pf}--\ref{thm:thclock-all}.
+
+\begin{table}[t]
+\centering
+\caption{Complete $420$-declaration kernel audit breakdown across the four Lake libraries in \texttt{lean/lakefile.toml} and all six publication series verified via \texttt{lean/AxiomAudit.lean}.}
+\label{tab:audit-summary}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Lake Library / Track & Audited Decls & Proof Modules & Active Series Coverage \& Highlights \\
+\midrule
+\texttt{LeanKovacic} & $10$ & $4$ (+ \texttt{Main}) & \textbf{S1-I}: Auto partial-frac $\ordInf$, $E_c^{(2,3)}$, Case 1--4, Riccati--Wronskian \\
+\texttt{LeanScalarTensor} & $9$ & $3$ & \textbf{S1-I}: General $Z_{\mathrm{EF}}$, $4\times 4$ disformal det/inverse, PPN/DEF/WEP locks \\
+\texttt{LeanThClock} & $9$ & $2$ (+ \texttt{Main}) & \textbf{S1-I}: $^{229}\mathrm{Th}$ virial PSD, Rayleigh penalty, \texttt{intervalIntegral} AION/AEDGE \\
+\texttt{WekkSut} & $392$ & $30$ (+ $5$ CLIs) & \textbf{M1}~\cite{SeriesM1I,SeriesM1II}, \textbf{M2}~\cite{SeriesM2I,SeriesM2II,SeriesM2III}, \textbf{P1}~\cite{SeriesP1I,SeriesP1II,SeriesP1III}, \textbf{E1}~\cite{SeriesE1I,SeriesE1II,SeriesE1III}, \textbf{H1}~\cite{SeriesH1I}, Bridge ($4$) \\
+\midrule
+\textbf{Total Audited Suite} & \textbf{$420$} & \textbf{$39$ Files + $7$ CLIs} & \textbf{Zero \texttt{sorry}, zero custom axioms, zero Python runtime dependencies} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{All $28$ standalone-package declarations (\texttt{LeanKovacic}, \texttt{LeanScalarTensor}, \texttt{LeanThClock}) plus $4$ \texttt{WekkSut.Pillar5PackagesBridge} instantiation proofs ($32$ declarations) inside the $420$-declaration \texttt{lean/AxiomAudit.lean} suite.}
+\label{tab:lean-map-p7}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{4.3cm}p{4.3cm}p{6.2cm}@{}}
+\toprule
+Result / Component & Module & Lean~4 Audited Identifier \\
+\midrule
+Rational $\sqrt{q}$ soundness \& completeness & \texttt{LeanKovacic.\allowbreak PartialFraction} & \texttt{ratSqrt\_\allowbreak sound}, \texttt{ratSqrt\_\allowbreak complete} \\
+Auto $\ordInf$, $b_\infty$ \& Fuchsian cancellation & \texttt{LeanKovacic.\allowbreak PartialFraction} & \texttt{laurent\_\allowbreak order\_\allowbreak inf\_\allowbreak benchmarks} \\
+Order-2 Case-2 exponents \& Case-3 kill & \texttt{LeanKovacic.\allowbreak Exponents} & \texttt{case2\_\allowbreak order2\_\allowbreak integer\_\allowbreak exponents\_\allowbreak iff}, \texttt{case3\_\allowbreak degree\_\allowbreak nonneg\_\allowbreak int\_\allowbreak obstruction} \\
+Auto $\mathrm{SL}_2(\C)$ Case-4 \& Case-2/3 certificates & \texttt{LeanKovacic.\allowbreak Classifier} & \texttt{certifies\_\allowbreak classic\_\allowbreak sl2\_\allowbreak potentials}, \texttt{certifies\_\allowbreak fuchsian\_\allowbreak case2\_\allowbreak case3\_\allowbreak kill}, \texttt{accepts\_\allowbreak repaired\_\allowbreak wekk\_\allowbreak slot\_\allowbreak and\_\allowbreak bessel\_\allowbreak limits} \\
+Riccati$\leftrightarrow$Schr\"odinger, Wronskian \& Liouville & \texttt{LeanKovacic.\allowbreak Analysis} & \texttt{riccati\_\allowbreak schrodinger\_\allowbreak equivalence\_\allowbreak hasDerivAt}, \texttt{case1\_\allowbreak case2\_\allowbreak liouvillian\_\allowbreak certificate\_\allowbreak sound} \\
+\midrule
+Kinetic $>0$, $A^4V$, Weyl lock \& anti-screen & \texttt{LeanScalarTensor.\allowbreak ConformalFrame} & \texttt{jordan\_\allowbreak to\_\allowbreak einstein\_\allowbreak kinetic\_\allowbreak positivity}, \texttt{einstein\_\allowbreak A4\_\allowbreak effective\_\allowbreak potential\_\allowbreak hasDerivAt}, \texttt{weyl\_\allowbreak invariant\_\allowbreak potential\_\allowbreak exact\_\allowbreak lock}, \texttt{conformal\_\allowbreak anti\_\allowbreak screening\_\allowbreak general\_\allowbreak criterion} \\
+Exact $4\times 4$ disformal $\det$ \& inverse & \texttt{LeanScalarTensor.\allowbreak DisformalScreening} & \texttt{disformal\_\allowbreak metric\_\allowbreak det\_\allowbreak and\_\allowbreak sherman\_\allowbreak morrison\_\allowbreak inverse} \\
+Disformal screening \& Horndeski slip lock & \texttt{LeanScalarTensor.\allowbreak DisformalScreening} & \texttt{disformal\_\allowbreak kinetic\_\allowbreak renormalization\_\allowbreak screening}, \texttt{horndeski\_\allowbreak unitary\_\allowbreak stability\_\allowbreak and\_\allowbreak slip\_\allowbreak lock} \\
+PPN/DEF/clock/WEP interlocks \& floors & \texttt{LeanScalarTensor.\allowbreak Observables} & \texttt{ppn\_\allowbreak def\_\allowbreak clock\_\allowbreak wep\_\allowbreak universal\_\allowbreak interlocks}, \texttt{experimental\_\allowbreak exclusion\_\allowbreak ladder\_\allowbreak general} \\
+\midrule
+Rigid $|d_e|$, virial PSD \& Rayleigh moments & \texttt{LeanThClock.\allowbreak HaloLineshape} & \texttt{uldm\_\allowbreak rigid\_\allowbreak coupling\_\allowbreak and\_\allowbreak th229\_\allowbreak shift}, \texttt{maxwell\_\allowbreak boltzmann\_\allowbreak halo\_\allowbreak psd\_\allowbreak unique\_\allowbreak peak}, \texttt{rayleigh\_\allowbreak stochastic\_\allowbreak pdf\_\allowbreak and\_\allowbreak unit\_\allowbreak second\_\allowbreak moment} \\
+$90\%/95\%$ CL Rayleigh penalty \& P1-I targets & \texttt{LeanThClock.\allowbreak HaloLineshape} & \texttt{stochastic\_\allowbreak degradation\_\allowbreak and\_\allowbreak incoherent\_\allowbreak crossover}, \texttt{th229\_\allowbreak paper2\_\allowbreak benchmarks\_\allowbreak certified} \\
+Exact gradiometer, envelopes \& ratio & \texttt{LeanThClock.\allowbreak Interferometer} & \texttt{mach\_\allowbreak zehnder\_\allowbreak gradiometer\_\allowbreak exact\_\allowbreak intervalIntegral}, \texttt{gradiometer\_\allowbreak envelope\_\allowbreak and\_\allowbreak resonance\_\allowbreak peaks}, \texttt{dual\_\allowbreak channel\_\allowbreak th229\_\allowbreak sr87\_\allowbreak parameter\_\allowbreak free\_\allowbreak discriminator}, \texttt{aion\_\allowbreak magis\_\allowbreak aedge\_\allowbreak certified\_\allowbreak benchmarks} \\
+\midrule
+WEKK-SUT SM, disformal, ULDM \& Kovacic bridge & \texttt{WekkSut.\allowbreak Pillar5PackagesBridge} & \texttt{wekk\_\allowbreak sm\_\allowbreak instantiates\_\allowbreak leanScalarTensor}, \texttt{wekk\_\allowbreak disformal\_\allowbreak instantiates\_\allowbreak leanScalarTensor}, \texttt{wekk\_\allowbreak uldm\_\allowbreak instantiates\_\allowbreak leanThClock}, \texttt{wekk\_\allowbreak kovacic\_\allowbreak instantiates\_\allowbreak leanKovacic} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+Together, \texttt{LeanKovacic}, \texttt{LeanScalarTensor}, \texttt{LeanThClock}, and the $30$-module \texttt{WekkSut} core elevate mathematical-relativity and modified-gravity formalization from isolated single-model verifications into an integrated, reusable Lean~4 software platform paired with seven native pure-Lean CLI executables. Every symbolic differential-Galois certificate, $4\times 4$ conformal/disformal identity, PPN/WEP bound, virial halo peak, Rayleigh stochastic factor, $^{229}\mathrm{Th}$/\texttt{AION/MAGIS/AEDGE} transfer response, compensated-compactness $C^0$ obstruction~\cite{SeriesM1I,SeriesM1II}, holographic Page curve~\cite{SeriesM2III}, empirical covariance/MCMC likelihood~\cite{SeriesE1I,SeriesE1II,SeriesE1III}, and 6D/11D anomaly-cancellation theorem~\cite{SeriesH1I} is unified inside \texttt{lean/AxiomAudit.lean} across $420$ kernel-audited declarations ($392$ in \texttt{WekkSut} + $28$ standalone) with zero \texttt{sorry}, zero custom axioms, and zero Python dependencies.
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

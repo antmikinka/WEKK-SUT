@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\emergencystretch=2.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ghat}{\hat{g}}
+\newcommand{\Rhat}{\hat{R}}
+\newcommand{\shat}{\hat{s}}
+\newcommand{\nablahat}{\hat{\nabla}}
+\newcommand{\boxhat}{\hat{\Box}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sech}{\operatorname{sech}}
+
+\title{\texorpdfstring{\textbf{Exact Integrability, Differential-Galois Sensitivity, and Inverse-Kovacic Design of Five-Dimensional Scalar--Tensor Braneworlds}\\[0.4em]
+\large Flat-Base Quadrature, Curved-Slice Noether Conservation, Universal Kovacic Factorization, and the Certified \texttt{LeanKovacic} Engine}{Exact Integrability, Differential-Galois Sensitivity, and Inverse-Kovacic Design of 5D Braneworlds}}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a complete integrability, Kaluza--Klein localization, and inverse differential-Galois classification for five-dimensional warped scalar--tensor gravity with an arbitrary running Brans--Dicke coupling function $\omega(\chi)$ and optional bulk scalar potential $V(\chi)$,
+\[
+  S_5 = \int d^5x\,\sqrt{-\ghat}\,\Bigl[\chi\,\Rhat - \frac{\omega(\chi)}{\chi}\,(\nablahat\chi)^2 - V(\chi)\Bigr],
+\]
+on warped four-dimensional Einstein slices $d\shat^2 = e^{2\sigma(y)}\,g_{\mu\nu}(x)\,dx^\mu dx^\nu + dy^2$ satisfying $R_{\mu\nu}(g) = \Lambda_4\,g_{\mu\nu}$ across all slice curvatures $\Lambda_4 \in \R$ ($\mathrm{dS}_4$, $\mathrm{Mink}_4$, and $\mathrm{AdS}_4$).
+First, we prove the exact contracted Bianchi identity and a $\Lambda_4$-independent canonical trace--scalar law showing that the Noether current $\mathcal{J}_5(y) := e^{4\sigma(y)}\chi'(y)\sqrt{3\omega(\chi(y))+4}$ is conserved identically for \emph{every} $\omega(\chi)$ and \emph{every} $\Lambda_4 \in \R$ if and only if $5V(\chi) - 3\chi V'(\chi) = 0$ (selecting $V(\chi) = 2\Lambda_5\chi^{5/3}$, including vacuum $V \equiv 0$).
+Second, for Ricci-flat slices ($\Lambda_4 = 0$), we recover the $\omega$-independent first integral $e^{4\sigma}(\chi' + 3\chi\sigma') = c_1$, integrate the vacuum inverse-scalar system $\omega(\chi) = a/\chi - b$ without ansatz in closed elementary quadrature form above the reality floor $\omega \ge -4/3$, and establish a sharp Kaluza--Klein graviton zero-mode normalizability dichotomy between the non-normalizable $F_+$ branch and the normalizable $F_-$ branch on a non-compact half-line.
+Third, for curved Einstein slices ($\Lambda_4 \neq 0$) at $V \equiv 0$, formalizing the full third-order-to-Riccati elimination inside Lean~4 resolves a delicate $1/\chi$ coefficient sensitivity in $R_1[W](\chi) = \frac{1}{\chi} + \frac{W'}{2W}$ ($W := 3\omega + 4$). With the exact $1/\chi$ term intact, the Schr\"odinger potential $\omega_{\mathrm{K}}[W]$ admits a \emph{universal} Kovacic logarithmic-derivative factorization $\omega_{\mathrm{K}}[W] = \tilde\omega_\pm^2 + \tilde\omega_\pm'$ with $\tilde\omega_\pm(\chi) = \frac{1}{2\chi} - \frac{W'(\chi)}{4W(\chi)} \pm \frac{\sqrt{W(\chi)}}{2\chi}$: Kovacic Case~1 holds iff $3\omega(\chi)+4 = R(\chi)^2$ is a rational square, while Case~2 ($G \subseteq D_\infty$) holds for all remaining non-square rational $\omega(\chi) \not\equiv -4/3$---including $\omega = a/\chi - b$, where $\ord_\infty(\omega_{\mathrm{K,true}}) \ge 2$ yields non-negative Case-2 degrees. Conversely, we prove a \emph{differential-Galois sensitivity theorem}: perturbing $1/\chi \mapsto 1$ creates an irregular pole at $\chi = \infty$ ($\omega_{\mathrm{K}}(\infty) = 1/4$) that drives all Case-2 candidate degrees strictly negative ($d = -3/2$ at $b = 4/3$; $d \in \{-5/2,-4,-1\}$ for $b \neq 4/3$) and forces $G = \SL_2(\C)$ uniformly across $(a\neq 0, b)$.
+Fourth, rewriting the curved-base constraint in the Einstein-frame warp cube $Z := \chi e^{3\sigma}$ and canonical phase $d\Theta := \frac{\sqrt{W(\chi)}}{2\chi}d\chi$ collapses the full nonlinear system to $(dZ/d\Theta)^2 = Z^2 + \frac{12\Lambda_4}{C_*^2}Z^4$, yielding exact closed-form $\mathrm{dS}_4$ ($\sinh$), $\mathrm{Mink}_4$ (exponential), and $\mathrm{AdS}_4$ ($\cosh$ Janus turnaround throat) solutions verified to $< 3\times 10^{-14}$ against direct 5D Runge--Kutta integration, a universal conformal Gudermannian inversion $\sqrt{3|\Lambda_4|}\,\tau = \arctan(\sinh\Theta)$, and three inverse-designed braneworld families.
+All $34$ theorems covering flat-base quadrature, curved-base integrability, differential-Galois sensitivity, designer braneworlds, and a certified \texttt{LeanKovacic} verifier are machine-checked in Lean~4 (\texttt{v4.14.0} + Mathlib) with zero \texttt{sorry} and zero custom axioms.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+%======================================================================
+
+Warped product metrics on four-dimensional Einstein bases,
+\begin{equation}
+\label{eq:warped-metric}
+  d\shat^2 = e^{2\sigma(y)}\,g_{\mu\nu}(x)\,dx^\mu dx^\nu + dy^2, \qquad R_{\mu\nu}(g) = \Lambda_4\,g_{\mu\nu},
+\end{equation}
+play a foundational role in Kaluza--Klein compactifications, Randall--Sundrum braneworlds ($\Lambda_4 = 0$)~\cite{RandallSundrum1999a,RandallSundrum1999b}, inflationary braneworld cosmology ($\Lambda_4 > 0$, $\mathrm{dS}_4$), Karch--Randall locally localized gravity ($\Lambda_4 < 0$, $\mathrm{AdS}_4$)~\cite{KarchRandall2001}, and holographic renormalization-group / Janus defect duals in $\mathrm{AdS}_5/\mathrm{CFT}_4$~\cite{DeWolfeFreedmanGubserKarch2000,BakGutperleHirano2003,Gubser2000}. When five-dimensional gravity is coupled non-minimally to a positive Brans--Dicke scalar field $\chi(y) > 0$ with a field-dependent kinetic coupling $\omega(\chi)$ and optional bulk potential $V(\chi)$~\cite{BransDicke1961,Bergmann1968,Wagoner1970,ChamblinReall1999},
+\begin{equation}
+\label{eq:action-5d}
+  S_5 = \int d^5x\,\sqrt{-\ghat}\,\Bigl[\chi\,\Rhat - \frac{\omega(\chi)}{\chi}\,(\nablahat\chi)^2 - V(\chi)\Bigr],
+\end{equation}
+the inverse-scalar coupling $\omega(\chi) = a/\chi - b$ ($a \neq 0$) arises naturally when combining a standard kinetic term $(\nablahat\chi)^2$ with a Brans--Dicke term $(\nablahat\chi)^2/\chi$. Understanding which couplings $\omega(\chi)$ admit closed-form Liouvillian curved-slice geometries via Kovacic's differential-Galois algorithm~\cite{Kovacic1986,Smith1984,AcostaHumanez2009}---and clarifying the boundary regularity of the accompanying singular ends (where running $\omega(\chi)=a/\chi - b$, $a > 0$, produces finite-distance exponential warp collapse $e^{2\sigma} \to 0$ as $\chi \to 0^+$, in contrast to the constant-$\omega$ power-law blow-up $e^{2\sigma} \propto u^{2\alpha_0(\kappa)}$ studied via $C^0$ compensated compactness in Series~M1-I~\cite{PaperM1I})---is the central integrability problem of five-dimensional scalar--tensor braneworlds.
+
+A striking computational lesson emerged when the curved-base ($\Lambda_4 \neq 0$, $V \equiv 0$) reduction to a rational Riccati equation $dw/d\chi = 3w^2 + R_1 w + R_0$ ($w := d\sigma/d\chi$) was formalized end-to-end inside the Lean~4 theorem prover~\cite{deMouraUllrich2021,Mathlib2020}. In an earlier preliminary derivation of the $\omega(\chi) = a/\chi - b$ system, combining $-\frac{w}{3\chi} + \frac{4w}{3\chi} = +\frac{1}{\chi}w$ had suffered a coefficient transcription slip replacing $+\frac{1}{\chi}$ by $+1$. That seemingly tiny change qualitatively alters the singularity of the associated Schr\"odinger potential at $\chi = \infty$, flipping a universally Kovacic Case-2 integrable system ($\ord_\infty \ge 2$) into a uniformly non-Liouvillian $\SL_2(\C)$ ODE ($\omega_{\mathrm{K}}(\infty) = 1/4$).
+
+Resolving that sensitivity yields a complete, unified integrability portrait across both flat and curved Einstein slices:
+\begin{enumerate}[label=\textbf{(\Roman*)}]
+  \item \textbf{Covariant Identities and Universal Canonical Conservation Law (Section~\ref{sec:conservation}).}
+  For \emph{arbitrary} differentiable $\omega(\chi)$ and \emph{all} $\Lambda_4 \in \R$ ($\mathrm{dS}_4$, $\mathrm{Mink}_4$, $\mathrm{AdS}_4$), combining the $(55)$, $(\mu\nu)$, and $\chi$ field equations cancels $\Lambda_4 e^{-2\sigma}$, $\sigma''$, and $\sigma'^2$ identically, proving that the canonical scalar Noether current
+  \begin{equation}
+  \label{eq:noether-j5}
+    \mathcal{J}_5(y) := e^{4\sigma(y)}\,\chi'(y)\,\sqrt{3\omega(\chi(y)) + 4} = C_* = \mathrm{const}
+  \end{equation}
+  is conserved on-shell in the non-ghost domain $W(\chi) := 3\omega(\chi) + 4 > 0$ if and only if $5V(\chi) - 3\chi V'(\chi) = 0$, i.e., $V(\chi) = 2\Lambda_5\chi^{5/3}$ (including vacuum $V \equiv 0$, Theorem~\ref{thm:bianchi-and-noether}).
+
+  \item \textbf{Flat-Base Exact Quadrature and Graviton Zero-Mode Dichotomy (Section~\ref{sec:flat-base}).}
+  For $\Lambda_4 = 0$ and $V \equiv 0$, we establish the $\omega$-independent first integral $e^{4\sigma}(\chi' + 3\chi\sigma') = c_1$ (Theorem~\ref{thm:IM-conservation}), prove the reality floor $\omega \ge -4/3$ and elementary closed-form warp quadrature $\sigma(\chi)$ for $\omega(\chi) = a/\chi - b$ (Proposition~\ref{prop:GEO-M1}), and classify four-dimensional Kaluza--Klein graviton zero-mode normalizability between the non-normalizable $F_+$ branch and the half-line normalizable $F_-$ branch (Proposition~\ref{prop:kk-zeromode}).
+
+  \item \textbf{General Functional-$\omega(\chi)$ Riccati Reduction, Universal Kovacic Factorization, and the $1/\chi$ Galois Sensitivity Theorem (Section~\ref{sec:kovacic-inverse}).}
+  For $V \equiv 0$ and $\Lambda_4 \neq 0$, we derive the exact radical-free Riccati equation $dw/d\chi = 3w^2 + R_1[W]w + R_0[W]$ (Theorem~\ref{thm:func-riccati}) and prove the universal identity
+  \begin{equation}
+  \label{eq:univ-kov-factor}
+    \omega_{\mathrm{K}}[W](\chi) = \tilde\omega_\pm(\chi)^2 + \tilde\omega_\pm'(\chi), \qquad
+    \tilde\omega_\pm(\chi) = \frac{1}{2\chi} - \frac{W'(\chi)}{4W(\chi)} \pm \frac{\sqrt{W(\chi)}}{2\chi}.
+  \end{equation}
+  Consequently, Kovacic Case~1 holds \emph{iff} $3\omega(\chi)+4 = R(\chi)^2$, while Case~2 ($G \subseteq D_\infty$) holds for \emph{every} non-square rational coupling $\omega(\chi) \not\equiv -4/3$, resolving $\omega = a/\chi - b$ cleanly into Case~2 (Theorem~\ref{thm:universal-kovacic}). Beside Fuchsian pole-order and genus criteria (Proposition~\ref{prop:fuchsian-genus}), Theorem~\ref{thm:kovacic-sensitivity} proves formally how the perturbed coefficient $R_1^{\mathrm{pert}}$ ($1$ in place of $1/\chi$) turns $\chi = \infty$ irregular and triggers uniform Case-4 $\SL_2(\C)$ non-integrability across every $(a \neq 0, b)$.
+
+  \item \textbf{Unified Master Curved-Slice Integration, Designer Families, and Certified \texttt{LeanKovacic} Engine (Sections~\ref{sec:master-sols}--\ref{sec:lean}).}
+  In the Einstein-frame warp cube $Z := \chi e^{3\sigma}$ and phase $d\Theta := \frac{\sqrt{W(\chi)}}{2\chi}d\chi$, the curved system collapses to $(dZ/d\Theta)^2 = Z^2 + \frac{12\Lambda_4}{C_*^2}Z^4$ with closed-form $\mathrm{dS}_4$ ($\sinh$), $\mathrm{Mink}_4$ (exponential), and $\mathrm{AdS}_4$ ($\cosh$ Janus) branches plus conformal Gudermannian inversion $\sqrt{3|\Lambda_4|}\,\tau = \arctan(\sinh\Theta)$ (Theorem~\ref{thm:master-trichotomy}). We construct three inverse-designed braneworld families (Section~\ref{sec:designer}) and verify all $34$ theorems across \texttt{WekkSut.\allowbreak LeanKovacicVerifier} and the \texttt{WekkSut} suite in Lean~4 with zero \texttt{sorry} and zero custom axioms (Section~\ref{sec:lean}).
+\end{enumerate}
+
+Companion papers establish the linearized fluctuation spectrum and genuine non-critical-potential $\SL_2(\C)$ obstructions (Series~M2-II~\cite{PaperM2II}), two-brane Goldberger--Wise radion stabilization and holographic $\mathrm{AdS}_5/\mathrm{CFT}_4$ entanglement (Series~M2-III~\cite{PaperM2III}), and the standalone reusable \texttt{LeanKovacic} library~\cite{Paper7}.
+
+%======================================================================
+\section{Covariant Field Equations and Universal Canonical Conservation Law}
+\label{sec:conservation}
+%======================================================================
+
+Consider the action~\eqref{eq:action-5d} on the smooth $C^2$ warped metric~\eqref{eq:warped-metric} in proper-distance gauge ($\ghat_{55} = +1$, $\ghat_{\mu\nu} = e^{2\sigma(y)}g_{\mu\nu}(x)$ with signature $(-,+,+,+,+)$ and $R_{\mu\nu}(g) = \Lambda_4 g_{\mu\nu}$), denoting $u := \sigma'(y)$, $p := \chi'(y)$, and primes $d/dy$. Varying~\eqref{eq:action-5d} with respect to $\ghat^{AB}$ at fixed $\chi$ (since $\omega(\chi)/\chi$ is metric-independent, no $\omega'(\chi)$ term enters the metric variation) and with respect to $\chi$ gives the covariant field equations:
+\begin{align}
+  \chi \hat{G}_{AB} &= \nablahat_A \nablahat_B \chi - \ghat_{AB} \boxhat\chi + \frac{\omega(\chi)}{\chi}\Bigl[\partial_A\chi\,\partial_B\chi - \frac{1}{2}\ghat_{AB}(\nablahat\chi)^2\Bigr] - \frac{1}{2}\ghat_{AB}V(\chi), \label{eq:5d-metric}\\
+  \Rhat + \frac{2\omega(\chi)}{\chi}\boxhat\chi &+ \frac{\omega'(\chi)\chi - \omega(\chi)}{\chi^2}(\nablahat\chi)^2 - V'(\chi) = 0, \label{eq:5d-scalar}
+\end{align}
+which reduce on~\eqref{eq:warped-metric} to the $(55)$ Hamiltonian constraint, $(\mu\nu)$ Einstein equation, and scalar equation:
+\begin{align}
+  \mathcal{E}_{55} &:= 6\chi u^2 - 2\Lambda_4\chi e^{-2\sigma} + 4up - \frac{\omega(\chi)}{2\chi}p^2 + \frac{1}{2}V(\chi) = 0, \label{eq:E55}\\
+  \mathcal{E}_{\mu\nu} &:= \chi(3u' + 6u^2) - \Lambda_4\chi e^{-2\sigma} + p' + 3up + \frac{\omega(\chi)}{2\chi}p^2 + \frac{1}{2}V(\chi) = 0, \label{eq:Emunu}\\
+  \mathcal{E}_\chi &:= 4\Lambda_4 e^{-2\sigma} - 8u' - 20u^2 + \frac{2\omega(\chi)}{\chi}(p' + 4up) + \frac{\omega'(\chi)\chi - \omega(\chi)}{\chi^2}p^2 - V'(\chi) = 0. \label{eq:Echi}
+\end{align}
+
+\begin{theorem}[Contracted Bianchi Identity and Universal $\Lambda_4$-Blind Noether Current]
+\label{thm:bianchi-and-noether}
+Let $\chi(y) > 0$, $\sigma(y)$ be $C^2$ and $\omega(\chi), V(\chi)$ be $C^1$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Contracted Bianchi Identity:} Off-shell, the residuals~\eqref{eq:E55}--\eqref{eq:Echi} satisfy
+  \begin{equation}
+  \label{eq:bianchi-V}
+    \frac{d}{dy}\bigl(2 e^{4\sigma}\,\mathcal{E}_{55}\bigr) = e^{4\sigma}\bigl(8u\,\mathcal{E}_{\mu\nu} - p\,\mathcal{E}_\chi\bigr).
+  \end{equation}
+  Hence whenever $\chi' \neq 0$, equations~\eqref{eq:E55} and~\eqref{eq:Emunu} imply~\eqref{eq:Echi} automatically, leaving a three-dimensional local solution space ($(\sigma_0,\chi_0,\sigma_0',\chi_0')$ subject to~\eqref{eq:E55}).
+  \item \textbf{$\Lambda_4$-Independent Trace--Scalar Identity:} Off-shell, $\Lambda_4 e^{-2\sigma}$, $u'$, and $u^2$ cancel identically in the linear combination
+  \begin{equation}
+  \label{eq:canon-identity}
+    \mathcal{E}_{55} + 4\mathcal{E}_{\mu\nu} + \frac{3}{2}\chi\,\mathcal{E}_\chi
+    = \bigl(3\omega(\chi) + 4\bigr)(p' + 4up) + \frac{3}{2}\omega'(\chi)\,p^2 + \frac{1}{2}\bigl(5V(\chi) - 3\chi V'(\chi)\bigr).
+  \end{equation}
+  \item \textbf{Universal Conservation Criterion:} On any on-shell solution ($\mathcal{E}_{55} = \mathcal{E}_{\mu\nu} = \mathcal{E}_\chi = 0$) in the non-ghost domain $W(\chi) := 3\omega(\chi) + 4 > 0$, the canonical scalar Noether current $\mathcal{J}_5(y) := e^{4\sigma(y)}\chi'(y)\sqrt{3\omega(\chi(y))+4}$ satisfies
+  \begin{equation}
+  \label{eq:j5-deriv}
+    \frac{d\mathcal{J}_5}{dy} = -\frac{e^{4\sigma}}{2\sqrt{W(\chi)}}\bigl(5V(\chi) - 3\chi V'(\chi)\bigr),
+  \end{equation}
+  and hence $\mathcal{J}_5(y) \equiv C_* = \mathrm{const}$ identically for all $\Lambda_4 \in \R$ and arbitrary $\omega(\chi)$ if and only if $5V(\chi) - 3\chi V'(\chi) \equiv 0$, i.e., $V(\chi) = 2\Lambda_5\chi^{5/3}$ (including vacuum $V \equiv 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $2(e^{4\sigma}\mathcal{E}_{55})' = e^{4\sigma}(2\mathcal{E}_{55}' + 8u\mathcal{E}_{55})$ with $(e^{-2\sigma})' = -2u e^{-2\sigma}$ cancels all $u', p', \omega'$ terms against $8u\mathcal{E}_{\mu\nu} - p\mathcal{E}_\chi$, giving~\eqref{eq:bianchi-V}. Forming~\eqref{eq:canon-identity}: the $\Lambda_4\chi e^{-2\sigma}$ coefficients sum to $-2 - 4 + 6 = 0$; the $u'$ coefficients sum to $0 + 12\chi - 12\chi = 0$; the $u^2$ coefficients sum to $6\chi + 24\chi - 30\chi = 0$; the $(\omega/\chi)p^2$ terms sum to $-\frac{1}{2} + 2 - \frac{3}{2} = 0$; and the $u p$ terms sum to $4 + 12 = 16$, leaving $(3\omega+4)(p' + 4up) + \frac{3}{2}\omega' p^2 + \frac{1}{2}(5V - 3\chi V')$. Differentiating $\mathcal{J}_5 = e^{4\sigma}p\sqrt{W(\chi)}$ and substituting~\eqref{eq:canon-identity} on-shell yields~\eqref{eq:j5-deriv}.
+\end{proof}
+
+\begin{remark}[Geometric Origin in Five-Dimensional Weyl Frame]
+Under the 5D Weyl transformation to Einstein frame, $\tilde{g}_{AB} = \chi^{2/3}\ghat_{AB}$ ($e^{\tilde\sigma} = \chi^{1/3}e^\sigma$, $d\tilde{y} = \chi^{1/3}dy$), the bulk potential rescales as $\tilde{V}(\chi) = \chi^{-5/3}V(\chi)$ and the canonical scalar kinetic gradient satisfies $d\Phi/d\tilde{y} \propto \chi^{-4/3}p\sqrt{3\omega(\chi)+4}$. Precisely when $V(\chi) \propto \chi^{5/3}$, $\tilde{V} = 2\Lambda_5$ becomes a pure 5D cosmological constant independent of $\Phi$, restoring exact shift symmetry $\Phi \mapsto \Phi + \text{const}$ with Noether current $e^{4\tilde\sigma} d\Phi/d\tilde{y} \propto e^{4\sigma}\chi'\sqrt{3\omega(\chi)+4} = C_*$.
+\end{remark}
+
+%======================================================================
+\section{\texorpdfstring{Flat-Base ($\Lambda_4 = 0$) Quadrature, Reality Floor, and Graviton Zero-Mode Dichotomy}{Flat-Base Quadrature, Reality Floor, and Graviton Zero-Mode Dichotomy}}
+\label{sec:flat-base}
+%======================================================================
+
+Before turning on $\Lambda_4 \neq 0$, we record the exact Ricci-flat ($\Lambda_4 = 0$, $V \equiv 0$) integration and its physical four-dimensional Planck-mass dichotomy (Figure~\ref{fig:flat-base-kk}).
+
+\begin{theorem}[Exact $\omega$-Independent Flat-Base First Integral and Reality Floor]
+\label{thm:IM-conservation}
+Let $\Lambda_4 = 0, V \equiv 0$, and let $(\sigma(y), \chi(y))$ be any $C^2$ solution of~\eqref{eq:E55}--\eqref{eq:Emunu} for an arbitrary differentiable coupling function $\omega(\chi)$ with $\chi(y) > 0$.
+\begin{enumerate}[label=(\roman*)]
+  \item Adding~\eqref{eq:E55} and~\eqref{eq:Emunu} cancels $\frac{\omega(\chi)}{2\chi}\chi'^2$ identically, yielding
+  \begin{equation}
+  \label{eq:B1}
+    3\chi\sigma'' + 12\chi\sigma'^2 + 7\sigma'\chi' + \chi'' = 0,
+  \end{equation}
+  and the quantity $Q(y) := e^{4\sigma(y)}(\chi'(y) + 3\chi(y)\sigma'(y))$ satisfies $Q'(y) \equiv 0$, i.e.,
+  \begin{equation}
+  \label{eq:IM}
+    e^{4\sigma(y)}\bigl(\chi'(y) + 3\chi(y)\sigma'(y)\bigr) = c_1 = \mathrm{const}.
+  \end{equation}
+  \item Writing $s := \chi'/(\chi\sigma')$ ($s \neq 0$) at any regular point, constraint~\eqref{eq:E55} reduces to $\omega(\chi) = (12 + 8s)/s^2$, which satisfies
+  \begin{equation}
+  \label{eq:reality-floor}
+    \omega(\chi) + \frac{4}{3} = \frac{12 + 8s}{s^2} + \frac{4}{3} = \frac{4(s + 3)^2}{3s^2} \ge 0,
+  \end{equation}
+  establishing the exact vacuum reality floor $\omega(\chi) \ge -4/3$ with unique double root $s = -3$ at $\omega = -4/3$. For running $\omega(\chi)$,~\eqref{eq:reality-floor} holds pointwise for the inverse slope ratio $s(\chi) = \chi' /(\chi\sigma') = F(\chi)^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding~\eqref{eq:E55} and~\eqref{eq:Emunu} at $\Lambda_4 = 0, V = 0$ immediately gives~\eqref{eq:B1}. Differentiating $Q(y)$ directly yields
+\[
+  \frac{d}{dy}\bigl[e^{4\sigma}(\chi' + 3\chi\sigma')\bigr] = e^{4\sigma}\bigl[4\sigma'(\chi' + 3\chi\sigma') + \chi'' + 3\chi'\sigma' + 3\chi\sigma''\bigr] = e^{4\sigma}\bigl(3\chi\sigma'' + 12\chi\sigma'^2 + 7\sigma'\chi' + \chi''\bigr) = 0.
+\]
+Substituting $\sigma' = \chi'/(s\chi)$ into~\eqref{eq:E55} at $\Lambda_4 = 0$ divides by $\chi'^2/(2\chi)$ to yield $12/s^2 + 8/s = \omega$, completing the square identically to~\eqref{eq:reality-floor}.
+\end{proof}
+
+\begin{proposition}[Explicit Flat-Base Warp Quadrature for $\omega(\chi) = a/\chi - b$]
+\label{prop:GEO-M1}
+Let $\Lambda_4 = 0$, $V \equiv 0$, $\chi' \neq 0$, and $\omega(\chi) = a/\chi - b$ ($a \neq 0$). Set $D(\chi) := 1 + \frac{3}{4}\omega(\chi) = \alpha + \beta/\chi > 0$, where $\alpha := 1 - \frac{3}{4}b$ and $\beta := \frac{3}{4}a \neq 0$. Solving~\eqref{eq:E55} as a quadratic in $\sigma'$ and substituting into~\eqref{eq:IM} gives the exact first-order autonomous reduction
+\begin{equation}
+\label{eq:RM1-FAM}
+  F_\pm(\chi) = \frac{-1 \pm \sqrt{D(\chi)}}{3}, \qquad \sigma' = F_\pm(\chi)\frac{\chi'}{\chi}, \qquad \chi' = \pm \frac{c_1 e^{-4\sigma}}{\sqrt{D(\chi)}}.
+\end{equation}
+Consequently, for $\alpha > 0$ and $D(\chi) > 0$, the warp profile integrates in closed elementary form to
+\begin{equation}
+\label{eq:GEO-M1}
+  \sigma(\chi) = \sigma_{\mathrm{ref}} - \frac{1}{3}\ln\chi \pm \frac{1}{3} I(\chi), \qquad
+  I(\chi) := -2\sqrt{D(\chi)} - \sqrt{\alpha}\,\ln\left|\frac{\sqrt{D(\chi)} - \sqrt{\alpha}}{\sqrt{D(\chi)} + \sqrt{\alpha}}\right|,
+\end{equation}
+satisfying the exact differentiation identity $dI/d\chi = \sqrt{D(\chi)}/\chi$.
+\end{proposition}
+
+\begin{proof}
+Set $q := \sqrt{D(\chi)} > 0$ and $a_0 := \sqrt{\alpha} > 0$, so $q^2 - a_0^2 = \beta/\chi \neq 0$ and $dq/d\chi = -\beta/(2q\chi^2) = -(q^2 - a_0^2)/(2q\chi)$. Differentiating $I(\chi)$ via the chain rule yields
+\[
+  \frac{dI}{d\chi} = \left[-2 - a_0\left(\frac{1}{q - a_0} - \frac{1}{q + a_0}\right)\right]\frac{dq}{d\chi}
+  = \left(\frac{-2q^2}{q^2 - a_0^2}\right)\left(-\frac{q^2 - a_0^2}{2q\chi}\right) = \frac{q}{\chi} = \frac{\sqrt{D(\chi)}}{\chi}.
+\]
+Hence $d\sigma/d\chi = (-1 \pm \sqrt{D(\chi)})/(3\chi) = F_\pm(\chi)/\chi$.
+\end{proof}
+
+\begin{proposition}[Kaluza--Klein Graviton Zero-Mode Normalizability Dichotomy]
+\label{prop:kk-zeromode}
+Consider any flat-base background~\eqref{eq:RM1-FAM}--\eqref{eq:GEO-M1} in the asymptotically positive-coupling regime $\omega_\infty := -b > 0$ and $\beta < 0$ (so $\alpha = 1 + \frac{3}{4}\omega_\infty > 1$ and $\chi \in (-\beta/\alpha, \infty)$, admitting a smooth warp minimum $\sigma' = 0$ on the $F_+$ branch at $\chi_0 = -\beta/(\alpha-1)$ where $\omega(\chi_0) = 0$). Perturbing $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}(x,y)$ in~\eqref{eq:action-5d} yields the effective four-dimensional Planck mass integral $M_{\mathrm{Pl},4}^2 = M_5^3 \int \chi(y)\,e^{2\sigma(y)}\,dy$, which transforms via $dy = \frac{\sqrt{D}}{|c_1|}\,e^{4\sigma} d\chi$ to
+\begin{equation}
+\label{eq:kk-zero-mode}
+  \int \chi\,e^{2\sigma}\,dy = \frac{1}{|c_1|}\int \chi\,e^{6\sigma}\sqrt{D(\chi)}\,d\chi.
+\end{equation}
+As $\chi \to \infty$ ($D(\chi) \to \alpha > 1$), $\sigma(\chi) \sim F_\pm(\infty)\ln\chi$ with $F_\pm(\infty) = (-1 \pm \sqrt{\alpha})/3$, so the integrand scales as $\chi^{1 + 6 F_\pm(\infty)} = \chi^{-1 \pm 2\sqrt{\alpha}}$:
+\begin{itemize}[nosep]
+  \item On the $F_+$ branch, $\beta_{\mathrm{KK}}^+ = -1 + 2\sqrt{\alpha} > 1 > -1$: the zero-mode integral \emph{diverges} as $\chi \to \infty$, requiring a compactified two-brane interval~\cite{RandallSundrum1999a}.
+  \item On the $F_-$ branch, $\beta_{\mathrm{KK}}^- = -1 - 2\sqrt{\alpha} < -3 < -1$: the zero-mode integral \emph{converges} as $\chi \to \infty$, localizing a normalizable four-dimensional graviton on a non-compact half-line~\cite{RandallSundrum1999b}.
+\end{itemize}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Panel (a): F_+(chi) and F_-(chi) above reality floor D=0 (omega = -4/3)
+  \begin{scope}
+    \draw[->] (0,0) -- (6.2,0) node[right, font=\small] {$\chi$};
+    \draw[->] (0,-2.0) -- (0,1.4) node[above, font=\small] {$F_\pm(\chi)$};
+    \foreach \xx in {1,2,3,4,5} {
+      \draw (\xx, 0.06) -- (\xx, -0.06) node[below, font=\scriptsize] {$\xx$};
+    }
+    \foreach \yy/\lbl in {-1.6/-0.8, -0.8/-0.4, 0.4/0.2} {
+      \draw (0.06,\yy) -- (-0.06,\yy) node[left, font=\scriptsize] {\lbl};
+    }
+    % y = 2 * F: D(chi) = 2.5 - 1.5/chi, zero at chi=0.6 (F=-1/3 -> y=-0.667)
+    \draw[dashed, wekkGray] (0.6,-2.0) -- (0.6,1.2) node[above, font=\scriptsize] {$\omega=-\tfrac{4}{3}$};
+    \draw[dotted, wekkGray] (0,-0.667) -- (5.5,-0.667);
+    % F_+ curve: (0.6,-0.667), (0.75,-0.196), (1.0,0), (1.5,0.150), (2.0,0.216), (3.0,0.276), (5.0,0.322)
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0.6,-0.667) (0.75,-0.196) (1.0,0.0) (1.5,0.150) (2.0,0.216) (3.0,0.276) (5.0,0.322)};
+    % F_- curve: (0.6,-0.667), (0.75,-1.138), (1.0,-1.334), (1.5,-1.484), (2.0,-1.548), (3.0,-1.610), (5.0,-1.656)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0.6,-0.667) (0.75,-1.138) (1.0,-1.334) (1.5,-1.484) (2.0,-1.548) (3.0,-1.610) (5.0,-1.656)};
+    \filldraw[black] (0.6,-0.667) circle (2.2pt);
+    \filldraw[wekkRed] (1.0,0.0) circle (2.2pt) node[above left, font=\scriptsize] {$\chi_0$};
+    \node[font=\scriptsize, wekkRed, anchor=south east] at (5.1,0.36) {$F_+$ ($\sigma'=0$ at $\chi_0$)};
+    \node[font=\scriptsize, wekkBlue, anchor=north east] at (5.1,-1.68) {$F_-$ (localized)};
+    \node[font=\scriptsize, align=center] at (3.0,-2.45) {(a) Running branches $F_\pm(\chi)$ ($\alpha=\frac{5}{2},\;\beta=-\frac{3}{2}$)};
+  \end{scope}
+
+  % Panel (b): KK zero-mode scaling exponent beta_KK = -1 +/- 2 sqrt(alpha)
+  \begin{scope}[xshift=7.8cm]
+    \draw[->] (0,0) -- (6.0,0) node[right, font=\small] {$\alpha = 1 + \tfrac{3}{4}\omega_\infty$};
+    \draw[->] (0,-2.1) -- (0,1.6) node[above, font=\small] {$\beta_{\mathrm{KK}}$};
+    % Map alpha in [1, 4] -> x = 1.6*(alpha - 0.8), beta in [-5, 3] -> y = 0.36 * beta
+    \foreach \aa/\xx in {1.0/0.32, 2.0/1.92, 3.0/3.52, 4.0/5.12} {
+      \draw (\xx,0.06) -- (\xx,-0.06) node[below, font=\scriptsize] {$\aa$};
+    }
+    \foreach \bb/\yy in {-5/-1.80, -3/-1.08, -1/-0.36, 1/0.36, 3/1.08} {
+      \draw (0.06,\yy) -- (-0.06,\yy) node[left, font=\scriptsize] {$\bb$};
+    }
+    % Critical convergence threshold beta = -1 (y = -0.36)
+    \fill[wekkGreen!10] (0.32,-2.05) rectangle (5.12,-0.36);
+    \draw[dashed, wekkGray] (0.32,-0.36) -- (5.2,-0.36) node[right, font=\scriptsize] {$\beta=-1$};
+    \draw[dotted, wekkGray] (0.32,-2.05) -- (0.32,1.3);
+    % beta_+: (1,1)->(0.32,0.36), (1.44,1.4)->(1.024,0.504), (2.25,2.0)->(2.32,0.72), (3.0,2.464)->(3.52,0.887), (4.0,3.0)->(5.12,1.08)
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0.32,0.36) (1.024,0.504) (2.32,0.72) (3.52,0.887) (5.12,1.08)};
+    % beta_-: (1,-3)->(0.32,-1.08), (1.44,-3.4)->(1.024,-1.224), (2.25,-4.0)->(2.32,-1.44), (3.0,-4.464)->(3.52,-1.607), (4.0,-5.0)->(5.12,-1.80)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0.32,-1.08) (1.024,-1.224) (2.32,-1.44) (3.52,-1.607) (5.12,-1.80)};
+    \node[font=\scriptsize, wekkRed, anchor=west] at (0.6,0.95) {$F_+$: $-1+2\sqrt{\alpha} > 1$ (divergent)};
+    \node[font=\scriptsize, wekkBlue, anchor=west] at (0.6,-1.45) {$F_-$: $-1-2\sqrt{\alpha} < -3$ (normalizable)};
+    \node[font=\scriptsize, align=center] at (3.0,-2.45) {(b) Kaluza--Klein zero-mode exponent dichotomy};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Flat-base ($\Lambda_4 = 0, V \equiv 0$) analytical structure: \textbf{(a)} exact quadrature branches $F_\pm(\chi)$ meeting at the reality floor $\omega = -4/3$ (Theorem~\ref{thm:IM-conservation} and Proposition~\ref{prop:GEO-M1}); \textbf{(b)} Kaluza--Klein graviton zero-mode exponents $\beta_{\mathrm{KK}} = -1 \pm 2\sqrt{\alpha}$ separating compactified two-brane $F_+$ models from localized half-line $F_-$ gravity (Proposition~\ref{prop:kk-zeromode}).}
+\label{fig:flat-base-kk}
+\end{figure}
+
+%======================================================================
+\section{\texorpdfstring{Curved-Base Riccati Reduction, Universal Kovacic Factorization, and the $1/\chi$ Sensitivity Theorem}{Curved-Base Riccati Reduction, Universal Kovacic Factorization, and the 1/chi Sensitivity Theorem}}
+\label{sec:kovacic-inverse}
+%======================================================================
+
+Restrict now to the curved vacuum system $V \equiv 0$ with $\Lambda_4 \neq 0$ on the dynamical domain $\{p = \chi' \neq 0\}$ with $W(\chi) := 3\omega(\chi) + 4 \neq 0$. Set $w(\chi) := u/p = d\sigma/d\chi$ and $\varphi(\chi) := \ln|p(\chi)|$, so $u'/p^2 = w_\chi + w\varphi_\chi$ and $p'/p^2 = \varphi_\chi$.
+
+\begin{theorem}[Exact Functional-$\omega(\chi)$ Riccati Equation and $1/\chi$ Coefficient Resolution]
+\label{thm:func-riccati}
+On any open $\chi$-interval where $\chi' \neq 0$, $\Lambda_4 \neq 0$, and $W(\chi) = 3\omega(\chi)+4 \neq 0$, Eqs.~\eqref{eq:E55}--\eqref{eq:Echi} at $V \equiv 0$ reduce equivalently to the radical-free, $\Lambda_4$-independent first-order Riccati equation
+\begin{equation}
+\label{eq:gen-riccati}
+  \frac{dw}{d\chi} = 3w^2 + R_1[\omega](\chi)\,w + R_0[\omega](\chi),
+\end{equation}
+with explicit coefficients in terms of $W(\chi) = 3\omega(\chi) + 4$:
+\begin{align}
+\label{eq:R1-R0-W}
+  R_1[W](\chi) &= \frac{1}{\chi} + \frac{W'(\chi)}{2W(\chi)} = \frac{1}{\chi} + \frac{3\omega'(\chi)}{2(3\omega(\chi)+4)}, \\
+  R_0[W](\chi) &= \frac{W'(\chi)}{6\chi W(\chi)} + \frac{1}{3\chi^2} - \frac{W(\chi)}{12\chi^2} = \frac{\omega'(\chi)}{2\chi(3\omega(\chi)+4)} - \frac{\omega(\chi)}{4\chi^2}, \nonumber
+\end{align}
+together with $\varphi_\chi = -\frac{W'(\chi)}{2W(\chi)} - 4w$ and the algebraic warp constraint $e^{-2\sigma} = \frac{p^2}{2\Lambda_4\chi}\bigl(6\chi w^2 + 4w - \frac{\omega(\chi)}{2\chi}\bigr)$.
+In particular, for $\omega(\chi) = a/\chi - b$ ($\beta := 4/3 - b$),
+\begin{equation}
+\label{eq:riccati-repaired}
+  R_1^{\mathrm{true}}(\chi) = \frac{1}{\chi} - \frac{a}{2\chi(\beta\chi + a)},
+\end{equation}
+which differs from the perturbed transcription $R_1^{\mathrm{pert}}(\chi) = 1 - \frac{a}{2\chi(\beta\chi + a)}$ (with $1$ in place of $1/\chi$) by exactly $1 - 1/\chi \neq 0$ for all $\chi \neq 1$.
+\end{theorem}
+
+\begin{proof}
+Solving~\eqref{eq:E55} algebraically for $e^{-2\sigma} = N/(2\Lambda_4\chi)$ with $N = p^2(6\chi w^2 + 4w - \frac{\omega}{2\chi})$ and substituting into~\eqref{eq:Echi} or~\eqref{eq:canon-identity} yields $\varphi_\chi = \frac{p'}{p^2} = -4w - \frac{3\omega'}{2(3\omega+4)} = -4w - \frac{W'}{2W}$, while dividing~\eqref{eq:Emunu} (with $\Lambda_4\chi e^{-2\sigma} = N/2$ substituted from~\eqref{eq:E55}) by $6\chi p^2$ gives
+\[
+  w_\chi + w\varphi_\chi + w^2 + \frac{w}{3\chi} + \frac{\varphi_\chi}{3\chi} + \frac{\omega(\chi)}{4\chi^2} = 0.
+\]
+Substituting $\varphi_\chi = -\frac{W'}{2W} - 4w$ combines $-\frac{w}{3\chi} + \frac{4w}{3\chi} = +\frac{1}{\chi}w$ (never $+1\cdot w$), producing~\eqref{eq:gen-riccati}--\eqref{eq:R1-R0-W}. Specializing $W(\chi) = 3(\beta\chi+a)/\chi$ gives $\frac{W'}{2W} = -\frac{a}{2\chi(\beta\chi+a)}$, proving~\eqref{eq:riccati-repaired}.
+\end{proof}
+
+\subsection{Universal Kovacic Factorization and Complete Classification}
+
+Applying the standard Riccati-to-Schr\"odinger transformation $w(\chi) = -z'(\chi)/(3z(\chi))$ and $z(\chi) = \zeta(\chi)\exp\!\bigl(\frac{1}{2}\int R_1(\chi)\,d\chi\bigr)$ maps~\eqref{eq:gen-riccati} to the canonical linear homogeneous ODE $\zeta''(\chi) = \omega_{\mathrm{K}}[W](\chi)\,\zeta(\chi)$, where
+\begin{equation}
+\label{eq:omegaK-def}
+  \omega_{\mathrm{K}}[W](\chi) := \frac{R_1(\chi)^2}{4} - \frac{R_1'(\chi)}{2} - 3R_0(\chi).
+\end{equation}
+For $\zeta'' = r(\chi)\zeta$ with $r \in \C(\chi)$, Kovacic's algorithm~\cite{Kovacic1986,Smith1984} classifies the differential Galois group $G \subseteq \SL_2(\C)$ into Case~1 (triangularizable, rational $\tilde\omega$ solving $\tilde\omega^2 + \tilde\omega' = r$), Case~2 (conjugate to $D_\infty$, quadratic $\tilde\omega$), Case~3 ($G$ finite, algebraic solutions), or Case~4 ($G = \SL_2(\C)$, no Liouvillian solutions). Remarkably,~\eqref{eq:omegaK-def} satisfies an exact universal factorization.
+
+\begin{theorem}[Universal Kovacic Factorization and Differential-Galois Classification]
+\label{thm:universal-kovacic}
+For any $C^2$ function $W(\chi) = 3\omega(\chi) + 4 \neq 0$ on $\chi > 0$, define
+\begin{equation}
+\label{eq:AB-tilde}
+  A(\chi) := \frac{1}{2\chi} - \frac{W'(\chi)}{4W(\chi)}, \qquad B(\chi) := \frac{W(\chi)}{4\chi^2}, \qquad \tilde\omega_\pm(\chi) := A(\chi) \pm \sqrt{B(\chi)}.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Exact Cross-Term Cancellation \& Factorization:} $2A + \frac{B'}{2B} \equiv 0$ and $A^2 + B + A' \equiv \omega_{\mathrm{K}}[W]$ identically, so both branches $\tilde\omega_\pm(\chi)$ solve the Kovacic logarithmic-derivative Riccati equation
+  \begin{equation}
+  \label{eq:kov-ode-exact}
+    \tilde\omega_\pm(\chi)^2 + \tilde\omega_\pm'(\chi) = \omega_{\mathrm{K}}[W](\chi),
+  \end{equation}
+  with linearly independent fundamental solutions $\zeta_\pm(\chi) = \chi^{1/2} W(\chi)^{-1/4} \exp\!\bigl(\pm\int \frac{\sqrt{W(\chi)}}{2\chi}\,d\chi\bigr)$ of constant Wronskian.
+
+  \item \textbf{Inverse Kovacic Classification for Rational $\omega(\chi) \in \C(\chi)$:}
+  \begin{itemize}[nosep]
+    \item \emph{Kovacic Case~1} (rational $\tilde\omega_\pm \in \C(\chi)$) holds \textbf{if and only if} $3\omega(\chi) + 4 = R(\chi)^2$ for some $R \in \C(\chi)^\times$.
+    \item \emph{Kovacic Case~2} ($G \subseteq D_\infty$, quadratic algebraic $\tilde\omega_\pm$) holds for \textbf{every} non-square rational coupling $\omega(\chi) \in \C(\chi)$ with $3\omega(\chi) + 4 \not\equiv 0$.
+    \item \emph{Kovacic Cases~3 and~4 ($G = \SL_2(\C)$) never occur} for any vacuum ($V \equiv 0$) rational coupling $\omega(\chi) \not\equiv -4/3$.
+  \end{itemize}
+
+  \item \textbf{Resolution of the Inverse-Scalar Model $\omega(\chi) = a/\chi - b$:} Restoring~\eqref{eq:riccati-repaired} turns $\omega_{\mathrm{K}}$ into
+  \begin{equation}
+  \label{eq:omK-true-slot}
+    \omega_{\mathrm{K,true}}(\chi) = \frac{3a}{4\chi^3} + \frac{12\beta - 3}{16\chi^2} - \frac{3\beta}{8a\chi} + \frac{3\beta^2}{8a(\beta\chi + a)} + \frac{5\beta^2}{16(\beta\chi + a)^2} \qquad (\beta = \tfrac{4}{3} - b \neq 0),
+  \end{equation}
+  and $\omega_{\mathrm{K,true}}(\chi) = -\frac{3}{16\chi^2} + \frac{3a}{4\chi^3}$ at $b = 4/3$ ($\beta = 0$). In both cases $\ord_\infty(\omega_{\mathrm{K,true}}) \ge 2$ (at $b = 4/3$: $b_\infty = -3/16$, $\sqrt{1 + 4b_\infty} = 1/2$, $E_\infty = \{1, 2, 3\}$, giving Case-2 degree $d = \frac{1}{2}(3 - 3) = 0 \in \Z_{\ge 0}$; for $\beta \neq 0$: $\chi^2 \omega_{\mathrm{K,true}}(\chi) \to \frac{3 - 3b}{4}$ as $\chi \to \infty$), placing the repaired system cleanly in Kovacic Case~2 for every $a \neq 0, b \in \C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Fuchsian Singularity \& Genus Criteria for Inverse Design]
+\label{prop:fuchsian-genus}
+Let $W(\chi) = 3\omega(\chi) + 4 \in \C(\chi)^\times$:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Finite Pole Order $\le 2$ Condition:} All finite poles of $\omega_{\mathrm{K}}$ have order $\le 2$ if and only if $\ord_0(W) \ge 0$ and $\omega$ has no pole of order $\ge 3$ on $\C \setminus \{0\}$.
+  \item \textbf{Multiplicity-$m$ Zero Indicial Invariant:} At any zero $c \in \C \setminus \{0\}$ where $W(\chi) = c_0(\chi - c)^m(1 + O(\chi - c))$ ($m \in \Z_{\ge 1}$), $\omega_{\mathrm{K}}$ has an order-$2$ Fuchsian pole with leading coefficient $b_2(m) = \frac{m(m+4)}{16}$, giving exact indicial difference
+  \begin{equation}
+  \label{eq:fuchsian-b2m}
+    \Delta\rho = \sqrt{1 + 4b_2(m)} = \frac{m+2}{2} \in \frac{1}{2}\Z_{\ge 3} \qquad (m = 1 \implies b_2 = \tfrac{5}{16},\;\Delta\rho = \tfrac{3}{2}).
+  \end{equation}
+  \item \textbf{Elementary vs.\ Special-Function Quadrature:} Even though every rational $\omega$ is Liouvillian-integrable at the level of $\zeta(\chi)$ and $\sigma(\Theta)$ (Section~\ref{sec:master-sols}), the scalar phase integral $\Theta(\chi) = \int \frac{\sqrt{W(\chi)}}{2\chi}\,d\chi$ is elementary iff $W(\chi)$ has genus~$0$ (as in $\omega = a/\chi - b$ and Designer Family~I), and becomes elliptic/hyperelliptic at higher genus ($\ge 3$ simple roots/poles of $W$).
+\end{enumerate}
+\end{proposition}
+
+\subsection{\texorpdfstring{Differential-Galois Sensitivity Theorem: Why $1/\chi \mapsto 1$ Snaps $D_\infty$ to $\SL_2(\C)$}{Differential-Galois Sensitivity Theorem}}
+
+To quantify the structural sensitivity uncovered by formalization---and to provide an exact benchmark of genuine Case-4 $\SL_2(\C)$ behavior for comparison against the repaired Case-2 vacuum potential~\eqref{eq:omK-true-slot}---we state the exact Kovacic classification of the perturbed equation formed by replacing $1/\chi$ with $1$ in $R_1$ (keeping $R_0 = r_0$ from~\eqref{eq:R1-R0-W} at $\omega = a/\chi - b$).
+
+\begin{theorem}[Differential-Galois Sensitivity of the Perturbed Irregular-at-$\infty$ Flow]
+\label{thm:kovacic-sensitivity}
+Consider the perturbed Riccati equation $dw/d\chi = 3w^2 + R_1^{\mathrm{pert}}(\chi)w + R_0(\chi)$ for $\omega(\chi) = a/\chi - b$ ($a \neq 0$), where
+\begin{equation}
+\label{eq:R1-pert-R0}
+  R_1^{\mathrm{pert}}(\chi) = 1 - \frac{a}{2\chi(\beta\chi + a)}, \qquad
+  R_0(\chi) = -\frac{a}{6\chi^2(\beta\chi + a)} - \frac{a}{4\chi^3} + \frac{b}{4\chi^2},
+\end{equation}
+with Schr\"odinger potential $\omega_{\mathrm{K}}^{\mathrm{pert}}(\chi) := \frac{1}{4}(R_1^{\mathrm{pert}})^2 - \frac{1}{2}(R_1^{\mathrm{pert}})' - 3R_0$:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Explicit Potential Split:} Letting $X := 6a - 15b + 20 = 6a + 15\beta$,
+  \begin{align}
+    \omega_{\mathrm{K},0}^{\mathrm{pert}}(\chi) &= \frac{1}{4} - \frac{1}{4\chi} - \frac{11}{16\chi^2} + \frac{3a}{4\chi^3} \qquad (b = \tfrac{4}{3},\; \beta = 0), \label{eq:omegaK-pert-S}\\
+    \omega_{\mathrm{K}}^{\mathrm{pert}}(\chi) &= \frac{1}{4} + \frac{3a}{4\chi^3} - \frac{12b - 5}{16\chi^2} - \frac{X}{24a\chi} + \frac{5\beta^2}{16(\beta\chi + a)^2} + \frac{\beta X}{24a(\beta\chi + a)} \qquad (\beta \neq 0), \label{eq:omegaK-pert-G}
+  \end{align}
+  and setting $\beta = 0$ in~\eqref{eq:omegaK-pert-G} recovers~\eqref{eq:omegaK-pert-S} identically.
+  \item \textbf{Singularity Shift at $\infty$ vs.\ Preserved $b_2 = 5/16$:} While~\eqref{eq:omegaK-pert-S}--\eqref{eq:omegaK-pert-G} preserves the irregular order-$3$ pole at $\chi = 0$ (leading coefficient $3a/4 \neq 0$) and the order-$2$ pole at $\chi_c = -a/\beta$ with invariant $b_2 = 5/16$ ($\Delta\rho = 3/2$, $E_{\chi_c} = \{2, 5, -1\}$), replacing $1/\chi \mapsto 1$ raises $\omega_{\mathrm{K}}^{\mathrm{pert}}(\infty)$ from $0$ to $1/4$, forcing $\ord_\infty(\omega_{\mathrm{K}}^{\mathrm{pert}}) = 0$ ($E_\infty = \{0\}$).
+  \item \textbf{Uniform $\SL_2(\C)$ Collapse Across Every $(a \neq 0, b)$:} Consequently, Case~1 fails at the odd order-$3$ pole ($\chi = 0$), Case~3 fails doubly ($\nu = 3 > 2$ and $\ord_\infty = 0 < 2$), and all Case-2 candidate degrees shift from $\ge 0$ to strictly negative rationals/integers:
+  \[
+    b = \frac{4}{3} \implies d = \frac{0 - 3}{2} = -\frac{3}{2} < 0; \qquad
+    b \neq \frac{4}{3} \implies d = \frac{0 - 3 - e_{\chi_c}}{2} \in \Bigl\{-\frac{5}{2},\,-4,\,-1\Bigr\} < 0.
+  \]
+  Thus every specialization $(a \neq 0, b \in \C)$ and the generic perturbed equation over $\C(a,b)(\chi)$ fall into Kovacic Case~4 with $G = \SL_2(\C)$ and zero Liouvillian solutions, contrasting sharply with Theorem~\ref{thm:universal-kovacic}(iii). (Genuine physical $\SL_2(\C)$ obstructions do re-emerge in Series~M2-II~\cite{PaperM2II} once a non-critical bulk potential breaks $5V - 3\chi V' = 0$.)
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{\texorpdfstring{Unified Master Curved-Slice Integration ($\mathrm{dS}_4$, $\mathrm{Mink}_4$, $\mathrm{AdS}_4$)}{Unified Master Curved-Slice Integration (dS4, Mink4, AdS4)}}
+\label{sec:master-sols}
+%======================================================================
+
+Returning to the exact repaired system with $\mathcal{J}_5 = C_*$, we obtain a closed autonomous integration across all signs of $\Lambda_4 \in \R$.
+
+\begin{theorem}[Master Curved-Base Trichotomy and Conformal Gudermannian Inversion]
+\label{thm:master-trichotomy}
+Let $(\sigma(y), \chi(y))$ solve~\eqref{eq:E55}--\eqref{eq:Echi} at $V \equiv 0$ on $W(\chi) = 3\omega(\chi) + 4 > 0$ with nonzero conserved current $\mathcal{J}_5 = e^{4\sigma}\chi'\sqrt{W(\chi)} = C_* \neq 0$. Introduce the five-dimensional Einstein-frame warp cube $Z(\chi) := \chi\,e^{3\sigma(\chi)} > 0$ and canonical phase coordinate $\Theta(\chi) := \int \frac{\sqrt{W(\chi)}}{2\chi}\,d\chi$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Master First-Order ODE:} $Z(\Theta)$ satisfies the universal $\omega$-independent autonomous equation
+  \begin{equation}
+  \label{eq:master-ode}
+    \left(\frac{dZ}{d\Theta}\right)^2 = Z^2 + \frac{12\Lambda_4}{C_*^2}\,Z^4.
+  \end{equation}
+  \item \textbf{Complete Closed-Form Trichotomy:} Writing $\kappa_\pm := \sqrt{12|\Lambda_4|}/|C_*| > 0$,
+  \begin{align}
+    \Lambda_4 = 0\;\;(\mathrm{Mink}_4): &\quad Z(\Theta) = Z_0\,e^{\pm\Theta}, \qquad \sigma(\chi) = \sigma_0 - \tfrac{1}{3}\ln\chi \pm \tfrac{1}{3}\Theta(\chi), \label{eq:sol-mink4}\\
+    \Lambda_4 > 0\;\;(\mathrm{dS}_4): &\quad Z_+(\Theta) = \frac{1}{\kappa_+\sinh|\Theta - \Theta_0|}, \qquad e^{2\sigma(\chi)} = \bigl[\chi\,\kappa_+\sinh|\Theta(\chi) - \Theta_0|\bigr]^{-2/3}, \label{eq:sol-ds4}\\
+    \Lambda_4 < 0\;\;(\mathrm{AdS}_4): &\quad Z_-(\Theta) = \frac{1}{\kappa_-\cosh(\Theta - \Theta_0)}, \qquad e^{2\sigma(\chi)} = \bigl[\chi\,\kappa_-\cosh(\Theta(\chi) - \Theta_0)\bigr]^{-2/3}. \label{eq:sol-ads4}
+  \end{align}
+  Every $\mathrm{AdS}_4$ solution is globally bounded ($0 < Z_-(\Theta) \le \kappa_-^{-1}$) with a smooth $\mathbb{Z}_2$-symmetric turnaround throat $dZ_-/d\Theta = 0$ at $\Theta = \Theta_0$.
+  \item \textbf{Universal Conformal-Gauge Inversion:} Changing to conformal bulk coordinate $d\tau := e^{-\sigma(y)}\,dy$ ($d\shat^2 = e^{2\sigma(\tau)}[g_{\mu\nu}dx^\mu dx^\nu + d\tau^2]$) yields $d\tau = \frac{2}{C_*}\,Z(\Theta)\,d\Theta$ with $\chi$ canceling identically, integrating universally to the Gudermannian law for $\mathrm{AdS}_4$ ($\Lambda_4 < 0$),
+  \begin{align}
+  \label{eq:gudermannian}
+    \sqrt{3|\Lambda_4|}\,(\tau - \tau_0) &= \operatorname{gd}(\Theta - \Theta_0) := \arctan\bigl(\sinh(\Theta - \Theta_0)\bigr), \nonumber\\
+    \sinh(\Theta - \Theta_0) &= \tan\bigl(\sqrt{3|\Lambda_4|}(\tau - \tau_0)\bigr),
+  \end{align}
+  and $\sinh|\Theta - \Theta_0| = \operatorname{csch}\bigl(\sqrt{3\Lambda_4}|\tau - \tau_0|\bigr)$ for $\mathrm{dS}_4$ ($\Lambda_4 > 0$).
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:master-phase} demonstrates exact agreement (residuals $< 3.0\times 10^{-14}$) between~\eqref{eq:sol-mink4}--\eqref{eq:sol-ads4} and direct 4th-order Runge--Kutta integration of the full 5D system~\eqref{eq:E55}--\eqref{eq:Echi} for $\omega(\chi) = a/\chi - b$, alongside the divergence of the perturbed $r_1 = 1 - \cdots$ equation (Theorem~\ref{thm:kovacic-sensitivity}) and the global phase portrait of~\eqref{eq:master-ode}.
+
+\begin{remark}[Asymptotic $\chi \to 0^+$ Dichotomy: Running Exponential Collapse vs.\ Constant-$\omega$ Power Law]
+\label{rem:m2-to-m1-bridge}
+Equations~\eqref{eq:sol-mink4}--\eqref{eq:sol-ads4} expose a sharp asymptotic contrast as $\chi \to 0^+$: for the running inverse-scalar coupling $\omega(\chi) = a/\chi - b$ ($a > 0$), $W(\chi) \sim 3a/\chi \to +\infty$ drives $|\Theta(\chi)| \sim \sqrt{3a}\,\chi^{-1/2} \to \infty$, producing finite-distance exponential warp collapse $e^{2\sigma} \sim \chi^{-2/3}e^{-\frac{2}{3}|\Theta|} \to 0$ on curved slices ($\Lambda_4 \neq 0$). By contrast, specializing Theorem~\ref{thm:master-trichotomy} to constant coupling $\omega \in (-5/4, 0)$ ($\kappa := 4 + 3\omega \in (1/4, 4)$, $W \equiv \kappa$) gives $e^{\Theta} \propto \chi^{\sqrt{\kappa}/2}$ and $Z \sim Z_0\chi^{\sqrt{\kappa}/2}(1 + O(\chi^{\sqrt{\kappa}}))$, yielding the finite-distance power-law blow-up $e^{2\sigma(u)} = e^{2\sigma_*} u^{2\alpha_0(\kappa)}(1 + O(u^{2(1-\alpha_0)}))$ analyzed in Series~M1-I~\cite{PaperM1I}.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_kovacic_resolution_and_master_phase.pdf}
+\caption{\textbf{(a)} Exact closed-form $\mathrm{dS}_4$ ($\sinh$ branch), $\mathrm{Mink}_4$ ($\Lambda_4 = 0$), and $\mathrm{AdS}_4$ ($\cosh$ branch) solutions~\eqref{eq:sol-mink4}--\eqref{eq:sol-ads4} for $\omega(\chi) = 1.7/\chi - 0.5$ matched to full 5D Runge--Kutta integration (sub-$10^{-14}$ residuals) and the exact Riccati equation, contrasting with the drift of the perturbed $1/\chi \mapsto 1$ flow (Theorem~\ref{thm:kovacic-sensitivity}). \textbf{(b)} Global phase portrait of the master warp equation~\eqref{eq:master-ode} across $\mathrm{AdS}_4$ closed Janus throats ($Z_{\max} = \kappa_-^{-1}$), the $\mathrm{Mink}_4$ separatrix ($dZ/d\Theta = \pm Z$), and $\mathrm{dS}_4$ inflationary branches.}
+\label{fig:master-phase}
+\end{figure}
+
+%======================================================================
+\section{Three Inverse-Kovacic Designer Braneworld Families}
+\label{sec:designer}
+%======================================================================
+
+Inverting Theorem~\ref{thm:universal-kovacic} and Theorem~\ref{thm:master-trichotomy} lets us engineer coupling functions $\omega(\chi)$ or bulk potentials $V(\chi)$ to achieve exact analyticity in the desired coordinate chart (Figure~\ref{fig:designer}).
+
+\subsection{Designer Family I: Pure Rational Kovacic Case-1 Running Braneworld}
+
+Selecting $W_{\mathrm{I}}(\chi) = R(\chi)^2$ with $R(\chi) = \frac{2\chi}{\chi + \mu}$ ($\mu \in \R$) gives a smooth UV-conformal ($\omega \to 0$, $W \to 4$ as $\chi \to \infty$) to IR-floor ($\omega \to -4/3$, $W \to 0$ as $\chi \to 0^+$) running coupling:
+\begin{equation}
+\label{eq:fam1-omega}
+  \omega_{\mathrm{I}}(\chi) = -\frac{4}{3} + \frac{4\chi^2}{3(\chi + \mu)^2}, \qquad
+  \Theta_{\mathrm{I}}(\chi) = \int \frac{d\chi}{\chi + \mu} = \ln\frac{\chi + \mu}{\chi_0}.
+\end{equation}
+By Theorem~\ref{thm:master-trichotomy}, $e^{3\sigma(\chi)}$ and $w(\chi) = d\sigma/d\chi$ become \emph{strictly rational functions} in $\Q(\mu, \chi_0)(\chi)$ solving the curved-base Riccati ODE~\eqref{eq:gen-riccati} identically for both $\mathrm{dS}_4$ ($\varepsilon = -1$) and $\mathrm{AdS}_4$ ($\varepsilon = +1$):
+\begin{equation}
+\label{eq:fam1-w}
+  w_\varepsilon(\chi) = \frac{1}{3}\left(\frac{1}{\chi + \mu} - \frac{1}{\chi} - \frac{2(\chi + \mu)}{(\chi + \mu)^2 + \varepsilon\chi_0^2}\right), \qquad
+  \frac{N}{p^2} = -\frac{8\varepsilon\chi_0^2\chi}{3\bigl((\chi+\mu)^2 + \varepsilon\chi_0^2\bigr)^2}.
+\end{equation}
+Because $e^{-2\sigma} = N/(2\Lambda_4\chi) > 0$, $\varepsilon = -1$ ($N > 0$) realizes $\mathrm{dS}_4$ ($\Lambda_4 > 0$) and $\varepsilon = +1$ ($N < 0$) realizes $\mathrm{AdS}_4$ ($\Lambda_4 < 0$) across the entire domain $\chi > 0$.
+
+\subsection{Designer Family II: Proper-Distance \texorpdfstring{$y$}{y}-Analytic \texorpdfstring{$\mathrm{AdS}_4$}{AdS4} Janus and \texorpdfstring{$\mathrm{dS}_4$}{dS4} Braneworlds}
+
+Inverting $dy = \frac{\sqrt{W(\chi)}}{C_*} e^{4\sigma} d\chi$ directly in proper bulk distance $y \in (-\infty, \infty)$ yields elementary hyperbolic braneworlds solving all three full 5D field equations~\eqref{eq:E55}--\eqref{eq:Echi} identically:
+\begin{itemize}
+  \item \textbf{Family IIa ($\mathrm{AdS}_4$ Smooth $\mathbb{Z}_2$ Janus Throat, $\Lambda_4 = -\frac{1}{3}k^2 A_*^2 < 0$):}
+  \begin{equation}
+  \label{eq:fam2-ads4}
+    e^{\sigma(y)} = A_*\cosh(ky), \qquad \chi(y) = \chi_*\sech^4(ky), \qquad
+    \omega(\chi) = -\frac{4}{3} + \frac{1}{12\bigl(1 - \sqrt{\chi/\chi_*}\bigr)} \quad (y \neq 0).
+  \end{equation}
+  At the throat $y = 0$, $e^{\sigma}$ reaches a smooth non-zero minimum $A_*$, $\chi$ attains its smooth maximum $\chi_*$, and $\chi''(0) = -4k^2\chi_*$ cancels the $\Lambda_4$ term cleanly in~\eqref{eq:Emunu}--\eqref{eq:Echi}.
+  \item \textbf{Family IIb (Globally Ghost-Free $\mathrm{dS}_4$ Inflationary Braneworld, $\Lambda_4 = +\frac{1}{3}k^2 A_*^2 > 0$, $y > 0$):}
+  \begin{equation}
+  \label{eq:fam2-ds4}
+    e^{\sigma(y)} = A_*\sinh(ky), \qquad \chi(y) = \chi_*\csch^4(ky), \qquad
+    \omega(\chi) = -\frac{4}{3} + \frac{1}{12\bigl(1 + \sqrt{\chi/\chi_*}\bigr)} > -\frac{4}{3},
+  \end{equation}
+  which remains strictly ghost-free ($W(\chi) = \frac{1}{4(1 + \sqrt{\chi/\chi_*})} > 0$) everywhere on $\chi \in (0, \infty)$ while bridging the $\mathrm{dS}_4$ bulk horizon $y \to 0^+$ to the asymptotic conformal boundary $y \to +\infty$.
+\end{itemize}
+
+\subsection{Designer Family III: 5D Weyl-Scale-Invariant \texorpdfstring{$\mathrm{AdS}_5/\mathrm{CFT}_4$}{AdS5/CFT4} Completion}
+
+By Theorem~\ref{thm:bianchi-and-noether}(iii), turning on the unique critical potential $V(\chi) = 2\Lambda_5\chi^{5/3}$ satisfies $5V - 3\chi V' \equiv 0$, keeping $\mathcal{J}_5 = C_*$ exact for any $\omega(\chi)$ and $\Lambda_4$. In 5D Einstein-frame variables $R_{\mathrm{ef}} := \chi^{1/3}e^\sigma$ and $d\tilde{y} := \chi^{1/3}dy$, constraint~\eqref{eq:E55} transforms into
+\begin{equation}
+\label{eq:fam3-ads5}
+  6\left(\frac{dR_{\mathrm{ef}}}{d\tilde{y}}\right)^2 = 2\Lambda_4 - \Lambda_5 R_{\mathrm{ef}}^2 + \frac{C_*^2}{6R_{\mathrm{ef}}^6},
+\end{equation}
+unifying pure Karch--Randall $\mathrm{AdS}_5/\mathrm{AdS}_4$ ($C_* = 0, \Lambda_5 = -6/L_5^2, \Lambda_4 < 0 \implies R_{\mathrm{ef}} = (L_5/L_4)\cosh(\tilde{y}/L_5)$) with Gubser dilatonic holographic RG flows ($C_* \neq 0, \Lambda_4 = 0 \implies R_{\mathrm{ef}}^4 \propto \sinh(4\tilde{y}/L_5)$) inside a single running-$\omega(\chi)$ framework.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_inverse_kovacic_designer_braneworlds.pdf}
+\caption{\textbf{(a)} Inverse-designed coupling landscape $\omega(\chi)$ above the reality floor $\omega = -4/3$: Designer Family~I ($\mu = 0.8$ Kovacic Case-1 rational square and $\mu = 0$ pure 5D O'Hanlon limit $\omega \equiv 0$) and Designer Family~II ($\mathrm{dS}_4$ $\sinh$ globally regular branch and $\mathrm{AdS}_4$ $\cosh$ Janus branch terminating at $\chi = \chi_*$). \textbf{(b)} Exact proper-distance warp factors $e^{2\sigma(y)}/A_*^2$ and scalar profiles $\chi(y)/\chi_*$ of Designer Family~II.}
+\label{fig:designer}
+\end{figure}
+
+%======================================================================
+\section{\texorpdfstring{Machine-Checked Lean~4 Verification and \texttt{LeanKovacic} Engine}{Machine-Checked Lean 4 Verification and LeanKovacic Engine}}
+\label{sec:lean}
+%======================================================================
+
+Every theorem, calculus derivative (\texttt{HasDerivAt}), on-shell 5D field-equation identity, flat-base quadrature, differential-Galois sensitivity check, and designer braneworld in Sections~\ref{sec:conservation}--\ref{sec:designer} is kernel-verified in Lean~4 (\texttt{v4.14.0} + Mathlib \texttt{v4.14.0}~\cite{deMouraUllrich2021,Mathlib2020}) with zero \texttt{sorryAx} and strictly standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}. In addition to the dedicated WEKK--SUT modules, \texttt{WekkSut.\allowbreak LeanKovacicVerifier} and the standalone zero-dependency library \texttt{LeanKovacic}~\cite{Paper7} (bridged via \texttt{WekkSut.\allowbreak Pillar5PackagesBridge}) implement a domain-independent differential-Galois certification engine supporting general Riccati $\leftrightarrow$ Schr\"odinger \texttt{HasDerivAt} equivalence, Abel--Liouville Wronskian invariance, Case-1/Case-2 soundness, and decidable Case-4 $\SL_2(\C)$ certification. Table~\ref{tab:lean-map-m2} indexes all $34$ Series~M2-I declarations verified in \texttt{WekkSut.AxiomAudit} within the $408$-declaration / $29$-module suite (\url{https://github.com/antmikinka/wekk-suk}).
+
+\begin{table}[t]
+\centering
+\caption{Complete correspondence between results in this paper and kernel-audited Lean~4 declarations ($34$ Series~M2-I declarations verified in \texttt{WekkSut.AxiomAudit}, \url{https://github.com/antmikinka/wekk-suk}).}
+\label{tab:lean-map-m2}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{6.6cm} @{}}
+\toprule
+Mathematical Result & Lean~4 Module & Audited Theorem Identifier \\
+\midrule
+Thm~\ref{thm:IM-conservation}(ii) (reality floor $\omega\ge-\frac{4}{3}$) & \texttt{WarpDynamics} & \texttt{theorem\_\allowbreak W2c\_\allowbreak reality\_\allowbreak floor} \\
+Thm~\ref{thm:IM-conservation}(i) ($\omega$-cancellation) & \texttt{DeepRelativityAndKK} & \texttt{rm1\_\allowbreak fam\_\allowbreak M1\_\allowbreak plus\_\allowbreak M2\_\allowbreak cancels\_\allowbreak omega} \\
+Thm~\ref{thm:IM-conservation}(i) (first integral) & \texttt{DeepRelativityAndKK} & \texttt{rm1\_\allowbreak fam\_\allowbreak first\_\allowbreak integral\_\allowbreak conserved} \\
+Prop~\ref{prop:GEO-M1} ($dI/d\chi = \sqrt{D}/\chi$) & \texttt{DeepRelativityAndKK} & \texttt{rm1\_\allowbreak fam\_\allowbreak sigma\_\allowbreak quadrature\_\allowbreak deriv} \\
+Prop~\ref{prop:kk-zeromode} (KK zero-mode split) & \texttt{OpenAndBeyondPaths} & \texttt{kk\_\allowbreak graviton\_\allowbreak zero\_\allowbreak mode\_\allowbreak branch\_\allowbreak split} \\
+\midrule
+Thm~\ref{thm:kovacic-sensitivity}(i) (Case-S potential) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{kovacic\_\allowbreak case\_\allowbreak S\_\allowbreak potential\_\allowbreak exact} \\
+Thm~\ref{thm:kovacic-sensitivity}(i) ($\beta\to 0$ limit) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{kovacic\_\allowbreak G\_\allowbreak to\_\allowbreak S\_\allowbreak specialization} \\
+Thm~\ref{thm:kovacic-sensitivity}(iii) (Case-1 parity) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{kovacic\_\allowbreak case1\_\allowbreak order3\_\allowbreak pole\_\allowbreak impossible} \\
+Thm~\ref{thm:kovacic-sensitivity}(iii) (Case-2 degrees $<0$) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{kovacic\_\allowbreak case2\_\allowbreak uniform\_\allowbreak death} \\
+\midrule
+Thm~\ref{thm:bianchi-and-noether}(i) (5D Bianchi + $V$) & \texttt{InverseKovacic\dots} & \texttt{curved\_\allowbreak 5d\_\allowbreak bianchi\_\allowbreak with\_\allowbreak potential} \\
+Thm~\ref{thm:bianchi-and-noether}(ii) ($\Lambda_4$-blind identity) & \texttt{InverseKovacic\dots} & \texttt{curved\_\allowbreak 5d\_\allowbreak canonical\_\allowbreak trace\_\allowbreak scalar\_\allowbreak identity} \\
+Thm~\ref{thm:bianchi-and-noether}(iii) (universal $\mathcal{J}_5$) & \texttt{InverseKovacic\dots} & \texttt{curved\_\allowbreak 5d\_\allowbreak universal\_\allowbreak noether\_\allowbreak current\_\allowbreak conserved} \\
+Thm~\ref{thm:func-riccati} (Riccati \& $1/\chi$ repair) & \texttt{InverseKovacic\dots} & \texttt{defect8\_\allowbreak riccati\_\allowbreak reduction\_\allowbreak exact\_\allowbreak and\_\allowbreak disproof} \\
+Thm~\ref{thm:universal-kovacic}(i) (algebraic factoriz.) & \texttt{InverseKovacic\dots} & \texttt{universal\_\allowbreak kovacic\_\allowbreak factorization\_\allowbreak identity} \\
+Thm~\ref{thm:universal-kovacic}(i) (Case-2 \texttt{HasDerivAt}) & \texttt{InverseKovacic\dots} & \texttt{kovacic\_\allowbreak case2\_\allowbreak hasDerivAt\_\allowbreak log\_\allowbreak deriv} \\
+Thm~\ref{thm:universal-kovacic}(ii) (Case-1 rational sq.) & \texttt{InverseKovacic\dots} & \texttt{inverse\_\allowbreak kovacic\_\allowbreak case1\_\allowbreak rational\_\allowbreak square} \\
+Thm~\ref{thm:universal-kovacic}(iii) (repaired $\omega=a/\chi-b$) & \texttt{InverseKovacic\dots} & \texttt{true\_\allowbreak slot\_\allowbreak potential\_\allowbreak partial\_\allowbreak fractions\_\allowbreak and\_\allowbreak asymptotics} \\
+Prop~\ref{prop:fuchsian-genus}(b) ($b_2(m)$ invariant) & \texttt{InverseKovacic\dots} & \texttt{fuchsian\_\allowbreak zero\_\allowbreak indicial\_\allowbreak invariant} \\
+Thm~\ref{thm:master-trichotomy} ($\mathrm{dS}_4$ $\sinh$ ODE) & \texttt{InverseKovacic\dots} & \texttt{master\_\allowbreak warp\_\allowbreak ode\_\allowbreak ds4\_\allowbreak sinh\_\allowbreak hasDerivAt} \\
+Thm~\ref{thm:master-trichotomy} ($\mathrm{AdS}_4$ $\cosh$ throat) & \texttt{InverseKovacic\dots} & \texttt{master\_\allowbreak warp\_\allowbreak ode\_\allowbreak ads4\_\allowbreak cosh\_\allowbreak hasDerivAt\_\allowbreak and\_\allowbreak throat} \\
+Thm~\ref{thm:master-trichotomy}(iii) (Gudermannian $\tau$) & \texttt{InverseKovacic\dots} & \texttt{conformal\_\allowbreak gauge\_\allowbreak gudermannian\_\allowbreak ads4\_\allowbreak hasDerivAt} \\
+Eqs.~\eqref{eq:fam1-omega}--\eqref{eq:fam1-w} (Family~I) & \texttt{InverseKovacic\dots} & \texttt{designer\_\allowbreak family1\_\allowbreak rational\_\allowbreak case1\_\allowbreak riccati\_\allowbreak and\_\allowbreak sign\_\allowbreak split} \\
+Eq.~\eqref{eq:fam2-ads4} (Family~IIa $\mathrm{AdS}_4$) & \texttt{InverseKovacic\dots} & \texttt{designer\_\allowbreak family2\_\allowbreak ads4\_\allowbreak cosh\_\allowbreak onshell\_\allowbreak exact} \\
+Eq.~\eqref{eq:fam2-ds4} (Family~IIb $\mathrm{dS}_4$) & \texttt{InverseKovacic\dots} & \texttt{designer\_\allowbreak family2\_\allowbreak ds4\_\allowbreak sinh\_\allowbreak onshell\_\allowbreak exact} \\
+Eq.~\eqref{eq:fam3-ads5} (Family~III Weyl $\mathrm{AdS}_5$) & \texttt{InverseKovacic\dots} & \texttt{designer\_\allowbreak family3\_\allowbreak weyl\_\allowbreak invariant\_\allowbreak ads5\_\allowbreak hamiltonian} \\
+\midrule
+General Riccati $\to$ linear (\texttt{HasDerivAt}) & \texttt{LeanKovacicVerifier} & \texttt{riccati\_\allowbreak to\_\allowbreak damped\_\allowbreak linear\_\allowbreak hasDerivAt} \\
+Linear $\to$ Schr\"odinger (\texttt{HasDerivAt}) & \texttt{LeanKovacicVerifier} & \texttt{damped\_\allowbreak linear\_\allowbreak to\_\allowbreak schrodinger\_\allowbreak hasDerivAt} \\
+Abel--Liouville Wronskian invariance & \texttt{LeanKovacicVerifier} & \texttt{abel\_\allowbreak wronskian\_\allowbreak invariance\_\allowbreak hasDerivAt} \\
+Kovacic Case-1 exponential soundness & \texttt{LeanKovacicVerifier} & \texttt{kovacic\_\allowbreak case1\_\allowbreak exponential\_\allowbreak solution\_\allowbreak sound} \\
+Kovacic Case-2 nonzero Wronskian basis & \texttt{LeanKovacicVerifier} & \texttt{kovacic\_\allowbreak case2\_\allowbreak conjugate\_\allowbreak pair\_\allowbreak wronskian\_\allowbreak nonzero} \\
+Decidable $\SL_2(\C)$ Case-4 witness checks & \texttt{LeanKovacicVerifier} & \texttt{kovacic\_\allowbreak verifier\_\allowbreak certifies\_\allowbreak airy\_\allowbreak and\_\allowbreak odd\_\allowbreak poles} \\
+Repaired $\omega=a/\chi - 4/3$ Case-2 check & \texttt{LeanKovacicVerifier} & \texttt{kovacic\_\allowbreak verifier\_\allowbreak accepts\_\allowbreak repaired\_\allowbreak slot\_\allowbreak case2} \\
+Negative degree soundness ($d\notin\Z_{\ge 0}$) & \texttt{LeanKovacicVerifier} & \texttt{kovacic\_\allowbreak verifier\_\allowbreak soundness\_\allowbreak case2\_\allowbreak degree\_\allowbreak neg} \\
+Standalone \texttt{LeanKovacic} bridge & \texttt{Pillar5PackagesBridge} & \texttt{wekk\_\allowbreak kovacic\_\allowbreak instantiates\_\allowbreak leanKovacic} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together with Companion Series~M2-II~\cite{PaperM2II} (which proves $\omega(\chi)$-blindness of the entire linearized spin-2 and spin-0 KK spectrum via $\mathcal{N}=1$ supersymmetric factorization, automatic radion gapping on $\mathrm{AdS}_4$, Higuchi safety on $\mathrm{dS}_4$, and true $\SL_2(\C)$ obstructions for non-critical potentials) and Series~M2-III~\cite{PaperM2III} (which resolves two-brane Goldberger--Wise stabilization and holographic entanglement), the unified framework established here provides an end-to-end exact analytical and formally verified foundation for five-dimensional scalar--tensor braneworlds.
+
+{\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

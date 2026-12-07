@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\gtilde}{\tilde{g}}
+\newcommand{\MPl}{M_{\mathrm{Pl,red}}}
+\newcommand{\rhotilde}{\tilde{\rho}}
+\newcommand{\Ptilde}{\tilde{P}}
+\newcommand{\Veff}{\tilde{V}_{\mathrm{eff}}}
+\newcommand{\aPPN}{\alpha_{\mathrm{PPN}}}
+
+\title{\textbf{First-Order Scalar Phase Transitions Inside the $p_* = 48/23$ Cusp Wedge: Relativistic Neutron-Star Domain Walls, Stochastic Gravitational Waves, and Early-Universe Thermal QED Destabilization}\\[0.4em]
+\large With Machine-Checked Lean~4 Verification}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In companion Series~P1-I~\cite{PaperP1I}, retaining the exact conformal factor $A^4(\varphi) = (\varphi_0/\varphi)^2$ in non-minimal dilaton--Maxwell scalar--tensor gravity uncovered a sharp $p_* = 48/23$ cusp catastrophe organizing convex potentials $V(\varphi) = c(\varphi - \varphi_v)^p$: quadratic mass potentials ($p=2$) suffer finite-density saddle-node runaway, while $2 < p < 48/23$ creates a bistable first-order coexistence wedge despite smooth Damour--Esposito-Far\`ese (DEF) spontaneous scalarization being strictly forbidden ($\beta_0 \ge -1/12 > -4.3$). Here we resolve the complete thermodynamics, compact-object structure, nucleation cosmology, and finite-temperature plasma stabilization of this cusp wedge, proving all $16$ theorems in Lean~4 (\texttt{v4.14.0} + Mathlib, zero \texttt{sorry}, zero custom axioms) inside our $420$-declaration audited suite. First, transforming to the normalized conformal factor $u := x^{-1/2} \in (0,1)$ exposes an exact bitangent Maxwell duality $U_p(x;R) = W_p(u) + 2Ru$, a strictly negative Clausius--Clapeyron slope $d\Delta U_p/dR = 2(x_H^{-1/2} - x_L^{-1/2}) < 0$, the exact third-order Whitney $A_3$ cusp condition at $(48/23, 23/3)$ with factorization $Q_{48/23}(x) = \frac{6}{23^2}(3x - 23)^2$ matching Series~P1-I~\cite{PaperP1I}, and an explicit \emph{rational uniformization} of the entire spinodal family $p(t) = 48/(23+t^2)$, $x_{1,2}(t) = (23+t^2)/((1\pm t)(3\pm t))$ ($t \in (0,1)$), together with a mean-value proof that $R_-(p) < R_+(p)$ unconditionally. Second, in relativistic neutron-star interiors obeying Einstein-frame TOV balance $\Ptilde' + (\rhotilde+\Ptilde)\nu' + (\rhotilde - 3\Ptilde)(A'/A) = 0$, the trace source $R_{\mathrm{eff}} = R_{\mathrm{dust}}(1 - 3w)$ reverses sign at $w = \Ptilde/\rhotilde = 1/3$, driving scalarized cores bounded by Bogomol'nyi domain walls for $w < 1/3$ and expelling cusp scalarization into a mantle shell when stiff nuclear cores exceed $P > \rho/3$. Third, exact thin-wall $O(3)$ thermal ($S_3 = 16\pi\sigma^3/(3\Delta V^2)$) and $O(4)$ vacuum ($S_4 = 27\pi^2\sigma^4/(2\Delta V^3)$) bounce maxima yield thermal-quantum crossover $T > 32\Delta V/(81\pi\sigma)$, guaranteed spinodal completion ($S_{3,4} \to 0$), and stochastic gravitational waves in the LISA ($10^{-2}$--$10^{-1}\,\mathrm{Hz}$ at $T_* \sim 3.5\,\mathrm{TeV}$) and PTA ($\sim 10^{-7}$--$10^{-5}\,\mathrm{Hz}$ at $T_* \sim 150\,\mathrm{MeV}$) bands (confronted directly against NANOGrav, LISA Red Book, and GW170817 data in companion Series~E1-I~\cite{PaperE1I}). Fourth, including 1-loop Standard Model thermal masses and 2-loop QED plasma free energy ($\propto +K/x$, $\Sigma Q_f^2 = 8$) reveals that radiation \emph{destabilizes} the quadratic vacuum via $R_{\mathrm{crit}}(K) = \frac{4}{3\sqrt{3}}(1 - K/2)^{3/2}$ and triggers pure-radiation runaway for $K \ge 2$ ($T_{\mathrm{run}} \approx 2.98(\lambda\varphi_0^2)^{1/4} \approx 11.0\,\mathrm{TeV}$ at $\ell = 50\,\mu\mathrm{m}$), whereas $p > 2$ turns radiation into a smooth crossover and erases first-order hysteresis above a 3D $(p,R,K)$ critical endpoint curve.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Non-minimal dilaton--Maxwell scalar--tensor gravity, defined by the Jordan-frame action~\cite{BransDicke1961,Bergmann1968,Wagoner1970,DamourPolyakov1994,DamourDonoghue2010}
+\begin{equation}
+\label{eq:S4-action}
+  S_4 = \int d^4x\,\sqrt{-g}\left[\varphi R - \frac{\sigma}{2\varphi^2}(\nabla\varphi)^2 - \frac{\kappa}{4}\varphi F_{\mu\nu}F^{\mu\nu} - V(\varphi)\right] + S_m[\psi_m, g],
+\end{equation}
+couples conformally to matter through the universal conformal metric $g_{\mu\nu} = A^2(\varphi)\gtilde_{\mu\nu}$ with $A^2(\varphi) = \varphi_0/\varphi$ ($S := \sigma/\varphi_0 > -3$). As established in companion Series~P1-I~\cite{PaperP1I}, precision optical-clock bounds~\cite{Filzinger2023} and final MICROSCOPE equivalence-principle bounds~\cite{Touboul2022} force $S \ge 5.44 \times 10^{11}$ (tightened to $S > 9.30\times 10^{11}$ in one-sided likelihood confrontation~\cite{PaperE1I}) whenever $V \equiv 0$, while smooth Damour--Esposito-Far\`ese (DEF) spontaneous scalarization~\cite{DamourEspositoFarese1993} is identically impossible in conformal $S_4$ because $\beta_0(\mathrm{bg}) = -S/(3+S)^2 \ge -1/12 > -4.3$.
+
+Introducing a convex self-interaction $V(\varphi) = c(\varphi - \varphi_v)^p$ ($c > 0$, $\varphi_v > 0$, $p > 1$) rescues natural $S = O(1)$ gravity above submillimeter torsion-balance ranges ($\ell \lesssim 60\,\mu\mathrm{m}$~\cite{Lee2020}). Retaining the exact Einstein-frame conformal weight $A^4(\varphi) = (\varphi_0/\varphi)^2$ yields, in dimensionless field $x := \varphi/\varphi_v > 1$ and trace-density ratio $R := \rhotilde/(2c\varphi_0^{3/2}\varphi_v^{p-3/2}) > 0$, the exact equilibrium law $F_p(x) = (x-1)^{p-1}[(p-2)x+2]/x^{3/2} = R$, with stability quadratic $Q_p(x) = (p-2)(2p-3)x^2 + (5p-12)x + 6$ and discriminant $\Delta(p) = p(48-23p)$. Consequently, instead of smooth Khoury--Weltman chameleon tracking~\cite{KhouryWeltman2004}, the $(p,R)$ diagram forms four distinct phases separated by a cusp at $(p_* = 48/23, x_* = 23/3)$:
+\begin{itemize}[nosep]
+  \item $1 < p \le 2$: finite-density saddle-node runaway (at $p=2$: $x_{\mathrm{sn}} = 3$, $R_{\mathrm{crit}} = 4/(3\sqrt{3})$, corresponding to $\rhotilde_{\mathrm{crit}}^{1/4} \approx 3.45\,\mathrm{TeV}$ at $S=1$, $\ell = 50\,\mu\mathrm{m}$);
+  \item $2 < p < 48/23$: a \textbf{bistable first-order phase-transition wedge} $(R_-(p), R_+(p))$ uniting two locally stable branches across a metastable barrier;
+  \item $p \ge 48/23$: unique monotonic tracking.
+\end{itemize}
+Because smooth DEF scalarization is forbidden everywhere in conformal $S_4$, the $2 < p < 48/23$ cusp wedge provides the \emph{unique} purely conformal mechanism for large discontinuous scalar jumps inside compact stars and the early universe. Resolving this wedge rigorously requires answering four connected questions: (1) its exact Maxwell thermodynamics and algebraic spinodal curve; (2) relativistic pressure effects inside dense neutron-star matter; (3) $O(3)/O(4)$ bubble nucleation and gravitational-wave signatures; and (4) finite-temperature QED/SM plasma stability in the hot early universe. This paper resolves all four completely, backed by $16$ Lean~4 theorems inside our $420$-declaration audited suite.
+
+%======================================================================
+\section{Conformal-Factor Maxwell Duality, Whitney $A_3$ Cusp, and Rational Spinodal Uniformization}
+\label{sec:thermo}
+%======================================================================
+
+In Einstein-frame units of $c\varphi_0^2\varphi_v^{p-2}$, the static effective potential is
+\begin{equation}
+\label{eq:Up-def}
+  U_p(x; R) := \frac{(x-1)^p}{x^2} + \frac{2R}{\sqrt{x}} \qquad (x > 1).
+\end{equation}
+
+\begin{theorem}[Conformal-Factor Bitangent Duality and Clausius--Clapeyron Law]
+\label{thm:maxwell}
+Introduce the normalized Einstein-frame conformal factor $u := A(\varphi)/A(\varphi_v) = x^{-1/2} \in (0, 1)$.
+\begin{enumerate}[label=(\roman*)]
+  \item For all $x > 1$ and all $p, R \in \R$, $U_p(x; R)$ admits the affine-density dual representation
+  \begin{equation}
+  \label{eq:Up-duality}
+    U_p(x; R) = W_p(u) + 2 R u, \qquad W_p(u) := u^{4 - 2p}(1 - u^2)^p, \qquad \frac{dU_p}{dx} = \frac{F_p(x) - R}{x^{3/2}}.
+  \end{equation}
+  \item For any two distinct phases $1 < x_L < x_H$ (so $u_H < u_L$), the free-energy gap $\Delta U_p(R) := U_p(x_H; R) - U_p(x_L; R)$ is strictly decreasing and affine in $R$,
+  \begin{equation}
+    \frac{d\Delta U_p}{dR} = 2\bigl(x_H^{-1/2} - x_L^{-1/2}\bigr) < 0,
+  \end{equation}
+  selecting a unique Maxwell coexistence density $R_c(p) = \frac{(x_H-1)^p/x_H^2 - (x_L-1)^p/x_L^2}{2(x_L^{-1/2} - x_H^{-1/2})}$ where the line of slope $-2R_c$ forms an exact double tangent to $W_p(u)$.
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: conformal\_\allowbreak factor\_\allowbreak duality\_\allowbreak and\_\allowbreak Up\_\allowbreak hasDerivAt, clausius\_\allowbreak clapeyron\_\allowbreak maxwell\_\allowbreak uniqueness}.)\par}
+\end{theorem}
+
+\begin{theorem}[Whitney $A_3$ Cusp Normal Form and Rational Spinodal Uniformization]
+\label{thm:spinodal}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item At $p_* = 48/23$, $Q_{48/23}(x) = \frac{6}{529}(3x - 23)^2$ identically (matching Series~P1-I~\cite{PaperP1I}). Defining $g(x) := \frac{3}{529}(x-1)^{2/23}/\allowbreak x^{5/2}$, the slope map $F_{48/23}'(x) = g(x)(3x-23)^2$ obeys at $x_* = \tfrac{23}{3}$
+  \begin{equation}
+    F'_{48/23}(x_*) = 0, \qquad F''_{48/23}(x_*) = 0, \qquad F'''_{48/23}(x_*) = 18\,g(x_*) = \frac{54}{529}\frac{(20/3)^{2/23}}{(23/3)^{5/2}} > 0.
+  \end{equation}
+  \item For EVERY $p \in (2, 48/23)$, $Q_p(3) = 6(p-2)(3p-2) > 0$ and $Q_p(23/3) = \frac{2}{9}(23p-48)(23p-25) < 0$. Hence both spinodal folds satisfy $3 < x_1(p) < \frac{23}{3} < x_2(p)$, and by the Mean Value Theorem $R_-(p) := F_p(x_2(p)) < R_+(p) := F_p(x_1(p))$ unconditionally.
+  \item The entire cusp-wedge spinodal locus admits an exact rational parametrization for $t \in (0, 1)$:
+  \begin{equation}
+  \label{eq:rational-unif}
+    p(t) = \frac{48}{23 + t^2} \in \Bigl(2, \frac{48}{23}\Bigr), \qquad
+    x_1(t) = \frac{23 + t^2}{(1+t)(3+t)}, \qquad
+    x_2(t) = \frac{23 + t^2}{(1-t)(3-t)},
+  \end{equation}
+  yielding an exact rational spinodal field jump $\frac{x_2(t)}{x_1(t)} = \frac{(1+t)(3+t)}{(1-t)(3-t)} > 1$ and nucleon effective-mass drop $\frac{A(x_2)}{A(x_1)} = \sqrt{\frac{x_1}{x_2}} < 1$.
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: cusp\_\allowbreak whitney\_\allowbreak A3\_\allowbreak normal\_\allowbreak form\_\allowbreak and\_\allowbreak factorization, cusp\_\allowbreak wedge\_\allowbreak universal\_\allowbreak spinodal\_\allowbreak bracketing, cusp\_\allowbreak wedge\_\allowbreak rational\_\allowbreak spinodal\_\allowbreak uniformization, cusp\_\allowbreak wedge\_\allowbreak strict\_\allowbreak hysteresis\_\allowbreak band\_\allowbreak and\_\allowbreak rational\_\allowbreak witness}.)\par}
+\end{theorem}
+
+Table~\ref{tab:spinodal-bench} evaluates exact rational benchmarks along~\eqref{eq:rational-unif}. At the flagship symmetric midpoint $t = 1/2$ ($p = 64/31 \approx 2.0645$), $Q_{64/31}(x) = \frac{2}{961}(7x - 31)(5x - 93)$ factors purely over $\mathbb{Q}$, giving spinodal bounds $x_1 = 31/7 \approx 4.429$ and $x_2 = 93/5 = 18.6$, jump ratio $21/5 = 4.2$, and nucleon mass drop $\sqrt{5/21} < 1/2$.
+
+\begin{table}[t]
+\centering
+\caption{Exact rational spinodal uniformization benchmarks~\eqref{eq:rational-unif} across $2 < p < 48/23$. Note $R_c$ lies cleanly inside $(R_-, R_+)$ and $A(x_2)/A(x_1) = \sqrt{x_1/x_2}$ gives the fractional conformal mass suppression across the spinodal gap.}
+\label{tab:spinodal-bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$t$ & $p(t) = \frac{48}{23+t^2}$ & $x_1(t)$ & $x_2(t)$ & $x_2/x_1$ & $R_-(p)$ & $R_+(p)$ & $\sqrt{x_1/x_2}$ \\
+\midrule
+$0^+$ (cusp) & $48/23 \approx 2.0870$ & $23/3 \approx 7.667$ & $23/3 \approx 7.667$ & $1$ & $0.9877$ & $0.9877$ & $1$ \\
+$1/4$ & $768/369 \approx 2.0813$ & $369/65 \approx 5.677$ & $369/33 \approx 11.18$ & $65/33 \approx 1.970$ & $0.9462$ & $0.9533$ & $\approx 0.7125$ \\
+$1/2$ (exact) & $64/31 \approx 2.0645$ & $31/7 \approx 4.429$ & $93/5 = 18.60$ & $21/5 = 4.200$ & $0.8224$ & $0.9001$ & $\sqrt{5/21} < 1/2$ \\
+$3/4$ & $768/377 \approx 2.0371$ & $1508/420 \approx 3.590$ & $1508/45 \approx 33.51$ & $28/3 \approx 9.333$ & $0.6257$ & $0.8421$ & $\sqrt{3/28} \approx 0.3273$ \\
+$1^-$ (quad.) & $2$ & $3$ & $\infty$ & $\infty$ & $0$ & $\frac{4}{3\sqrt{3}} \approx 0.7698$ & $0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Relativistic Neutron-Star TOV Balance, Stiff-Core Trace Inversion, and BPS Domain Walls}
+\label{sec:ns}
+%======================================================================
+
+In dense neutron stars ($P \sim 0.1$--$0.5\,\rho$), relativistic pressure modifies the scalar source dramatically relative to dust. Inside a static spherically symmetric metric $ds_J^2 = -e^{2\Phi_J}dt^2 + \dots$, transforming $g_{\mu\nu} = A^2(\varphi)\gtilde_{\mu\nu}$ relates Jordan and physical Einstein-frame fluid variables by $\Ptilde = A^4 P_J$, $\rhotilde = A^4 \rho_J$, and $\Phi_J' = \nu' + A'/A$.
+
+\begin{theorem}[Relativistic Einstein-Frame TOV Balance and $w = 1/3$ Trace Inversion]
+\label{thm:tov}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For Jordan-frame equilibrium $P_J' + (\rho_J + P_J)\allowbreak(\nu' + A'/A) = 0$ ($A(r) > 0$), Einstein-frame pressure satisfies identically
+  \begin{equation}
+  \label{eq:tov-EF}
+    \Ptilde' + (\rhotilde + \Ptilde)\nu' + (\rhotilde - 3\Ptilde)\frac{A'}{A} = 0.
+  \end{equation}
+  \item Writing $w := \Ptilde/\rhotilde$, the effective cusp source $R_{\mathrm{eff}} := R_{\mathrm{dust}}(1 - 3w)$ switches sign cleanly across the conformal radiation threshold $w = 1/3$:
+  \begin{align}
+    w < \tfrac{1}{3} &\iff R_{\mathrm{eff}} > 0 \quad (\text{core jump } x > 1), \nonumber\\
+    w > \tfrac{1}{3} &\iff R_{\mathrm{eff}} < 0 \quad (\text{core suppression / mantle shell}).
+  \end{align}
+  \item Across any domain wall bridging the bistable vacua across barrier height $\Delta V(\psi) \ge 0$, the static wall energy obeys the exact Bogomol'nyi~\cite{Bogomolnyi1976} identity $\frac{1}{2}\psi'^2 + \Delta V = \frac{1}{2}(\psi' \mp \sqrt{2\Delta V})^2 \pm \psi'\sqrt{2\Delta V}$, saturating at minimum planar tension $\sigma_{\mathrm{wall}} = \int_{\psi_L}^{\psi_H}\sqrt{2\Delta V(\psi)}\,d\psi$ iff $\psi' = \pm\sqrt{2\Delta V}$.
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: relativistic\_\allowbreak tov\_\allowbreak conformal\_\allowbreak conservation\_\allowbreak identity, neutron\_\allowbreak star\_\allowbreak stiff\_\allowbreak core\_\allowbreak trace\_\allowbreak inversion, bogomolnyi\_\allowbreak bps\_\allowbreak domain\_\allowbreak wall\_\allowbreak tension\_\allowbreak bound}.)\par}
+\end{theorem}
+
+Theorem~\ref{thm:tov} reveals a striking relativistic astrophysics signature inside the $2 < p < 48/23$ cusp wedge (Figure~\ref{fig:ns-gw-map}a): in intermediate-mass neutron stars ($w_{\mathrm{core}} < 1/3$) exceeding $R_{\mathrm{eff}} > R_+(p)$, a thin BPS domain wall encloses a scalarized high-$x$ core, whereas in ultra-massive stars whose stiff nuclear equation of state pushes $w_{\mathrm{core}} > 1/3$ ($P > \rho/3$), the negative trace $\rhotilde - 3\Ptilde < 0$ dynamically suppresses the central core back toward $x \approx 1$ and shifts first-order scalarization into an off-center \emph{mantle shell} bounded by inner and outer domain walls---imprinting twin non-analytic kinks on the mass--radius and tidal-deformability curves probed by NICER and LIGO--Virgo--KAGRA.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): (p, K) & 3D Critical Endpoint + p=2 R_crit(K)
+  \begin{scope}[xshift=0cm]
+    \node[anchor=north west, font=\bfseries] at (-0.8, 5.2) {(a) $p=2$ Thermal Envelope $R_{\mathrm{crit}}(K)$ and 3D $(p,R,K)$ Critical Endpoint};
+    % Axes for R vs K
+    \draw[->] (0,0) -- (6.2,0) node[right] {$K$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$R_{\mathrm{crit}}$ or $K_{\mathrm{crit}}$};
+    % Grid ticks
+    \foreach \k/\x in {0/0, 0.5/1.25, 1.0/2.5, 1.5/3.75, 2.0/5.0} {
+      \draw (\x, 0.08) -- (\x, -0.08) node[below] {$\k$};
+    }
+    \foreach \r/\y in {0.2/1.0, 0.4/2.0, 0.6/3.0, 0.8/4.0} {
+      \draw (0.08, \y) -- (-0.08, \y) node[left] {$\r$};
+    }
+    % Fill safe stable p=2 region under R_crit(K) = 0.7698*(1-K/2)^(3/2), scaled y = 5*R
+    \fill[blue!10] (0,0) -- (0, 3.849) -- (1.0, 2.754) -- (2.0, 1.789) -- (3.0, 0.974) -- (4.0, 0.344) -- (5.0,0) -- cycle;
+    % Runaway region label
+    \node[red!65!black, align=center] at (3.6, 3.1) {\textbf{Runaway}\\No static $p=2$\\equilibrium};
+    \node[blue!60!black, align=center] at (1.35, 0.95) {\textbf{Static $p=2$}\\Vacuum ($x < x_{\mathrm{sn}}$)};
+    % Exact R_crit(K) curve points scaled (x = 2.5*K, y = 5*R)
+    \draw[ultra thick, blue!70!black]
+      (0, 3.849) .. controls (1.2, 2.55) and (3.2, 0.85) .. (5.0, 0);
+    \filldraw[blue!70!black] (0, 3.849) circle (2.2pt) node[anchor=south west, xshift=1pt] {$\frac{4}{3\sqrt{3}} \approx 0.770$};
+    \filldraw[red!70!black] (5.0, 0) circle (2.5pt) node[above right] {$K = 2$ (pure radiation runaway)};
+    % Overlay sketch of p=64/31 K_crit erasure note
+    \draw[dashed, green!50!black, thick] (0, 2.5) -- (5.5, 2.5);
+    \node[green!45!black, anchor=west, font=\footnotesize] at (0.1, 2.72) {Hysteresis erased above $K_{\mathrm{crit}}(p)$ for $p > 2$};
+  \end{scope}
+
+  % Panel (b): Rational Uniformization Wp(u) bitangent construction
+  \begin{scope}[xshift=7.8cm]
+    \node[anchor=north west, font=\bfseries] at (-0.6, 5.2) {(b) Cusp-Wedge $(p, R)$ Phase Plane \& $p(t) = \frac{48}{23+t^2}$};
+    \draw[->] (0,0) -- (6.2,0) node[right] {$p$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$R$};
+    \draw (0.5, 0.08) -- (0.5, -0.08) node[below] {$2$};
+    \draw (3.92, 0.08) -- (3.92, -0.08) node[below] {$\frac{64}{31}$};
+    \draw (5.12, 0.08) -- (5.12, -0.08) node[below] {$\frac{48}{23}$};
+    \foreach \r/\y in {0.4/1.5, 0.8/3.0, 1.0/3.75} {
+      \draw (0.08, \y) -- (-0.08, \y) node[left] {$\r$};
+    }
+    % Cusp point at p=48/23 (x=5.12), R*=0.9877 (y=3.704)
+    % Quadratic R_+ = 0.7698 (y=2.887), R_- = 0 (y=0)
+    % At p=64/31 (x=3.92): R_+ = 0.9001 (y=3.375), R_- = 0.8224 (y=3.084)
+    % Fill hysteresis wedge
+    \fill[orange!20] (0.5, 2.887) .. controls (2.2, 3.12) and (3.92, 3.375) .. (5.12, 3.704)
+      .. controls (4.2, 3.35) and (2.5, 1.5) .. (0.5, 0) -- cycle;
+    % R_+ branch (upper spinodal)
+    \draw[ultra thick, red!75!black] (0.5, 2.887) .. controls (2.2, 3.12) and (3.92, 3.375) .. (5.12, 3.704);
+    % R_- branch (lower spinodal)
+    \draw[ultra thick, blue!75!black] (0.5, 0) .. controls (2.5, 1.5) and (4.2, 3.35) .. (5.12, 3.704);
+    % Unique phase > p*
+    \fill[teal!10] (5.12, 0) rectangle (6.0, 4.3);
+    \draw[dashed, gray!70!black] (5.12, 0) -- (5.12, 4.3);
+    % Flagship point p = 64/31
+    \draw[thick, purple!70!black] (3.92, 3.084) -- (3.92, 3.375);
+    \filldraw[purple!70!black] (3.92, 3.375) circle (2.0pt);
+    \filldraw[purple!70!black] (3.92, 3.084) circle (2.0pt);
+    \node[purple!70!black, anchor=east, font=\footnotesize, align=right] at (3.78, 3.45) {$x_1=\frac{31}{7},\;x_2=\frac{93}{5}$\\(jump $21/5$)};
+    \filldraw[black] (5.12, 3.704) circle (2.5pt) node[above right, font=\footnotesize] {Whitney $A_3$ Cusp};
+    \node[orange!60!black, align=center, font=\footnotesize] at (2.8, 1.65) {\textbf{Phase III}\\First-Order\\Bistable Wedge};
+    \node[teal!60!black, align=center, font=\footnotesize, rotate=90] at (5.56, 2.1) {Unique Tracking ($p \ge 48/23$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Exact thermal and spinodal phase diagrams verified in Lean~4 (\texttt{WekkSut.\allowbreak CuspWedgePhaseTransitions}). \textbf{(a)} Quadratic ($p=2$) mixed dust--plasma stability envelope $R_{\mathrm{crit}}(K) = \frac{4}{3\sqrt{3}}(1 - K/2)^{3/2}$, showing complete destabilization of $p=2$ in pure radiation once $K \ge 2$, contrasted with hysteresis elimination above $K_{\mathrm{crit}}(p)$ for $p > 2$. \textbf{(b)} Cusp-wedge $(p, R)$ coexistence diagram bounded by the exact rational spinodal curves $R_\pm(p(t))$ meeting at the $A_3$ cusp $(48/23, 0.9877)$, highlighting the $t=1/2$ rational witness ($p=64/31$).}
+\label{fig:cusp-3d-phase}
+\end{figure}
+
+%======================================================================
+\section{Cosmological $O(3)/O(4)$ Bubble Nucleation and Stochastic Gravitational Waves}
+\label{sec:gw}
+%======================================================================
+
+As cosmic expansion reduces the conformal source $R(T)$ across the coexistence density $R_c(p)$ inside $(R_-, R_+)$, the low-$x$ vacuum becomes metastable by potential difference $\Delta V > 0$ separated from the true high-$x$ vacuum by BPS wall tension $\sigma$. In the thin-wall regime~\cite{Coleman1977,Linde1983}, $O(3)$-symmetric thermal critical bubbles maximize the three-dimensional free energy $E_3(r) = 4\pi\sigma r^2 - \frac{4\pi}{3}\Delta V r^3$, whereas $O(4)$-symmetric quantum vacuum bubbles maximize $E_4(r) = 2\pi^2\sigma r^3 - \frac{\pi^2}{2}\Delta V r^4$.
+
+\begin{theorem}[Exact Thin-Wall $O(3)/O(4)$ Bounces, Crossover, and Spinodal Completion]
+\label{thm:bounces}
+For any wall tension $\sigma > 0$, splitting $\Delta V > 0$, and temperature $T > 0$:
+\begin{enumerate}[label=(\roman*)]
+  \item $E_3(r)$ attains its unique critical maximum over $r \ge 0$ at $r_3 = \frac{2\sigma}{\Delta V}$ with $E_3''(r_3) = -8\pi\sigma < 0$ and bounce action
+  \begin{equation}
+  \label{eq:S3}
+    S_3 = \frac{16\pi\sigma^3}{3\,\Delta V^2}, \qquad S_3 - E_3(r) = \frac{4\pi\Delta V}{3}\Bigl(r - \frac{2\sigma}{\Delta V}\Bigr)^2\Bigl(r + \frac{\sigma}{\Delta V}\Bigr) \ge 0.
+  \end{equation}
+  \item $E_4(r)$ attains its unique critical maximum over $r \ge 0$ at $r_4 = \frac{3\sigma}{\Delta V}$ with $E_4''(r_4) = -\frac{18\pi^2\sigma^2}{\Delta V} < 0$ and bounce action
+  \begin{equation}
+  \label{eq:S4}
+    S_4 = \frac{27\pi^2\sigma^4}{2\,\Delta V^3}, \qquad S_4 - E_4(r) = \frac{\pi^2\Delta V}{2}\Bigl(r - \frac{3\sigma}{\Delta V}\Bigr)^2\Bigl(r^2 + \frac{2\sigma}{\Delta V}r + \frac{3\sigma^2}{\Delta V^2}\Bigr) \ge 0.
+  \end{equation}
+  \item Thermal tunneling dominates quantum tunneling ($S_3/T < S_4$) iff $T > \frac{32\,\Delta V}{81\pi\sigma}$. Furthermore, approaching either spinodal fold ($\delta := |R - R_\pm| \to 0^+$), cubic spinodal scaling makes $\sigma \propto \delta^{3/4}$ and $\Delta V \propto \delta$, forcing $S_3 \propto \delta^{3/4} \to 0$ and $S_4 \propto \delta^{1/2} \to 0$---guaranteeing bubble nucleation and percolation rather than eternal trapping.
+\end{enumerate}
+(\texttt{Lean 4: thin\_\allowbreak wall\_\allowbreak O3\_\allowbreak thermal\_\allowbreak bounce\_\allowbreak exact, thin\_\allowbreak wall\_\allowbreak O4\_\allowbreak vacuum\_\allowbreak bounce\_\allowbreak exact, bounce\_\allowbreak thermal\_\allowbreak quantum\_\allowbreak crossover\_\allowbreak and\_\allowbreak spinodal\_\allowbreak completion}.)
+\end{theorem}
+
+During percolation at nucleation temperature $T_*$ and inverse duration $\beta/H_*$, relativistic acoustic sound waves ($v_w \simeq 1$, $(g_*/100)^{1/6} \simeq 1$) peak at the redshifted frequency~\cite{Caprini2016,Caprini2020}
+\begin{equation}
+\label{eq:fsw}
+  f_{\mathrm{sw}} = 1.9 \times 10^{-5}\,\mathrm{Hz}\,\left(\frac{\beta}{H_*}\right)\left(\frac{T_*}{100\,\mathrm{GeV}}\right)\left(\frac{g_*}{100}\right)^{1/6}.
+\end{equation}
+Evaluating~\eqref{eq:fsw} inside our Lean~4 suite verifies directly that TeV-scale transitions near the $50\,\mu\mathrm{m}$ dilaton scale ($T_* = 3.5\,\mathrm{TeV}, \beta/H_* = 100$) radiate at $f_{\mathrm{sw}} = 0.0665\,\mathrm{Hz} \in (10^{-2}, 10^{-1})\,\mathrm{Hz}$ squarely inside \textbf{LISA}'s peak sensitivity band, whereas MeV-scale QCD/neutron-star-era transitions ($T_* = 150\,\mathrm{MeV}, \beta/H_* = 10$--$100$) fall at $2.85\times 10^{-7}$--$2.85\times 10^{-6}\,\mathrm{Hz}$ across \textbf{PTA} and $\mu\mathrm{Hz}$ detectors (Figure~\ref{fig:ns-gw-map}b).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): Relativistic NS Interior Anatomy
+  \begin{scope}[xshift=0cm]
+    \node[anchor=north west, font=\bfseries] at (-0.4, 5.2) {(a) Neutron-Star Domain-Wall Anatomy vs.\ EOS Stiffness};
+    % Soft core semicircle (left)
+    \fill[blue!10] (2.4, 2.4) -- (2.4, 4.3) arc[start angle=90, end angle=270, radius=1.9] -- cycle;
+    \fill[orange!35] (2.4, 2.4) -- (2.4, 3.45) arc[start angle=90, end angle=270, radius=1.05] -- cycle;
+    \draw[ultra thick, red!75!black] (2.4, 3.45) arc[start angle=90, end angle=270, radius=1.05];
+    \draw[thick] (2.4, 2.4) circle (1.9);
+    % Stiff core semicircle (right)
+    \fill[blue!10] (2.4, 2.4) -- (2.4, 0.5) arc[start angle=-90, end angle=90, radius=1.9] -- cycle;
+    % Mantle shell annulus
+    \fill[orange!35] (2.4, 2.4) -- (2.4, 0.9) arc[start angle=-90, end angle=90, radius=1.5] -- (2.4, 3.3) arc[start angle=90, end angle=-90, radius=0.9] -- cycle;
+    \draw[ultra thick, red!75!black] (2.4, 0.9) arc[start angle=-90, end angle=90, radius=1.5];
+    \draw[ultra thick, teal!65!black] (2.4, 0.9+0.6) arc[start angle=-90, end angle=90, radius=0.9];
+    \draw[dashed, black] (2.4, 0.2) -- (2.4, 4.6);
+    \node[align=center, font=\footnotesize] at (1.3, 4.75) {\textbf{Normal Core}\\($w < 1/3$, $R_{\mathrm{eff}} > 0$)};
+    \node[align=center, font=\footnotesize] at (3.6, 4.75) {\textbf{Stiff Core}\\($w_{\mathrm{core}} > 1/3$, $R_{\mathrm{eff}} < 0$)};
+    \node[font=\footnotesize, align=center] at (1.7, 2.4) {High-$x_H$\\Core};
+    \node[font=\footnotesize, align=center] at (2.85, 2.4) {$x \approx 1$\\Suppr.};
+    \node[font=\footnotesize, orange!60!black, align=center] at (3.55, 2.4) {Mantle\\Shell};
+    \node[font=\footnotesize, blue!60!black] at (2.4, 0.25) {Crust ($x_L < x_1$, BPS Domain Walls in Red/Teal)};
+  \end{scope}
+
+  % Panel (b): GW Frequency Map
+  \begin{scope}[xshift=7.4cm]
+    \node[anchor=north west, font=\bfseries] at (-0.4, 5.2) {(b) Acoustic GW Peak Frequency $f_{\mathrm{sw}}(T_*, \beta/H_*)$};
+    \draw[->] (0,0) -- (6.2,0) node[right] {$\log_{10}(T_*/\mathrm{GeV})$};
+    \draw[->] (0,0) -- (0,4.5) node[above] {$\log_{10}(f_{\mathrm{sw}}/\mathrm{Hz})$};
+    \foreach \t/\x in {-1/0.6, 0/1.6, 1/2.6, 2/3.6, 3/4.6, 4/5.6} {
+      \draw (\x, 0.08) -- (\x, -0.08) node[below] {$\t$};
+    }
+    % y ticks from -8 to 0 (y = 0.5*(log10(f) + 8))
+    \foreach \lf/\y in {-8/0.0, -6/1.0, -4/2.0, -2/3.0, 0/4.0} {
+      \draw (0.08, \y) -- (-0.08, \y) node[left] {$\lf$};
+    }
+    % Detector bands
+    \fill[green!15] (0, 2.0) rectangle (6.0, 3.5);
+    \node[green!45!black, font=\footnotesize, anchor=east] at (5.9, 3.25) {\textbf{LISA Band ($10^{-4}$--$10^{-1}$ Hz)}};
+    \fill[purple!12] (0, 0.0) rectangle (6.0, 0.9);
+    \node[purple!55!black, font=\footnotesize, anchor=west] at (0.15, 0.45) {\textbf{PTA / $\mu$Hz Band ($10^{-8}$--$10^{-6.2}$ Hz)}};
+    % Line for beta/H = 100: log10(f) = -4.72 + log10(T/GeV), slope 0.5 in (x=logT+1.6, y=0.5*(logf+8))
+    % At T=0.1 GeV (logT=-1, x=0.6): logf=-5.72 -> y=1.14
+    % At T=10000 GeV (logT=4, x=5.6): logf=-0.72 -> y=3.64
+    \draw[ultra thick, blue!70!black] (0.6, 1.14) -- (5.6, 3.64) node[pos=0.55, above, sloped, font=\footnotesize] {$\beta/H_* = 100$};
+    % Line for beta/H = 10: logf lower by 1 => y lower by 0.5
+    \draw[thick, dashed, blue!70!black] (0.6, 0.64) -- (5.6, 3.14) node[pos=0.45, below, sloped, font=\footnotesize] {$\beta/H_* = 10$};
+    % Certified benchmarks
+    % TeV benchmark T=3500 GeV (logT=3.54, x=5.14), logf=-1.18 -> y=3.41
+    \filldraw[red!75!black] (5.14, 3.41) circle (2.5pt) node[below right, font=\footnotesize, align=left] {$T_* = 3.5\;\mathrm{TeV}$\\($0.067\;\mathrm{Hz}$)};
+    % MeV benchmark T=0.15 GeV (logT=-0.82, x=0.78), beta/H=10 -> logf=-6.54 -> y=0.73
+    \filldraw[purple!75!black] (0.78, 0.73) circle (2.5pt) node[right, font=\footnotesize, xshift=3pt] {$T_* = 150\;\mathrm{MeV}$ ($2.9\times 10^{-7}\;\mathrm{Hz}$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{\textbf{(a)} Relativistic neutron-star domain-wall morphology inside the $2 < p < 48/23$ cusp wedge: normal nuclear cores ($w < 1/3$) undergo central scalarization whereas ultra-stiff cores ($w_{\mathrm{core}} > 1/3$) invert the Einstein-frame trace source $\rhotilde - 3\Ptilde$ and expel scalarization to a mantle shell. \textbf{(b)} Sound-wave gravitational-wave frequency map $f_{\mathrm{sw}}(T_*, \beta/H_*)$ placing TeV-scale transitions cleanly in LISA and MeV transitions in the PTA/$\mu\mathrm{Hz}$ band.}
+\label{fig:ns-gw-map}
+\end{figure}
+
+%======================================================================
+\section{Early-Universe QED/SM Thermal Plasma Destabilization and 3D $(p, R, K)$ Critical Endpoint}
+\label{sec:thermal}
+%======================================================================
+
+While radiation pressure has vanishing classical trace ($\rhotilde - 3\Ptilde = 0$), finite-temperature Standard Model loops~\cite{DolanJackiw1974,KapustaGale2006} remain active. Because particle masses scale Einstein-framewise as $m_{\mathrm{eff}}^2(x) = m_0^2 A^2(x) = m_0^2/x$ and the non-minimal Maxwell term $-\frac{\kappa}{4}\varphi F^2$ scales the fine-structure coupling as $e_{\mathrm{eff}}^2(x) = e_0^2/x$, \emph{both} the 1-loop finite-temperature mass shift ($\Delta V_{1\text{-loop}} = \sum_i \frac{g_i}{24}T^2 m_{\mathrm{eff},i}^2$) and the 2-loop thermal QED plasma free energy ($\Delta F_{2\text{-loop}} = \frac{5\pi\alpha_{\mathrm{EM}}(x)}{36}\bigl(\sum_f Q_f^2\bigr)T^4$) share the \emph{exact same conformal dependence} $+K/x$ with $K > 0$:
+\begin{equation}
+\label{eq:Up-thermal}
+  U_p(x; R, K) = \frac{(x-1)^p}{x^2} + \frac{2R}{\sqrt{x}} + \frac{K}{x}, \qquad
+  K := K_m(T) + K_{\mathrm{QED}}(T) > 0,
+\end{equation}
+where for three Standard Model fermion generations $\sum_f Q_f^2 = 3(3(\tfrac{2}{3})^2 + 3(-\tfrac{1}{3})^2 + (-1)^2) = 8$ (and $20/3$ below top-quark threshold). Far from stabilizing the $p=2$ runaway found in Series~P1-I~\cite{PaperP1I}, $d(K/x)/dx = -K/x^2 < 0$ pushes $x$ strictly \emph{upward}.
+
+\begin{theorem}[Exact Thermal Plasma Phase Structure and 3D $(p, R, K)$ Critical Endpoint]
+\label{thm:thermal}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For $p = 2$ in mixed dust ($R$) and thermal plasma ($K \ge 0$), equilibrium obeys $F_2^{(K)}(x) =\allowbreak ((2-K)x - 2)/\allowbreak x^{3/2} = R$. For $0 \le K < 2$, the static branch is capped at $x_{\mathrm{sn}}(K) = \frac{6}{2-K}$ by the exact thermal runaway envelope
+  \begin{equation}
+  \label{eq:Rcrit-K}
+    F_2^{(K)}(x) \le R_{\mathrm{crit}}(K) = \frac{4}{3\sqrt{3}}\left(1 - \frac{K}{2}\right)^{3/2} \qquad (\forall x > 0),
+  \end{equation}
+  while for $K \ge 2$, $F_2^{(K)}(x) < 0$ everywhere---triggering \textbf{pure-radiation thermal runaway} even at $R = 0$! Setting $K_{\mathrm{QED}} = \frac{5\pi\alpha_{\mathrm{EM}}}{9}\frac{T^4}{\lambda\varphi_0^2} = 2$ (using $\sum_f Q_f^2 = 8$, $\alpha_{\mathrm{EM}} = 1/137$) yields $T_{\mathrm{run}}/(\lambda\varphi_0^2)^{1/4} = \bigl(\frac{9}{5\pi\alpha_{\mathrm{EM}}}\bigr)^{1/4} \in (2.97, 2.99)$, or $T_{\mathrm{run}} \approx 11.0\,\mathrm{TeV}$ at the $50\,\mu\mathrm{m}$ benchmark (Figure~\ref{fig:cusp-3d-phase}a).
+  \item In contrast, for \emph{every} $p > 2$ in pure radiation ($R = 0, K > 0$), $G_p(x) := x^{1/2}F_p(x) = K$ satisfies $\frac{dG_p}{dx} = \frac{(x-1)^{p-2}}{x^2}H_p(x) > 0$ unconditionally because $H_p(x) = (p-1)(p-2)x^2 + 2(p-2)x + 2$ has discriminant $\Delta(H_p) = -4p(p-2) < 0$: thermal plasma yields a \textbf{smooth high-temperature crossover} for all $p > 2$.
+  \item Inside the full 3D $(p, R, K)$ phase space with $p \in (2, 48/23)$, increasing $K$ raises $\frac{dF_p^{(K)}}{dx} = \frac{(x-1)^{p-2}Q_p(x) + K x}{2x^{5/2}}$ until hysteresis disappears completely above a finite \textbf{critical-endpoint line} $K \ge K_{\mathrm{crit}}(p) \le \frac{p(48-23p)}{4(p-2)(2p-3)} < 2x_2(p)$.
+\end{enumerate}
+{\raggedright\noindent(\texttt{Lean 4: thermal\_\allowbreak plasma\_\allowbreak destabilizing\_\allowbreak sign\_\allowbreak and\_\allowbreak sm\_\allowbreak charge\_\allowbreak sum, quadratic\_\allowbreak p2\_\allowbreak thermal\_\allowbreak runaway\_\allowbreak exact\_\allowbreak boundary, thermal\_\allowbreak crossover\_\allowbreak p\_\allowbreak gt\_\allowbreak 2\_\allowbreak and\_\allowbreak 3D\_\allowbreak critical\_\allowbreak endpoint, physical\_\allowbreak benchmarks\_\allowbreak thermal\_\allowbreak runaway\_\allowbreak and\_\allowbreak gw\_\allowbreak bands}.)\par}
+\end{theorem}
+
+%======================================================================
+\section{Machine-Checked Lean~4 Formal Verification}
+\label{sec:lean}
+%======================================================================
+
+Every theorem, derivative identity (\texttt{HasDerivAt}), spinodal bracketing, global bounce extremum, thermal envelope, and numerical $\pi$/GW bound in this paper is kernel-checked in \texttt{lean/\allowbreak WekkSut/\allowbreak CuspWedgePhaseTransitions.lean} (Lean~4 \texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) with zero \texttt{sorry} and zero custom axioms, verified within the \textbf{30-module, 420-declaration} \texttt{lean/AxiomAudit.lean} suite (\texttt{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:lean-map} indexes all 16 theorems.
+
+\begin{table}[t]
+\centering
+\caption{Exact correspondence between Series~P1-II results and kernel-checked Lean~4 theorems in \texttt{WekkSut/CuspWedgePhaseTransitions.lean} (audited via \texttt{AxiomAudit.lean}).}
+\label{tab:lean-map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Result & Mathematical Statement & Lean~4 Theorem Identifier \\
+\midrule
+Theorem~\ref{thm:maxwell}(i) & Conformal-factor duality $U_p = W_p(u) + 2Ru$ \& $\frac{dU_p}{dx}$ & \texttt{conformal\_factor\_duality\_and\_Up\_hasDerivAt} \\
+Theorem~\ref{thm:maxwell}(ii) & Clausius--Clapeyron slope $<0$ \& unique $R_c$ & \texttt{clausius\_clapeyron\_maxwell\_uniqueness} \\
+Theorem~\ref{thm:spinodal}(i) & $Q_{48/23} = \frac{6}{529}(3x-23)^2$ \& 3rd-order $A_3$ cusp & \texttt{cusp\_whitney\_A3\_normal\_form\_and\_factorization} \\
+Theorem~\ref{thm:spinodal}(ii) & Universal spinodal roots $3 < x_1 < \frac{23}{3} < x_2$ & \texttt{cusp\_wedge\_universal\_spinodal\_bracketing} \\
+Theorem~\ref{thm:spinodal}(iii) & Rational uniformization $p(t) = 48/(23+t^2)$, $x_{1,2}(t)$ & \texttt{cusp\_wedge\_rational\_spinodal\_uniformization} \\
+Theorem~\ref{thm:spinodal}(ii)\&Tab.~\ref{tab:spinodal-bench} & MVT proof $R_-(p) < R_+(p)$ \& $t=1/2$ ($p=64/31$) witness & \texttt{cusp\_wedge\_strict\_hysteresis\_band\_and\_rational\_witness} \\
+Theorem~\ref{thm:tov}(i) & Einstein-frame TOV balance with $(\rhotilde - 3\Ptilde)A'/A$ & \texttt{relativistic\_tov\_conformal\_conservation\_identity} \\
+Theorem~\ref{thm:tov}(ii) & Stiff-core $w = \Ptilde/\rhotilde = 1/3$ trace sign flip & \texttt{neutron\_star\_stiff\_core\_trace\_inversion} \\
+Theorem~\ref{thm:tov}(iii) & Exact BPS domain-wall energy bound & \texttt{bogomolnyi\_bps\_domain\_wall\_tension\_bound} \\
+Theorem~\ref{thm:bounces}(i) & $O(3)$ critical radius $2\sigma/\Delta V$ \& global max $S_3$ & \texttt{thin\_wall\_O3\_thermal\_bounce\_exact} \\
+Theorem~\ref{thm:bounces}(ii) & $O(4)$ critical radius $3\sigma/\Delta V$ \& global max $S_4$ & \texttt{thin\_wall\_O4\_vacuum\_bounce\_exact} \\
+Theorem~\ref{thm:bounces}(iii) & Thermal/quantum crossover \& $S_{3,4} \to 0$ spinodal limit & \texttt{bounce\_thermal\_quantum\_crossover\_and\_spinodal\_completion} \\
+Section~\ref{sec:thermal} & SM $\Sigma Q_f^2 = 8, 20/3$ \& destabilizing $-K/x^2 < 0$ & \texttt{thermal\_plasma\_destabilizing\_sign\_and\_sm\_charge\_sum} \\
+Theorem~\ref{thm:thermal}(i) & Exact $R_{\mathrm{crit}}(K)$ envelope \& $K \ge 2$ runaway & \texttt{quadratic\_p2\_thermal\_runaway\_exact\_boundary} \\
+Theorem~\ref{thm:thermal}(ii--iii) & $p>2$ radiation crossover \& 3D critical endpoint & \texttt{thermal\_crossover\_p\_gt\_2\_and\_3D\_critical\_endpoint} \\
+Eqs.~\eqref{eq:fsw},~\eqref{eq:Rcrit-K} & Certified QED $T_{\mathrm{run}}$ ratio \& LISA/PTA GW bands & \texttt{physical\_benchmarks\_thermal\_runaway\_and\_gw\_bands} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+%======================================================================
+
+This analysis establishes a coherent physical picture uniting laboratory fifth-force limits, neutron-star structure, gravitational-wave cosmology, and thermal particle physics: although smooth DEF scalarization is forbidden in conformal dilaton--Maxwell gravity, the $2 < p < 48/23$ cusp wedge predicts discrete first-order domain-wall transitions inside compact stars (switching from cores to mantle shells at $w = 1/3$, with submillimeter thin-shell $\Lambda_{1.4}$ safety verified against GW170817 in companion Series~E1-I~\cite{PaperE1I}), radiates spinodal-complete stochastic gravitational waves across LISA and PTA bands, and explains how $p > 2$ naturally cures the early-universe thermal plasma destabilization that afflicts purely quadratic dilaton masses.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

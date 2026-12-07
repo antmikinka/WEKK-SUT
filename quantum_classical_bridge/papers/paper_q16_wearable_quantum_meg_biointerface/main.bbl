@@ -1,0 +1,102 @@
+\begin{thebibliography}{10}
+
+\bibitem{Boto2018}
+Elena Boto, Niall Holmes, James Leggett, Gillian Roberts, Vishal Shah, Sofie~S.
+  Meyer, Leonardo~Duque Mu{\~n}oz, Karen~J. Mullinger, Tim~M. Tierney, Sven
+  Bestmann, Gareth~R. Barnes, Richard Bowtell, and Matthew~J. Brookes.
+\newblock Moving magnetoencephalography towards real-world applications with a
+  wearable system.
+\newblock {\em Nature}, 555:657--661, 2018.
+
+\bibitem{Escher2011}
+B.~M. Escher, R.~L. de~Matos~Filho, and L.~Davidovich.
+\newblock General framework for estimating the ultimate precision limit in
+  noisy quantum-enhanced metrology.
+\newblock {\em Nature Physics}, 7:406--411, 2011.
+
+\bibitem{Huelga1997}
+S.~F. Huelga, C.~Macchiavello, T.~Pellizzari, A.~K. Ekert, M.~B. Plenio, and
+  J.~I. Cirac.
+\newblock Improvement of frequency standards with quantum entanglement.
+\newblock {\em Physical Review Letters}, 79:3865--3868, 1997.
+
+\bibitem{Ball1982}
+John~M. Ball.
+\newblock Discontinuous equilibrium solutions and cavitation in nonlinear
+  elasticity.
+\newblock {\em Philosophical Transactions of the Royal Society of London A},
+  306(1496):557--611, 1982.
+
+\bibitem{Budvytyte2018}
+Rima Budvytyte, Gediminas Valiulis, and Gediminas Niaura.
+\newblock Brain tissue mechanics and mechanical index limits in transcranial
+  ultrasound.
+\newblock {\em Journal of the Mechanical Behavior of Biomedical Materials},
+  78:1--12, 2018.
+
+\bibitem{PaperQ3}
+Anthony Mikinka.
+\newblock Quantum {F}isher information ceilings, {L}ifshitz--{M}atsubara
+  crossovers, and open-system nanosphere decoherence.
+\newblock {\em WEKK-SUT Quantum--Classical Bridge Series Q3}, 2026.
+\newblock Paper Q3, Track 3.
+
+\bibitem{PaperQ9}
+Anthony Mikinka.
+\newblock {QFI} chronometric geodesy, {C}asimir--{L}ifshitz {MEMS}
+  anti-stiction, and {4 K} cryogenic metrology engineering.
+\newblock {\em WEKK-SUT Quantum--Classical Bridge Series Q9}, 2026.
+\newblock Paper Q9, Track 9.
+
+\bibitem{Sarvas1987}
+Jukka Sarvas.
+\newblock Basic mathematical and electromagnetic concepts of the biomagnetic
+  inverse problem.
+\newblock {\em Physics in Medicine and Biology}, 32(1):11--22, 1987.
+
+\bibitem{PascualMarqui2002}
+Roberto~D. Pascual-Marqui.
+\newblock Standardized low-resolution brain electromagnetic tomography
+  ({sLORETA}): technical details.
+\newblock {\em Methods and Findings in Experimental and Clinical Pharmacology},
+  24(Suppl D):5--12, 2002.
+
+\bibitem{PaperQ7}
+Anthony Mikinka.
+\newblock Classical {5D} {$C^0$} boundary inextendability vs.\ quantum
+  {H}orowitz--{M}arolf self-adjointness, nonlinear-elasticity {B}all
+  cavitation, and {E}uler vortex-sheet scaling.
+\newblock {\em WEKK-SUT Quantum--Classical Bridge Series Q7}, 2026.
+\newblock Paper Q7, Track 7.
+
+\bibitem{PaperQ11}
+Anthony Mikinka.
+\newblock {S}obolev--{P}iola elastomer cavitation diagnostics, {M}iura-ori
+  origami distortion margins, $<\$80$ vacuum-chamber digital twins, and
+  singularity-safe scientific-computing kernels.
+\newblock {\em WEKK-SUT Quantum--Classical Bridge Series Q11}, 2026.
+\newblock Paper Q11, Track 11.
+
+\bibitem{ApfelHolland1991}
+Robert~E. Apfel and Christy~K. Holland.
+\newblock Gauging the likelihood of cavitation from short-pulse, low-duty cycle
+  diagnostic ultrasound.
+\newblock {\em Ultrasound in Medicine and Biology}, 17(2):179--185, 1991.
+
+\bibitem{SchenkGuest2013}
+Mark Schenk and Simon~D. Guest.
+\newblock Geometry of {M}iura-folded metamaterials.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  110(9):3276--3281, 2013.
+
+\bibitem{Yuste2017}
+Rafael Yuste, Sara Goering, Blaise Ag{\"u}era~y Arcas, Guoqiang Bi, Jose~M.
+  Carmena, Adrian Carter, Joseph~J. Fins, Phoebe Friesen, Jack Gallant, Jane~E.
+  Huggins, Judy Illes, Philipp Kellmeyer, Eran Klein, Adam Marblestone,
+  Christine Mitchell, Erik Parens, Michelle Pham, Alan Rubel, Norihiro Sadato,
+  Laura~Specker Sullivan, Mina Teicher, David Wasserman, Anna Wexler, Meredith
+  Whittaker, and Jonathan Wolpaw.
+\newblock Four ethical priorities for neurotechnologies and {AI}.
+\newblock {\em Nature}, 551:159--163, 2017.
+
+\end{thebibliography}

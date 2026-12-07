@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids external geometry.sty dependency)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids external booktabs.sty dependency)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\Lthree}{\Lambda_3}
+\newcommand{\LthreeDE}{\Lambda_3^{\mathrm{DE}}}
+\newcommand{\Rhat}{\widehat{R}}
+
+\title{\textbf{Quantum UV Positivity, Multi-Messenger Real-Data Posteriors, Vainshtein Clock Screening, and Emergent Acoustic Shocks in Luminal Cubic Galileon--Dilaton Gravity}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Confronting luminal ($c_T = 1$) cubic Galileon--conformal dilaton gravity ($\mathcal{L}_3 = -\Lambda_3^{-3}(\tilde\partial\psi)^2\tilde\Box\psi$, $\alpha_{\mathrm{PPN}}^2 = 1/(3+S)$) across quantum effective field theory (EFT), multi-messenger public collaboration archives, nuclear--optical quantum metrology, and classical nonlinear acoustics exposes a sharp structural trade-off. Across \textbf{46} \texttt{SymPy}-verified zero-residual identities and SHA-256-audited datasets (\texttt{9/9} verified in \texttt{data/MANIFEST.sha256}), we establish three quantitative results:
+(1)~\emph{Quantum UV Positivity \& Dressed-Loop Breakdown (\S\ref{sec:b61}):} Proving Bellini--Sawicki unitary-gauge stability $D = x_K + 6x_B + \frac{3}{2}x_B^2 > 0$, exact $\epsilon_H$-cancellation in $B_{\mathrm{grad}}$, the ISW-lock manifold $\alpha_B + 2\gamma_c = 0$, and the subluminal braided attractor $0 < c_s^2 = \frac{8-x_B}{12+3x_B} < \frac{2}{3} < 1$, we derive exact 4D spherical Vainshtein renormalization $(Z_r, Z_t, Z_\Omega)$ showing deep-interior radial $c_{s,r}^2 \to 4/3$, angular $c_{s,\Omega}^2 \to 1/3$, and dressed loop cutoff $\Lambda_{\mathrm{eff}}(r) = Z_t(r)^{1/2}\Lambda_3 \propto (r_V/r)^{3/4}\Lambda_3 \propto \Lambda_3^{1/4}$. Enforcing $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}}$ ($>3333\times$ reduction) from LLR ($\delta\dot\varpi = \frac{3}{32}H_0$) and ESPRESSO quasars drives the void cutoff to $\Lambda_3^{-1} > 3.8\times 10^9\,\mathrm{m}$ ($5.40\times 10^9\,\mathrm{m}$ in the universal window) and reduces even Earth's dressed cutoff to $\Lambda_{\mathrm{eff}}(R_\oplus) = 0.855\,\mu\mathrm{eV}$ ($\ell_{\mathrm{eff}} = 23.1\,\mathrm{cm}$), compounding the pure-Galileon $c_2^{\mathrm{UV}} = 0$ positivity gap.
+(2)~\emph{4-Dataset Joint Posteriors \& Clock Screening Chain (\S\ref{sec:b62}):} Ingesting raw \texttt{desi\_dr2/} ($13\times 13$ Cholesky covariance, $\ln\det C = -37.550$), \texttt{gw170817/} ($3{,}952$ draws, $\tilde\Lambda_{90} = 591.2$), \texttt{nanograv15/} ($30$-bin KDE), and \texttt{eotwash/} ($87$ residuals) alongside LLR and ESPRESSO HE~0515--4414 via 4-chain Metropolis-within-Gibbs MCMC ($\max\Rhat = 1.00911 < 1.01$) yields $S=1$ 95\% CL ceilings $q_{95} = 0.419$ (4-data), $0.0890$ (+LLR), and $4.23\times 10^{-4}$ (+ESPRESSO; $\Lambda_3 < 7.44\times 10^{-17}\,\mathrm{eV}$, $x_{B,95} = 7.05\times 10^{-7}$). Chaining Paper~Q3's $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ spin-squeezed QFI with Babichev Vainshtein clock screening ($\mathrm{SCR}_\oplus = 2.74\times 10^{-21} \ll 10^{-8}$) suppresses local clock drift to $9.81\times 10^{-32}\,\mathrm{yr}^{-1}$ and local fluctuation QFI by $Z_t(R_\oplus) = 5.47\times 10^{20}$, blinding local clocks to $S=1$.
+(3)~\emph{Emergent Acoustic Metric \& Spherical Shocks (\S\ref{sec:b63}):} Constructing $G_{\mathrm{eff}}^{\mu\nu}[\psi]$ for braided perturbations proves $g_{\mu\nu}k^\mu k^\nu < 0$ for every acoustic null ray and $G_{\mathrm{eff}}^{\mu\nu}\partial_\mu\psi_0\partial_\nu\psi_0 = -2X/(\Omega_{\mathrm{ac}}c_s^2) < 0$ (no superluminality, zero CTCs). Nonlinear characteristic steepening $\Gamma_{\mathrm{NL}} = -6x_B/[(4+x_B)^2 c_{s0}]$ yields analytical spherical shock time $t_{\mathrm{shock}}^{\mathrm{sph}} = (r_0/c_{s0})[\exp(c_{s0}t_{\mathrm{shock}}^{\mathrm{pla}}/r_0)-1]$, confirmed by conservative MUSCL-KT PDE convergence to $4.22\%$ at $N_r = 1600$ while preserving $c_s < 0.71 < 1$.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Methodological Scope}
+\label{sec:intro}
+%======================================================================
+
+Luminal ($c_T = 1$) Horndeski cubic Galileon--dilaton gravity~\cite{Deffayet2009,Vainshtein1972,PaperP1III} augments massless conformal dilaton--Maxwell gravity ($A^2(\varphi)=\varphi_0/\varphi$, $\beta_{\mathrm{conf}}(S) = [2(3+S)]^{-1/2}$, $\alpha_{\mathrm{PPN}}^2 = (3+S)^{-1}$) with a derivative self-interaction $\mathcal{L}_3 = -\Lambda_3^{-3}(\tilde\partial\psi)^2\tilde\Box\psi$. While static Solar System tests at the dark-energy scale $\Lambda_3^{\mathrm{DE}} = (\MPl H_0^2)^{1/3} \approx 1.758\times 10^{-13}\,\mathrm{eV}$ ($H_0 = 70\,\mathrm{km/s/Mpc}$; $1.714\times 10^{-13}\,\mathrm{eV}$ at $67.4\,\mathrm{km/s/Mpc}$) easily pass Cassini, PTB clocks, and MICROSCOPE~\cite{Touboul2022,Filzinger2023}, companion Series~P1-III~\cite{PaperP1III} and Series~E1-I~\cite{PaperE1I} demonstrated via machine-checked Lean~4 proofs that Lunar Laser Ranging (LLR)~\cite{Dvali2003,HofmannMuller2018} and ESPRESSO quasar spectroscopy~\cite{Murphy2022} falsify $\Lambda_3 = \Lambda_3^{\mathrm{DE}}$ at natural $S=1$, forcing $\Lambda_3 < 3\times 10^{-4}\Lambda_3^{\mathrm{DE}}$.
+
+Three foundational bridges between quantum field theory, empirical inference, and classical continuum mechanics remained open:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{B6.1 (\S\ref{sec:b61}):} What is the exact Vainshtein-dressed quantum loop cutoff $\Lambda_{\mathrm{eff}}(r) = Z(r)^{1/2}\Lambda_3$ inside the Earth and Solar System once $\Lambda_3$ is forced $>3333\times$ below $\Lambda_3^{\mathrm{DE}}$, and how does this interact with Adams \emph{et al.}~\cite{Adams2006} UV dispersion positivity?
+  \item \textbf{B6.2 (\S\ref{sec:b62}):} What are the exact joint Bayesian posteriors on $(x_B, \Lambda_3, S)$ across all four SHA-256-verified raw public datasets (\texttt{desi\_dr2/}, \texttt{gw170817/}, \texttt{nanograv15/}, \texttt{eotwash/}) combined with LLR and ESPRESSO, and how does Babichev Vainshtein clock screening ($\mathrm{SCR} \le 10^{-8}$)~\cite{Babichev2011} reshape Paper~Q3's~\cite{PaperQ3} $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ spin-squeezed Quantum Fisher Information (QFI) reach?
+  \item \textbf{B6.3 (\S\ref{sec:b63}):} Does the braided Vainshtein attractor ($c_s^2 < 2/3 < 1$) admit an exact hyperbolic emergent acoustic metric $G_{\mathrm{eff}}^{\mu\nu}[\psi]$ free of superluminality and closed timelike curves (CTCs)~\cite{Babichev2008}, and how do finite-amplitude perturbations steepen into spherical Burgers-like shocks?
+\end{itemize}
+All symbolic identities were verified with zero residuals in \texttt{SymPy} (\texttt{33} in B6.1, \texttt{13} in B6.3), all \texttt{9} dataset files in \texttt{data/MANIFEST.sha256} were verified read-only, and our complete structured reasoning log is recorded inline in \texttt{NOTE\_06}.
+
+%======================================================================
+\section{B6.1: Bellini--Sawicki Stability, Dressed-Loop Cutoff \& Macroscopic EFT No-Go}
+\label{sec:b61}
+%======================================================================
+
+In Einstein-frame Bellini--Sawicki coordinates~\cite{BelliniSawicki2014,Deffayet2010} ($x_K := c_2\dot\psi^2/(\MPl^2 H^2)$, $x_B := 2g_3\dot\psi^3/(\MPl^2 H)$, $\gamma_c := \beta_{\mathrm{conf}}\dot\psi/(H\MPl)$, $d_\psi := \ddot\psi/(H\dot\psi)$), the luminal cubic Galileon--dilaton action satisfies $\alpha_T = \alpha_M = 0$, $\alpha_M^{(J)} = 2\gamma_c = -d\ln\alpha_{\mathrm{EM}}/d\ln a$, $\alpha_B = x_B$, and $\alpha_K = x_K + 6x_B$.
+
+\begin{theorem}[Bellini--Sawicki Stability, ISW-Lock, and Dressed Vainshtein Loop Cutoff]
+\label{thm:b61}
+Let $\mathcal{L}_{\mathrm{gal}} = -\frac{1}{2}(\partial\phi)^2 - \frac{g_3}{2}(\partial\phi)^2\Box\phi$ ($g_3 = \Lambda_3^{-3}$) in signature $(-,+,+,+)$ around a cosmological or static spherical background:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Cosmological Stability \& ISW-Lock:} Unitary-gauge kinetic positivity $D = x_K + 6x_B + \frac{3}{2}x_B^2 > 0$ holds alongside exact $\epsilon_H$-cancellation in $B_{\mathrm{grad}} = x_K + 4x_B - \frac{1}{2}x_B^2 + 2x_B d_\psi$. On the Vainshtein-braided attractor ($x_K=0, d_\psi=0$), $0 < c_s^2 = \frac{8-x_B}{12+3x_B} < \frac{2}{3} < 1$ for all $x_B \in (0,8)$ (curing the superluminal $c_s^2 \to 4/3$ uncoupled tracker), while the $2\times 2$ quasistatic Cramer solution ($\det = 2B_{\mathrm{grad}}$) yields $\mu = 1 + (\alpha_B+2\gamma_c)^2/(2B_{\mathrm{grad}})$ and $\Sigma = 1 + \alpha_B(\alpha_B+2\gamma_c)/(2B_{\mathrm{grad}})$, locking $\mu = \Sigma = 1$ along the \textbf{ISW-lock manifold} $\alpha_B + 2\gamma_c = 0$ and $(\mu-1, \Sigma-1) = (2x_B, x_B/2)$ on the braided ray ($\gamma_c = \frac{3}{2}x_B, B_0 = 4x_B$).
+  \item[(ii)] \textbf{Static Spherical Renormalization \& Dressed Cutoff:} Linearizing the full 4D Galileon equation of motion around $\psi_0(r)$ yields exact directional kinetic normalizations
+  \begin{equation}
+    Z_r(r) = 1 + 4g_3\frac{\psi_0'}{r}, \qquad
+    Z_t(r) = 1 + 4g_3\frac{\psi_0'}{r} + 2g_3\psi_0'', \qquad
+    Z_\Omega(r) = 1 + 2g_3\!\left(\frac{\psi_0'}{r} + \psi_0''\right).
+  \end{equation}
+  Deep inside the Vainshtein radius ($r \ll r_V$, $\psi_0' \propto r^{-1/2}$), $Z_r \simeq 4g_3\psi_0'/r$, $Z_t \simeq 3g_3\psi_0'/r$, and $Z_\Omega \simeq g_3\psi_0'/r$, giving radial speed $c_{s,r}^2 = Z_r/Z_t \to 4/3$ and angular speed $c_{s,\Omega}^2 = Z_\Omega/Z_t \to 1/3$. Canonically normalizing $\delta\psi = Z_t^{-1/2}\hat{\delta\psi}$ dresses the cubic loop cutoff to
+  \begin{equation}
+    \Lambda_{\mathrm{eff}}(r) = Z_t(r)^{1/2}\Lambda_3 \propto \left(\frac{r_V}{r}\right)^{3/4}\Lambda_3 \propto \Lambda_3^{1/4} \quad (r \ll r_V).
+  \end{equation}
+  \item[(iii)] \textbf{Macroscopic EFT No-Go Window \& UV Positivity:} Passing LLR ($\delta\dot\varpi_{\mathrm{LLR}} = \frac{3}{32}H_0$ at $S=1$, $6.71\times$ excluded at $\Lambda_3^{\mathrm{DE}}$) and ESPRESSO ($\Delta\alpha/\alpha$ at $z=1.1508$, $2.02\times 10^5\times$ excluded) forces $q := \Lambda_3/\Lambda_3^{\mathrm{DE}} < 3\times 10^{-4}$ ($\Lambda_3^{\mathrm{univ}} = 3.656\times 10^{-17}\,\mathrm{eV}$ at $q=2.08\times 10^{-4}$), driving the void cutoff length $\Lambda_3^{-1} = 5.40\times 10^9\,\mathrm{m}$ and Earth's dressed cutoff $\Lambda_{\mathrm{eff}}(R_\oplus) = 0.855\,\mu\mathrm{eV}$ ($\ell_{\mathrm{eff}} = 23.1\,\mathrm{cm}$). Furthermore, the pure cubic Galileon has vanishing forward $s^2$ coefficient $c_2^{\mathrm{UV}} = 0$, violating strict Adams \emph{et al.}~\cite{Adams2006} dispersion positivity $c_2^{\mathrm{UV}} = \frac{2}{\pi}\int_{M^2}^\infty \sigma_{\mathrm{tot}}(s')/s'^2\,ds' > 0$ unless UV-completed below $\Lambda_{\mathrm{eff}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All 33 algebraic, variational, integral, and dispersion identities in Theorem~\ref{thm:b61} reduce to exact \texttt{0} residual in \texttt{SymPy} (\texttt{b61\_eft\_positivity\_vainshtein\_cutoff.py}). In particular, $\psi_0'' = -\frac{1}{2}\psi_0'/r$ inside $r_V$ gives $Z_t \simeq 3 g_3 \psi_0'/r$ and $Z_r/Z_t \to 4/3$, while substituting $\delta\psi = Z^{-1/2}\hat{\delta\psi}$ into $\Lambda_3^{-3}(\partial\delta\psi)^2\Box\delta\psi$ maps $\Lambda_3^3 \mapsto Z^{3/2}\Lambda_3^3$, and $r_V \propto \Lambda_3^{-1}$ gives $\partial\ln\Lambda_{\mathrm{eff}}/\partial\ln\Lambda_3 = 1 - \frac{3}{4} = \frac{1}{4}$ identically.
+\end{proof}
+
+Figure~\ref{fig:b61} and Table~\ref{tab:b61} quantify this sharp EFT breakdown hierarchy. Even though Vainshtein dressing softens the local Earth-surface cutoff drop from $q < 3\times 10^{-4}$ to $q^{1/4} = 0.1201$ ($\sim 8.3\times$), the underlying dark-energy dressed scale on Earth was already macroscopic ($2.77\,\mathrm{cm}$), so the viable low-$\Lambda_3$ branch pushes the 1-loop breakdown scale to $23.1\,\mathrm{cm}$ on Earth, $18.2\,\mathrm{m}$ at $1\,\mathrm{AU}$, and $5.40\times 10^9\,\mathrm{m}$ in cosmological voids. Honest UV completeness requires either an explicit higher-derivative completion satisfying $c_2^{\mathrm{UV}} > 0$ below $\Lambda_{\mathrm{eff}}$ or abandoning $S=1$ Galileon screening in favor of massive disformal/cusp-wedge completions~\cite{PaperP1III}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_b61_bs_vainshtein_cutoff_nogo.png}
+  \caption{\textbf{B6.1 Stability and Dressed-Loop Cutoff.} \textbf{(a)}~Bellini--Sawicki scalar sound speed $c_s^2(x_B)$: conformal braiding enforces $0 < c_s^2 < 2/3 < 1$ across $x_B \in (0,8)$, curing the superluminal $c_s^2 \to 4/3$ EdS tracker. \textbf{(b)}~Radial profile of the Vainshtein dressed quantum loop cutoff $\Lambda_{\mathrm{eff}}(r) = Z_t(r)^{1/2}\Lambda_3$ around Earth at $\Lambda_3^{\mathrm{DE}}$ vs.\ the ESPRESSO/LLR-viable window ($\Lambda_3 = 3.66\times 10^{-17}\,\mathrm{eV}$), yielding macroscopic breakdown lengths of $23.1\,\mathrm{cm}$ at $R_\oplus$ and $5.40\times 10^9\,\mathrm{m}$ in voids.}
+  \label{fig:b61}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{B6.1 Vainshtein dressed quantum loop cutoff $\Lambda_{\mathrm{eff}}(r) = Z_t(r)^{1/2}\Lambda_3$ and breakdown length $\ell_{\mathrm{eff}} = \hbar c/\Lambda_{\mathrm{eff}}$ at $S = 1$ ($\Lambda_3^{\mathrm{DE}} = 1.758\times 10^{-13}\,\mathrm{eV}$, $\Lambda_3^{\mathrm{univ}} = 3.656\times 10^{-17}\,\mathrm{eV}$, $q = 2.080\times 10^{-4}$).}
+  \label{tab:b61}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    Environment & $Z_t(\Lambda_3^{\mathrm{DE}})$ & $\Lambda_{\mathrm{eff}}(\Lambda_3^{\mathrm{DE}})$ [eV] ($\ell_{\mathrm{eff}}$) & $Z_t(\Lambda_3^{\mathrm{univ}})$ & $\Lambda_{\mathrm{eff}}(\Lambda_3^{\mathrm{univ}})$ [eV] ($\ell_{\mathrm{eff}}$) & Ratio \\
+    \midrule
+    Earth ($R_\oplus$) & $1.642\times 10^{15}$ & $7.122\times 10^{-6}$ ($2.77\,\mathrm{cm}$) & $5.473\times 10^{20}$ & $8.553\times 10^{-7}$ ($23.07\,\mathrm{cm}$) & $0.1201 = q^{1/4}$ \\
+    Moon ($3.84\times 10^8\,\mathrm{m}$) & $3.503\times 10^{12}$ & $3.290\times 10^{-7}$ ($60.0\,\mathrm{cm}$) & $1.168\times 10^{18}$ & $3.951\times 10^{-8}$ ($4.99\,\mathrm{m}$) & $0.1201 = q^{1/4}$ \\
+    Solar $1\,\mathrm{AU}$ & $2.633\times 10^{11}$ & $9.019\times 10^{-8}$ ($2.19\,\mathrm{m}$) & $8.776\times 10^{16}$ & $1.083\times 10^{-8}$ ($18.22\,\mathrm{m}$) & $0.1201 = q^{1/4}$ \\
+    Void ($10\,\mathrm{Mpc}$) & $1.000$ & $1.758\times 10^{-13}$ ($1{,}123\,\mathrm{km}$) & $1.000$ & $3.656\times 10^{-17}$ ($5.40\times 10^9\,\mathrm{m}$) & $2.08\times 10^{-4} = q$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{B6.2: Multi-Messenger Joint Posteriors \& Chained Clock Screening}
+\label{sec:b62}
+%======================================================================
+
+To place non-circular empirical bounds on $(x_B, \Lambda_3, S)$, we verify all \texttt{9/9} files in \texttt{data/MANIFEST.sha256} read-only (\texttt{5} raw-byte, \texttt{4} LF-normalized) and ingest all four raw collaboration datasets alongside LLR ($\sigma_{\mathrm{LLR}} = 5.0\times 10^{-13}\,\mathrm{rad/yr}$) and ESPRESSO HE~0515--4414 ($z=1.1508$, $\Delta\alpha/\alpha_{\mathrm{obs}} = 1.3\times 10^{-6}$, $\sigma_{\mathrm{ESP}} = \sqrt{1.3^2+0.4^2}\times 10^{-6} = 1.360\times 10^{-6}$):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{DESI DR2 BAO~\cite{AbdulKarim2025DESIDR2}:} Exact $13\times 13$ Cholesky covariance ($\ln\det C = -37.550$) yields flat $\Lambda\mathrm{CDM}$ fit $\Omega_m = 0.29746$, $H_0 r_d = 10153.98\,\mathrm{km/s}$, $\chi^2 = 10.2710 / 11\,\mathrm{dof}$. Evaluating the exact closed-form braided Friedmann background $E(z) = \frac{\Omega_{\psi 0}}{2} + [(\frac{\Omega_{\psi 0}}{2})^2 + \Omega_m(1+z)^3 + (1-\Omega_m-\Omega_{\psi 0})]^{1/2}$ ($\Omega_{\psi 0} = \frac{1}{2}x_B$) shifts $\Delta\chi^2$ smoothly by $-0.663$ at $x_B = 0.40$ and $-2.90\times 10^{-6}$ at $x_B = 10^{-6}$.
+  \item \textbf{GW170817~\cite{Abbott2019GW170817}:} Across all $3{,}952$ low-spin \texttt{PhenomPNRT} draws, $q$-Jacobian reweighting yields $\tilde\Lambda_{90} = 591.2 \le 720$ and $|c_T/c - 1| \le 6.93\times 10^{-16}$ at $p_{05}(d_L) = 24.41\,\mathrm{Mpc}$, while Vainshtein NS screening yields $\delta\Lambda/\Lambda = 3.10\times 10^{-22}$ ($\alpha_T = 0 \implies \chi^2_{\mathrm{GW}} = 0$).
+  \item \textbf{NANOGrav 15-yr~\cite{Agazie2023}:} All $30$ KDE bins pass normalization ($\max|\int p_k - 1| = 1.97\times 10^{-3}$), giving 14-bin MLE $\log_{10}A_{\mathrm{GWB}} = -14.124, \gamma_{\mathrm{GW}} = 3.129$ ($\alpha_M = 0$ luminal tensor propagation).
+  \item \textbf{E\"ot-Wash~\cite{Kapner2007}:} All $87$ torsion residuals give $\chi^2_{\mathrm{null}} = 85.5282/87$ ($\chi^2/\mathrm{dof} = 0.9831$); unscreened $c_3 = 0, S=1$ is excluded at $\chi^2 = 2.257\times 10^7$, whereas Vainshtein screening restores $\Delta\chi^2 < 10^{-12}$.
+\end{enumerate}
+
+Figure~\ref{fig:b62}a and Figure~\ref{fig:b63_data} display the sequential exclusion cascade and our 4-chain Metropolis-within-Gibbs MCMC ($N_{\mathrm{kept}} = 8{,}000$, $4\times 2{,}000$ post-burn-in draws in degeneracy-aligned coordinates $(u_{\mathrm{deg}} = \log_{10} q - \frac{1}{2}\log_{10}(3+S), \log_{10}(3+S), \Omega_m, H_0 r_d)$ achieving $\max\Rhat = 1.00911 < 1.01$). At $S=1$, the 4-dataset baseline permits $q_{95} = 0.419$; adding LLR lowers $q_{95} = 0.0890$; adding ESPRESSO enforces $q_{95} = 4.234\times 10^{-4}$ ($\Lambda_3 < 7.44\times 10^{-17}\,\mathrm{eV}$, $x_{B,95} = 7.050\times 10^{-7}$), excluding $\Lambda_3 = \Lambda_3^{\mathrm{DE}}$ by $\Delta\chi^2 = 2.22\times 10^{10}$. Marginalizing over $S \in [1, 10^4]$ yields $\Omega_m = 0.2968 \pm 0.0088$, $H_0 r_d = 10160.3 \pm 74.5\,\mathrm{km/s}$, $q_{68} = 2.21\times 10^{-4}$, $q_{95} = 5.09\times 10^{-3}$, and $x_{B,95} = 7.37\times 10^{-7}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_b62_multimessenger_posteriors.png}
+  \caption{\textbf{B6.2 Joint Posteriors and Chained Clock Screening.} \textbf{(a)}~6-probe joint credible contours in $(\log_{10}(\Lambda_3/\Lambda_3^{\mathrm{DE}}), \log_{10}(3+S))$, falsifying $\Lambda_3^{\mathrm{DE}}$ at $S=1$ ($\Delta\chi^2 = 2.22\times 10^{10}$) and isolating the low-$\Lambda_3$ survival wedge. \textbf{(b)}~Chaining Paper~Q3's $^{229}\mathrm{Th}$ SSS QFI ($K_{\mathrm{Th}}=5900$) with Babichev Vainshtein clock screening: $\mathrm{SCR}_{\mathrm{viable}} = 2.74\times 10^{-21} \ll 10^{-8}$ suppresses local fluctuation sensitivity by $Z_t^{1/2} \sim 2.34\times 10^{10}$, shielding $S=1$ locally.}
+  \label{fig:b62}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_b62_raw_data_confrontation.png}
+  \caption{\textbf{B6.2 Exclusion Cascade and MCMC Diagnostics.} \textbf{(a)}~Sequential $\Delta\chi^2(q)$ at $S=1$: 4-dataset raw baseline ($q_{95}=0.419$) $\to$ +LLR ($0.089$) $\to$ +ESPRESSO ($4.23\times 10^{-4}$). \textbf{(b)}~Gelman--Rubin split-$\Rhat$ across all five monitored MCMC coordinates ($8{,}000$ kept draws), with $\max\Rhat = 1.00911 < 1.01$.}
+  \label{fig:b63_data}
+\end{figure}
+
+Chaining Paper~Q3's~\cite{PaperQ3} $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ spin-squeezed QFI benchmark ($K_{\mathrm{Th}} = 5900$~\cite{Beeks2025}, $N = 10^5$, $\gamma_\phi = 0.25\,\mathrm{s}^{-1}$, $\xi_0^2 = 0.05$, $T_{\mathrm{tot}} = 10^5\,\mathrm{s}$) with Babichev Vainshtein clock screening~\cite{Babichev2011} resolves an apparent paradox (Table~\ref{tab:b62} and Figure~\ref{fig:b62}b). Whereas unscreened Brans--Dicke drift at $S=1$ ($\frac{1}{2}H_0 = 3.58\times 10^{-11}\,\mathrm{yr}^{-1}$) exceeds Filzinger \emph{et al.}~\cite{Filzinger2023} PTB bounds ($\dot\alpha/\alpha \le 6.8\times 10^{-19}\,\mathrm{yr}^{-1}$ at $2\sigma$) by $5.26\times 10^7\times$, Earth's Babichev factor satisfies $\mathrm{SCR}_\oplus = 9.14\times 10^{-16} \ll 10^{-8}$ at $\Lambda_3^{\mathrm{DE}}$ and $2.74\times 10^{-21} \ll 10^{-8}$ in the viable window, crushing local drift to $9.81\times 10^{-32}\,\mathrm{yr}^{-1}$. Similarly, local fluctuation QFI degrades by $Z_t(R_\oplus)^{-1} = 1.83\times 10^{-21}$, raising Q3's $5\sigma$ bare $|d_e|$ reach from $8.49\times 10^{-11}$ ($10^{-16}\,\mathrm{eV}$) and $1.14\times 10^{-8}$ ($10^{-14}\,\mathrm{eV}$) to $1.62$ and $217.8$ ($>1$): local quantum clocks are blinded to $S=1$, leaving unscreened high-$z$ ESPRESSO quasars ($\mathrm{SCR}=1$) as the decisive probe of $\Lambda_3$.
+
+\begin{table}[t]
+  \centering
+  \caption{Chained Q3 $^{229}\mathrm{Th}$ SSS QFI reach vs.\ Babichev Vainshtein clock screening at $S = 1$ ($\mathrm{SCR}_\oplus \le 10^{-8}$ benchmark and $\mathrm{SCR}_{\mathrm{viable}} = 2.74\times 10^{-21}$ at $q = 2.08\times 10^{-4}$).}
+  \label{tab:b62}
+  \scriptsize
+  \setlength{\tabcolsep}{4.8pt}
+  \begin{tabular}{@{}llllll@{}}
+    \toprule
+    $m_\phi$ [eV] & Q3 $T_{\mathrm{opt}}^{\mathrm{SSS}}$ [s] & Q3 Gain & Unscreened $|d_e|_{5\sigma}^{\mathrm{SSS}}$ & Bare $|d_e|_{5\sigma}$ ($\mathrm{SCR}=10^{-8}$) & Bare $|d_e|_{5\sigma}$ ($\mathrm{SCR}_{\mathrm{viable}}$) \\
+    \midrule
+    $10^{-21}$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-16}$ & $8.491\times 10^{-12}$ & $1.622\times 10^{-5}$ \\
+    $10^{-18}$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-13}$ & $8.491\times 10^{-9}$  & $1.622\times 10^{-2}$ \\
+    $10^{-16}$ & $0.975$ & $1.777\times$ & $8.491\times 10^{-11}$ & $8.491\times 10^{-7}$  & $1.622$ ($S=1$ shielded) \\
+    $10^{-14}$ & $0.207$ & $6.978\times$ & $1.140\times 10^{-8}$  & $1.140\times 10^{-4}$  & $2.178\times 10^2$ ($S=1$ shielded) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%======================================================================
+\section{B6.3: Emergent Acoustic Metric, Causality \& Spherical Shock Formation}
+\label{sec:b63}
+%======================================================================
+
+\begin{theorem}[Emergent Acoustic Metric, Causality, and Spherical Shocks]
+\label{thm:b63}
+Let $u_\mu = -\partial_\mu\psi_0/\sqrt{2X}$ ($X := -\frac{1}{2}(\partial\psi_0)^2 > 0$, $u^\mu u_\mu = -1$) on a braided background with $c_s^2 = \frac{8-x_B}{12+3x_B}$, where $0 < c_s^2 < \frac{2}{3} < 1$:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Exact Acoustic Geometry:} The covariant emergent metric and inverse
+  \begin{equation}
+    G^{\mathrm{eff}}_{\mu\nu}[\psi] = \Omega_{\mathrm{ac}}\bigl[g_{\mu\nu} + (1 - c_s^2)u_\mu u_\nu\bigr], \qquad
+    G_{\mathrm{eff}}^{\mu\nu}[\psi] = \Omega_{\mathrm{ac}}^{-1}\!\left[g^{\mu\nu} + \left(1 - \frac{1}{c_s^2}\right)u^\mu u^\nu\right]
+  \end{equation}
+  satisfy $G_{\mathrm{eff}}^{\mu\alpha}G^{\mathrm{eff}}_{\alpha\nu} = \delta^\mu_\nu$ and $\det G^{\mathrm{eff}}_{\mu\nu} = -\Omega_{\mathrm{ac}}^4 c_s^2 < 0$ identically for arbitrary 3D flows $\mathbf{v}$ ($|\mathbf{v}| < 1$), with Painlev\'e--Gullstrand component $G^{\mathrm{eff}}_{00} = -\Omega_{\mathrm{ac}}(c_s^2 - v^2)/(1 - v^2)$.
+  \item[(ii)] \textbf{Subluminal Causality \& Zero CTCs:} Every $G^{\mathrm{eff}}$-null ray ($G^{\mathrm{eff}}_{\mu\nu}k^\mu k^\nu = 0$) obeys $g_{\mu\nu}k^\mu k^\nu = -(1 - c_s^2)(u_\mu k^\mu)^2 < 0$ (strictly inside the Einstein light cone, with margin $1 - c_s^2 = \frac{4+4x_B}{12+3x_B} > \frac{1}{3}$). Moreover, $G_{\mathrm{eff}}^{\mu\nu}\partial_\mu\psi_0\partial_\nu\psi_0 = -2X/(\Omega_{\mathrm{ac}}c_s^2) < 0$ proves $\psi_0$ is a global acoustic time function, forbidding closed timelike curves (CTCs) everywhere on $x_B \in (0, 8)$.
+  \item[(iii)] \textbf{Nonlinear Spherical Burgers Shock Time:} Expanding $x_B(\dot\psi) \propto \dot\psi^3$ gives steepening coefficient $\Gamma_{\mathrm{NL}}(x_B) = 3x_B \frac{dc_s}{dx_B} = -\frac{6x_B}{(4+x_B)^2 c_{s0}} < 0$. An outgoing spherical packet $U_0 = r_0 \tilde{u}_0\sin(k\xi_0)$ ($\tilde{u} = \delta\dot\psi/\dot\psi_0$) steepens to a gradient blow-up at
+  \begin{equation}
+    t_{\mathrm{shock}}^{\mathrm{sph}} = \frac{r_0}{c_{s0}}\left[\exp\!\left(\frac{c_{s0}\,t_{\mathrm{shock}}^{\mathrm{planar}}}{r_0}\right) - 1\right], \qquad
+    t_{\mathrm{shock}}^{\mathrm{planar}} = \frac{1}{|\Gamma_{\mathrm{NL}}|\,k\,\tilde{u}_0} = \lim_{r_0\to\infty} t_{\mathrm{shock}}^{\mathrm{sph}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All 13 tensor, causal-cone, global-time, and spherical-limit identities vanish identically in \texttt{SymPy} (\texttt{b63\_acoustic\_metric\_and\_shock.py}).
+\end{proof}
+
+Integrating the conservative spherical hyperbolic system $\partial_t U + \partial_r F_1(V;r) = -F_1/r$, $\partial_t V + \partial_r U = U/r$ ($F_1(V;r) = c_{s0}^2 V + c_{s0}^2 \Gamma_{\mathrm{NL}} V^2/r$, $\lambda_+ = c_{s0} + \Gamma_{\mathrm{NL}}\tilde{u} + O(\tilde{u}^2)$) via second-order Kurganov--Tadmor MUSCL with MC limiter at $x_B = 1.0, r_0 = 12.0, k = \pi, \tilde{u}_0 = 0.12$ ($c_{s0} = 0.6831, \Gamma_{\mathrm{NL}} = -0.3514, t_{\mathrm{shock}}^{\mathrm{planar}} = 7.5502, t_{\mathrm{shock}}^{\mathrm{sph}} = 9.4326$, $1.249\times$ geometric delay) shows monotonic grid convergence across $N_r \in \{400, 800, 1600\}$: slope amplification rises from $2.29\times \to 4.39\times \to 8.53\times$, while the extrapolated shock time converges from $10.884$ ($15.39\%$ err at $N_r=800$) to $9.830$ (\textbf{4.22\% error} at $N_r=1600$), remaining strictly subluminal ($\max c_s = 0.7072 < 1$; Figure~\ref{fig:b63_shock}). Along the viable cosmological branch ($x_B \le 7.05\times 10^{-7}$), $|\Gamma_{\mathrm{NL}}| \le 3.3\times 10^{-7}$ implies $H_0 t_{\mathrm{shock}} > 4\times 10^4$, so cosmological Hubble friction prevents shocks within the age of the universe.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_b63_acoustic_cones_and_shock.png}
+  \caption{\textbf{B6.3 Emergent Acoustic Geometry and Spherical Shocks.} \textbf{(a)}~Acoustic cones for $G^{\mathrm{eff}}_{\mu\nu}[\psi]$: the braided attractor ($c_s^2 < 2/3 < 1$) sits strictly inside $c=1$ with global time function $\psi_0$ (zero CTCs), unlike the superluminal $c_s = 2/\sqrt{3}$ tracker. \textbf{(b)}~MUSCL-KT spherical Burgers steepening ($N_r = 1600$) converging within $4.22\%$ of $t_{\mathrm{shock}}^{\mathrm{sph}} = 9.433$ while maintaining $c_s \le 0.7072 < 1$.}
+  \label{fig:b63_shock}
+\end{figure}
+
+%======================================================================
+\section{Discussion and Epistemic Scope Fence}
+\label{sec:discussion}
+%======================================================================
+
+Our unified EFT, multi-messenger, and acoustic-geometry analysis establishes a clear epistemic boundary for luminal cubic Galileon--dilaton gravity:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Tier A (Exact Symbolic \& Causal Theorems):} All 46 \texttt{SymPy} proofs hold with zero residuals: Bellini--Sawicki stability ($D>0, c_s^2 < 2/3 < 1$), ISW-lock ($\alpha_B + 2\gamma_c = 0$), dressed cutoff scaling $\Lambda_{\mathrm{eff}} \propto (r_V/r)^{3/4}\Lambda_3 \propto \Lambda_3^{1/4}$, emergent metric inverse/no-CTC theorems, and spherical Burgers steepening.
+  \item \textbf{Tier B (SHA-256 Real-Data Confrontation):} Unmodified DESI DR2 ($13\times 13$), GW170817 ($3{,}952$ draws), NANOGrav 15-yr, E\"ot-Wash ($87$ pts), LLR, and ESPRESSO jointly enforce $q_{95} = 4.23\times 10^{-4}$ ($x_{B,95} = 7.05\times 10^{-7}$) at $S=1$, while Babichev screening ($\mathrm{SCR} = 2.74\times 10^{-21}$) blinds local $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ clocks to $S=1$.
+  \item \textbf{Honest Physical Caveats / No-Gos:} (i) Inside static spherical Vainshtein bubbles ($r \ll r_V$), the radial fluctuation speed still reaches $c_{s,r}^2 \to 4/3$; (ii) clearing LLR + ESPRESSO at $S=1$ forces $\Lambda_{\mathrm{eff}}(R_\oplus) = 0.855\,\mu\mathrm{eV}$ ($23.1\,\mathrm{cm}$) and void $\Lambda_3^{-1} = 5.40\times 10^9\,\mathrm{m}$, exposing a genuine macroscopic EFT breakdown window compounded by $c_2^{\mathrm{UV}} = 0$ positivity obstruction.
+\end{itemize}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

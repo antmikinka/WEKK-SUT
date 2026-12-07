@@ -1,0 +1,7 @@
+item_id,component,supplier_example,qty,unit_cost_usd,purpose
+BOM-01,Ecoflex 00-30 & 00-10 Silicone Trial Kit (2 x 0.5 lb),Smooth-On / Amazon,1,22.0,Target soft-actuator elastomers (mu = 18-34 kPa) + origami flexible hinges
+BOM-02,Food-grade Gelatin Powder + Petri Casting Dishes (10-pack),Local grocery / lab supply,1,6.5,"Ultra-soft 4wt% hydrogel phantom (mu ~ 6 kPa, P_crit ~ 15 kPa)"
+BOM-03,Clear Polycarbonate Food Vacuum Canister (1.5 L) + Silicone Seal,Hardware / kitchenware store,1,14.0,Transparent vacuum chamber for direct optical cavitation imaging
+BOM-04,Hand-Operated Brake-Bleeder Vacuum Pump with Analog Gauge (-100 to 0 kPa),Auto-parts / Harbor Freight,1,16.5,Controlled vacuum pull to -95 kPa + direct pressure readout (+/-2 kPa)
+BOM-05,10 mL & 60 mL Luer-Lock Syringes + Acrylic Poker-Chip Discs,Pharmacy / craft acrylic,1,4.5,Controlled micro-void seeding + optional 16:1 vacuum poker-chip force multiplier
+BOM-06,0.3 mm PET Sheet + 5V USB LED Backlight Strip + Calibration Weights (50-500 g),Stationery / electronics surplus,1,5.0,"Miura-ori unit-cell panels, dark-field cavity scattering illumination, snap-through load"

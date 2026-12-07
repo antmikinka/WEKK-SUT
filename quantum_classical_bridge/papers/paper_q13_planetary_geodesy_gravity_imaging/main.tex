@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids external geometry.sty dependency)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids external booktabs.sty dependency)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkPurple}{HTML}{5B3A70}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{SYS-13: A Planetary Chronometric Geodesy, 3-Cloud Atom-Gradiometer, and Subsurface Quantum Gravity-Imaging Network}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional GNSS-dependent geodesy and classical gravimetry suffer from RF spoofing vulnerability, centimeter-scale vertical datum drift, and seismic gravity-gradient noise (GGN) that obscures deep subsurface anomalies. Synthesizing companion Series~Q3 (Quantum Fisher Information [QFI] spin-squeezing ceilings), Q6 (Babichev Vainshtein clock screening), Q9 (dead-time chronometric geodesy, 3-cloud AION/MAGIS GGN nulling, and Casimir--Lifshitz MEMS anti-stiction), and Q11 (elastomer cavitation safety $P_{\mathrm{crit}} = \frac{5}{2}\mu$ and \texttt{MUSCLKTHyperbolicSolver} shock capture), we architect, symbolically verify in \texttt{SymPy} ($14/14$ zero-residual theorems), anchor to SHA-256-verified public data (\texttt{9/9} files in \texttt{data/MANIFEST.sha256}), and simulate end-to-end the \textbf{SYS-13} planetary chronometric geodesy and subsurface quantum gravity-imaging system.
+(1)~\emph{Closed-Loop Network \& Jam-Proof PNT (\S\ref{sec:t131}):} Dead-time-scheduled $13\,\mathrm{dB}$ spin-squeezed clocks ($\Delta f/f = 1.09114\times 10^{-18}$ per $1\,\mathrm{cm}$ elevation) achieve $1\,\mathrm{cm}$ geopotential ties in $146.7\,\mathrm{s}$ ($^{87}\mathrm{Sr}$ mobile van) and $46.3\,\mathrm{ms}$ ($^{229}\mathrm{Th}:\mathrm{CaF}_2$ reference), while retaining $\mathrm{SCR}_{\mathrm{GR}} = 1.0$ despite Q6 Earth Vainshtein screening ($\mathrm{SCR}_\oplus = 2.74\times 10^{-21}$). Fusing $667\times$-GGN-nulled mobile 3-cloud gradiometry ($0.0216\,\mathrm{E/\sqrt{Hz}}$ at $L=1.5\,\mathrm{m}$), Q9 anti-stiction MEMS IMU fringe-unwrapping ($\mathrm{DR}_{\mathrm{safe}} = 0.345 / 3.285\,\mu\mathrm{m}$ at $50\,\mathrm{mV}$ patches), and Q11 cavitation-safe Shore~60A polyurethane shock mounts ($6.07\times$ safety factor at $5g$) bounds 4-hr GPS-free horizontal drift to $0.92\,\mathrm{m}$ RMS ($\le 4.50\,\mathrm{m}$, vs.\ $466\,\mathrm{km}$ MEMS) with a continuous $1\,\mathrm{cm}$ vertical lock.
+(2)~\emph{Subsurface Tomography Digital Twin (\S\ref{sec:t132}):} Depth-weighted Tikhonov inversion resolves (a)~pre-eruption volcanic magma inflation at $3.5\,\mathrm{km}$ ($547.5\,\mu\mathrm{Gal}$, $1.55\,\mathrm{E}$, $3.51\,\mathrm{cm}$ Mogi uplift), (b)~regional groundwater aquifer depletion at $120\,\mathrm{m}$ ($46.3\,\mu\mathrm{Gal}$) after barometric subtraction cuts a $12\,\mathrm{hPa}$ storm front from $-4.20$ to $0.21\,\mu\mathrm{Gal}$, and (c)~buried voids ($R_{\mathrm{eq}}=2.5\,\mathrm{m}$), extending $\mathrm{SNR}=5$ depth reach from $12.1\,\mathrm{m}$ (2-cloud) to $54.2\,\mathrm{m}$ (3-cloud) and $129.0\,\mathrm{m}$ (SYS-13 fused) with $z_0=60\,\mathrm{m}$ ROC AUC rising from $0.617$ to $1.000$ under an explicit Gauss non-uniqueness fence.
+(3)~\emph{Itemized BOM \& Societal Impact (\S\ref{sec:t133}--\S\ref{sec:societal}):} A complete van-mountable node totals $410.0\,\mathrm{kg}$, $1{,}388\,\mathrm{W}$, and $\$1{,}017\mathrm{k}$, enabling transformative climate/water security, volcanic early warning, GPS-denied PNT, and non-invasive resource mapping balanced by subsurface privacy governance.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Cross-Track Synthesis}
+\label{sec:intro}
+%======================================================================
+
+Global sea-level tracking, volcanic hazard forecasting, aquifer depletion accounting, and resilient GPS-denied positioning all rely on measuring Earth's time-varying gravitational potential $U(\mathbf{r}, t)$ and its spatial curvature $\Gamma_{zz} = -\partial_z^2 U$. Classical gravimeters and ring-laser gyroscopes are fundamentally limited by $1/f$ mechanical drift and uncompensated seismic gravity-gradient noise (GGN), whereas satellite geodesy (GRACE-FO) averages over $\sim 300\,\mathrm{km}$ footprints.
+
+System~13 (\textbf{SYS-13}, Track~13) bridges this gap by combining four prior WEKK--SUT tracks into one integrated hardware--software architecture inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track13\_\allowbreak planetary\_\allowbreak geodesy\_\allowbreak system/}:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Q3 \& Q9 Quantum Metrology Layer:} Dead-time-optimal spin-squeezed optical/nuclear clocks~\cite{Huelga1997,Escher2011,Takamoto2020,Zhang2024} ($1\,\mathrm{cm}$ chronometric geodesy), 3-cloud AION/MAGIS seismic GGN nulling~\cite{Badurina2020,Abe2021MAGIS,Badurina2023GGN}, and Casimir--Lifshitz anti-stiction MEMS IMU fringe-unwrapping~\cite{Klimchitskaya2009RMP,SpeakeTrenkel2003,PaperQ3WEKK,PaperQ9WEKK}.
+  \item \textbf{Q6 Screening Fence:} Exact resolution of Babichev Vainshtein Earth screening~\cite{Babichev2011,PaperQ6WEKK}, proving that while local $S=1$ ultralight dark matter (ULDM) searches are suppressed, general-relativistic chronometric geodesy ($\mathrm{SCR}_{\mathrm{GR}} = 1.0$) and Newtonian subsurface gravity retain full signal.
+  \item \textbf{Q11 Mechanics \& Hyperbolic Solvers:} Elastomer cavitation safety ($P_{\mathrm{crit}} = \frac{5}{2}\mu$) for mobile survey shock mounts and \texttt{MUSCLKTHyperbolicSolver} for nonlinear seismic/magma-conduit shock waves~\cite{PaperQ11WEKK}.
+\end{itemize}
+All $14$ symbolic theorems verify to exact zero residual in \texttt{SymPy}, all $9$ files in \texttt{data/MANIFEST.sha256} verify read-only, and all engineering artifacts are archived deterministically.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.92cm,every node/.style={font=\tiny}]
+  % Ground surface and subsurface layer
+  \fill[wekkGold!10] (-0.2,-3.9) rectangle (16.7,0.0);
+  \draw[wekkGold!80!black,thick] (-0.2,0.0) -- (16.7,0.0);
+  \node[anchor=west,text=wekkGold!80!black] at (0.0,-0.25) {\textbf{Earth Surface ($z=0$)}};
+
+  % Regional Clock Hub (Left)
+  \draw[wekkBlue,thick,rounded corners=3pt,fill=wekkBlue!8] (0.0,1.0) rectangle (4.4,3.6);
+  \node[align=center,text=wekkBlue,text width=4.0cm] at (2.2,3.2) {\scriptsize\textbf{Regional Clock Hub (Q3/Q9)}};
+  \node[align=center,text width=4.0cm] at (2.2,2.0) {$^{87}\mathrm{Sr}$ / $^{171}\mathrm{Yb}$ / $^{229}\mathrm{Th}:\mathrm{CaF}_2$\\$13\,\mathrm{dB}$ SSS: $\tau_{1\mathrm{cm}}=5.55\,\mathrm{s}$ ($46.3\,\mathrm{ms}$ Th)\\$\mathrm{SCR}_{\mathrm{GR}}=1.0$ vs.\ $\mathrm{SCR}_\oplus=2.74\times 10^{-21}$};
+
+  % Stabilized Optical Fiber Link
+  \draw[wekkBlue,thick,->,>=stealth] (4.4,2.45) -- (5.9,2.45);
+  \draw[wekkBlue,thick,<-,>=stealth] (4.4,1.95) -- (5.9,1.95);
+  \node[align=center,text=wekkBlue] at (5.15,2.95) {$1550\,\mathrm{nm}$\\Fiber};
+  \node[align=center,text=wekkBlue] at (5.15,1.45) {Floor:\\$3\mathrm{e}{-17}/\tau$};
+
+  % Mobile Survey Van (Center-Right)
+  \draw[wekkGreen,very thick,rounded corners=4pt,fill=wekkGreen!7] (5.9,0.5) rectangle (12.1,3.75);
+  \node[align=center,text=wekkGreen,text width=5.8cm] at (9.0,3.42) {\scriptsize\textbf{SYS-13 Mobile Survey Van (\$1,017k)}};
+  \node[align=left,text width=5.8cm] at (9.05,1.95) {%
+    $\bullet$ $^{87}\mathrm{Sr}$ Clock ($\tau_{1\mathrm{cm}}=146.7\,\mathrm{s}$, $\Delta h=0.54\,\mathrm{cm}$)\\
+    $\bullet$ 3-Cloud Atom Truss ($L=1.5\,\mathrm{m}, n_{\mathrm{LMT}}=40$)\\
+    \hspace{0.6em} $\Rightarrow 0.022\,\mathrm{E/\sqrt{Hz}}$, $667\times$ GGN null\\
+    $\bullet$ Q9 Anti-Stiction MEMS ($\mathrm{DR}=0.35/3.29\,\mu\mathrm{m}$)\\
+    $\bullet$ Q11 PU-60A ($P_{\mathrm{crit}}=6.25\,\mathrm{MPa}, 6.07\times$ SF)};
+
+  % Wheels / Mounts contacting surface
+  \fill[wekkPurple!80] (6.8,0.0) rectangle (7.6,0.5);
+  \fill[wekkPurple!80] (10.4,0.0) rectangle (11.2,0.5);
+  \node[text=wekkPurple,anchor=south] at (9.0,0.05) {Q11 Elastomer Mounts};
+
+  % Atmospheric & Seismic Barometer Fence (Far Right)
+  \draw[wekkRed,thick,rounded corners=3pt,fill=wekkRed!7] (12.8,1.0) rectangle (16.5,3.6);
+  \node[align=center,text=wekkRed,text width=3.4cm] at (14.65,3.2) {\scriptsize\textbf{Atm.\ \& Seismic Fence}};
+  \node[align=center,text width=3.4cm] at (14.65,2.0) {MEMS Barom.\ ($0.02\,\mathrm{hPa}$)\\$4.20 \to 0.21\,\mu\mathrm{Gal}$ storm corr.\\Q11 \texttt{MUSCL-KT} shock\\($\mathrm{TVD}=1.0000$)};
+  \draw[wekkRed,thick,->,>=stealth] (12.8,2.2) -- (12.1,2.2);
+
+  % Subsurface Targets
+  % 1. Buried Void
+  \draw[wekkPurple,thick,fill=wekkPurple!22] (2.2,-1.35) circle (0.44);
+  \node[align=center,text=wekkPurple] at (2.2,-2.5) {\textbf{(c) Buried Void}\\$z_0=15\,\mathrm{m}$ ($49.5\,\mathrm{E}$)\\$z_{\max}=129\,\mathrm{m}$ ($\mathrm{SNR}=5$)};
+
+  % 2. Groundwater Aquifer
+  \draw[wekkBlue,thick,fill=wekkBlue!22] (6.0,-1.7) rectangle (10.2,-1.15);
+  \node[align=center,text=wekkBlue] at (8.1,-2.5) {\textbf{(b) Aquifer Depletion}\\$z_0=120\,\mathrm{m}$, $-46.3\,\mu\mathrm{Gal}$\\Barometric fence required};
+
+  % 3. Magma Chamber
+  \draw[wekkRed,thick,fill=wekkRed!28] (14.2,-1.65) ellipse (1.15 and 0.55);
+  \node[align=center,text=wekkRed] at (14.2,-2.85) {\textbf{(a) Magma Inflation}\\$z_0=3.5\,\mathrm{km}$, $+547\,\mu\mathrm{Gal}$\\$3.51\,\mathrm{cm}$ Mogi uplift};
+
+  % Field rays from targets to van
+  \draw[wekkPurple,dashed,->,>=stealth] (2.6,-1.05) -- (7.0,0.5);
+  \draw[wekkBlue,dashed,->,>=stealth] (8.1,-1.15) -- (8.8,0.5);
+  \draw[wekkRed,dashed,->,>=stealth] (13.3,-1.25) -- (11.0,0.5);
+\end{tikzpicture}
+\caption{\textbf{Native vector schematic of the SYS-13 planetary chronometric geodesy and mobile 3-cloud atom-gradiometer network.} A phase-stabilized $1550\,\mathrm{nm}$ optical fiber link ties regional $^{87}\mathrm{Sr}/^{171}\mathrm{Yb}/^{229}\mathrm{Th}$ hubs to a mobile survey van carrying a 3-cloud Bragg gradiometer, Q9 anti-stiction MEMS fringe-unwrapper, Q11 cavitation-safe polyurethane mounts, and barometric atmospheric-loading correction over magma, aquifer, and tunnel targets.}
+\label{fig:tikz_sys13}
+\end{figure}
+
+%======================================================================
+\section{T13.1: Planetary Chronometric Network, 3-Cloud GGN Nulling, and Closed-Loop PNT}
+\label{sec:t131}
+%======================================================================
+
+Figure~\ref{fig:tikz_sys13} and Figure~\ref{fig:sys13_arch} summarize the SYS-13 hardware and signal-flow architecture. Five core mathematical invariants govern the network layer and are verified to exact zero residual in \texttt{SymPy} inside \texttt{t13\_1\_\allowbreak chronometric\_\allowbreak 3cloud\_\allowbreak network.py} ($9/9$ checks).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys13_architecture_schematic.png}
+  \caption{\textbf{SYS-13 closed-loop system architecture and cross-track provenance.} Integrates Q3/Q9 dead-time spin-squeezed clocks, Q6 Vainshtein screening fence ($\mathrm{SCR}_{\mathrm{GR}}=1.0$ vs.\ $\mathrm{SCR}_\oplus=2.74\times 10^{-21}$), 3-cloud AION/MAGIS GGN nulling, Q9 Casimir--Lifshitz MEMS fringe-unwrapping, Q11 Shore~60A shock mounts, and barometric + \texttt{MUSCL-KT} seismic fences into EKF GPS-free navigation and Tikhonov subsurface tomography.}
+  \label{fig:sys13_arch}
+\end{figure}
+
+\begin{theorem}[SYS-13 Network, Screening Split, and Mechanical-Safety Invariants]
+\label{thm:t131}
+Under local Markovian dephasing $\gamma_\phi$ and finite dead time $T_d$ ($x = 2\gamma_\phi T, x_d = 2\gamma_\phi T_d$):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Chronometric Geodesy \& Dead-Time QFI:} Redshift inversion $\Delta h = (c^2/g)(\Delta f/f)$ yields $\Delta f/f = 1.09114\times 10^{-18}$ per $1\,\mathrm{cm}$, and maximizing Fisher rate $R_{\mathrm{clk}} \propto x^2/[(x+x_d)(e^x-1+\xi_0^2)]$ enforces $(x+2x_d)(e^x-1+\xi_0^2) - x(x+x_d)e^x = 0$ (reducing to $(1-x)e^x = 1-\xi_0^2$ at $x_d=0$).
+  \item \textbf{Q6 Vainshtein Screening Split:} In Galileon--dilaton gravity, Earth's ambient gradient renormalizes canonical scalar fluctuations by $Z_t(R_\oplus) = 5.473\times 10^{20}$, attenuating local scalar-clock QFI by $1/Z_t(R_\oplus)$ ($\mathrm{SCR}_\oplus = 2.741\times 10^{-21}$), whereas metric proper-time redshift $d\tau/dt = (1 - 2\Phi_{\mathrm{GR}}/c^2)^{-1/2} - 1 = \Phi_{\mathrm{GR}}/c^2 + \mathcal{O}(c^{-4})$ satisfies $\mathrm{SCR}_{\mathrm{GR}} \equiv 1$.
+  \item \textbf{3-Cloud AION/MAGIS GGN Cancellation:} Weighting three atomic clouds at $z_1, z_1+L_{12}, z_1+L_{12}+L_{23}$ by $(w_1, w_2, w_3) = (L_{23}/L_{12}, -(L_{12}+L_{23})/L_{12}, 1)$ cancels laser phase $\phi_L$, vibration $a_{\mathrm{vib}}$, and linear gravity $g_0 + g_1 z$ identically, leaving $\Phi_{\mathrm{3C}} = \frac{1}{2}k_{\mathrm{eff}} T^2 g_2 L_{23}(L_{12}+L_{23})$ and suppressing exponential Rayleigh seismic GGN ($e^{-z/\lambda_R}$) by $L/\lambda_R$ over a 2-cloud gradiometer.
+  \item \textbf{MEMS Anti-Stiction \& Elastomer Shock Safety:} A power-law attractive pressure $C_n/d^n$ snaps at $d_{\mathrm{stict}}/d_{0,\mathrm{crit}} = n/(n+1)$, while neo-Hookean elastomer isolators cavitate strictly above $P_{\mathrm{crit}} = \lim_{\lambda\to\infty}\frac{1}{2}\mu(5 - 4\lambda^{-1} - \lambda^{-4}) = \frac{5}{2}\mu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each identity is symbolically differentiated or solved in \texttt{SymPy} with exact \texttt{0} residual across all $9$ algebraic checks in \texttt{t13\_1\_chronometric\_3cloud\_network.py}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_t131_geodesy_3cloud_nav.png}
+  \caption{\textbf{T13.1 clock network schedule and closed-loop GPS-free navigation.} \textbf{(a)}~Single-node $1\,\mathrm{cm}$ geodesy averaging time $\tau_{1\mathrm{cm}}$ vs.\ spin squeezing across five SYS-13 clock tiers. \textbf{(b)}~1-hr and 4-hr GPS-denied horizontal position drift across classical IMUs, unmapped cold-atom hybrid, and SYS-13 3-cloud map-matched + chronometric fusion ($0.92\,\mathrm{m}$ 4-hr EKF RMS, $1.0\,\mathrm{cm}$ vertical lock).}
+  \label{fig:t131_nav}
+\end{figure}
+
+Figure~\ref{fig:t131_nav} and Table~\ref{tab:t131} quantify SYS-13's network and navigation performance:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Chronometric Links:} With $13\,\mathrm{dB}$ OAT squeezing ($\xi_0^2=0.05$) and a $1550\,\mathrm{nm}$ Doppler-canceled optical fiber link ($\sigma_{\mathrm{link}}(\tau) = 3.0\times 10^{-17}/\tau$), a mobile $^{87}\mathrm{Sr}$ van clock achieves $1\,\mathrm{cm}$ resolution in $146.7\,\mathrm{s}$ ($0.542\,\mathrm{cm}$ 2-node differential error in $1000\,\mathrm{s}$), $^{87}\mathrm{Sr}$ / $^{171}\mathrm{Yb}$ regional hubs reach $5.55\,\mathrm{s}$ / $3.80\,\mathrm{s}$, and solid-state $^{229}\mathrm{Th}:\mathrm{CaF}_2$ reaches $46.3\,\mathrm{ms}$.
+  \item \textbf{3-Cloud Mobile Gradiometry \& Hardware Safeguards:} At $\lambda_R = 1\,\mathrm{km}$, 3-cloud nulling suppresses seismic Rayleigh GGN by $667.2\times$ in the mobile van ($L=1.5\,\mathrm{m}, n_{\mathrm{LMT}}=40, 10\,\mathrm{dB}$ SSS $\implies 0.0216\,\mathrm{E/\sqrt{Hz}}$) and $100.5\times$ in the $L=10\,\mathrm{m}$ tower ($0.102\,\mathrm{mE/\sqrt{Hz}}$). Because $10\,\mathrm{dB}$ squeezing narrows single-shot unwrapped acceleration range to $3.13\times 10^{-9}\,g$, Q9's Casimir--Lifshitz + $50\,\mathrm{mV}$ Speake--Trenkel anti-stiction MEMS IMU ($\mathrm{DR}_{\mathrm{safe}} = 0.345 / 3.285\,\mu\mathrm{m}$, $3.45\%$ Drude--Plasma split) provides high-bandwidth fringe unwrapping. Meanwhile, under a $5g$ road bump ($1{,}030\,\mathrm{kPa}$ peak stress on $4\times 50\,\mathrm{cm}^2$ mounts supporting $420\,\mathrm{kg}$), soft silicone ($\mu = 75\,\mathrm{kPa}, P_{\mathrm{crit}} = 187.5\,\mathrm{kPa}$) fails by cavitation, whereas Q11's Shore~60A polyurethane ($\mu = 2.5\,\mathrm{MPa}, P_{\mathrm{crit}} = 6{,}250\,\mathrm{kPa}$) maintains a $6.07\times$ safety factor.
+  \item \textbf{Closed-Loop EKF PNT:} Across $25$ seeded ($20261204$) $4$-hr runs with $60\,\mathrm{s}$ 3-cloud gravity-map updates, SYS-13 bounds horizontal RMS drift to $2.57\,\mathrm{m}$ ($1\,\mathrm{hr}$) and $0.92\,\mathrm{m}$ ($4\,\mathrm{hr}$, $\le 4.50\,\mathrm{m}$ map floor) with $0.01\,\mathrm{m}$ vertical geopotential lock—versus $135.7\,\mathrm{km}$ / $465.7\,\mathrm{km}$ (tactical MEMS), $755.9\,\mathrm{m}$ / $2{,}356.0\,\mathrm{m}$ (navigation RLG/FOG), and $4.96\,\mathrm{m}$ / $158.7\,\mathrm{m}$ (unmapped cold-atom hybrid).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{T13.1 deterministic SYS-13 chronometric clock schedule ($\xi_0^2 = 0.05, 13\,\mathrm{dB}$) and closed-loop GPS-free navigation drift (\texttt{geodesy\_network\_schedule.csv}).}
+\label{tab:t131}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Chronometric Geodesy Network Nodes ($\Delta f/f = 1.09114\times 10^{-18}$ per $1\,\mathrm{cm}$, $\xi_0^2 = 0.05$)}} \\
+\midrule
+Clock Node & $N_{\mathrm{atoms}}$ & $T_{\mathrm{opt}}$ [s] & QFI Gain & $\sigma_y(1\,\mathrm{s})$ & $\tau_{1\mathrm{cm}}$ (Single / 2-Node) & $\Delta h_{\mathrm{diff}}(1000\,\mathrm{s})$ [cm] \\
+\midrule
+$^{87}\mathrm{Sr}$ Mobile Van Clock & $2\times 10^3$ & $0.737$ & $1.451\times$ & $1.32\times 10^{-17}$ & $146.7\,\mathrm{s}$ / $293.4\,\mathrm{s}$ & $0.542$ \\
+$^{87}\mathrm{Sr}$ Regional Hub (Lab) & $2\times 10^4$ & $1.095$ & $1.615\times$ & $2.57\times 10^{-18}$ & $5.55\,\mathrm{s}$ / $11.09\,\mathrm{s}$ & $0.109$ \\
+$^{171}\mathrm{Yb}$ Regional Hub (Lab) & $2\times 10^4$ & $1.095$ & $1.615\times$ & $2.13\times 10^{-18}$ & $3.80\,\mathrm{s}$ / $7.61\,\mathrm{s}$ & $0.091$ \\
+$^{229}\mathrm{Th}$ Nuclear Ion Ref. & $1\times 10^3$ & $1.067$ & $1.727\times$ & $2.03\times 10^{-18}$ & $3.47\,\mathrm{s}$ / $6.94\,\mathrm{s}$ & $0.088$ \\
+$^{229}\mathrm{Th}:\mathrm{CaF}_2$ Solid-State & $1\times 10^5$ & $0.975$ & $1.677\times$ & $2.35\times 10^{-19}$ & $46.3\,\mathrm{ms}$ / $92.6\,\mathrm{ms}$ & $0.029$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Closed-Loop GPS-Free Navigation Drift ($1\,\mathrm{hr}$ / $4\,\mathrm{hr}$) and Vertical Geopotential Lock}} \\
+\midrule
+PNT Architecture & \multicolumn{2}{r}{Key Sensor / Fusion Spec} & \multicolumn{2}{r}{1-hr Horizontal Drift [m]} & 4-hr Horizontal Drift [m] & Vertical Lock [m] \\
+\midrule
+Tactical MEMS IMU & \multicolumn{2}{r}{$50\,\mu g, 1^\circ/\mathrm{hr}$ (uncalibrated)} & \multicolumn{2}{r}{$135{,}737.5$} & $465{,}651.6$ & $15.0$ \\
+Navigation RLG/FOG & \multicolumn{2}{r}{$10\,\mu g, 0.005^\circ/\mathrm{hr}$} & \multicolumn{2}{r}{$755.9$} & $2{,}356.0$ & $5.0$ \\
+Cold-Atom Hybrid (Unmapped) & \multicolumn{2}{r}{$n_{\mathrm{LMT}}=10, 10\,\mathrm{dB}$ + MEMS unwrap} & \multicolumn{2}{r}{$4.96$} & $158.7$ & $1.0$ \\
+\textbf{SYS-13 Closed-Loop EKF} & \multicolumn{2}{r}{\textbf{3-Cloud Map Match + Clock + MEMS}} & \multicolumn{2}{r}{\textbf{2.57} ($\le 4.50$)} & \textbf{0.92} ($\le 4.50$) & \textbf{0.01} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{T13.2: Subsurface Tomography Digital Twin, Depth-ROC, and Noise Fences}
+\label{sec:t132}
+%======================================================================
+
+In \texttt{t13\_2\_\allowbreak subsurface\_\allowbreak tomography\_\allowbreak twin.py}, we verify all $9/9$ files in \texttt{data/MANIFEST.sha256} read-only, prove $5/5$ potential-field theorems to exact zero residual in \texttt{SymPy} ($\nabla^2 U = 0$ outside sources, Mogi $\Gamma_{zz}$ zero-crossing at $|x| = \sqrt{2}z_0$, tunnel zero-crossing at $|x| = z_0$, Gauss flux theorem $\iint \Delta g_z\,\mathrm{d}A = 2\pi G\Delta M$ independent of $z_0$, and Tikhonov normal-equation stationarity), and solve joint gravity + gravity-gradient inversion with Li--Oldenburg depth weighting~\cite{LiOldenburg1996} $w_z(z) = (z + z_{\min})^{-\beta/2}$ ($\beta \in [0.9, 1.1]$). We also invoke Track~11's \texttt{MUSCLKTHyperbolicSolver.solve\_system\_1d} read-only to model nonlinear seismic/magma-conduit shock steepening driving the ambient Rayleigh GGN spectrum ($\mathrm{TVD}=1.000001$, mass error $1.78\times 10^{-15}$ vs.\ Lax--Wendroff $\mathrm{TVD}=1.48$, overshoot $+0.210$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_t132_subsurface_tomography_twin.png}
+  \caption{\textbf{T13.2 subsurface tomography digital twin across three geophysical targets.} \textbf{(a--b)}~Pre-eruption magma inflation ($z_0=3.5\,\mathrm{km}$): $\Delta g_z = 547.5\,\mu\mathrm{Gal}$, $\Gamma_{zz}=1.55\,\mathrm{E}$, $3.51\,\mathrm{cm}$ Mogi uplift ($\Delta f/f = 3.83\times 10^{-18}$), and 2D Tikhonov recovery. \textbf{(c--d)}~Groundwater aquifer depletion ($z_0=120\,\mathrm{m}$): raw $12\,\mathrm{hPa}$ barometric bias ($-4.20\,\mu\mathrm{Gal}$) vs.\ barometer-corrected ($0.21\,\mu\mathrm{Gal}$). \textbf{(e--f)}~Buried void ($z_0=15\,\mathrm{m}$): $\Gamma_{zz}=49.5\,\mathrm{E}$ with exact $|x|=z_0$ zero-crossing depth lock.}
+  \label{fig:t132_twin}
+\end{figure}
+
+Figure~\ref{fig:t132_twin}, Figure~\ref{fig:t132_roc}, and Table~\ref{tab:t132} establish four key findings:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Magma Inflation vs.\ Uplift Separation ($3.5\,\mathrm{km}$):} Combining 3-cloud gradiometry ($1.55\,\mathrm{E}$ vs.\ $0.08\,\mathrm{E}$ tower floor) with chronometric altimetry ($3.51\,\mathrm{cm}$ Mogi uplift~\cite{Mogi1958}, $\Delta f/f = 3.83\times 10^{-18}$) distinguishes dense magma intrusion ($\Delta M$) from elastic inflation ($\Delta V$).
+  \item \textbf{Mandatory Atmospheric-Loading Fence ($120\,\mathrm{m}$ Aquifer):} A $12\,\mathrm{hPa}$ barometric pressure front injects a $-4.20\,\mu\mathrm{Gal}$ Newtonian/elastic bias that mimics regional water-table loss unless subtracted via co-located $0.02\,\mathrm{hPa}$ MEMS barometers down to $0.21\,\mu\mathrm{Gal}$ residual.
+  \item \textbf{Buried Void Depth Limits \& ROC Curves:} Along a $17$-station surface array ($x\in[-40,40]\,\mathrm{m}$), eliminating Rayleigh GGN pushes the $\mathrm{SNR}=5$ depth limit for an $R=2.5\,\mathrm{m}$ void ($\Delta\rho=-2400\,\mathrm{kg/m^3}$) from $12.1\,\mathrm{m}$ (2-cloud, $\sigma_{\Gamma}=12\,\mathrm{E}$) to $54.2\,\mathrm{m}$ (3-cloud, $1.2\,\mathrm{E}$) and $129.0\,\mathrm{m}$ (SYS-13 fused with $\sigma_g = 4\,\mu\mathrm{Gal}$). At $z_0 = 60\,\mathrm{m}$ ($1{,}000$-trial Monte Carlo), ROC AUC rises from $0.617$ to $0.998$ and $1.000$.
+  \item \textbf{Mandatory Non-Uniqueness Fence:} Because $\nabla^2 U = 0$, equal-mass concentric spheres ($R_1 = 2\,\mathrm{m}$ vs.\ $R_2 = 4\,\mathrm{m}$ at $z_0 = 25\,\mathrm{m}, \Delta M = -8\times 10^4\,\mathrm{kg}$) yield \texttt{0.0} relative exterior surface field discrepancy; density--volume separation strictly requires seismic, InSAR, or borehole priors.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_t132_depth_roc_nonuniqueness.png}
+  \caption{\textbf{T13.2 depth-resolution limits, $60\,\mathrm{m}$ ROC curves, and physical fences.} \textbf{(a)}~Matched-filter array SNR vs.\ void depth $z_0$ showing $\mathrm{SNR}=5$ reach expanding from $12.1\,\mathrm{m}$ (2-cloud) to $54.2\,\mathrm{m}$ (3-cloud) and $129.0\,\mathrm{m}$ (SYS-13 fused). \textbf{(b)}~Monte Carlo ROC at $z_0=60\,\mathrm{m}$ alongside the exact Gauss non-uniqueness witness (\texttt{0.0} exterior difference) and Q11 \texttt{MUSCL-KT} seismic shock check.}
+  \label{fig:t132_roc}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{T13.2 subsurface tomography targets, Tikhonov centroid recovery, depth limits, and $60\,\mathrm{m}$ ROC AUC (\texttt{tomography\_targets\_catalog.csv}).}
+\label{tab:t132}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Target / Benchmark & $z_{\mathrm{true}}$ [m] & $\hat{z}_{\mathrm{Tikh}}$ [m] & Peak $|\Delta g_z|$ [$\mu$Gal] & Peak $|\Gamma_{zz}|$ [E] & Key Fence / Depth Limit & Metric / AUC \\
+\midrule
+Pre-Eruption Magma Inflation & $3{,}500$ & $4{,}355$ & $547.5$ & $1.55$ & Mogi uplift $3.51\,\mathrm{cm}$ ($\Delta f/f=3.83\times 10^{-18}$) & Tower floor $0.08\,\mathrm{E}$ \\
+Groundwater Aquifer Depletion & $120$ & $197$ & $46.3$ & $0.73$ & $12\,\mathrm{hPa}$ atm.\ bias $4.20 \to 0.21\,\mu\mathrm{Gal}$ & Floor $1.0\,\mu\mathrm{Gal}$ \\
+Buried Tunnel / Void ($R=2.5\,\mathrm{m}$) & $15$ & $22.7$ & $73.1$ & $49.5$ & Zero-cross $|x|=z_0$; Gauss diff $= 0.0$ & Mobile floor $1.5\,\mathrm{E}$ \\
+Void Depth / ROC (2-Cloud vs.\ 3-Cloud vs.\ Fused) & $60$ (ROC) & — & — & — & $z_{\max}(\mathrm{SNR}=5)$: $12.1 \to 54.2 \to 129.0\,\mathrm{m}$ & $\mathrm{AUC}: 0.617 \to 0.998 \to 1.000$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{T13.3: Itemized SYS-13 Mobile Node Bill of Materials}
+\label{sec:t133}
+%======================================================================
+
+Table~\ref{tab:bom} presents the itemized Bill of Materials (BOM) exported directly from verified T13.1/T13.2 subsystem budgets into \texttt{sys13\_bom.csv}. A complete van-mountable SYS-13 field survey node weighs $410.0\,\mathrm{kg}$, draws $1{,}388\,\mathrm{W}$, and costs $\$1{,}017\mathrm{k}$ USD in unit prototype quantities.
+
+\begin{table}[t]
+\centering
+\caption{T13.3 itemized SYS-13 mobile field node Bill of Materials (\texttt{sys13\_bom.csv}).}
+\label{tab:bom}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+ID & Subsystem & Hardware Specification & Verified Engineering Metric & Mass [kg] & Power [W] / Cost [\$k] \\
+\midrule
+\texttt{SYS13-CLK} & $^{87}\mathrm{Sr}$ Lattice Clock & $N=2000$, $T_{\mathrm{opt}}=0.737\,\mathrm{s}$, $13\,\mathrm{dB}$ SSS & $\sigma_y(1\,\mathrm{s})=1.32\times 10^{-17}$, $\tau_{1\mathrm{cm}}=146.7\,\mathrm{s}$ & $185.0$ & $620$ / $\$380\mathrm{k}$ \\
+\texttt{SYS13-LNK} & Optical Fiber \& Comb & $1550\,\mathrm{nm}$ Doppler-canceled + Er comb & $3\times 10^{-17}/\tau$, $1000\,\mathrm{s}$ $\Delta h=0.542\,\mathrm{cm}$ & $35.0$ & $180$ / $\$115\mathrm{k}$ \\
+\texttt{SYS13-GRD} & 3-Cloud Gradiometer & $L=1.5\,\mathrm{m}, n_{\mathrm{LMT}}=40, 10\,\mathrm{dB}$ (or $10\,\mathrm{m}$ tower) & $0.022\,\mathrm{E/\sqrt{Hz}}$ ($667\times$ GGN) / $0.10\,\mathrm{mE/\sqrt{Hz}}$ & $140.0$ & $480$ / $\$440\mathrm{k}$ \\
+\texttt{SYS13-IMU} & Q9 MEMS + FOG IMU & $100\,\mu\mathrm{m}$ / $1\,\mathrm{mm}$ anti-stiction + $10^{-5\,\circ}/\sqrt{\mathrm{hr}}$ FOG & $\mathrm{DR}_{\mathrm{safe}}=0.345/3.285\,\mu\mathrm{m}$, unwraps $3.13\times 10^{-9}\,g$ & $12.0$ & $28$ / $\$42\mathrm{k}$ \\
+\texttt{SYS13-MNT} & Q11 PU-60A Mounts & $4\times 50\,\mathrm{cm}^2$ Shore~60A PU ($\mu=2.5\,\mathrm{MPa}$) & $P_{\mathrm{crit}}=6{,}250\,\mathrm{kPa}$ vs.\ $5g$ $1{,}030\,\mathrm{kPa}$ ($6.07\times$ SF) & $24.0$ & $35$ / $\$18\mathrm{k}$ \\
+\texttt{SYS13-ATM} & Atm.\ \& Edge Solver & Dual $0.02\,\mathrm{hPa}$ barometers + TDR + edge GPU & Cuts $4.20\,\mu\mathrm{Gal}$ storm front to $0.21\,\mu\mathrm{Gal}$ & $14.0$ & $45$ / $\$22\mathrm{k}$ \\
+\midrule
+\texttt{SYS13-TOTAL} & \textbf{Complete Node} & \textbf{Integrated 6-subsystem van payload} & $\mathbf{\le 4.50\,\mathrm{m}}$ \textbf{4-hr PNT + $1\,\mathrm{cm}$ geoid + $129\,\mathrm{m}$ void} & $\mathbf{410.0}$ & $\mathbf{1{,}388}$ / $\mathbf{\$1{,}017\mathrm{k}}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Societal Impact and World-Shaping Analysis}
+\label{sec:societal}
+%======================================================================
+
+Deployed as a continental network of fixed regional hubs paired with mobile van surveys (cf.\ early field demonstrations in~\cite{Stray2022Nature}), SYS-13 transforms gravitational geodesy from sparse decadal campaigns into continuous $4\mathrm{D}$ planetary monitoring:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Climate, Sea-Level, and Groundwater Security:} Rapid $1\,\mathrm{cm}$ vertical datum ties ($146.7\,\mathrm{s}$ mobile; $46.3\,\mathrm{ms}$ $^{229}\mathrm{Th}:\mathrm{CaF}_2$) separate coastal land subsidence from eustatic sea-level rise, while barometer-corrected mobile surveys ($0.21\,\mu\mathrm{Gal}$ residual) quantify regional aquifer depletion ($46.3\,\mu\mathrm{Gal}$) without destructive test drilling.
+  \item \textbf{Volcanic and Earthquake Early Warning:} Jointly tracking $\Delta g_z$, $\Gamma_{zz}$ ($1.55\,\mathrm{E}$), and chronometric Mogi uplift ($3.51\,\mathrm{cm}$) at $3.5\,\mathrm{km}$ depth distinguishes silent magma-mass recharge from pressurized crustal inflation prior to eruption.
+  \item \textbf{GPS-Denied Aviation, Maritime, and Subsea PNT:} Bounding 4-hr horizontal drift to $0.92\,\mathrm{m}$ RMS ($\le 4.50\,\mathrm{m}$) and vertical error to $1\,\mathrm{cm}$ eliminates GNSS jamming/spoofing vulnerabilities for civil aviation, autonomous shipping, and under-ice/subsea navigation.
+  \item \textbf{Non-Invasive Critical-Mineral, Geothermal, and Civil Infrastructure Mapping:} Extending $\mathrm{SNR}=5$ void/ore reach to $54\text{--}129\,\mathrm{m}$ cuts exploratory borehole footprints, sinkhole hazards, and buried utility strikes.
+  \item \textbf{Dual-Use Subsurface Privacy and Governance:} Because high-AUC ($\sim 1.0$) subsurface imaging detects tunnels, bunkers, and buried facilities at $60\,\mathrm{m}$ depth, deployment requires sovereign survey licensing, geofenced exclusion zones around sensitive civil/defense infrastructure, and auditable raw-data retention limits.
+\end{enumerate}
+
+\paragraph{Honest Operational \& Economic Fences.}
+We explicitly fence four practical barriers: (1)~Q6 Vainshtein screening blinds local bare $S=1$ ULDM clock searches, even though GR geodesy remains unscreened; (2)~Gauss's theorem enforces strict density--volume non-uniqueness unless constrained by seismic, InSAR, or well-log priors; (3)~Squeezing fails whenever OAT contrast drops below $e^{(x_{\mathrm{opt}}-1)/2}$ or local-oscillator Dick noise dominates; and (4)~$\$1{,}017\mathrm{k}$ per mobile unit restricts early adoption to national geodetic agencies and shared regional survey fleets until integrated photonic/solid-state $^{229}\mathrm{Th}$ clocks mature.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,64 @@
+{
+  "all_ok": true,
+  "papers": {
+    "q3": {
+      "paper": "q3",
+      "paper_dir": "quantum_classical_bridge\\papers\\paper_q3_quantum_metrology_casimir_gravity",
+      "log_audit": {
+        "exists": true,
+        "errors": [],
+        "undefined_refs": [],
+        "undefined_cites": [],
+        "rerun_warnings": [],
+        "bad_overfull_boxes": [],
+        "ok": true
+      },
+      "pdf_render": {
+        "exists": true,
+        "page_count": 9,
+        "rendered_files": [
+          "audit\\renders\\paper_q3\\page_001.png",
+          "audit\\renders\\paper_q3\\page_002.png",
+          "audit\\renders\\paper_q3\\page_003.png",
+          "audit\\renders\\paper_q3\\page_004.png",
+          "audit\\renders\\paper_q3\\page_005.png",
+          "audit\\renders\\paper_q3\\page_006.png",
+          "audit\\renders\\paper_q3\\page_007.png",
+          "audit\\renders\\paper_q3\\page_008.png",
+          "audit\\renders\\paper_q3\\page_009.png"
+        ],
+        "ok": true
+      },
+      "tarball_repro": {
+        "exists": true,
+        "ok": true,
+        "members_count": 7,
+        "compiled_page_count": 9,
+        "runs": [
+          {
+            "pass": 1,
+            "returncode": 0
+          },
+          {
+            "pass": 2,
+            "returncode": 0
+          },
+          {
+            "pass": 3,
+            "returncode": 0
+          }
+        ],
+        "log_audit": {
+          "exists": true,
+          "errors": [],
+          "undefined_refs": [],
+          "undefined_cites": [],
+          "rerun_warnings": [],
+          "bad_overfull_boxes": [],
+          "ok": true
+        }
+      },
+      "ok": true
+    }
+  }
+}

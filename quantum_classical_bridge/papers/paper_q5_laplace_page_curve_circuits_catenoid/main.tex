@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\coloneqq}{\mathrel{\mathop:}=}
+
+\title{\textbf{Laplace Page-Time Extremality, Multi-Qubit Quantum-Circuit Realizations, Backreacted Liu--Mezei Flow, and Classical Plateau Catenoid Collapse}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two-brane Karch--Randall (KR) braneworlds exhibit a non-monotonic effective 4D Planck length $I_{\mathrm{KR}}(y_b) = L_5 f(y_b/L_5)$ ($f(x) = \tanh x + x\sech^2 x$) verified in Lean~4 (\texttt{HolographicIslandsAndLaplacePageCurve.lean}). Here we bridge that holographic island geometry simultaneously to open-system quantum metrology, discrete multi-qubit quantum circuits, non-perturbative DeWolfe--Freedman--Gubser--Karch (DFGK) entanglement renormalization, and classical capillary minimal surfaces across three results backed by $31$ zero-residual \texttt{SymPy} proofs and seeded numerical simulations:
+(1)~\emph{Laplace Page-Time Extremality, Black-String RT ODE \& Open-System QFI (\S\ref{sec:b51}):} Solving the $\AdS_5$ black-string Ryu--Takayanagi (RT) Euler--Lagrange equation ($T_H = 3/(4\pi u_h)$, max residual $5.31\times 10^{-12}$) and evaluating $\int_{\theta_b}^{\pi-\theta_b}\csc^3\theta\,d\theta = 2\Delta\mathcal{A}(\theta_b)$ (quadrature agreement $9.86\times 10^{-16}$) confirms the unique critical Page angle $\theta_c$, its upward DGP shift $\theta_c^{\mathrm{DGP}} > \theta_c$, and a $+19.9679\%$ ($>16.67\%$) Page-time overshoot at Laplace's limit constant $x_* = 1.19967864\ldots \in (7/6, 6/5)$ ($\coth x_* = x_*$), absent in monotonic running-$\omega$ Janus throats. Chaining Paper~Q3's Markovian-dephasing Quantum Fisher Information (QFI) proves an exact \textbf{Laplace Fisher-Zero} $F_Q(x_b)|_{x_*}=0$ for brane-tension estimation from $G_4^{\mathrm{eff}}$ observables.
+(2)~\emph{Exact Multi-Qubit Circuit Realization (\S\ref{sec:b52}):} Seeded Haar/brickwork circuits ($N=6\text{--}14$) recover the $N\to\infty$ Page--Lubkin thermodynamic triangle $\min(f, 1-f)$ monotonically as $O(1/N)$, while a $10$-qubit ($N_B=3, N_P=3, N_R=4$) brickwork + partial-SWAP simulator reproduces the KR Laplace peak ($1.1694\times$ in $S_{\mathrm{vN}}$, $1.1837\times$ in $S_2$), DGP amplitude damping ($1.1257\times$ at $\tilde\lambda=0.35$), and monotonic Janus growth ($0.4305 \to 1.0000$). Exact $6$-qubit Kraus-bath evolution exhibits asymmetric $S_{\mathrm{vN}}(R)\neq S_{\mathrm{vN}}(B)$ splitting and a sharp radiation SLD QFI jump across the Page midpoint bounded by Q3's dephasing ceiling.
+(3)~\emph{Backreacted Liu--Mezei Flow \& Plateau Catenoid Isomorphism (\S\ref{sec:b53}):} Generalizing DFGK backreaction across $\Delta \in (2,3)$ ($\gamma = 2(4-\Delta)$), the $(\gamma-2)^{-1}$ UV pole in $\delta S_{\mathrm{EE}}^{\mathrm{DFGK}}$ cancels identically in $c_4(R) = \frac{1}{8}(R^2 S'' - R S')$, proving $c_4'(R) < 0$ analytically and via full nonlinear RT shooting ($0.189\%$ agreement at $\Delta=2.25$). Finally, we prove an exact algebraic and spectral isomorphism with classical Plateau soap-film catenoids: $\mathcal{A}_{\mathrm{cat}}/\mathcal{A}_{\mathrm{disks}} = f(x)$, Goldschmidt phase exchange occurs at $x_G = 0.63923$, and spinodal neck collapse occurs at $x_* \tanh x_* = 1$ ($\alpha_{\max}=0.66274$) where the Jacobi operator maps onto Paper~Q1's $\nu=1$ P\"oschl--Teller zero mode $\psi_0 = 1 - u\tanh u$---explicitly fenced from quantum gravity.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction, Read-Only Anchors, and Scope}
+\label{sec:intro}
+%======================================================================
+
+Two-brane Randall--Sundrum and Karch--Randall (KR) models~\cite{RandallSundrum1999a,RandallSundrum1999b,KarchRandall2001} provide a sharply solvable arena for double holography~\cite{AlmheiriMahajanMaldacenaZhao2020,ChenEtAl2020,ChenEtAl2020PartII}, massive-graviton island consistency~\cite{GengKarch2020,GengEtAl2022JHEP}, and holographic renormalization-group monotonicity~\cite{DeWolfeFreedmanGubserKarch2000,LiuMezei2013}. In companion Series~M2-III~\cite{PaperM2III}, $29$ theorems across \texttt{Goldberger\allowbreak Wise\allowbreak Holographic\allowbreak Entanglement.lean} and \texttt{Holographic\allowbreak Islands\allowbreak And\allowbreak Laplace\allowbreak Page\allowbreak Curve.lean} established the non-monotonic Laplace Page-time maximum $f(x_*)=x_* \in (7/6, 6/5)$, the $\AdS_5$ black-string $\csc^3\theta$ island integral, the critical Page angle $\theta_c$, and the $\Delta = 5/2$ backreacted Liu--Mezei entanglement $c$-function under a unified normalization $\kappa_5^2 = 8\pi G_5$.
+
+This work builds directly upon those unmodified Lean~4 and manuscript anchors---while chaining Paper~Q1's P\"oschl--Teller supersymmetric spectral operators and conformal shift-symmetry breaking~\cite{PaperQ1} together with Paper~Q3's Markovian-dephasing Quantum Fisher Information (QFI) ceilings~\cite{PaperQ3}---to establish three quantitative bridges between holographic entanglement, finite-$N$ quantum circuits, and classical Euclidean minimal surfaces:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Section~\ref{sec:b51} (B5.1):} Full nonlinear $\AdS_5$ black-string RT minimal-surface integration with DGP Neumann tilt, high-precision Laplace extremality vs.\ running-$\omega$ Janus throats~\cite{BakGutperleHirano2003}, and the Q3-chained Laplace Fisher-Zero in brane-tension metrology.
+  \item \textbf{Section~\ref{sec:b52} (B5.2):} Deterministic seeded multi-qubit Haar/brickwork and Kraus-bath circuit realizations of both the non-monotonic KR/DGP Laplace peak and monotonic Janus growth, alongside $N\to\infty$ Page--Lubkin thermodynamic recovery~\cite{Page1993,Lubkin1978} and radiation SLD QFI Page jumps.
+  \item \textbf{Section~\ref{sec:b53} (B5.3):} Analytical Beta/Gamma proof and nonlinear RT shooting of $c_4'(R) < 0$ across $\Delta \in (2,3)$, paired with the exact functional and $\nu=1$ P\"oschl--Teller Jacobi isomorphism to classical Plateau soap-film catenoid collapse at the Goldschmidt and Laplace thresholds~\cite{Goldschmidt1831,Durand1981}.
+\end{itemize}
+All $31$ symbolic identities pass with zero residuals in \texttt{SymPy} (\texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track5\_\allowbreak holography/}), all $9$ files in \texttt{data/\allowbreak MANIFEST.sha256} verify read-only, and full inline sequential-thinking logs are recorded in \texttt{NOTE\_05}.
+
+%======================================================================
+\section{B5.1: Laplace Page-Time Extremality, Black-String RT ODE, and Q3 QFI}
+\label{sec:b51}
+%======================================================================
+
+In double holography, the 5D bulk dual of an $\AdS_4$ brane black hole at polar angle $\theta_b \in (0, \pi/2)$ ($\cos\theta_b = \tanh x_b = T_{\mathrm{KR}}/T_{\mathrm{crit}}$, $\sin\theta_b = \sech x_b$, $x_b = y_b/L_5 > 0$) is the $\AdS_5$ black string
+\begin{equation}
+  ds_5^2 = \frac{L_5^2}{u^2\sin^2\theta}\left(-h(u)\,dt^2 + \frac{du^2}{h(u)} + d\vec{x}^2 + u^2\,d\theta^2\right), \qquad h(u) = 1 - \left(\frac{u}{u_h}\right)^3,
+\end{equation}
+with Hawking temperature $T_H = 3/(4\pi u_h)$. Extremizing the fixed-time RT Lagrangian $\mathcal{L}(\theta, u, u') = \frac{L_5^3}{u^2\sin^3\theta}\sqrt{1 + (u')^2/(u^2 h(u))}$ yields canonical momentum $p_u = \frac{L_5^3}{u^3\sqrt{h}\sin^3\theta}\frac{q}{\sqrt{1+q^2}}$ ($q = u'/(u\sqrt{h})$) and DGP boundary balance $q/\sqrt{1+q^2} = -\beta$, enforcing $\beta = \frac{2\lambda_{\mathrm{DGP}}}{L_5}\sqrt{h(u_b)}\sin\theta_b < 1$ and $q = -\beta/\sqrt{1-\beta^2} < 0$.
+
+\begin{theorem}[Laplace Page-Time Peak, $\csc^3\theta$ Island Equivalence \& Laplace Fisher-Zero]
+\label{thm:b51}
+Let $f(x) = \tanh x + x\sech^2 x$, $\Delta\mathcal{A}(\theta) = \frac{\cos\theta}{2\sin^2\theta} + \frac{1}{2}\ln\frac{1+\cos\theta}{\sin\theta}$, and $\tilde\lambda = \lambda_{\mathrm{DGP}}/L_5 \ge 0$.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Laplace Extremality vs.\ Running-$\omega$ Janus:} With $t_{\mathrm{Page}}^{\mathrm{KR}}(x) = \frac{\Area_2 L_5}{2rG_5}(f(x)+\tilde\lambda) - \frac{S_0}{r}$, $f'(x) = 2(1-x\tanh x)\sech^2 x$ vanishes uniquely at Laplace's limit constant $x_* = 1.19967864\ldots \in (7/6, 6/5)$ ($\coth x_* = x_*$, $f(x_*)=x_*$). At $S_0=0$, $t_{\mathrm{Page}}^{\mathrm{KR}}(x_*)/t_{\mathrm{Page}}^{\mathrm{RS2}} = x_*$ ($+19.9679\% > 16.67\%$ overshoot), with critical tension $T_*/T_{\mathrm{crit}} = 1/x_* = 0.833557 \in (5/6, 6/7)$ and $\sin^2\theta_* = 0.305184 \in (13/49, 11/36)$. DGP curvature leaves $x_*$ invariant while damping the relative overshoot $(x_*-1)/(1+\tilde\lambda)$; conversely, running-$\omega$ Janus throats obey $t_{\mathrm{Page}}^{\mathrm{Janus}}(\tau_b) = \frac{\Area_2}{rG_5\kappa_m\alpha}\sin(\alpha\tau_b) - \frac{S_0}{r}$, rising strictly monotonically with zero overshoot.
+  \item[(ii)] \textbf{Black-String Equivalence \& Critical Angle $\theta_c$:} Exact fundamental-theorem integration gives $\int_{\theta_b}^{\pi-\theta_b}\csc^3\theta\,d\theta = 2\Delta\mathcal{A}(\theta_b)$ and $L_5\sin^2\theta_b\cdot 2\Delta\mathcal{A}(\theta_b) = L_5 f(x_b)$. For every Hartman--Maldacena cap $C_{\mathrm{HM}} > 0$, a unique critical angle $\theta_c \in (0, \pi/2)$ solves $\Delta\mathcal{A}(\theta_c) = C_{\mathrm{HM}}$; adding $\tilde\lambda > 0$ shifts $\theta_c^{\mathrm{DGP}} > \theta_c$ monotonically (or eliminates immediate islands entirely for $C_{\mathrm{HM}} \le \tilde\lambda$).
+  \item[(iii)] \textbf{Q3-Chained Laplace Fisher-Zero:} Coupling the dimensionless 4D gravitational strength $\vartheta(x_b,\tilde\lambda) = G_4^{\mathrm{eff}} L_5 / G_5 = [f(x_b)+\tilde\lambda]^{-1}$ to an $N$-qubit probe under Paper~Q3's Markovian dephasing $\gamma_\phi$ ($R_Q^{\max}(\vartheta) = \frac{N\Omega_0^2}{2\gamma_\phi}g(x_{\mathrm{opt}})$, bounded by the $e$-fold Escher ceiling~\cite{Huelga1997,Escher2011}) produces pullback Fisher information
+  \begin{equation}
+    F_Q(x_b) = \frac{4(1 - x_b\tanh x_b)^2 \sech^4 x_b}{(f(x_b)+\tilde\lambda)^4}\,F_Q(\vartheta), \qquad
+    F_Q(x_b)\big|_{x_*} = 0, \quad F_Q(\tau_b)\big|_{T_*/T_{\mathrm{crit}}} = 0,
+  \end{equation}
+  while bath/DGP sensitivity $F_Q(\tilde\lambda) \propto (f(x_b)+\tilde\lambda)^{-4}$ hits its global minimum at $x_*$. By contrast, Janus $F_Q^{\mathrm{Janus}}(\tau_b) \propto \cos^2(\alpha\tau_b)/\sin^4(\alpha\tau_b)$ exhibits no interior zero on $(0,\pi/(2\alpha))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $13$ algebraic, integral, and Jacobian identities vanish identically in \texttt{SymPy} (\texttt{b5\_\allowbreak 1\_\allowbreak laplace\_\allowbreak page\_\allowbreak qfi.py}). Numerically, $55$-digit \texttt{mpmath} root-finding gives $x_* = 1.1996786402577338\ldots$ with $|f'(x_*)| = 6.78\times 10^{-17}$, $13$-digit quadrature confirms $\int_{\theta_b}^{\pi-\theta_b}\csc^3\theta\,d\theta = 2\Delta\mathcal{A}(\theta_b)$ to $9.86\times 10^{-16}$, and radial--polar equivalence holds to $2.80\times 10^{-16}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_b51_laplace_page_angle_qfi.png}
+  \caption{\textbf{B5.1 Laplace Page-time extremality, black-string RT ODE, and Q3 QFI sensitivity.} \textbf{(a)}~Non-monotonic KR Page-time peak at $x_* = 1.1997$ ($+19.97\%$ above RS2), DGP amplitude damping preserving $x_*$, and strictly monotonic Janus evolution. \textbf{(b)}~Critical Page angle shift $\theta_c = 0.935 \to \theta_c^{\mathrm{DGP}} = 1.201$ at $C_{\mathrm{HM}}=0.80$, with inset showing full nonlinear $\AdS_5$ black-string RT profiles $u(\theta)/u_h$. \textbf{(c)}~Q3-chained open-system QFI sensitivity ($\xi_0^2=0.05$ SSS vs.\ SQL/GHZ) displaying the exact Laplace Fisher-Zero $F_Q(x_b)|_{x_*}=0$ and global minimum of $F_Q(\tilde\lambda)$ at $x_*$.}
+  \label{fig:b51}
+\end{figure}
+
+Integrating the exact 2nd-order Euler--Lagrange ODE $u''(\theta)$ from the turning point $\theta = \pi/2$ ($u_0/u_h \in \{0.4, 0.7, 0.9\}$, Figure~\ref{fig:b51}(b) inset) achieves a maximum Euler--Lagrange residual of $5.31\times 10^{-12}$, converges cleanly under tolerance refinement (\texttt{rtol} $10^{-5}\to 10^{-8}\to 10^{-11}$ with endpoint differences $1.70\times 10^{-7} \to 1.15\times 10^{-10}$), and satisfies $\beta < 1$ along every trajectory. At $C_{\mathrm{HM}} = 0.80$, $\theta_c = 0.9352\,\mathrm{rad}$ shifts upward monotonically to $1.0517$ ($\tilde\lambda=0.15$), $1.2008$ ($\tilde\lambda=0.35$), and $1.3930$ ($\tilde\lambda=0.60$), whereas for $C_{\mathrm{HM}}=0.30$ and $\tilde\lambda \ge 0.35$ nontrivial Page curves persist for all $\theta_b \in (0, \pi/2)$.
+
+%======================================================================
+\section{B5.2: Multi-Qubit Quantum-Circuit Realization of Page Curves}
+\label{sec:b52}
+%======================================================================
+
+To test whether the geometric KR/DGP vs.\ Janus Page-time dichotomy and open-system radiation recovery manifest in exact finite-$N$ unitary and open quantum dynamics, we construct three deterministic seeded simulators (\texttt{b5\_\allowbreak 2\_\allowbreak quantum\_\allowbreak circuit\_\allowbreak page.py}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Haar/Brickwork $N \to \infty$ Page--Lubkin Scaling ($N \in \{6,8,10,12,14\}$):} Two-qubit Haar-random brickwork circuits (depths $16, 20, 24, 28$ for $N=6\text{--}12$) and Haar state sampling ($N=14$) evaluate exact von Neumann $S_{\mathrm{vN}}(\rho_R) = -\operatorname{Tr}(\rho_R\ln\rho_R)$ and R\'enyi-2 $S_2(\rho_R) = -\ln\operatorname{Tr}(\rho_R^2)$ entropies across all bipartitions $f = n_R/N$.
+  \item \textbf{$10$-Qubit Brickwork + Partial-SWAP Simulator ($N_B=3, N_P=3, N_R=4$):} Starting from $3$ Bell pairs between black-hole register $B$ and purifying partner $P$ with radiation $R=|0\rangle^{\otimes 4}$, each cycle scrambles $B$ and $R$ with brickwork gates and couples $B$ to $R$ via partial-SWAP angle $\sin^2\theta_{\mathrm{int}}(x_b,\tilde\lambda) = \sin^2\theta_0 \cdot (1+\tilde\lambda)/(f(x_b)+\tilde\lambda)$ (KR/DGP) or $\sin^2\theta_0/\sin(\alpha\tau_b)$ (Janus), averaged over $8$ seeds.
+  \item \textbf{$6$-Qubit Exact Density-Matrix Kraus Bath \& Radiation QFI:} An interior parameter $\vartheta$ is encoded via $G = \frac{1}{2}Z_0$ prior to $12$-layer brickwork scrambling and local $Z$-dephasing Kraus channels ($p_{\mathrm{bath}} \in \{0, 0.05, 0.20, 0.45\}$), evaluating $S_{\mathrm{vN}}(R)$, $S_{\mathrm{vN}}(B)$, and exact radiation SLD QFI $F_Q(\rho_R)$ across $n_R \in \{0,\dots,6\}$.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{B5.2 quantitative $N \to \infty$ Page--Lubkin limit recovery at $f=1/2$ (Panel A) and $10$-qubit brickwork + partial-SWAP Page-time comparison against B5.1 analytical predictions (Panel B).}
+  \label{tab:b52}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lllllll@{}}
+    \toprule
+    \multicolumn{7}{@{}l}{\textbf{Panel A: $N \to \infty$ Page--Lubkin Thermodynamic Recovery at $f = n_R/N = 1/2$}} \\
+    \midrule
+    $N$ (Depth) & $S_{\mathrm{vN}}^{\mathrm{circ}}$ [nats] & $S_{\mathrm{vN}}^{\mathrm{Page}}$ [nats] & $S_2^{\mathrm{circ}}$ [nats] & $S_2^{\mathrm{Lubkin}}$ [nats] & $\Delta S_{\mathrm{vN}}/S_\infty$ & $\Delta S_2/S_\infty$ \\
+    \midrule
+    $6$ ($16$)  & $1.5912$ & $1.5885$ & $1.4119$ & $1.4018$ & $0.2361$ & $0.3259$ \\
+    $8$ ($20$)  & $2.2662$ & $2.2749$ & $2.0663$ & $2.0833$ & $0.1795$ & $0.2486$ \\
+    $10$ ($24$) & $2.9471$ & $2.9663$ & $2.7439$ & $2.7736$ & $0.1441$ & $0.1997$ \\
+    $12$ ($28$) & $3.6447$ & $3.6590$ & $3.4457$ & $3.4660$ & $0.1202$ & $0.1666$ \\
+    $14$ (Haar) & $4.3536$ & $4.3521$ & $4.1605$ & $4.1589$ & $0.1030$ & $0.1428$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textbf{Panel B: $10$-Qubit Brickwork + Partial-SWAP Simulator ($8$ Seeds, $80\%$ Plateau Threshold)}} \\
+    \midrule
+    Model / Coupling & Peak $x_{\mathrm{peak}}$ & $t_{\mathrm{Page}}^{\mathrm{circ}}/t_{\mathrm{RS2}}$ ($S_{\mathrm{vN}}$) & $t_{\mathrm{Page}}^{\mathrm{circ}}/t_{\mathrm{RS2}}$ ($S_2$) & B5.1 Analytic & Monotonicity & Status \\
+    \midrule
+    KR ($\tilde\lambda=0$)    & $1.1997$ & $1.1694$ ($+16.94\%$) & $1.1837$ ($+18.37\%$) & $1.1997$ & Non-monotonic & $>16.67\%$ peak \\
+    KR+DGP ($\tilde\lambda=0.35$) & $1.1997$ & $1.1257$ ($+12.57\%$) & $1.1336$ ($+13.36\%$) & $1.1479$ & Non-monotonic & Peak preserved \\
+    Janus ($\sin\alpha\tau_b$) & Endpoint & $0.4305 \to 1.0000$ & $0.3922 \to 1.0000$ & $\le 1.0000$ & Strictly rising & Zero overshoot \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_b52_quantum_circuit_page_curves.png}
+  \caption{\textbf{B5.2 Multi-qubit circuit realization.} \textbf{(a)}~Exact $N\to\infty$ convergence of $S_{\mathrm{vN}}$ and $S_2$ onto the Page--Lubkin thermodynamic triangle $\min(f,1-f)$, with $O(1/N)$ scaling inset. \textbf{(b)}~$10$-qubit brickwork + partial-SWAP simulator reproducing the $+16.94\%$ ($S_{\mathrm{vN}}$) / $+18.37\%$ ($S_2$) Laplace peak at $x_*$, DGP damping ($\tilde\lambda=0.35$), and monotonic Janus growth. \textbf{(c)}~$6$-qubit open-system Kraus bath splitting $S_{\mathrm{vN}}(R) \neq S_{\mathrm{vN}}(B)$ and the radiation SLD QFI $F_Q(\rho_R)$ jumping across the Page midpoint $n_R = 3$ under Q3's dephasing bound.}
+  \label{fig:b52}
+\end{figure}
+
+Table~\ref{tab:b52} and Figure~\ref{fig:b52} summarize the exact circuit metrics. In Panel~(c) of Figure~\ref{fig:b52}, the unitary ($p_{\mathrm{bath}}=0$) radiation SLD QFI remains suppressed before the Page transition ($F_Q(\rho_R) = 0.0602$ at $n_R=1$, $0.2028$ at $n_R=2$) and jumps across $n_R = 3$ ($0.5491 \to 0.8356 \to 0.9821 \to 1.0000$), realizing Hayden--Preskill information recovery~\cite{HaydenPreskill2007}; turning on bath dephasing ($p_{\mathrm{bath}}=0.20, 0.45$) splits $S_{\mathrm{vN}}(R) \neq S_{\mathrm{vN}}(B)$ and suppresses the total Fisher ceiling to $0.8274$ and $0.5049$, obeying $F_Q(\rho_R) \le F_Q^{\mathrm{tot}}$ at every step.
+
+\paragraph{Honest Scope Fence.} The multi-qubit simulator is a finite-$N$ quantum-information analog that imports the double-holographic $G_4^{\mathrm{eff}}(x_b,\tilde\lambda)$ ratio into the BH--radiation partial-SWAP rate; it does not derive 5D semiclassical Einstein--scalar gravity from microscopic qubits.
+
+%======================================================================
+\section{B5.3: Backreacted Liu--Mezei Flow and Plateau Catenoid Collapse}
+\label{sec:b53}
+%======================================================================
+
+\subsection{Coordinate-Invariant Liu--Mezei $c$-Function Across $\Delta \in (2,3)$}
+
+Along the backreacted DFGK superpotential flow $W(\phi) = \frac{3k}{\kappa_5^2} + \frac{1}{2}u\phi^2$ ($u = (4-\Delta)k$), $\phi(y) = v_0 e^{uy}$, $A(y) = -ky - \frac{\kappa_5^2}{12}v_0^2 e^{2uy}$~\cite{DeWolfeFreedmanGubserKarch2000}, Paper~Q1's conformal shift symmetry $5V - 3\phi V' = 0$ is strictly broken~\cite{PaperQ1}. Applying the 4D Liu--Mezei operator $c_4(R) \coloneqq \frac{1}{8}(R^2 S''(R) - R S'(R))$~\cite{LiuMezei2013} annihilates UV area-law divergences $c_2 R^2/\epsilon^2 + s_0$ and locks pure $\AdS_5$ to $a_{\mathrm{UV}} = \pi L_5^3/(8G_5)$.
+
+\begin{theorem}[DFGK Liu--Mezei Pole Cancellation \& $\Delta \in (2,3)$ Monotonicity]
+\label{thm:b53-lm}
+For every relevant operator dimension $\Delta \in (2,3)$ ($\gamma \coloneqq 2(4-\Delta) \in (2,4)$), the first-order DFGK warp perturbation $\delta(z) = -\frac{\kappa_5^2 v_0^2}{12}(kz)^\gamma$ produces a UV-finite sphere entanglement variation whose $(\gamma-2)^{-1}$ pole cancels identically inside $c_4(R)$:
+\begin{gather}
+  \delta S_{\mathrm{EE}}^{\mathrm{DFGK}}(R;\Delta) = -\frac{\sqrt{\pi}\,a_{\mathrm{UV}}\kappa_5^2 v_0^2 (kR)^\gamma \Gamma(\frac{\gamma}{2}+1)}{(\gamma-2)\Gamma(\frac{\gamma+3}{2})}, \\
+  c_4^{\mathrm{DFGK}}(R;\Delta) = a_{\mathrm{UV}}\left[1 - \frac{\sqrt{\pi}\,\gamma\,\Gamma(\frac{\gamma}{2}+1)}{8\,\Gamma(\frac{\gamma+3}{2})}\kappa_5^2 v_0^2 (kR)^\gamma\right],
+\end{gather}
+specializing at $\Delta = 5/2$ ($\gamma=3$) identically to $c_4^{\mathrm{DFGK}}(R) = a_{\mathrm{UV}}(1 - \frac{9\pi}{64}\kappa_5^2 v_0^2(kR)^3)$ in both proper-distance and Fefferman--Graham gauges, obeying $\frac{d}{dR}c_4^{\mathrm{DFGK}}(R;\Delta) < 0$ across all $\Delta \in (2,3)$, and reaching the UV-subleading crossover at $\Delta = 3$ ($\gamma = 2$).
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_b53_liu_mezei_dfgk_flow.png}
+  \caption{\textbf{B5.3 Backreacted DFGK Liu--Mezei $c$-function across $\Delta \in (2,3)$.} \textbf{(a)}~Analytical Beta/Gamma shift $\delta S_{\mathrm{EE}}^{\mathrm{DFGK}}/a_{\mathrm{UV}}$ vs.\ full nonlinear RT minimal-surface shooting ($\kappa_5^2 v_0^2 = 0.04$), with $\kappa_5^2 v_0^2 \to 0$ convergence inset ($5.40\times 10^{-3} \to 2.66\times 10^{-3}$). \textbf{(b)}~Monotonic decay $c_4'(R) < 0$ confirmed both analytically and from nonlinear ODE finite differences across $\Delta \in \{2.25, 2.50, 2.75\}$.}
+  \label{fig:b53-lm}
+\end{figure}
+
+Full nonlinear shooting of the exact DFGK RT minimal-surface ODE $z(r)$ (\texttt{b5\_\allowbreak 3\_\allowbreak liu\_\allowbreak mezei\_\allowbreak catenoid.py}, Figure~\ref{fig:b53-lm}) matches the analytical Beta/Gamma shift to $0.189\%$ ($\Delta=2.25$), $1.77\%$ ($\Delta=2.50$), and $13.5\%$ ($\Delta=2.75$, finite $\epsilon_{\mathrm{uv}}=0.004$ cutoff tail), shrinks monotonically as $\kappa_5^2 v_0^2 \to 0$, and confirms $c_4'(R) < 0$ non-perturbatively across all tested $\Delta$.
+
+\subsection{Classical Plateau Soap-Film / Catenoid Collapse Isomorphism}
+
+Consider an axisymmetric classical soap film $r(z)$ spanning two coaxial rings of radius $R_0$ at $z = \pm H/2$. Minimizing $\mathcal{A}_{\mathrm{cat}}[r] = 2\pi\int_{-H/2}^{H/2} r\sqrt{1+(r')^2}\,dz$ yields the catenoid $r(z) = r_{\min}\cosh(z/r_{\min})$ obeying Beltrami invariant $r/\sqrt{1+(r')^2} = r_{\min}$ and aspect-ratio equation $\alpha \equiv H/(2R_0) = x/\cosh x$ ($x \coloneqq H/(2r_{\min}) > 0$).
+
+\begin{theorem}[Plateau Catenoid Collapse $\leftrightarrow$ KR / P\"oschl--Teller Map]
+\label{thm:b53-cat}
+\leavevmode
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item[(i)] \textbf{Exact Area \& Goldschmidt Phase Exchange:} Normalizing by the disconnected two-disk area $\mathcal{A}_{\mathrm{disks}} = 2\pi R_0^2$ yields identically the two-brane Karch--Randall Planck function
+  \begin{equation}
+    \frac{\mathcal{A}_{\mathrm{cat}}(x)}{\mathcal{A}_{\mathrm{disks}}} = \frac{\sinh x\cosh x + x}{\cosh^2 x} = \tanh x + x\sech^2 x \equiv f(x),
+  \end{equation}
+  exchanging global dominance with the disconnected Goldschmidt two-disk solution~\cite{Goldschmidt1831} at $f(x_G)=1$ ($x_G = 0.639232$, $\alpha_G = 0.527697$).
+  \item[(ii)] \textbf{Laplace Fold \& Q1 P\"oschl--Teller Jacobi Zero Mode:} The aspect-ratio fold $d\alpha/dx = (1 - x\tanh x)/\cosh x = 0$ occurs identically at Laplace's limit constant $x_* = 1.199679$ ($\alpha_{\max} = 0.662743$, $f(x_*) = x_*$). Under $\psi(u) = \eta(u)/\cosh u$ ($u=z/r_{\min}$), the catenoid second-variation Jacobi operator maps identically onto Paper~Q1's $\nu=1$ P\"oschl--Teller operator $-\psi'' - 2\sech^2 u\,\psi = \lambda\psi$~\cite{PaperQ1,Durand1981}, whose zero-energy mode $\psi_0(u) = 1 - u\tanh u = \frac{1}{2}\cosh^2 u\,f'(u)$ satisfies $\psi_0(\pm x_*) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_b53_plateau_catenoid_isomorphism.png}
+  \caption{\textbf{B5.3 Classical Plateau soap-film / catenoid collapse isomorphism.} \textbf{(a)}~Area ratio $\mathcal{A}_{\mathrm{cat}}/\mathcal{A}_{\mathrm{disks}} = f(x)$ vs.\ aspect ratio $\alpha = H/(2R_0)$, exhibiting the Goldschmidt transition ($\alpha_G = 0.5277$) and Laplace fold ($\alpha_{\max}=0.6627$, $f(x_*)=1.1997$). \textbf{(b)}~Lowest Dirichlet eigenvalue $\lambda_0(x)$ of the $\nu=1$ P\"oschl--Teller Jacobi operator crossing $0$ at $x_* = 1.19968$, with catenoid profiles $r(z)/R_0$ inset.}
+  \label{fig:b53-cat}
+\end{figure}
+
+Numerical tridiagonal discretization of the Jacobi operator confirms $\lambda_0(x_*) \to 0$ ($-2.34\times 10^{-4} \to -5.78\times 10^{-5} \to -1.44\times 10^{-5}$ for $N_{\mathrm{grid}} = 80 \to 160 \to 320$), and nonlinear ODE shooting of $r r'' = 1 + (r')^2$ matches $r(H/2) = R_0$ to $2.13\times 10^{-14}$ (Figure~\ref{fig:b53-cat}).
+
+\paragraph{Honest Scope Fence.} While classical Plateau soap films share the exact area functional $f(x)$, Goldschmidt connected-to-disconnected exchange, and $\nu=1$ P\"oschl--Teller Jacobi fold at $x_*\tanh x_* = 1$, capillary geometry possesses no Hilbert space, no unitary Page recovery, no entanglement entropy, and no 4D DGP gravity. Furthermore, soap films become globally subdominant above $x_G = 0.63923$ and unstable above $x_*$, whereas in KR braneworlds $x_b$ is a fixed brane modulus.
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+Across B5.1--B5.3, Laplace's limit constant $x_* = 1.19967864\ldots$ ($\coth x_* = x_*$) emerges as a universal organizing threshold connecting two-brane KR Page-time extremality ($+19.97\%$ overshoot), open-system QFI Fisher-zeros, $10$-qubit circuit saturation ($+16.94\%$ $S_{\mathrm{vN}}$ / $+18.37\%$ $S_2$ vs.\ monotonic Janus), and the $\nu=1$ P\"oschl--Teller neck collapse of classical Plateau catenoids, while backreacted DFGK flows preserve strict Liu--Mezei monotonicity $c_4'(R) < 0$ across the entire relevant window $\Delta \in (2,3)$.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

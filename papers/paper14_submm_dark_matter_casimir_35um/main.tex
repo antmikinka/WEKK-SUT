@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wekkBlue,
+  citecolor=wekkBlue,
+  urlcolor=wekkBlue,
+  pdftitle={Early-Universe Trace-Anomaly Stabilization, Realistic 20-52 um Casimir Systematics, and the 3.4 meV Submillimeter Misalignment Dark-Matter Map},
+  pdfauthor={Anthony Mikinka}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+
+\title{\textbf{Early-Universe Trace-Anomaly Stabilization, Realistic $20$--$52\,\mu\mathrm{m}$ Casimir Systematics, and the $3.4\,\mathrm{meV}$ Submillimeter Misalignment Dark-Matter Map}}
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prior WEKK--SUT studies (\cite{Paper2WEKK,Paper11WEKK,Paper12WEKK,Paper13WEKK}) isolated a minimal misalignment dark-matter window near Compton wavelength $\ell = 58.0\,\mu\mathrm{m}$ ($m_\psi = 3.40\,\mathrm{meV}$, natural $S = 1$, $\alpha_{\mathrm{Yuk}} = 1/4$) adjacent to Lee \emph{et al.}'s~\cite{Lee2020} $52\,\mu\mathrm{m}$ and Tan \emph{et al.}'s~\cite{Tan2020} bounds. \textbf{Scope note: $35\,\mu\mathrm{m}$ is the proposed Casimir-shielded torsion-plate gap probing this $S=1$ Yukawa band---NOT dark matter's physical size nor a universal dark-matter bound.} We resolve the three remaining theoretical and experimental open questions via 20 kernel-checked theorems in Lean~4 (\texttt{WekkSut.\allowbreak SubmmDarkMatterCasimir}, 20~theorems within a 408-declaration audited suite, zero \texttt{sorry}, zero custom axioms) and a pure-Lean executable CLI (\texttt{wekk-submm-dm}, zero Python):
+(1)~\emph{Early-universe trace-anomaly stabilization:} Misalignment begins at $T_{\mathrm{osc}} = 898.2\,\mathrm{GeV}$ ($\psi_i = 1.60\times 10^{12}\,\mathrm{GeV}$, $\delta\ln\varphi_i = 4.65\times 10^{-7}$) below the $p=2$ saddle-node wall $\tilde{\rho}_{\mathrm{crit}}^{1/4} = 3.205\,\mathrm{TeV}$. SM trace anomalies ($\Delta_{\mathrm{SM}} \sim 10^{-3}$--$10^{-2}$) limit pure-$p=2$ reheating to $T_{\mathrm{RH}}^{\max} = 4.16$--$7.40\,\mathrm{TeV}$, eliminated globally across $x>1$ by $p > 48/23$ or quartic $\varepsilon \ge 1/800 > \varepsilon_{\mathrm{crit}} = 1.1313\times 10^{-3}$ without screening tungsten ($\rho_W/\tilde{\rho}_{\mathrm{crit}} = 7.88\times 10^{-31}$), while $\tau/t_0 = 9.18\times 10^{31}$, $|\Delta\alpha/\alpha|_{\mathrm{BBN}} = 5.46\times 10^{-16}$, and $(3+S)^{-1}$-suppressed $\Omega_{\mathrm{th}}/\Omega_{\mathrm{DM}} = 2.33\times 10^{-19}$ ($S=1$) hold safely.
+(2)~\emph{Sub-gap $12.5\,\mu\mathrm{m}$ \& $4\,\mathrm{K}$ hardware physics:} Because $d_T(300\,\mathrm{K}) = 1.2148\,\mu\mathrm{m}$, room-temperature Lifshitz Casimir pressure inflates $10.67\times$ at $35\,\mu\mathrm{m}$ ($9.24\,\mathrm{nPa}$ plasma) alongside $7.38\,\mathrm{nPa}$ patches ($50\,\mathrm{mV}$) and $61.47\times$ across each $12.5\,\mu\mathrm{m}$ foil sub-gap. Cooling to $4\,\mathrm{K}$ shifts $d_T = 91.11\,\mu\mathrm{m}$, shutting down thermal Casimir enhancement with $75.0\times$ Brownian torque-variance cooling ($8.66\times$ fixed-$Q$ amplitude; $273.86\times$ if $Q_{4\mathrm{K}}/Q_{300\mathrm{K}} = 10^3$), while tensioned ($100\,\mathrm{N/m}$) $8$--$10\,\mu\mathrm{m}$ BeCu/Au shielding keeps gravity sag $\le 0.101\,\mu\mathrm{m}$, bowing feedthrough $\le 3.07\times 10^{-13}\,\mathrm{Pa}$, and geometric spacing $84.16\%$--$87.12\%$.
+(3)~\emph{Haloscope gap \& $(3+S)/4$ complementarity:} Magnetized CP-even $\phi F^2$ $0.822\,\mathrm{THz}$ dishes ($10\,\mathrm{T}, 10\,\mathrm{m}^2$) suffer $g/10^{-12}=2.90\times 10^{-7}$ and $(v_{\mathrm{DM}}/c)^2$ suppressions ($7.20\times 10^{-46}\,\mathrm{W}$; $E$-field dishes $\le 1.49\times 10^{-42}\,\mathrm{W}$), whereas static $35\,\mu\mathrm{m}$ balances reach $5\sigma$ at $2.145\times$ ($S=1$) and $2.359\times$--$3.125\times$ infinite-slab ($2.377\times$--$9.372\times$ at $500\,\mu\mathrm{m}$) across $S = 10$--$1000$.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{\texorpdfstring{Introduction: Clarifying $58\,\mu\mathrm{m}$, $35\,\mu\mathrm{m}$, and Open Questions}{Introduction: Clarifying 58 um, 35 um, and Open Questions}}
+\label{sec:intro}
+%======================================================================
+
+In minimal five-dimensional WEKK--SUT conformal scalar--tensor gravity, the quadratic mass deformation $V(\varphi) = \frac{\lambda}{2}(\varphi - \varphi_0)^2$ leaves no massless moduli and predicts a rigid two-parameter family $(m_\psi, S)$ governing both laboratory fifth forces ($\alpha_{\mathrm{Yuk}} = 1/(3+S)$, range $\ell = \hbar c/m_\psi$) and cosmological misalignment dark matter ($|d_e| = 2/\sqrt{3+S}$, photon coupling $g_{\phi\gamma\gamma} = 2/(\MPl\sqrt{2(3+S)})$)~\cite{Paper2WEKK,DamourDonoghue2010}. Confronting this sector against Kapner \emph{et al.}~\cite{Kapner2007,KrishakDesai2020} ($87$ raw residual points in \texttt{data/eotwash/Data.txt}, $r_{\min} = 62.32\,\mu\mathrm{m}$), Lee \emph{et al.}~\cite{Lee2020} ($52\,\mu\mathrm{m}$ E\"ot-Wash exclusion), and Tan \emph{et al.}~\cite{Tan2020} ($48\,\mu\mathrm{m}$ HUST bound) restricts the natural $S = 1$ ($\alpha_{\mathrm{Yuk}} = 1/4$) dark-matter branch to Compton wavelengths $\ell \lesssim 58.0\,\mu\mathrm{m}$, corresponding to mass $m_\psi \ge 3.40\,\mathrm{meV}$ and oscillation frequency $f_0 = m_\psi c^2 / h \ge 0.822\,\mathrm{THz}$.
+
+Before expanding this frontier quantitatively, it is essential to state the exact physical meaning of every length scale cleanly:
+\begin{enumerate}[nosep]
+  \item \textbf{$58.0\,\mu\mathrm{m}$ ($m_\psi = 3.40\,\mathrm{meV}$)} is the \emph{low-mass discovery edge} of the natural $S = 1$ WEKK--SUT quadratic misalignment scalar window: shorter ranges ($\ell < 58\,\mu\mathrm{m}$, heavier masses $m_\psi > 3.4\,\mathrm{meV}$) or weaker couplings ($S > 1$, longer ranges $\ell \lesssim 588\,\mu\mathrm{m}$) remain viable.
+  \item \textbf{$35\,\mu\mathrm{m}$ (and $25\,\mu\mathrm{m}$)} is \emph{not} a cosmological scale or dark-matter particle size; it is the proposed \emph{experimental plate-to-attractor separation} $d$ (housing an intervening grounded BeCu/Au Casimir shield) designed in Paper~13~\cite{Paper13WEKK} to beat the exponential Yukawa attenuation $e^{-d/\ell}$ of Lee \emph{et al.}'s $52\,\mu\mathrm{m}$ gap.
+  \item \textbf{What static gravity probes vs.\ dark-matter haloscopes:} Torsion balances and microcantilevers measure the static fifth-force potential mediated by the virtual $3.4\,\mathrm{meV}$ scalar between dense test masses (testing existence independent of local galactic halo density), whereas direct galactic dark-matter detection targets the coherent $0.822\,\mathrm{THz}$ virial field.
+\end{enumerate}
+
+The present monograph closes three foundational gaps required for full theoretical and hardware readiness: early-universe trace-anomaly runaway vs.\ quartic/Whitney cusp stabilization (Section~\ref{sec:cosmo}), realistic $300\,\mathrm{K}$ vs.\ $4\,\mathrm{K}$ Lifshitz, plasma, roughness, patch-potential, and shield-sag systematics calibrated live against the $87$-point raw E\"ot-Wash release (Section~\ref{sec:hardware}), and the full $(m_\psi, S)$ complementarity map against stellar cooling and $0.822\,\mathrm{THz}$ dish haloscopes (Section~\ref{sec:complementarity}).
+
+%======================================================================
+\section{Early-Universe Trace-Anomaly Cosmology and Stabilization}
+\label{sec:cosmo}
+%======================================================================
+
+\subsection{\texorpdfstring{Misalignment Onset $T_{\mathrm{osc}} \approx 0.90\,\mathrm{TeV}$ vs.\ the $p = 2$ Saddle-Node Ceiling}{Misalignment Onset Tosc approx 0.90 TeV vs. the p = 2 Saddle-Node Ceiling}}
+
+During radiation domination with $H(T) = \sqrt{\pi^2 g_*(T)/90}\,T^2/\MPl$ ($\MPl = 2.4353\times 10^{18}\,\mathrm{GeV}$, $g_* = 106.75$), coherent scalar misalignment oscillations begin when $3 H(T_{\mathrm{osc}}) = m_\psi$:
+\begin{equation}
+\label{eq:tosc}
+  T_{\mathrm{osc}}(m_\psi) \;=\; \sqrt{\frac{m_\psi \MPl}{3\sqrt{\pi^2 g_* / 90}}}.
+\end{equation}
+On the other hand, retaining the conformal factor $A^4(\varphi) = (\varphi_0/\varphi)^2$ in a pure quadratic potential $V_2(\varphi) = c_2(\varphi - \varphi_0)^2$ creates a finite-density saddle-node bifurcation at $x_{\mathrm{sn}} = \varphi_{\mathrm{sn}}/\varphi_0 = 3$, $R_{\mathrm{crit}}(2) = 4/(3\sqrt{3})$~\cite{Paper2WEKK}, above which static equilibria cease to exist when ambient trace density $\tilde{\rho} \equiv \Theta^\mu_\mu(T) = \Delta_{\mathrm{SM}}(T)(\pi^2/30)g_*(T)T^4$ exceeds
+\begin{equation}
+\label{eq:rhocrit}
+  \tilde{\rho}_{\mathrm{crit}}(p=2) \;=\; \frac{2(3+S)}{3\sqrt{3}}\,m_\psi^2\,\MPl^2.
+\end{equation}
+Comparing~\eqref{eq:tosc} with~\eqref{eq:rhocrit} yields an exact reheating stability window certified in Lean~4.
+
+\begin{theorem}[Misalignment Oscillation Scale and Pure-$p=2$ Reheating Ceiling]
+\label{thm:cosmo-wall}
+For $m_\psi = 3.4\,\mathrm{meV}$, $S = 1$, $g_* = 106.75$, and $\MPl = 2.435\times 10^{18}\,\mathrm{GeV}$:
+\begin{enumerate}[label=(\roman*)]
+  \item Oscillation onset satisfies $890 < T_{\mathrm{osc}} < 910\,\mathrm{GeV}$ ($898.2\,\mathrm{GeV}$ numerically), strictly monotone in $m_\psi^{1/2}$.
+  \item Saddle-node critical density obeys $3190^4 < \tilde{\rho}_{\mathrm{crit}} < 3220^4\,\mathrm{GeV}^4$ ($\tilde{\rho}_{\mathrm{crit}}^{1/4} = 3.205\,\mathrm{TeV}$). At $T_{\mathrm{osc}} = 900\,\mathrm{GeV}$, every SM trace-anomaly fraction $0 \le \Delta_{\mathrm{SM}} \le 10^{-2}$ remains strictly safe ($\Theta^\mu_\mu < \tilde{\rho}_{\mathrm{crit}}$).
+  \item However, without higher-order stabilization, reheating above $T_{\mathrm{RH}} = 10\,\mathrm{TeV}$ with $\Delta_{\mathrm{SM}} \ge 10^{-3}$ (or $T_{\mathrm{RH}} = 5\,\mathrm{TeV}$ with $\Delta_{\mathrm{SM}} \ge 10^{-2}$) violates $\Theta^\mu_\mu < \tilde{\rho}_{\mathrm{crit}}$, triggering the quadratic runaway obstruction~\cite{Paper2WEKK,Paper5WEKK}.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: misalignment\_\allowbreak oscillation\_\allowbreak temperature\_\allowbreak and\_\allowbreak 3p4mev\_\allowbreak benchmark, p2\_\allowbreak saddle\_\allowbreak node\_\allowbreak critical\_\allowbreak density\_\allowbreak vs\_\allowbreak trace\_\allowbreak anomaly\_\allowbreak reheat\_\allowbreak ceiling}.)\par}
+\end{theorem}
+
+\subsection{\texorpdfstring{Eliminating the TeV Reheating Wall via $p > 48/23$ or Sub-Percent Quartic Operators}{Eliminating the TeV Reheating Wall via p > 48/23 or Sub-Percent Quartic Operators}}
+
+Because equilibrium stationarity $\varphi^2 V'(\varphi) - 2\varphi V(\varphi) = \frac{1}{2}\varphi\tilde{\rho}A(\varphi)$ is linear in $V$, adding a tiny quartic self-coupling $c_4(\varphi - \varphi_0)^4$ ($\varepsilon := c_4\varphi_0^2/c_2 > 0$) transforms the pure-$p=2$ response $F_2(x) = 2(x-1)/x^{3/2}$ into
+\begin{equation}
+\label{eq:f24}
+  F_{2+4}(x) \;=\; \frac{2(x - 1) + 2\varepsilon(x - 1)^3(x + 1)}{x^{3/2}}, \qquad
+  \frac{\mathrm{d}F_{2+4}}{\mathrm{d}x} \;=\; \frac{(3 - x) + \varepsilon(x - 1)^2(5x^2 + 4x + 3)}{x^{5/2}},
+\end{equation}
+which leaves the low-field Yukawa mass $m_\psi^2 = 2c_2\varphi_0/(3+S)$ identical at $x = 1$ while eliminating the $x_{\mathrm{sn}} = 3$ maximum whenever $\varepsilon > \varepsilon_{\mathrm{crit}} := \max_{u>0} u/[(u+2)^2(5u^2+34u+60)] = 1.13130\times 10^{-3} \approx 1/883.94$ (at $x = 3.8652$).
+
+\begin{theorem}[Global Quartic / Cusp Reheating Stabilization and Early/Late Cosmological Safety]
+\label{thm:stabilize-life}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Either any convex exponent $p > 48/23$ ($\forall x,\; Q_p(x) > 0$) or any quartic stabilizer $\varepsilon \ge 1/800 = 1.25\times 10^{-3} > \varepsilon_{\mathrm{crit}}$ guarantees $\mathrm{d}F_{2+4}/\mathrm{d}x > 0$ for \emph{all} $x > 1$ via $216(216u^2 - 424u + 240) = (216u - 212)^2 + 6896 > 0$ ($u = x - 3 > 0$) and unbounded capacity $F_{2+4}(x) \ge 2\varepsilon(x-1)^2$ ($x \ge 2$), removing the TeV reheating ceiling up to arbitrary $T_{\mathrm{RH}}$.
+  \item The CP-even radiative width $\Gamma(\varphi \to \gamma\gamma) = g_{\phi\gamma\gamma}^2 m_\psi^3 / (64\pi)$ gives $\tau/t_0 > 10^{31}$ at $S=1, m_\psi = 3.4\,\mathrm{meV}$ ($9.18\times 10^{31}$).
+  \item Initial misalignment ($\psi_i = 1.60\times 10^{12}\,\mathrm{GeV}$ matching $\Omega h^2 = 0.12$; Paper~2~\cite{Paper2WEKK} uses $1.96\times 10^{12}\,\mathrm{GeV}$ with $O(1)$ prefactor) satisfies $\delta\ln\varphi_i \in (4.6\times 10^{-7}, 6\times 10^{-7}) \ll x_{\mathrm{sn}} - 1 = 2$; redshift dilution from $T_{\mathrm{osc}}$ to $T_{\mathrm{BBN}} = 1\,\mathrm{MeV}$ suppresses $|\Delta\alpha/\alpha|_{\mathrm{BBN}} < 10^{-14} \ll 10^{-2}$ ($5.46\times 10^{-16}$); and Planck-suppressed scatter freeze-in with exact $(3+S)^{-1}$ interaction suppression satisfies $\Omega_{\mathrm{th}}/\Omega_{\mathrm{DM}} < 10^{-15}$ ($2.33\times 10^{-19}$ at $S=1, T_{\mathrm{RH}} = 10\,\mathrm{TeV}$, falling to $9.29\times 10^{-23}$ at $S=1000$).
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: whitney\_\allowbreak cusp\_\allowbreak and\_\allowbreak quartic\_\allowbreak stabilization\_\allowbreak eliminates\_\allowbreak reheat\_\allowbreak wall, radiative\_\allowbreak diphoton\_\allowbreak decay\_\allowbreak lifetime\_\allowbreak and\_\allowbreak super\_\allowbreak hubble\_\allowbreak stability, thermal\_\allowbreak freezein\_\allowbreak abundance\_\allowbreak and\_\allowbreak bbn\_\allowbreak delta\_\allowbreak alpha\_\allowbreak safety, subplanckian\_\allowbreak initial\_\allowbreak misalignment\_\allowbreak and\_\allowbreak saddle\_\allowbreak margin}.)\par}
+\end{theorem}
+
+\begin{remark}[Adiabatic Reheating Tracking, Initial-Condition Tuning, and Slab Linearity]
+\label{rem:cosmo-dynamics-linearity}
+Two dynamical caveats connect equilibrium stabilization to laboratory experiments:
+(i)~Theorem~\ref{thm:stabilize-life}(i) establishes existence and global uniqueness of the finite-temperature equilibrium minimum across all $T_{\mathrm{RH}}$, whereas non-adiabatic radiation-era mass thresholds ($|\dot{m}_{\mathrm{eff}}/m_{\mathrm{eff}}^2| \gtrsim 1$) could excite transient scalar kicks unless damped by Hubble friction prior to $T_{\mathrm{osc}} = 898.2\,\mathrm{GeV}$; likewise, reproducing $\Omega h^2 = 0.12$ treats $\delta\ln\varphi_i = 4.65\times 10^{-7}$ as a pre-BBN initial condition rather than deriving it dynamically from an inflationary attractor.
+(ii)~Crucially, adding $\varepsilon \ge 1/800$ induces \emph{no} thin-shell screening in laboratory hardware: tungsten density ($\rho_W = 8.319\times 10^{-17}\,\mathrm{GeV}^4$ from \texttt{wekk-submm-dm}) sits at $\rho_W / \tilde{\rho}_{\mathrm{crit}} = 7.88\times 10^{-31} < 10^{-29}$ (\texttt{tungsten\_\allowbreak slab\_\allowbreak unscreened\_\allowbreak linearity\_\allowbreak and\_\allowbreak general\_\allowbreak S\_\allowbreak upgrade\_\allowbreak law}), locking both the $500\,\mu\mathrm{m}$ slabs and $10\,\mu\mathrm{m}$ BeCu shield deep inside the unscreened linear Yukawa regime.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): F_{2+4}(x) equilibrium curves
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(a) Quartic Removal of $p=2$ Saddle-Node};
+    \draw[->] (0,0) -- (5.4,0) node[right] {$x = \varphi/\varphi_0$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {Response $F(x)$};
+    % x in [1, 6] -> X = 1.0 * (x - 1) in [0, 5.0]
+    % F in [0, 2.0] -> Y = 2.0 * F in [0, 4.0]
+    \foreach \xx/\lbl in {0.0/1, 1.0/2, 2.0/3, 3.0/4, 4.0/5, 5.0/6} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\lbl};
+    }
+    \foreach \ff/\yy in {0.5/1.0, 1.0/2.0, 1.5/3.0, 2.0/4.0} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {\ff};
+    }
+    % Pure p=2: R(x)=2(x-1)/x^1.5: x=1->0, 2->0.707(1.41), 3->0.7698(1.54), 4->0.75(1.50), 5->0.716(1.43), 6->0.680(1.36)
+    \draw[ultra thick, wekkRed, dashed] plot[smooth] coordinates {(0,0) (0.5,1.09) (1.0,1.414) (2.0,1.540) (3.0,1.500) (4.0,1.431) (5.0,1.361)};
+    \draw[dotted, wekkRed] (0, 1.540) -- (5.2, 1.540) node[right, font=\scriptsize] {};
+    \node[wekkRed, font=\scriptsize, anchor=north west] at (2.05, 1.38) {$p=2$ runaway ($x_{\mathrm{sn}}=3$)};
+    % eps = 1/800 = 0.00125: x=1->0, 2->0.710(1.42), 3->0.788(1.58), 4->0.818(1.64), 5->0.873(1.75), 6->0.978(1.96)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0,0) (0.5,1.09) (1.0,1.419) (2.0,1.577) (3.0,1.635) (4.0,1.746) (5.0,1.956)};
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (2.8, 2.15) {$\varepsilon = 1/800$ (monotone)};
+    % eps = 0.005: x=1->0, 2->0.718(1.44), 3->0.844(1.69), 4->1.02(2.04), 5->1.34(2.68), 6->1.87(3.74)
+    \draw[ultra thick, wekkGreen!80!black] plot[smooth] coordinates {(0,0) (0.5,1.10) (1.0,1.435) (2.0,1.688) (3.0,2.040) (4.0,2.680) (5.0,3.740)};
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=east] at (4.5, 3.65) {$\varepsilon = 5\times 10^{-3}$};
+    \fill[wekkRed] (2.0, 1.540) circle (2.2pt);
+  \end{scope}
+
+  % Panel (b): Reheat stability ceiling vs T_osc
+  \begin{scope}[xshift=8.8cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(b) $m_\psi$ vs.\ Reheat Stability ($S=1$)};
+    \draw[->] (0,0) -- (5.4,0) node[right] {$m_\psi\;[\mathrm{meV}]$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {Scale $T\;[\mathrm{TeV}]$};
+    % m in [1, 10] meV -> x = 0.55 * (m - 1) in [0, 4.95]
+    % T in [0, 12] TeV -> y = 0.33 * T in [0, 3.96]
+    \foreach \mm/\xx in {1/0.0, 3.4/1.32, 5/2.20, 8/3.85, 10/4.95} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\mm};
+    }
+    \foreach \tt/\yy in {0/0, 3/0.99, 6/1.98, 9/2.97, 12/3.96} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {\tt};
+    }
+    \fill[wekkGreen!12] (0,0.16) -- (1.32,0.30) -- (2.20,0.36) -- (3.85,0.45) -- (4.95,0.51) -- (4.95,2.36) -- (3.85,2.11) -- (2.20,1.67) -- (1.32,1.37) -- (0,0.75) -- cycle;
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0,0.16) (1.32,0.30) (2.20,0.36) (3.85,0.45) (4.95,0.51)};
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0,0.75) (1.32,1.37) (2.20,1.67) (3.85,2.11) (4.95,2.36)};
+    \draw[thick, wekkGold, dashed] plot[smooth] coordinates {(0,1.32) (1.32,2.44) (2.20,2.96) (3.85,3.75) (4.70,4.08)};
+    \draw[dotted, thick, wekkGray] (1.32, 0) -- (1.32, 3.8);
+    \fill[wekkBlue] (1.32, 0.30) circle (2.2pt);
+    \node[wekkBlue, font=\scriptsize, anchor=south west] at (1.42, 0.44) {$T_{\mathrm{osc}} = 0.90\,\mathrm{TeV}$};
+    \node[wekkRed, font=\scriptsize, anchor=south east] at (4.95, 2.38) {$T_{\mathrm{RH}}^{\max}(\Delta=10^{-2})$};
+    \node[wekkGold, font=\scriptsize, anchor=south east] at (4.60, 3.88) {$T_{\mathrm{RH}}^{\max}(10^{-3})$};
+    \node[wekkGreen!75!black, font=\scriptsize, align=left, anchor=west] at (0.15, 3.42) {All $T_{\mathrm{RH}}$ safe\\($\varepsilon \ge 1/800$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Early-universe trace-anomaly stabilization from \texttt{wekk-submm-dm}. \textbf{(a)}~Adding a sub-percent quartic coupling $\varepsilon \ge 1/800 > \varepsilon_{\mathrm{crit}} = 1.131\times 10^{-3}$ removes the $p=2$ saddle-node peak while keeping $V''(\varphi_0)$ fixed. \textbf{(b)}~Misalignment onset $T_{\mathrm{osc}} \approx 0.90\,\mathrm{TeV}$ sits below the $p=2$ SM trace-anomaly reheating ceiling ($4.16$--$7.40\,\mathrm{TeV}$), which quartic/cusp stabilization removes entirely.}
+\label{fig:reheat-stabilization}
+\end{figure}
+
+Table~\ref{tab:cosmo-grid} reproduces \texttt{wekk-submm-dm}'s exact cosmological audit across the $0.34$--$10.0\,\mathrm{meV}$ parameter slice: including $(3+S)^{-1}$ coupling suppression, thermal freeze-in never exceeds $7\times 10^{-19}$ of $\Omega_{\mathrm{DM}}$, radiative decay exceeds Hubble age by $>30$ orders of magnitude, and $|\Delta\alpha/\alpha|_{\mathrm{BBN}} \sim 10^{-16}$.
+
+\begin{table}[t]
+\centering
+\caption{Pure-Lean \texttt{wekk-submm-dm} misalignment cosmology and trace-anomaly stability table ($g_* = 106.75$, $T_{\mathrm{RH}}$ evaluated at $10\,\mathrm{TeV}$ with exact $4/(3+S)$ freeze-in suppression; $S=1$ provides the conservative ceiling).}
+\label{tab:cosmo-grid}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llllllllll@{}}
+\toprule
+$m_\psi$ $[\mathrm{meV}]$ & $S$ & $\ell$ $[\mu\mathrm{m}]$ & $T_{\mathrm{osc}}$ $[\mathrm{GeV}]$ & $\tilde{\rho}_{\mathrm{crit}}^{1/4}$ $[\mathrm{TeV}]$ & $T_{\mathrm{RH}}^{\max}(10^{-2},10^{-3})$ & $\psi_i$ $[\mathrm{GeV}]$ & $\tau/t_0$ & $|\Delta\alpha/\alpha|_{\mathrm{BBN}}$ & $\Omega_{\mathrm{th}}/\Omega_{\mathrm{DM}}$ \\
+\midrule
+$0.34$ & $1000$ & $580.4$ & $284.0$ & $4.033$ & $5.24,\; 9.32\,\mathrm{TeV}$ & $2.85\times 10^{12}$ & $2.30\times 10^{37}$ & $3.45\times 10^{-16}$ & $9.29\times 10^{-23}$ \\
+$1.00$ & $100$ & $197.3$ & $487.1$ & $3.916$ & $5.09,\; 9.05\,\mathrm{TeV}$ & $2.18\times 10^{12}$ & $9.29\times 10^{34}$ & $3.66\times 10^{-16}$ & $2.66\times 10^{-21}$ \\
+$2.20$ & $10$ & $89.7$ & $722.5$ & $3.462$ & $4.50,\; 8.00\,\mathrm{TeV}$ & $1.79\times 10^{12}$ & $1.10\times 10^{33}$ & $4.68\times 10^{-16}$ & $4.64\times 10^{-20}$ \\
+$3.40$ & $1$ & $58.0$ & $898.2$ & $3.205$ & $4.16,\; 7.40\,\mathrm{TeV}$ & $1.60\times 10^{12}$ & $9.18\times 10^{31}$ & $5.46\times 10^{-16}$ & $2.33\times 10^{-19}$ \\
+$3.95$ & $1$ & $50.0$ & $968.1$ & $3.455$ & $4.49,\; 7.98\,\mathrm{TeV}$ & $1.54\times 10^{12}$ & $5.86\times 10^{31}$ & $4.70\times 10^{-16}$ & $2.71\times 10^{-19}$ \\
+$4.93$ & $1$ & $40.0$ & $1081.5$ & $3.860$ & $5.01,\; 8.92\,\mathrm{TeV}$ & $1.46\times 10^{12}$ & $3.01\times 10^{31}$ & $3.77\times 10^{-16}$ & $3.38\times 10^{-19}$ \\
+$10.00$ & $1$ & $19.7$ & $1540.3$ & $5.497$ & $7.14,\; 12.70\,\mathrm{TeV}$ & $1.22\times 10^{12}$ & $3.61\times 10^{30}$ & $1.86\times 10^{-16}$ & $6.85\times 10^{-19}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{\texorpdfstring{Realistic $20$--$52\,\mu\mathrm{m}$ Submillimeter Casimir and Hardware Physics}{Realistic 20-52 um Submillimeter Casimir and Hardware Physics}}
+\label{sec:hardware}
+%======================================================================
+
+Paper~13~\cite{Paper13WEKK} modeled only the zero-temperature ideal Casimir pressure $P_C^{(0)}(d) = \pi^2\hbar c/(240 d^4)$. Real torsion balances and microcantilevers operating at $d \in [15, 52]\,\mu\mathrm{m}$ encounter four additional physical effects: thermal Matsubara photons (Lifshitz regime), finite gold plasma skin depth, surface roughness, and electrostatic patch potentials~\cite{Klimchitskaya2009RMP,Sushkov2011NatPhys,SpeakeTrenkel2003,Behunin2012Patch}.
+
+\begin{theorem}[Thermal Lifshitz Amplification vs.\ $4\,\mathrm{K}$ Shutdown, Plasma, Roughness, and Patch Nulling]
+\label{thm:hardware-sys}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{$300\,\mathrm{K}$ vs.\ $4\,\mathrm{K}$ Thermal Casimir \& Brownian Cooling:} The thermal wavelength $d_T(T) = \hbar c/(2\pi k_B T)$ obeys $d_T(4\,\mathrm{K})/d_T(300\,\mathrm{K}) = 75$, shifting from $d_T(300\,\mathrm{K}) \in (1.20, 1.22)\,\mu\mathrm{m} \ll 35\,\mu\mathrm{m}$ ($P_C^{\mathrm{th}} = \zeta(3)k_B T/(4\pi d^3)$) to $d_T(4\,\mathrm{K}) \in (90, 92)\,\mu\mathrm{m} > 52\,\mu\mathrm{m}$ (quantum floor). At $300\,\mathrm{K}$, $P_C^{\mathrm{th}}/P_C^{(0)} > 10.6\times$ at $35\,\mu\mathrm{m}$ ($>5.3\times$ Drude $\mathrm{TE}=0$) and $>15.8\times$ at $52\,\mu\mathrm{m}$. Fluctuation--dissipation ($S_\tau^{\mathrm{th}} = 4 k_B T I \omega_0 / Q$) yields a model-independent $75.0\times$ thermal variance reduction ($8.66\times$ fixed-$Q$ amplitude; $273.86\times$ with Paper~13's $Q_{4\mathrm{K}}/Q_{300\mathrm{K}} = 10^3$ assumption).
+  \item \textbf{Finite Gold Conductivity \& Optical Polish:} Gold plasma corrections $\eta_{\mathrm{pl}}(u) = 1 - \frac{16}{3}u + 24u^2$ ($u = \delta_p/d$, $\delta_p = 21.65\,\mathrm{nm}$) stay within $0.99 < \eta_{\mathrm{pl}} < 1$ across all vacuum separations down to the $12.5\,\mu\mathrm{m}$ sub-gap ($\eta_{\mathrm{pl}}(12.5\,\mu\mathrm{m}) = 0.99084$), while second-order PFA roughness $\eta_{\mathrm{rough}} = 1 + 10(\sigma_r/d)^2$ stays $\le 2.56\times 10^{-5}$ ($25.6\,\mathrm{ppm}$ at $12.5\,\mu\mathrm{m}$, $\le 10\,\mathrm{ppm}$ for $d \ge 20\,\mu\mathrm{m}$) at $\sigma_r \le 20\,\mathrm{nm}$.
+  \item \textbf{Vacuum Sub-Gap $12.5\,\mu\mathrm{m}$ Clearance, Modulated Foil Bowing \& Geometric Spacing:} Inserting a $t_s = 10\,\mu\mathrm{m}$ BeCu/Au Faraday foil inside total separation $d_{\mathrm{tot}} = 35\,\mu\mathrm{m}$ creates symmetric vacuum sub-gaps $g_{\mathrm{sub}} = (d_{\mathrm{tot}} - t_s)/2 = 12.5\,\mu\mathrm{m}$, where $d^{-4}$ Casimir and $50\,\mathrm{mV}$ patch pressures grow by $(35/12.5)^4 = 61.47\times$ ($453\,\mathrm{nPa}$ patch pressure; $203\,\mathrm{nPa}$ at $300\,\mathrm{K}$ Lifshitz) and $d^{-5}$ force gradients steepen by $172.10\times$. Any strictly stationary sensor--shield force vanishes identically under harmonic modulation ($\int_0^{2\pi} C\cos(mt)\,\mathrm{d}t = 0$, $m \ge 1$). However, modulated EM loading across $g_{\mathrm{sub}}$ bows a clamped $10\,\mathrm{mm}$ foil by $w_{\mathrm{EM}} = 1.42\,\mathrm{pm}$ at $(300\,\mathrm{K}, 50\,\mathrm{mV}, t_s = 10\,\mu\mathrm{m})$, leaking $\delta P_{\mathrm{leak}} \approx (4 P_{\mathrm{EM}}/g_{\mathrm{sub}})w_{\mathrm{EM}} = 2.99\times 10^{-13}\,\mathrm{Pa}$ ($1.78\times 10^{-13}\,\mathrm{Pa}$ at $4\,\mathrm{K}$)---$\approx 200\times$ below $P_Y^{\mathrm{sh}} = 6.045\times 10^{-11}\,\mathrm{Pa}$, whereas $\delta P_{\mathrm{leak}} \propto t_s^{-3} V_{\mathrm{rms}}^4$ reaches $8.82\times 10^{-11}\,\mathrm{Pa}$ (exceeding the Yukawa signal!) at $t_s = 4\,\mu\mathrm{m}, V_{\mathrm{rms}} = 200\,\mathrm{mV}$. Because unscreened tungsten/BeCu matter is transparent to linear Yukawa forces ($\rho_W/\tilde{\rho}_{\mathrm{crit}} = 7.88\times 10^{-31}$), $0.84 < e^{-10/58} < 0.85$ and $0.54 < e^{-35/58} < 0.55$ quantify purely \emph{geometric spacing} factors, yielding $>1.34\times$ ($35\,\mu\mathrm{m}$) and $>1.59\times$ ($25\,\mu\mathrm{m}$) signal gains over Lee \emph{et al.}~($52\,\mu\mathrm{m}$) and $>1.59\times$ over Kapner \emph{et al.}'s raw $87$-point $r_{\min} = 62.32\,\mu\mathrm{m}$ floor.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: thermal\_\allowbreak casimir\_\allowbreak wavelength\_\allowbreak and\_\allowbreak 300k\_\allowbreak vs\_\allowbreak 4k\_\allowbreak crossover, thermal\_\allowbreak lifshitz\_\allowbreak amplification\_\allowbreak ratio\_\allowbreak and\_\allowbreak cryogenic\_\allowbreak shutdown, finite\_\allowbreak conductivity\_\allowbreak gold\_\allowbreak plasma\_\allowbreak correction\_\allowbreak bounds, pfa\_\allowbreak surface\_\allowbreak roughness\_\allowbreak second\_\allowbreak order\_\allowbreak suppression, electrostatic\_\allowbreak patch\_\allowbreak potential\_\allowbreak scaling\_\allowbreak and\_\allowbreak faraday\_\allowbreak shield\_\allowbreak suppression, shield\_\allowbreak thickness\_\allowbreak sag\_\allowbreak vs\_\allowbreak yukawa\_\allowbreak transmission\_\allowbreak tradeoff, raw\_\allowbreak 87pt\_\allowbreak eotwash\_\allowbreak floor\_\allowbreak and\_\allowbreak 25um\_\allowbreak 35um\_\allowbreak discovery\_\allowbreak gains, subgap\_\allowbreak 12p5um\_\allowbreak amplification\_\allowbreak and\_\allowbreak bowing\_\allowbreak feedthrough\_\allowbreak bound}.)\par}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): Real Foregrounds vs Shielded Yukawa across d in [10, 70] um
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(a) Foregrounds vs.\ Tungsten Yukawa ($S=1$)};
+    \draw[->] (0,0) -- (5.4,0) node[right] {$d\;[\mu\mathrm{m}]$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {$\log_{10}(P/\mathrm{Pa})$};
+    % d in [10, 70] -> x = 0.08*(d-5)
+    % log10(P) in [-11, -5.5] -> y = 0.70*(log10(P)+11) in [0, 3.85]
+    \foreach \dd/\xx in {10/0.40, 20/1.20, 35/2.40, 52/3.76, 70/5.20} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\dd};
+    }
+    \foreach \lp/\yy in {-11/0.0, -10/0.70, -9/1.40, -8/2.10, -7/2.80, -6/3.50} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {\lp};
+    }
+    % P_patch(50mV): 10->1.11e-6(-5.95, y=3.53), 12.5->4.53e-7(-6.34, y=3.26), 20->6.92e-8(-7.16, y=2.69), 35->7.38e-9(-8.13, y=2.01), 52->1.51e-9(-8.82, y=1.53), 70->4.61e-10(-9.34, y=1.16)
+    \draw[ultra thick, wekkGold, dotted] plot[smooth] coordinates {(0.40,3.53) (0.60,3.26) (1.20,2.69) (2.40,2.01) (3.76,1.53) (5.20,1.16)};
+    % P_C^th(300K plasma): 10->3.96e-7(-6.40, y=3.22), 12.5->2.03e-7(-6.69, y=3.02), 20->4.95e-8(-7.31, y=2.59), 35->9.24e-9(-8.03, y=2.08), 52->2.82e-9(-8.55, y=1.72), 70->1.16e-9(-8.94, y=1.44)
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0.40,3.22) (0.60,3.02) (1.20,2.59) (2.40,2.08) (3.76,1.72) (5.20,1.44)};
+    % P_C0 (4 K): 10->1.30e-7(-6.89, y=2.88), 12.5->5.33e-8(-7.27, y=2.61), 20->8.13e-9(-8.09, y=2.04), 35->8.66e-10(-9.06, y=1.36), 52->1.78e-10(-9.75, y=0.88), 70->5.42e-11(-10.27, y=0.51)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0.40,2.88) (0.60,2.61) (1.20,2.04) (2.40,1.36) (3.76,0.88) (5.20,0.51)};
+    % P_Y^sh: 10->9.30e-11(-10.03, y=0.68), 20->7.83e-11(-10.11, y=0.63), 35->6.05e-11(-10.22, y=0.55), 52->4.51e-11(-10.35, y=0.46), 70->3.31e-11(-10.48, y=0.36)
+    \draw[ultra thick, wekkGreen!80!black, dashed] (0.40,0.68) -- (1.20,0.63) -- (2.40,0.55) -- (3.76,0.46) -- (5.20,0.36);
+    \draw[dotted, wekkGray] (0.60, 0) -- (0.60, 3.85);
+    \node[wekkGray, font=\scriptsize, anchor=south west] at (0.64, 3.65) {sub-gap $12.5\,\mu\mathrm{m}$};
+    \node[wekkGold, font=\scriptsize, anchor=west] at (1.50, 3.15) {Patch $50\,\mathrm{mV}$};
+    \node[wekkRed, font=\scriptsize, anchor=west] at (1.85, 2.55) {$300\,\mathrm{K}$ Lifshitz};
+    \node[wekkBlue, font=\scriptsize, anchor=east] at (2.25, 1.38) {$4\,\mathrm{K}$ Quantum};
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=south west] at (0.65, 0.72) {$10\,\mu\mathrm{m}$-spaced Yukawa};
+  \end{scope}
+
+  % Panel (b): Shield Sag vs Spacing Factor inside d_tot = 35 um
+  \begin{scope}[xshift=8.8cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(b) Foil Thickness $t_s$ Optimization ($d_{\mathrm{tot}}=35\,\mu\mathrm{m}$)};
+    \draw[->] (0,0) -- (5.4,0) node[right] {Shield $t_s\;[\mu\mathrm{m}]$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {Rel.\ Sag / Spacing Factor};
+    % t_s in [4, 12] -> x = 0.55 * (t_s - 3)
+    \foreach \ts/\xx in {4/0.55, 6/1.65, 8/2.75, 10/3.85, 12/4.95} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\ts};
+    }
+    % Sag_rel in [0, 16]: y = 0.24 * sag (4um=15.63->3.75, 6->4.63(1.11), 8->1.95(0.47), 10->1.00(0.24), 12->0.58(0.14))
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0.55,3.75) (1.65,1.11) (2.75,0.47) (3.85,0.24) (4.95,0.14)};
+    % Spacing factor e^{-t_s/58} * 4.0: 4->0.933(3.73), 6->0.902(3.61), 8->0.871(3.48), 10->0.842(3.37), 12->0.813(3.25)
+    \draw[ultra thick, wekkBlue, dashed] (0.55,3.73) -- (1.65,3.61) -- (2.75,3.48) -- (3.85,3.37) -- (4.95,3.25);
+    \fill[wekkGreen!15, opacity=0.7] (2.75, 0) rectangle (3.85, 3.85);
+    \node[wekkGreen!75!black, font=\scriptsize, align=center] at (3.30, 1.55) {Optimal\\$8$--$10\,\mu\mathrm{m}$};
+    \node[wekkRed, font=\scriptsize, anchor=west] at (1.35, 2.25) {Flexural sag $\propto t_s^{-3}$};
+    \node[wekkBlue, font=\scriptsize, anchor=east] at (4.90, 3.72) {$e^{-t_s/58} \in [81\%, 93\%]$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Hardware systematics across $10$--$70\,\mu\mathrm{m}$ from \texttt{wekk-submm-dm}. \textbf{(a)}~$300\,\mathrm{K}$ thermal Lifshitz Casimir and unshielded $50\,\mathrm{mV}$ patch pressures exceed $4\,\mathrm{K}$ quantum floors by $10.7\times$ at $35\,\mu\mathrm{m}$ and amplify by $61.47\times$ inside each $12.5\,\mu\mathrm{m}$ vacuum sub-gap. \textbf{(b)}~Inside a fixed $35\,\mu\mathrm{m}$ total gap, tensioned $t_s = 8$--$10\,\mu\mathrm{m}$ limits static sag to $\le 0.10\,\mu\mathrm{m}$, holds bowing feedthrough to $\approx 3\times 10^{-13}\,\mathrm{Pa}$, and keeps geometric spacing $>84\%$.}
+\label{fig:lifshitz-patch}
+\end{figure}
+
+Table~\ref{tab:hardware-budget} collects the verbatim outputs from \texttt{wekk-submm-dm} across $d \in [10, 70]\,\mu\mathrm{m}$ (including the explicit $12.5\,\mu\mathrm{m}$ vacuum sub-gap), together with exact $10\,\mathrm{mm}$ BeCu foil sag and dynamic bowing feedthrough bounds across $t_s \in \{4, 6, 8, 10, 12\}\,\mu\mathrm{m}$.
+
+\begin{table}[t]
+\centering
+\caption{Realistic hardware systematic budget (\texttt{wekk-submm-dm ../data}) for $500\,\mu\mathrm{m}$ tungsten slabs ($S=1, \ell=58\,\mu\mathrm{m}$), gold plasma $\delta_p = 21.65\,\mathrm{nm}$, $\sigma_r = 20\,\mathrm{nm}$, and $50\,\mathrm{mV}$ patches vs.\ raw $87$-point Kapner~\cite{Kapner2007} / Lee~\cite{Lee2020} reach and $10\,\mathrm{mm}$ BeCu foil sub-gap mechanics.}
+\label{tab:hardware-budget}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Realistic Casimir / Lifshitz / Patch Foregrounds (Including $12.5\,\mu\mathrm{m}$ Sub-Gap) vs.\ Yukawa ($t_{\mathrm{sh}}=10\,\mu\mathrm{m}$)}} \\
+\midrule
+Gap $d$ & $P_C^{(0)}$ $[\mathrm{Pa}]$ & $P_C^{\mathrm{th}}(300\,\mathrm{K})$ P/D & $300\,\mathrm{K}$ Boost & $\eta_{\mathrm{pl}}$ (Au) & $\delta_{\mathrm{rough}}$ & $P_{\mathrm{patch}}(50\,\mathrm{mV})$ $[\mathrm{Pa}]$ & $P_Y^{\mathrm{sh}}$ $[\mathrm{Pa}]$ \\
+\midrule
+$10.0\,\mu\mathrm{m}$ & $1.300\times 10^{-7}$ & $3.96\mathrm{e}{-7}/1.98\mathrm{e}{-7}$ & $3.05\times$ & $0.98857$ & $4.00\times 10^{-5}$ & $1.11\times 10^{-6}$ & $9.302\times 10^{-11}$ \\
+$12.5\,\mu\mathrm{m}$ (sub-gap) & $5.325\times 10^{-8}$ & $2.03\mathrm{e}{-7}/1.01\mathrm{e}{-7}$ & $3.81\times$ & $0.99084$ & $2.56\times 10^{-5}$ & $4.53\times 10^{-7}$ & $8.910\times 10^{-11}$ \\
+$20.0\,\mu\mathrm{m}$ & $8.126\times 10^{-9}$ & $4.95\mathrm{e}{-8}/2.48\mathrm{e}{-8}$ & $6.09\times$ & $0.99426$ & $1.00\times 10^{-5}$ & $6.92\times 10^{-8}$ & $7.829\times 10^{-11}$ \\
+$25.0\,\mu\mathrm{m}$ & $3.328\times 10^{-9}$ & $2.54\mathrm{e}{-8}/1.27\mathrm{e}{-8}$ & $7.62\times$ & $0.99540$ & $6.40\times 10^{-6}$ & $2.83\times 10^{-8}$ & $7.182\times 10^{-11}$ \\
+$35.0\,\mu\mathrm{m}$ & $8.664\times 10^{-10}$ & $9.24\mathrm{e}{-9}/4.62\mathrm{e}{-9}$ & $10.67\times$ & $0.99671$ & $3.27\times 10^{-6}$ & $7.38\times 10^{-9}$ & $6.045\times 10^{-11}$ \\
+$52.0\,\mu\mathrm{m}$ & $1.778\times 10^{-10}$ & $2.82\mathrm{e}{-9}/1.41\mathrm{e}{-9}$ & $15.85\times$ & $0.99778$ & $1.48\times 10^{-6}$ & $1.51\times 10^{-9}$ & $4.509\times 10^{-11}$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Live Raw $87$-Pt Kapner Floor ($r_{\min}=62.32\,\mu\mathrm{m}$) vs.\ $52\,\mu\mathrm{m}$, $35\,\mu\mathrm{m}$, and $25\,\mu\mathrm{m}$ Sensitivity Upgrades ($S=1$)}} \\
+\midrule
+Range $\ell$ & $m_\psi$ $[\mathrm{meV}]$ & Kapner $A_{95}$ $[\mathrm{fN{\cdot}m}]$ & $\eta_{95}(52)$ & $\eta_{5\sigma}(52)$ & $\eta_{95}(35)$ & $\eta_{5\sigma}(35)$ & $\eta_{5\sigma}(25)$ \\
+\midrule
+$58.0\,\mu\mathrm{m}$ & $3.40$ & $0.0121$ & $1.129\times$ & $2.880\times$ & $0.842\times$ & $2.148\times$ & $1.808\times$ \\
+$50.0\,\mu\mathrm{m}$ & $3.95$ & $0.0155$ & $1.753\times$ & $4.473\times$ & $1.248\times$ & $3.184\times$ & $2.607\times$ \\
+$40.0\,\mu\mathrm{m}$ & $4.93$ & $0.0239$ & $3.553\times$ & $9.065\times$ & $2.323\times$ & $5.926\times$ & $4.615\times$ \\
+$35.0\,\mu\mathrm{m}$ & $5.64$ & $0.0321$ & $5.588\times$ & $14.256\times$ & $3.438\times$ & $8.771\times$ & $6.591\times$ \\
+$30.0\,\mu\mathrm{m}$ & $6.58$ & $0.0468$ & $9.743\times$ & $24.856\times$ & $5.529\times$ & $14.103\times$ & $10.106\times$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel C: Shield Mechanics, Absolute Sag \& Sub-Gap Bowing Feedthrough ($d_{\mathrm{tot}}=35\,\mu\mathrm{m}, L=10\,\mathrm{mm}, T_{\mathrm{tens}}=100\,\mathrm{N/m}$, vs.\ $P_Y^{\mathrm{sh}}=6.045\times 10^{-11}\,\mathrm{Pa}$)}} \\
+\midrule
+Shield $t_s$ ($g_{\mathrm{sub}}$) & $\mathrm{sag}_{\mathrm{rel}}$ & $w_{\mathrm{grav}}$ untens./$100\,\mathrm{N/m}$ & $w_{\mathrm{EM}}(300\,\mathrm{K},50\,\mathrm{mV})$ & $\delta P_{\mathrm{leak}}(300\,\mathrm{K},50\,\mathrm{mV})$ & $\delta P_{\mathrm{leak}}(4\,\mathrm{K},50\,\mathrm{mV})$ & $\delta P_{\mathrm{leak}}(300\,\mathrm{K},200\,\mathrm{mV})$ & Spacing $e^{-t_s/58}$ \\
+\midrule
+$4\,\mu\mathrm{m}$ ($15.5\,\mu\mathrm{m}$) & $15.63\times$ & $10.977\,/\,0.040\,\mu\mathrm{m}$ & $10.11\,\mathrm{pm}$ & $7.78\times 10^{-13}\,\mathrm{Pa}$ & $4.02\times 10^{-13}\,\mathrm{Pa}$ & $8.82\times 10^{-11}\,\mathrm{Pa}$ & $93.34\%$ \\
+$6\,\mu\mathrm{m}$ ($14.5\,\mu\mathrm{m}$) & $4.63\times$ & $4.879\,/\,0.061\,\mu\mathrm{m}$ & $3.82\,\mathrm{pm}$ & $4.01\times 10^{-13}\,\mathrm{Pa}$ & $2.17\times 10^{-13}\,\mathrm{Pa}$ & $4.74\times 10^{-11}\,\mathrm{Pa}$ & $90.17\%$ \\
+$8\,\mu\mathrm{m}$ ($13.5\,\mu\mathrm{m}$) & $1.95\times$ & $2.744\,/\,0.081\,\mu\mathrm{m}$ & $2.10\,\mathrm{pm}$ & $3.07\times 10^{-13}\,\mathrm{Pa}$ & $1.74\times 10^{-13}\,\mathrm{Pa}$ & $3.79\times 10^{-11}\,\mathrm{Pa}$ & $87.12\%$ \\
+$10\,\mu\mathrm{m}$ ($12.5\,\mu\mathrm{m}$) & $1.00\times$ & $1.756\,/\,0.101\,\mu\mathrm{m}$ & $1.42\,\mathrm{pm}$ & $2.99\times 10^{-13}\,\mathrm{Pa}$ & $1.78\times 10^{-13}\,\mathrm{Pa}$ & $3.86\times 10^{-11}\,\mathrm{Pa}$ & $84.16\%$ \\
+$12\,\mu\mathrm{m}$ ($11.5\,\mu\mathrm{m}$) & $0.58\times$ & $1.220\,/\,0.121\,\mu\mathrm{m}$ & $1.12\,\mathrm{pm}$ & $3.49\times 10^{-13}\,\mathrm{Pa}$ & $2.18\times 10^{-13}\,\mathrm{Pa}$ & $4.71\times 10^{-11}\,\mathrm{Pa}$ & $81.31\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{\texorpdfstring{Full $(m_\psi, S)$ Complementarity Map vs.\ $0.82\,\mathrm{THz}$ Haloscopes}{Full (mpsi, S) Complementarity Map vs. 0.82 THz Haloscopes}}
+\label{sec:complementarity}
+%======================================================================
+
+How do direct galactic dark-matter haloscopes at $f_0 = 0.822\,\mathrm{THz}$ (broadband dish-antenna receivers such as Horns \emph{et al.}~\cite{Horns2013Dish} and BREAD~\cite{Liu2022BREAD}) and astrophysical Horizontal-Branch cooling~\cite{Ayala2014HB} compare against submillimeter fifth-force balances across the $(m_\psi, S)$ plane? Crucially, because the WEKK--SUT dilaton is a \emph{CP-even} scalar coupling as $-\frac{1}{4}g_{\phi\gamma\gamma}\phi F_{\mu\nu}F^{\mu\nu} = \frac{1}{2}g_{\phi\gamma\gamma}\phi(\mathbf{E}^2 - \mathbf{B}^2)$, pure magnetostatic fields ($\mathbf{E}_0 = 0$) only generate an effective conversion current $\mathbf{J}_{\mathrm{eff}} = -g_{\phi\gamma\gamma}(\nabla\phi)\times\mathbf{B}_0$ suppressed by the dark-matter virial velocity $v_{\mathrm{DM}}/c \approx 7.34\times 10^{-4}$! While placing the receiver in a static \emph{electric} field ($\mathbf{J}_{\mathrm{eff}} = -g_{\phi\gamma\gamma}\dot{\phi}\mathbf{E}_0$) avoids $(v_{\mathrm{DM}}/c)^2$, vacuum/dielectric breakdown limits laboratory electric fields ($E_0 \le 10^8\,\mathrm{V/m}$) to $(E_0/(c B_0))^2 \le 1/900$ below a $10\,\mathrm{T}$ magnet ($P_E = 1.49\times 10^{-42}\,\mathrm{W}$). Moreover, although $S = 1$ carries unit dilatonic charge $|d_e| = 2/\sqrt{3+S} = 1$, the resulting local fine-structure modulation $\delta\alpha/\alpha = |d_e|\sqrt{2\rho_{\mathrm{DM,loc}}}/(m_\psi M_P) = 2.12\times 10^{-28}$ oscillates at $0.822\,\mathrm{THz}$, orders of magnitude both smaller than and faster than optical/nuclear clock strain bandwidths.
+
+\begin{theorem}[HB Margin, CP-Even $0.82\,\mathrm{THz}$ Haloscope Gap, and Static Fifth-Force Dominance]
+\label{thm:comp-map}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For every $S \ge 1$, $g_{\phi\gamma\gamma}(S)$ remains $>2\times 10^8\times$ ($2.27\times 10^8\times$ at $S=1$, $3.60\times 10^9\times$ at $S=1000$) below Ayala \emph{et al.}'s HB limit $6.6\times 10^{-11}\,\mathrm{GeV}^{-1}$.
+  \item Magnetized dish power obeys $P_{\mathrm{dish}}(g) \propto g^2/m_\psi^2$; at $S=1$, $g_{\phi\gamma\gamma}(1)/10^{-12} = 2.904\times 10^{-7}$ already depresses axion-equivalent dish power below $10^{-13}$ of BREAD's benchmark ($1.34\times 10^{-39}\,\mathrm{W}$ at $10\,\mathrm{T}, 10\,\mathrm{m}^2$), and CP-even virial-velocity suppression $(v_{\mathrm{DM}}/c)^2 < 10^{-6}$ drives total conversion power below $10^{-19}$ of the $10^{-12}\,\mathrm{GeV}^{-1}$ reference ($7.20\times 10^{-46}\,\mathrm{W}$, i.e., $1.32\times 10^{-24}\,\mathrm{photons/s}$). Static electric fields remain capped at $(E_0/(cB_0))^2 \le 1/900$ for $E_0 \le 10^8\,\mathrm{V/m}$.
+  \item Relative to $S=1$, weaker couplings ($S > 1$) carry the exact Yukawa penalty $\alpha_{\mathrm{Yuk}}(1)/\alpha_{\mathrm{Yuk}}(S) = (3+S)/4$; restoring this factor along the Lee \emph{et al.}~($2020$) $2\sigma$ edge keeps $5\sigma$ upgrade ratios across $S \in [1, 1000]$ at $2.145\times$--$3.125\times$ for infinite slabs ($2.146\times$--$9.372\times$ at $500\,\mu\mathrm{m}$ finite thickness), while measuring $\ell$ to $<1\%$ pins follow-up search frequencies $f_0 = c/(2\pi\ell)$ to $<1.02\%$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: hb\_\allowbreak stellar\_\allowbreak cooling\_\allowbreak margin\_\allowbreak eight\_\allowbreak orders, thz\_\allowbreak dish\_\allowbreak antenna\_\allowbreak power\_\allowbreak scaling\_\allowbreak and\_\allowbreak haloscope\_\allowbreak gap, static\_\allowbreak fifth\_\allowbreak force\_\allowbreak vs\_\allowbreak haloscope\_\allowbreak dominance\_\allowbreak ratio, submm\_\allowbreak 2d\_\allowbreak parameter\_\allowbreak island\_\allowbreak closure\_\allowbreak map, tungsten\_\allowbreak slab\_\allowbreak unscreened\_\allowbreak linearity\_\allowbreak and\_\allowbreak general\_\allowbreak S\_\allowbreak upgrade\_\allowbreak law}.)\par}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): (m_psi, alpha_Yuk) 2D exclusion & discovery map
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(a) Sub-mm $(m_\psi, \alpha_{\mathrm{Yuk}})$ Island};
+    \draw[->] (0,0) -- (5.8,0) node[right] {$m_\psi\;[\mathrm{meV}]$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {$\log_{10}\alpha_{\mathrm{Yuk}}$};
+    % log10(m/meV) in [-0.6, 0.9] -> x = 3.3*(log10(m)+0.6) in [0, 4.95]
+    % log10(alpha) in [-3.5, 0.5] -> y = 0.95*(log10(alpha)+3.5) in [0, 3.80]
+    \foreach \mm/\xx in {0.34/0.43, 1.0/1.98, 2.2/3.11, 3.4/3.73, 4.9/4.27, 7.0/4.77} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\mm};
+    }
+    \foreach \la/\yy in {-3/0.48, -2/1.43, -1/2.38, 0/3.33} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {\la};
+    }
+    % Aligned table 1/3 coordinates: 3.40->(3.73,2.75), 2.20->(3.11,2.27), 1.00->(1.98,1.41), 0.34->(0.43,0.47)
+    \fill[wekkRed!18] (0,0.47) -- (0.43,0.47) -- (1.98,1.41) -- (3.11,2.27) -- (3.73,2.75) -- (3.73,3.80) -- (0,3.80) -- cycle;
+    \draw[ultra thick, wekkRed] (0,0.47) -- (0.43,0.47) -- (1.98,1.41) -- (3.11,2.27) -- (3.73,2.75) -- (4.05,3.70);
+    % d=35um 5x upgrade reaches x=4.27 (4.93 meV) at alpha=0.25:
+    \fill[wekkGreen!22] (3.73,2.75) -- (4.27,2.75) -- (4.27,0.47) -- (1.98,0.47) -- (1.98,1.41) -- (3.11,2.27) -- cycle;
+    \draw[ultra thick, wekkGreen!80!black, dashed] (1.98,0.47) -- (1.98,1.41) -- (3.11,2.27) -- (4.27,2.75) -- (4.55,3.55);
+    \draw[thick, wekkBlue] (0.43, 0.47) -- (1.98, 1.41) -- (3.11, 2.27) -- (3.73, 2.75);
+    \fill[wekkBlue] (3.73, 2.75) circle (2.4pt);
+    \node[wekkRed, font=\scriptsize] at (1.45, 3.05) {Lee (2020) Excl.};
+    \draw[->, thin, wekkBlue] (4.35, 2.15) -- (3.78, 2.70);
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (4.35, 2.08) {$S=1, 3.4\,\mathrm{meV}$};
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=west] at (2.80, 1.05) {$35\,\mu\mathrm{m}$ Target Wedge};
+  \end{scope}
+
+  % Panel (b): Diphoton coupling vs HB & BREAD haloscopes
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south west, font=\small\bfseries] at (-0.45, 4.95) {(b) Coupling $g_{\phi\gamma\gamma}$ vs.\ HB \& Haloscopes};
+    \draw[->] (0,0) -- (5.4,0) node[right] {$S$};
+    \draw[->] (0,0) -- (0,4.15) node[above=2pt, font=\scriptsize, anchor=south west] {$\log_{10}(g_{\phi\gamma\gamma}/\mathrm{GeV}^{-1})$};
+    % log10(S) in [0, 3] -> x = 1.6 * log10(S) + 0.3 in [0.3, 5.1]
+    % log10(g) in [-20, -10] -> y = 0.38 * (log10(g)+20) in [0, 3.80]
+    \foreach \ss/\xx in {1/0.30, 10/1.90, 100/3.50, 1000/5.10} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {\ss};
+    }
+    \foreach \lg/\yy in {-20/0.0, -18/0.76, -16/1.52, -14/2.28, -12/3.04, -10/3.80} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {\lg};
+    }
+    % HB bound 6.6e-11 -> -10.18 (y=3.73)
+    \draw[ultra thick, wekkRed] (0, 3.73) -- (5.2, 3.73);
+    \node[wekkRed, font=\scriptsize, anchor=south west] at (0.35, 3.75) {HB Cooling Bound ($6.6\times 10^{-11}$)};
+    % BREAD 1e-12 -> -12.0 (y=3.04)
+    \draw[ultra thick, wekkGold, dashed] (0, 3.04) -- (5.2, 3.04);
+    \node[wekkGold, font=\scriptsize, anchor=south west] at (0.35, 3.06) {BREAD-Class THz Dish ($10^{-12}$)};
+    % WEKK-SUT g(S): S=1 -> -18.537 (y=0.56), 10 -> -18.793 (y=0.46), 100 -> -19.242 (y=0.29), 1000 -> -19.737 (y=0.10)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0.30,0.56) (1.90,0.46) (3.50,0.29) (5.10,0.10)};
+    \node[wekkBlue, font=\scriptsize, anchor=south west] at (0.35, 0.62) {WEKK--SUT $g_{\phi\gamma\gamma}(S)$};
+    \draw[<->, thick, wekkGray] (2.8, 0.37) -- (2.8, 3.04) node[midway, right, font=\scriptsize] {$>10^6\times$ gap};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Global complementarity from \texttt{wekk-submm-dm}. \textbf{(a)}~Submillimeter $(m_\psi, \alpha_{\mathrm{Yuk}})$ wedge uniting Lee \emph{et al.}~($2020$) with $(3+S)/4$-scaled $35\,\mu\mathrm{m}$ fifth-force upgrades up to $4.93\,\mathrm{meV}$. \textbf{(b)}~Diphoton coupling $g_{\phi\gamma\gamma}(S)$ sits $>10^8\times$ below HB cooling and $>10^6\times$ in coupling ($>10^{19}\times$ in CP-even dish power) below $0.82\,\mathrm{THz}$ broadband haloscopes.}
+\label{fig:complementarity-2d}
+\end{figure}
+
+Table~\ref{tab:comp-grid} displays the exact \texttt{wekk-submm-dm} numerical map across the unified Table~\ref{tab:cosmo-grid} $(m_\psi, S)$ grid, contrasting $10\,\mathrm{T}, 10\,\mathrm{m}^2$ broadband haloscopes against $(3+S)/4$-corrected fifth-force upgrades.
+
+\begin{table}[t]
+\centering
+\caption{Multi-probe complementarity across the aligned $(m_\psi, S)$ grid from \texttt{wekk-submm-dm} ($B = 10\,\mathrm{T}$ or $E_0 = 10^8\,\mathrm{V/m}$, $A = 10\,\mathrm{m}^2$), reporting exact $(3+S)/4$-scaled $5\sigma$ upgrade factors for both infinite and $500\,\mu\mathrm{m}$ finite tungsten slabs.}
+\label{tab:comp-grid}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lllllllllll@{}}
+\toprule
+$S$ & $m_\psi$ $[\mathrm{meV}]$ & $f_0$ $[\mathrm{THz}]$ & $\alpha_{\mathrm{Yuk}}$ & $g_{\phi\gamma\gamma}$ $[\mathrm{GeV}^{-1}]$ & HB Margin & $P_{\mathrm{ideal}}^{\mathrm{dish}}$ $[\mathrm{W}]$ & $P_{\mathrm{CP\text{-}even}}^{\mathrm{dish}}$ $[\mathrm{W}]$ & $P_{E=10^8}$ $[\mathrm{W}]$ & $\eta_{5\sigma}^{\infty}(35)$ & $\eta_{5\sigma}^{500}(35)$ \\
+\midrule
+$1$ & $3.40$ & $0.822$ & $2.500\mathrm{e}{-1}$ & $2.904\mathrm{e}{-19}$ & $2.27\times 10^{8}\times$ & $1.34\mathrm{e}{-39}$ & $7.20\mathrm{e}{-46}$ & $1.49\mathrm{e}{-42}$ & $2.145\times$ & $2.146\times$ \\
+$10$ & $2.20$ & $0.532$ & $7.692\mathrm{e}{-2}$ & $1.611\mathrm{e}{-19}$ & $4.10\times 10^{8}\times$ & $9.82\mathrm{e}{-40}$ & $5.29\mathrm{e}{-46}$ & $1.09\mathrm{e}{-42}$ & $2.359\times$ & $2.377\times$ \\
+$100$ & $1.00$ & $0.242$ & $9.709\mathrm{e}{-3}$ & $5.722\mathrm{e}{-20}$ & $1.15\times 10^{9}\times$ & $6.00\mathrm{e}{-40}$ & $3.23\mathrm{e}{-46}$ & $6.68\mathrm{e}{-43}$ & $3.121\times$ & $3.682\times$ \\
+$1000$ & $0.34$ & $0.082$ & $9.970\mathrm{e}{-4}$ & $1.834\mathrm{e}{-20}$ & $3.60\times 10^{9}\times$ & $5.33\mathrm{e}{-40}$ & $2.87\mathrm{e}{-46}$ & $5.93\mathrm{e}{-43}$ & $3.125\times$ & $9.372\times$ \\
+$1$ & $4.93$ & $1.192$ & $2.500\mathrm{e}{-1}$ & $2.904\mathrm{e}{-19}$ & $2.27\times 10^{8}\times$ & $6.36\mathrm{e}{-40}$ & $3.42\mathrm{e}{-46}$ & $7.07\mathrm{e}{-43}$ & $5.915\times$ & $5.915\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Lean 4 Verification Audit and Explicit Scope Fence}
+\label{sec:audit-fence}
+%======================================================================
+
+\begin{table}[t]
+\centering
+\caption{All 20 kernel-checked theorems in Lean~4 Module~28 (\texttt{WekkSut.\allowbreak Submm\-Dark\-Matter\-Casimir}), verified with zero \texttt{sorry} and zero custom axioms (\texttt{408} total audited declarations).}
+\label{tab:lean-map}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & Lean~4 Identifier (\texttt{WekkSut.SubmmDarkMatterCasimir.*}) & Paper Anchor \\
+\midrule
+1 & \texttt{misalignment\_oscillation\_temperature\_and\_3p4mev\_benchmark} & Thm.~\ref{thm:cosmo-wall} \\
+2 & \texttt{p2\_saddle\_node\_critical\_density\_vs\_trace\_anomaly\_reheat\_ceiling} & Thm.~\ref{thm:cosmo-wall} \\
+3 & \texttt{whitney\_cusp\_and\_quartic\_stabilization\_eliminates\_reheat\_wall} & Thm.~\ref{thm:stabilize-life} \\
+4 & \texttt{radiative\_diphoton\_decay\_lifetime\_and\_super\_hubble\_stability} & Thm.~\ref{thm:stabilize-life} \\
+5 & \texttt{thermal\_freezein\_abundance\_and\_bbn\_delta\_alpha\_safety} & Thm.~\ref{thm:stabilize-life} \\
+6 & \texttt{subplanckian\_initial\_misalignment\_and\_saddle\_margin} & Thm.~\ref{thm:stabilize-life} \\
+7 & \texttt{thermal\_casimir\_wavelength\_and\_300k\_vs\_4k\_crossover} & Thm.~\ref{thm:hardware-sys} \\
+8 & \texttt{thermal\_lifshitz\_amplification\_ratio\_and\_cryogenic\_shutdown} & Thm.~\ref{thm:hardware-sys} \\
+9 & \texttt{finite\_conductivity\_gold\_plasma\_correction\_bounds} & Thm.~\ref{thm:hardware-sys} \\
+10 & \texttt{pfa\_surface\_roughness\_second\_order\_suppression} & Thm.~\ref{thm:hardware-sys} \\
+11 & \texttt{electrostatic\_patch\_potential\_scaling\_and\_faraday\_shield\_suppression} & Thm.~\ref{thm:hardware-sys} \\
+12 & \texttt{shield\_thickness\_sag\_vs\_yukawa\_transmission\_tradeoff} & Thm.~\ref{thm:hardware-sys} \\
+13 & \texttt{raw\_87pt\_eotwash\_floor\_and\_25um\_35um\_discovery\_gains} & Thm.~\ref{thm:hardware-sys} \\
+14 & \texttt{hb\_stellar\_cooling\_margin\_eight\_orders} & Thm.~\ref{thm:comp-map} \\
+15 & \texttt{thz\_dish\_antenna\_power\_scaling\_and\_haloscope\_gap} & Thm.~\ref{thm:comp-map} \\
+16 & \texttt{static\_fifth\_force\_vs\_haloscope\_dominance\_ratio} & Thm.~\ref{thm:comp-map} \\
+17 & \texttt{submm\_2d\_parameter\_island\_closure\_map} & Thm.~\ref{thm:comp-map} \\
+18 & \texttt{subgap\_12p5um\_amplification\_and\_bowing\_feedthrough\_bound} & Thm.~\ref{thm:hardware-sys} \\
+19 & \texttt{tungsten\_slab\_unscreened\_linearity\_and\_general\_S\_upgrade\_law} & Rem.~\ref{rem:cosmo-dynamics-linearity}, Thm.~\ref{thm:comp-map} \\
+20 & \texttt{horizon\_iv\_pillar14\_submm\_dm\_casimir\_master\_bridge} & Sec.~\ref{sec:audit-fence} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Scope Fence and Modeling Boundaries.}
+All 20 theorems of \texttt{WekkSut.SubmmDarkMatterCasimir} (Table~\ref{tab:lean-map}) depend solely on Lean's standard axioms within the 408-declaration \texttt{AxiomAudit.lean} suite (public repository: \url{https://github.com/antmikinka/wekk-suk}). Explicitly fencing physical and engineering scope: (i)~$35\,\mu\mathrm{m}$ denotes the shielded plate separation testing the static Yukawa interaction of the $3.4\,\mathrm{meV}$ ($\ell=58\,\mu\mathrm{m}$) natural $S=1$ misalignment scalar island, not a universal particle size or claim against non-WEKK dark-matter candidates; (ii)~cosmological bounds assume adiabatic evolution into the stabilized finite-temperature equilibrium and treat $\delta\ln\varphi_i = 4.65\times 10^{-7}$ as a pre-BBN initial condition under $\Delta_{\mathrm{SM}} \in [10^{-3}, 10^{-2}]$; and (iii)~analytic Lifshitz, plasma, PFA roughness, quasi-local patch bounds, and $10\,\mathrm{mm}$ strip bowing models assume parallel planar geometry, deferring 3D finite-element edge fringing and in-situ Kelvin-probe surface maps to cryogenic apparatus commissioning (with millimeter-thick $t \gtrsim 1\text{--}2\,\mathrm{mm}$ tungsten attractors required to avoid finite-slab attenuation at $S = 1000, \ell = 580.4\,\mu\mathrm{m}$).
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

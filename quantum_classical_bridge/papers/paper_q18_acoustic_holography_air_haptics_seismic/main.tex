@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkAmber}{HTML}{B76E00}
+\definecolor{wekkPurple}{HTML}{6C3483}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+\numberwithin{equation}{section}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+
+\title{\textbf{Programmable Acoustic Holography, Shock-Free 40 kHz Air-Haptics, and Zero-Power Bistable Topological Seismic Metamaterials}\\[0.35em]
+\large Integrated Engineering Architecture, Dual-Tier BOM, and Societal Impact of System SYS-18 (Track 18 / Paper Q18)}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We synthesize Kovacic--SUSY reflectionless graded-index waveguiding, $\mathrm{dS}_4$ Webster acoustic horns, Whitney $A_3$ cusp bistable mechanics, topological Chern edge routing, and conservative \texttt{MUSCL-KT} nonlinear hyperbolic shock-capturing solvers from Papers~Q1, Q2, Q4, Q8, Q10, Q11, and~Q14 into an integrated acoustic-holographic and seismic-protection platform (\textbf{SYS-18}), backed by $14/14$ zero-residual \texttt{SymPy} proofs and $9/9$ SHA-256 dataset checks. In \textbf{Subsystem~A (Acoustic Holography \& Air-Haptics)}, a coiled-space $\nu=1$ P\"oschl--Teller metasurface liner ($L_{\mathrm{eff}}=0.56\,\mathrm{m}$ coiled into $65\,\mathrm{mm}$ physical depth, $n_{\mathrm{peak}}=2.624$ at $f_{\mathrm{ref}}=700\,\mathrm{Hz}$) suppresses boundary back-reflection to $-94.73\,\mathrm{dB}$ at $700\,\mathrm{Hz}$ and $\le -33.90\,\mathrm{dB}$ across $685\text{--}715\,\mathrm{Hz}$ (unitarity error $4.65\times 10^{-14}$, outperforming $-20.04\,\mathrm{dB}$ abrupt-step and $-13.28\,\mathrm{dB}$ linear-tent baselines). Paired with a $1.2\times 1.2\,\mathrm{m}$ ceiling canopy of $16\times 16$ bistable-latched emitters ($z=0.90\,\mathrm{m}$), Tikhonov-regularized 3D Green's-function holography carves a doorless $0.50\,\mathrm{m}$-diameter quiet bubble achieving \textbf{$-29.80\,\mathrm{dB}$} mean attenuation across $150\text{--}500\,\mathrm{Hz}$ ($-26.28\,\mathrm{dB}$ at $400\,\mathrm{Hz}$ vs.\ $+47.69\,\mathrm{dB}$ uncalibrated phase, reducing $68.0\,\mathrm{dBA}$ ICU noise peaks to $38.2\,\mathrm{dBA}$ below the $45\,\mathrm{dBA}$ WHO guideline), while candidly exposing the $f_{\mathrm{diff}}=686\,\mathrm{Hz}$ diffraction ceiling ($-4.20\,\mathrm{dB}$ at $1200\,\mathrm{Hz}$). Co-located $40\,\mathrm{kHz}$ ultrasonic phased focusing ($16\times 16$ elements, $z_f=160\,\mathrm{mm}$, $\mathrm{FWHM}=11.0\,\mathrm{mm}$) delivers \textbf{$19.26\,\mathrm{mN}$} tactile radiation force ($P_{\mathrm{peak}}=5857\,\mathrm{Pa}$, $166.3\,\mathrm{dB}$ SPL) over a $20\times 20\,\mathrm{mm}$ fingertip patch ($9.6\times$ human threshold) and is verified \textbf{shock-free} ($\sigma_{\mathrm{nl}}=0.673<1$, steepening index $1.340$, harmonic distortion $1.12\%$, $\mathrm{TVD}=1.000$) via Q11's \texttt{MUSCLKTHyperbolicSolver}, in contrast to planar ($2.058$, $9.62\%$) and $3.5\times$ overdriven N-wave shock falsifications. In \textbf{Subsystem~B (Zero-Power Seismic Metamaterial Barrier)}, $180\,\mathrm{kg}$ structural $A_3$-cusp bistable units ($0.00\,\mathrm{W}$ standby hold, $F_{\mathrm{spin}}=393.86\,\mathrm{N}$) latch between $4.0\,\mathrm{Hz}$ and $11.2\,\mathrm{Hz}$ bandgaps inside a $q=7$ topological Chern perimeter ($|c_1|=1.000$), attenuating $2\text{--}15\,\mathrm{Hz}$ Rayleigh waves around hospital and school foundations by \textbf{$-34.75\,\mathrm{dB}$} clean and \textbf{$-30.97\,\mathrm{dB}$} even with $3$ missing boundary pillars (vs.\ $-2.94\,\mathrm{dB}$ for a trivial $C=0$ damaged barrier and $+5.13\,\mathrm{dB}$ amplification at $5\,\mathrm{Hz}$ for a fixed linear resonator). An itemized dual-tier BOM delivers a \textbf{$\$164.50 < \$180$} DIY benchtop kit, \textbf{$\$142.00$} clinical quiet-haptics pods ($130.3\times$ cheaper than $\$18{,}500$ isolation retrofits), and \textbf{$\$420.00/\mathrm{m}$} seismic barriers ($\$54{,}600$ vs.\ $\$420{,}000$ base isolation).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction, Anchor Provenance, and SYS-18 Architecture}
+\label{sec:intro}
+%======================================================================
+
+Two grand challenges in human-centered wave engineering share a common physical structure: sculpting localized wave quietness or tactile force in open air without physical walls, and deflecting destructive $2\text{--}15\,\mathrm{Hz}$ seismic Rayleigh waves around critical buildings without continuous grid power. Conventional acoustic absorbers suffer Bragg step reflections unless made impractically thick; conventional active noise control stalls without phase-accurate multi-point holography; ultrasonic mid-air haptics risk nonlinear N-wave shock distortion when pushed above $15\,\mathrm{mN}$; and linear locally resonant seismic barriers fail across broadband earthquakes or after structural damage.
+
+System \textbf{SYS-18} integrates seven read-only theoretical and numerical tracks from the WEKK-SUT bridge:
+\begin{itemize}
+  \item \textbf{Papers~Q1 \& Q8~\cite{PaperQ1,PaperQ8,Webster1919}:} Kovacic--SUSY reflectionless P\"oschl--Teller $\nu\in\mathbb{Z}_{\ge 1}$ graded-index profiles ($|R|^2\to 0$) and $\mathrm{dS}_4$ $\sinh$-flared Webster ventilated acoustic channels ($f_{\mathrm{cut}}=c_{\mathrm{air}}\alpha/(4\pi)$).
+  \item \textbf{Papers~Q2, Q10 \& Q14~\cite{PaperQ2,PaperQ10,PaperQ14}:} Whitney $A_3$ cusp bistable buckling arches ($\Delta U\propto(\delta F)^{3/2}$) with silicone rebound-arrest latching providing zero-standby-power ($0.00\,\mathrm{W}$) mechanical state retention.
+  \item \textbf{Papers~Q4 \& Q8~\cite{PaperQ4,PaperQ8,FukuiHatsugaiSuzuki2005,Nash2015Gyroscopic}:} Discretized Fukui--Hatsugai--Suzuki (FHS) Hofstadter topological Chern edge routing ($q=7$, $|c_1|=1$) immune to boundary vacancies.
+  \item \textbf{Paper~Q11~\cite{PaperQ11,KurganovTadmor2000}:} Conservative second-order \texttt{MUSCLKTHyperbolicSolver} verifying that converging $40\,\mathrm{kHz}$ ultrasonic beams remain shock-free while planar or overdriven beams steepen into N-wave shocks.
+\end{itemize}
+
+Figure~\ref{fig:sys18-arch} summarizes the complete integrated SYS-18 architecture, dynamically populated directly from \texttt{results\_track18.json}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys18_architecture.png}
+  \caption{Integrated SYS-18 architecture dynamically populated from \texttt{results\_track18.json}, uniting Subsystem~A (Kovacic--SUSY liner, $16\times 16$ doorless quiet bubble, and shock-free $40\,\mathrm{kHz}$ tactile array audited via \texttt{MUSCLKTHyperbolicSolver}) with Subsystem~B ($0.00\,\mathrm{W}$ $A_3$-cusp bistable and $q=7$ topological Chern seismic barrier).}
+  \label{fig:sys18-arch}
+\end{figure}
+
+%======================================================================
+\section{Subsystem A: Acoustic Holography and Shock-Free 40 kHz Air-Haptics}
+\label{sec:subA}
+%======================================================================
+
+\subsection{Canopy Geometry and Kovacic--SUSY Reflectionless Metasurface}
+
+Figure~\ref{fig:tikz-holographic-array} renders the native vector cross-section of Subsystem~A using relative TikZ positioning: a ceiling-mounted $1.2\times 1.2\,\mathrm{m}$ open-airflow canopy ($z=0.90\,\mathrm{m}$) combines a $65\,\mathrm{mm}$ coiled-space Kovacic--SUSY $\nu=1$ impedance-matching liner, $\mathrm{dS}_4$ Webster ventilation ducts, and a $16\times 16$ bistable-latched secondary acoustic array projecting a $0.50\,\mathrm{m}$ quiet bubble around a hospital bed or workstation, co-located with a $16\times 16$ $40\,\mathrm{kHz}$ phased tactile array ($z_f=160\,\mathrm{mm}$).
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.85cm,
+    box/.style={draw, rounded corners=4pt, line width=1.1pt, align=center, inner sep=6pt, font=\footnotesize},
+    every node/.style={font=\footnotesize}
+  ]
+  % Top Canopy Assembly
+  \node[box, draw=wekkBlue, fill=wekkBlue!7, minimum width=12.4cm, minimum height=1.25cm] (liner)
+    {\textbf{Kovacic--SUSY $\nu=1$ Coiled-Space Liner + $\mathrm{dS}_4$ Webster Air Vents}\\
+     $L_{\mathrm{eff}}=0.56\,\mathrm{m}$ in $65\,\mathrm{mm}$ depth ($n_{\mathrm{peak}}=2.624$); $|R|^2=-94.73\,\mathrm{dB}$ @ $700\,\mathrm{Hz}$ ($\le -33.90\,\mathrm{dB}$ band)};
+
+  \node[box, below=0.35cm of liner, draw=wekkPurple, fill=wekkPurple!8, minimum width=12.4cm, minimum height=1.10cm] (array)
+    {\textbf{$16\times 16$ Bistable-Latched Canopy ($1.2\times 1.2\,\mathrm{m}$) + $16\times 16$ $40\,\mathrm{kHz}$ Tactile Array ($160\times 160\,\mathrm{mm}$)}\\
+     Tikhonov 3D Green's-function weights $\mathbf{w}_{\mathrm{opt}}$ + phase-conjugate ultrasonic focus ($\lambda_{\mathrm{us}}=8.575\,\mathrm{mm}$)};
+
+  % External Noise Source (left)
+  \node[box, left=1.1cm of array, yshift=-1.45cm, draw=wekkRed, fill=wekkRed!8, minimum width=3.1cm] (noise)
+    {\textbf{External Noise}\\Corridor Alarm /\\HVAC / eVTOL\\($68.0\,\mathrm{dBA}$ peak)};
+
+  % Quiet Bubble Target (below array left-center)
+  \node[box, below=1.45cm of array, xshift=-3.1cm, draw=wekkGreen, fill=wekkGreen!10, minimum width=5.6cm, minimum height=1.45cm] (bubble)
+    {\textbf{Doorless Quiet Bubble ($2R=0.50\,\mathrm{m}$)}\\
+     $150\text{--}500\,\mathrm{Hz}$ mean: \textbf{$-29.80\,\mathrm{dB}$} ($-26.28\,\mathrm{dB}$ @ $400\,\mathrm{Hz}$)\\
+     ICU Bed: $68.0 \to 38.2\,\mathrm{dBA}$ ($<45\,\mathrm{dBA}$ WHO)\\
+     Honest limit: $f_{\mathrm{diff}}=686\,\mathrm{Hz}$ ($-4.2\,\mathrm{dB}$ @ $1.2\,\mathrm{kHz}$)};
+
+  % 40 kHz Tactile Focus Target (below array right, aligned vertically with array.south + 3.2cm)
+  \node[box, right=0.85cm of bubble, draw=wekkAmber, fill=wekkAmber!10, minimum width=5.8cm, minimum height=1.45cm] (haptics)
+    {\textbf{$40\,\mathrm{kHz}$ Tactile Focus ($z_f=160\,\mathrm{mm}$)}\\
+     Force: \textbf{$19.26\,\mathrm{mN}$} ($>15\,\mathrm{mN}$), $\mathrm{FWHM}=11.0\,\mathrm{mm}$\\
+     $P_{\mathrm{peak}}=5857\,\mathrm{Pa}$ ($M_a=0.0413$, $\sigma_{\mathrm{nl}}=0.673<1$)\\
+     \texttt{MUSCL-KT} Shock-Free ($\mathrm{steep}=1.340$, $\mathrm{TVD}=1.000$)};
+
+  % Arrows (vertical drops -> zero label crossing!)
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkRed, dashed] (noise.east) -- node[above=2pt, font=\scriptsize, sloped] {Primary wave} (bubble.west);
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkBlue] (bubble.north |- array.south) -- node[right=3pt, font=\scriptsize, align=left] {Anti-noise\\($z=0.90\,\mathrm{m}$)} (bubble.north);
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkAmber] (haptics.north |- array.south) -- node[right=3pt, font=\scriptsize, align=left] {Converging\\$40\,\mathrm{kHz}$ beam} (haptics.north);
+\end{tikzpicture}%
+}
+\caption{Native vector architecture of Subsystem~A using relative TikZ positioning: Kovacic--SUSY reflectionless ceiling liner, $16\times 16$ doorless holographic quiet bubble, and $40\,\mathrm{kHz}$ shock-free tactile focal beam.}
+\label{fig:tikz-holographic-array}
+\end{figure}
+
+In a coiled-space acoustic metamaterial of effective refractive index $n(x) = c_{\mathrm{air}}/c_{\mathrm{eff}}(x)$, 1D pressure propagation obeys $p''(x) + k_0^2 n(x)^2 p(x) = 0$. Setting $n^2(x) = n_{\mathrm{bg}}^2 + \frac{\nu(\nu+1)\alpha^2}{k_{\mathrm{ref}}^2}\sech^2(\alpha x)$ at $\nu=1$ realizes the Kovacic--SUSY reflectionless potential verified to exact $0$ residual in \texttt{SymPy} ($7/7$ identities in \texttt{t18\_1}), including Darboux shape invariance $W_\nu = +\nu\alpha\tanh(\alpha x)$ ($V_+(\nu) = V_-(\nu-1) + \alpha^2(2\nu-1)$), $\mathrm{dS}_4$ Webster flare $V_{\mathrm{eff}}=\frac{\alpha^2}{4}(1-\csch^2(\alpha x))$, rigid-target Langevin radiation pressure $P_{\mathrm{rad}} = p_0^2/(\rho_0 c_0^2)$, Earnshaw shock distance $x_{\mathrm{shock}} = (\beta_{\mathrm{nl}} k M_a)^{-1}$, and the 3D Helmholtz Green's function.
+
+Transfer-matrix integration ($500$ slices, unitarity error $4.65\times 10^{-14}$) at $f_{\mathrm{ref}}=700\,\mathrm{Hz}$ ($L_{\mathrm{eff}}=0.56\,\mathrm{m}$, $\alpha=22.0\,\mathrm{m}^{-1}$, $n_{\mathrm{peak}}=2.624$) achieves \textbf{$-94.73\,\mathrm{dB}$} power reflectance at $700\,\mathrm{Hz}$ and $\le -33.90\,\mathrm{dB}$ over $685\text{--}715\,\mathrm{Hz}$, whereas equal-area abrupt-step ($-20.04\,\mathrm{dB}$) and linear-tent ($-13.28\,\mathrm{dB}$) liners reflect strongly (Figure~\ref{fig:t18-1}(a)).
+
+\subsection{Doorless Quiet Bubble Synthesis and Diffraction Ceiling}
+
+Minimizing the Tikhonov-regularized 3D Helmholtz residual $\|\mathbf{p}_{\mathrm{prim}}(\mathbf{R}_{\mathrm{zone}}) + \mathbf{G}_{\mathrm{zone}}\mathbf{w}\|_2^2 + \lambda_{\mathrm{reg}}\|\mathbf{w}\|_2^2$ across $73$ Fibonacci-sphere control points inside a $0.50\,\mathrm{m}$-diameter bubble centered $0.90\,\mathrm{m}$ beneath the $16\times 16$ canopy yields \textbf{$-29.80\,\mathrm{dB}$} mean attenuation across $150\text{--}500\,\mathrm{Hz}$ ($-37.01\,\mathrm{dB}$ at $150\,\mathrm{Hz}$, $-26.28\,\mathrm{dB}$ at $400\,\mathrm{Hz}$ in Figure~\ref{fig:t18-1}(b)), compared to $+47.69\,\mathrm{dB}$ constructive interference for an uncalibrated constant-phase array. Candidly, above the spatial diffraction ceiling $f_{\mathrm{diff}} = c_{\mathrm{air}}/(2R_{\mathrm{bubble}}) = 686\,\mathrm{Hz}$ ($2R_{\mathrm{bubble}} > \lambda$), bubble cancellation rolls off monotonically ($-15.23\,\mathrm{dB}$ at $750\,\mathrm{Hz}$, $-10.40\,\mathrm{dB}$ at $950\,\mathrm{Hz}$, and \textbf{$-4.20\,\mathrm{dB}$} at $1200\,\mathrm{Hz}$), demarcating the boundary where passive Kovacic--SUSY absorption must supplement active holography.
+
+\subsection{40 kHz Ultrasonic Tactile Focus and Q11 \texttt{MUSCL-KT} Shock Audit}
+
+Phase-conjugate focusing of a $16\times 16$ array of $40\,\mathrm{kHz}$ piston emitters ($10\,\mathrm{mm}$ pitch, $p_{0,1\mathrm{m}}=4.85\,\mathrm{Pa\cdot m}$) onto $z_f=160\,\mathrm{mm}$ produces a peak acoustic pressure $P_{\mathrm{peak}}=5857\,\mathrm{Pa}$ ($166.3\,\mathrm{dB}$ SPL, $P_{\mathrm{rad,max}}=241.85\,\mathrm{Pa}$, $\mathrm{FWHM}=11.0\,\mathrm{mm}$) and \textbf{$19.26\,\mathrm{mN}$} integrated tactile force on a $20\times 20\,\mathrm{mm}$ fingertip patch ($21.88\,\mathrm{mN}$ full-plane, Figure~\ref{fig:t18-1}(c))~\cite{Carter2013Ultrahaptics}.
+
+To verify shock-free propagation, we import \texttt{MUSCLKTHyperbolicSolver} directly from Track~11~\cite{PaperQ11,KurganovTadmor2000} and integrate the conservative spherical/planar nonlinear Euler acoustics in air ($\beta_{\mathrm{nl}}=(\gamma+1)/2=1.20$) from the array face to the $r_{\mathrm{waist}}=5.5\,\mathrm{mm}$ focal waist. As Table~\ref{tab:t18-1-muscl} and Figure~\ref{fig:t18-1}(d) show, geometric spherical convergence keeps the Goldberg nonlinearity parameter $\sigma_{\mathrm{nl,sph}}=0.673 < 1$ at $M_{a,\mathrm{focus}}=0.0413$, yielding a smooth shock-free focal waveform (\texttt{steepening\_index = 1.340}, harmonic distortion $1.12\%$, $\mathrm{TVD\ ratio}=1.000$). By contrast, a planar beam at the identical Mach number ($\sigma_{\mathrm{nl,planar}}=5.609$) and a $3.5\times$ overdriven spherical beam ($M_{a,\mathrm{focus}}=0.1445$) steepen into N-wave acoustic shocks (\texttt{steepening\_index = 2.058} and \texttt{1.906}).
+
+\begin{table}[ht]
+\centering
+\caption{Q11 \texttt{MUSCLKTHyperbolicSolver} nonlinear 40 kHz shock audit ($\beta_{\mathrm{nl}}=1.20$).}
+\label{tab:t18-1-muscl}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccc}
+\toprule
+Trajectory Case & $M_{a,\mathrm{focus}}$ & $\sigma_{\mathrm{nl}}$ & Steepening Index & Harm.\ Distortion & Status \\
+\midrule
+SYS-18 Converging ($19.26\,\mathrm{mN}$) & $0.0413$ & $0.673$ & $1.340$ & $1.12\%$ & \textbf{PASS (Shock-Free)} \\
+Planar Falsification (same $M_a$)        & $0.0413$ & $5.609$ & $2.058$ & $9.62\%$ & \textbf{FAIL (N-Wave Shock)} \\
+Overdriven Converging ($3.5\times$)     & $0.1445$ & $2.356$ & $1.906$ & $5.05\%$ & \textbf{FAIL (N-Wave Shock)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_t18_1_holographic_quiet_haptics_muscl.png}
+  \caption{\textbf{(a)} Kovacic--SUSY $\nu=1$ coiled-space metasurface reflectance ($-94.73\,\mathrm{dB}$ at $700\,\mathrm{Hz}$) vs.\ equal-area tent and step baselines. \textbf{(b)} $16\times 16$ doorless quiet bubble at $400\,\mathrm{Hz}$ ($-26.28\,\mathrm{dB}$; $-29.80\,\mathrm{dB}$ mean $150\text{--}500\,\mathrm{Hz}$) and $686\,\mathrm{Hz}$ diffraction limit. \textbf{(c)} $40\,\mathrm{kHz}$ focal radiation pressure ($19.26\,\mathrm{mN}$ on $20\times 20\,\mathrm{mm}$ patch). \textbf{(d)} Q11 \texttt{MUSCLKTHyperbolicSolver} shock-free converging pulse vs.\ planar N-wave shock falsification.}
+  \label{fig:t18-1}
+\end{figure}
+
+%======================================================================
+\section{Subsystem B: Zero-Power $A_3$ Bistable and Topological Chern Seismic Barrier}
+\label{sec:subB}
+%======================================================================
+
+\subsection{Perimeter Architecture, $A_3$ Bistable Tuning, and Rayleigh Mechanics}
+
+Figure~\ref{fig:tikz-seismic-barrier} depicts the field-scale SYS-18 seismic perimeter around a $40\times 25\,\mathrm{m}$ school or hospital foundation ($130\,\mathrm{m}$ perimeter) embedded in urban alluvium ($v_s=250\,\mathrm{m/s}$, $\nu_p=0.30$, $v_R=231.9\,\mathrm{m/s}$, $\rho_{\mathrm{soil}}=1850\,\mathrm{kg/m}^3$, $\lambda_R=46.38\,\mathrm{m}$ at $5\,\mathrm{Hz}$). Seven \texttt{SymPy} identities in \texttt{t18\_2} verify with zero residual the $A_3$ spinodal force $F_{\mathrm{spin}}=\frac{2}{3\sqrt{3}}k_{\mathrm{eff}}\sqrt{k_{\mathrm{eff}}/k_3}$, tangent stiffness $2k_{\mathrm{eff}}$, $\delta F^{3/2}$ fold barrier, Poisson Rayleigh secular root $\xi^2=2-2/\sqrt{3}$, negative-density metamaterial bandgap edge $\omega_r\sqrt{1+\rho_r/\rho_0}$, and Dirac half-Chern integral $\frac{1}{2}\operatorname{sgn}(m)$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.9cm,
+    sbox/.style={draw, rounded corners=4pt, line width=1.1pt, align=center, inner sep=6pt, font=\footnotesize},
+    every node/.style={font=\footnotesize}
+  ]
+  % Incident Seismic Wave
+  \node[sbox, draw=wekkRed, fill=wekkRed!8, minimum width=3.1cm] (rayleigh)
+    {\textbf{Incident Rayleigh}\\Surface Waves\\$2\text{--}15\,\mathrm{Hz}$\\($v_R=231.9\,\mathrm{m/s}$)};
+
+  % 6-Row Topological Chern Perimeter Cloak
+  \node[sbox, right=0.95cm of rayleigh, draw=wekkBlue, fill=wekkBlue!7, minimum width=5.6cm, minimum height=2.3cm] (cloak)
+    {\textbf{6-Row $q=7$ Topological Chern Perimeter}\\
+     FHS $|c_1|=1.000$ ($E_{\mathrm{tb}}=-1.60$ bandgap)\\[2pt]
+     \textbf{$A_3$ Bistable Modules ($0.00\,\mathrm{W}$ hold)}\\
+     $m_{\mathrm{res}}=180\,\mathrm{kg}$, $F_{\mathrm{spin}}=393.9\,\mathrm{N}$, $\pm 18\,\mathrm{mm}$\\
+     State~1: $4.0\,\mathrm{Hz}$ ($4.0\text{--}5.29\,\mathrm{Hz}$)\\
+     State~0: $11.2\,\mathrm{Hz}$ ($11.2\text{--}14.82\,\mathrm{Hz}$)};
+
+  % Protected Hospital / School Foundation
+  \node[sbox, right=1.55cm of cloak, draw=wekkGreen, fill=wekkGreen!10, minimum width=4.6cm, minimum height=2.3cm] (building)
+    {\textbf{Protected School / Hospital}\\($40\times 25\,\mathrm{m}$, $130\,\mathrm{m}$ perimeter)\\[2pt]
+     Clean $2\text{--}15\,\mathrm{Hz}$: \textbf{$-34.75\,\mathrm{dB}$}\\
+     \textbf{3 Damaged Pillars}: \textbf{$-30.97\,\mathrm{dB}$}\\
+     Cost: $\$54.6\mathrm{k}$ vs.\ $\$420\mathrm{k}$ base isol.};
+
+  % Top & Bottom Chiral Edge Detour Channels
+  \node[sbox, above=0.65cm of cloak, draw=wekkPurple, fill=wekkPurple!8, minimum width=5.6cm] (chiral)
+    {\textbf{Chiral Edge Deflection + Defect Immunity}\\Detours cleanly around $3$ damaged pillars (vs.\ $-2.94\,\mathrm{dB}$ trivial $C=0$)};
+
+  % Arrows
+  \draw[-{Stealth[length=2.4mm]}, very thick, color=wekkRed] (rayleigh.east) -- (cloak.west);
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkPurple] (cloak.north) -- (chiral.south);
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkPurple, dashed] (chiral.east) -| node[above=2pt, pos=0.35, font=\scriptsize] {Dissipated outside core} (building.north);
+  \draw[-{Stealth[length=2.4mm]}, thick, color=wekkGreen, dotted] (cloak.east) -- node[above=3pt, font=\scriptsize] {$-34.8\,\mathrm{dB}$} (building.west);
+\end{tikzpicture}%
+}
+\caption{Native vector architecture of Subsystem~B using relative TikZ positioning: $0.00\,\mathrm{W}$ $A_3$ bistable modules coupled in a $q=7$ topological Chern perimeter cloak ($|c_1|=1.000$) deflect $2\text{--}15\,\mathrm{Hz}$ Rayleigh waves around damaged boundary pillars.}
+\label{fig:tikz-seismic-barrier}
+\end{figure}
+
+Each $180\,\mathrm{kg}$ resonant unit is suspended on $0.65\,\mathrm{m}$ buckled $A_3$ spring-steel arches ($\pm 18.0\,\mathrm{mm}$ stroke, $F_{\mathrm{spin}}=393.86\,\mathrm{N}$, $\Delta U=4.605\,\mathrm{J}$, Figure~\ref{fig:t18-2}(a)). Confining silicone rebound-arrest damping ($\zeta_{\mathrm{latch}}=0.65$) to $q > 0.20\,q_{\mathrm{eq}}$ ($\zeta_{\mathrm{base}}=0.08$) allows crisp pulse switching ($-18.0\,\mathrm{mm}\to +18.205\,\mathrm{mm}$) between a soft $4.0\,\mathrm{Hz}$ state (negative-density gap $4.0\text{--}5.29\,\mathrm{Hz}$) and a stiff $11.2\,\mathrm{Hz}$ state ($11.2\text{--}14.82\,\mathrm{Hz}$) while holding either state indefinitely at \textbf{$0.00\,\mathrm{W}$} standby power.
+
+\subsection{2D Topological Chern Routing and 3-Pillar Aftershock Immunity}
+
+On a $25\times 25$ Brillouin-zone mesh, the $q=7$ Hofstadter--gyroscopic elastic lattice yields an exact quantized FHS Chern invariant $|c_1| = 1.000000000000$~\cite{FukuiHatsugaiSuzuki2005,Nash2015Gyroscopic} with chiral edge states spanning $E_{\mathrm{tb}}\in[-2.15,-1.05]$ (Figure~\ref{fig:t18-2}(b)). Solving the 2D elastic scattering problem on a $32\times 22$ lattice ($a=3.0\,\mathrm{m}$) across $2\text{--}15\,\mathrm{Hz}$ (Table~\ref{tab:t18-2-seismic}, Figure~\ref{fig:t18-2}(c)--(d)) proves that:
+\begin{enumerate}
+  \item The intact topological-bistable barrier reduces interior foundation vibration by \textbf{$-34.75\,\mathrm{dB}$} mean ($-37.92\,\mathrm{dB}$ at $5\,\mathrm{Hz}$, $-31.19\,\mathrm{dB}$ at $11\,\mathrm{Hz}$).
+  \item Removing \textbf{3 front-facing perimeter pillars} (simulating earthquake/aftershock damage) preserves \textbf{$-30.97\,\mathrm{dB}$} mean attenuation ($-34.00\,\mathrm{dB}$ at $5\,\mathrm{Hz}$) as chiral perimeter modes route energy around the breach.
+  \item By contrast, a trivial ($C=0$) $3$-defect barrier leaks straight into the core (\textbf{$-2.94\,\mathrm{dB}$} mean), and a fixed linear $11.2\,\mathrm{Hz}$ resonator amplifies $5\,\mathrm{Hz}$ sway (\textbf{$+5.13\,\mathrm{dB}$}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{2D seismic barrier attenuation ($2\text{--}15\,\mathrm{Hz}$ Rayleigh waves, $32\times 22$ elastic lattice).}
+\label{tab:t18-2-seismic}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccc}
+\toprule
+Barrier Configuration & Mean ($2\text{--}15\,\mathrm{Hz}$) & At $5.0\,\mathrm{Hz}$ & At $11.0\,\mathrm{Hz}$ & Status \\
+\midrule
+SYS-18 Topo-Bistable Clean ($|c_1|=1$)    & $-34.75\,\mathrm{dB}$ & $-37.92\,\mathrm{dB}$ & $-31.19\,\mathrm{dB}$ & \textbf{PASS} \\
+SYS-18 Topo-Bistable ($3$ Defect Pillars) & $-30.97\,\mathrm{dB}$ & $-34.00\,\mathrm{dB}$ & $-28.04\,\mathrm{dB}$ & \textbf{PASS (Immune)} \\
+Trivial $C=0$ Barrier ($3$ Defect Pillars)& $-2.94\,\mathrm{dB}$  & $-4.13\,\mathrm{dB}$  & $-2.36\,\mathrm{dB}$  & \textbf{FAIL (Leaks)} \\
+Fixed Linear Resonator ($11.2\,\mathrm{Hz}$)& $+3.29\,\mathrm{dB}$  & $+5.13\,\mathrm{dB}$  & $-0.79\,\mathrm{dB}$  & \textbf{FAIL (Narrowband)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_t18_2_seismic_a3_chern_barrier.png}
+  \caption{\textbf{(a)} Zero-power $A_3$ bistable seismic unit potential switching between $4.0\,\mathrm{Hz}$ and $11.2\,\mathrm{Hz}$ ($0.00\,\mathrm{W}$ hold). \textbf{(b)} $q=7$ topological elastic ribbon dispersion with $|c_1|=1.000$ chiral gap. \textbf{(c)} $5\,\mathrm{Hz}$ Rayleigh deflection field with $3$ missing front pillars ($-34.00\,\mathrm{dB}$ core isolation). \textbf{(d)} $2\text{--}15\,\mathrm{Hz}$ attenuation spectra vs.\ trivial $C=0$ and fixed linear falsifications.}
+  \label{fig:t18-2}
+\end{figure}
+
+%======================================================================
+\section{Dual-Tier Bill of Materials: DIY ($<\$180$) and Architectural/Clinical Scale}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:sys18-bom} exports the complete itemized BOM from \texttt{sys18\_bom.csv}. The open-source DIY benchtop kit totals \textbf{$\$164.50$ USD} ($<\$180$), covering the full $16\times 16$ $40\,\mathrm{kHz}$ array, FPGA/MOSFET drivers, 3D-printed Kovacic--SUSY/Webster baffles, quiet-zone audio drivers, $A_3$ bistable spring strips, scaled topological seismic plate, and shaker/ADXL345 instrumentation. At commercial scale, a $1\mathrm{k}$-unit clinical ICU quiet-haptics pod costs \textbf{$\$142.00$} and the field-scale seismic barrier costs \textbf{$\$420.00/\mathrm{m}$} (\textbf{$\$54{,}600$} per $130\,\mathrm{m}$ school or hospital perimeter).
+
+\begin{table}[ht]
+\centering
+\caption{Itemized SYS-18 dual-tier BOM (\texttt{sys18\_bom.csv}): DIY kit ($\$164.50<\$180$), clinical quiet-haptics pod ($\$142.00$), and architectural seismic barrier ($\$420.00/\mathrm{m}$).}
+\label{tab:sys18-bom}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lllr}
+\toprule
+Tier / ID & Component & Engineering Specification & Cost [USD] \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 1: DIY Benchtop Kit (Complete $16\times 16$ Array, Quiet Bubble, Scaled Seismic Rig)}} \\
+\texttt{DIY-01} & $256\times$ $40\,\mathrm{kHz}$ transducers + 2-layer PCB & $16\times 16$ array, $10\,\mathrm{mm}$ pitch ($160\times 160\,\mathrm{mm}$) & $\$68.00$ \\
+\texttt{DIY-02} & MCU/FPGA phase driver + MOSFETs + $15\,\mathrm{V}$ PSU & $256$-ch TC4427 half-bridges ($20\text{--}25\,\mathrm{V}_{\mathrm{pp}}$) & $\$28.50$ \\
+\texttt{DIY-03} & 3D-printed PLA Kovacic--SUSY + $\mathrm{dS}_4$ baffle & Coiled-space $\nu=1$ taper + ventilated ducts ($320\,\mathrm{g}$) & $\$7.50$ \\
+\texttt{DIY-04} & $4\times$ $50\,\mathrm{mm}$ quiet-zone drivers + PAM8403 + mic & $200\text{--}1000\,\mathrm{Hz}$ secondary canopy + error mic & $\$18.00$ \\
+\texttt{DIY-05} & $1095$ spring-steel strips + N52 magnets & $50, 75\,\mu\mathrm{m}$ strips for $A_3$ bistable latches ($0.00\,\mathrm{W}$) & $\$14.50$ \\
+\texttt{DIY-06} & Honeycomb seismic test plate + Ecoflex pads & Scaled $a=45\,\mathrm{mm}$ $|c_1|=1$ topological perimeter & $\$12.00$ \\
+\texttt{DIY-07} & $5\,\mathrm{W}$ bass shaker + ADXL345 accelerometer & Swept tabletop Rayleigh/Lamb test & $\$16.00$ \\
+\multicolumn{3}{r}{\textbf{DIY Total (Passes $<\$180$ Limit):}} & \textbf{\$164.50} \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 2: Clinical / Architectural Quiet-Haptics Pod ($1{,}000$-Unit Scale)}} \\
+\texttt{IND-Q01} & Injection-molded Kovacic--SUSY + $\mathrm{dS}_4$ canopy & $1.2\times 1.2\,\mathrm{m}$ fire-rated PC/ABS open-airflow tile & $\$38.00$ \\
+\texttt{IND-Q02} & $256$-ch bistable-latched hybrid emitter PCB & Dual-mode audible/ultrasonic array + $A_3$ latches & $\$64.00$ \\
+\texttt{IND-Q03} & Embedded DSP + $8$-mic MEMS ring + Class-D amps & Real-time Tikhonov holography + shock-free limiter & $\$40.00$ \\
+\multicolumn{3}{r}{\textbf{Clinical Pod Total ($130.3\times$ cheaper than $\$18.5\mathrm{k}$ ICU retrofit):}} & \textbf{\$142.00} \\
+\midrule
+\multicolumn{4}{l}{\textit{Tier 3: Architectural Zero-Power Seismic Foundation Barrier (per Linear Meter)}} \\
+\texttt{IND-S01} & Precast steel-concrete mass + HDPE trench sleeve & $180\,\mathrm{kg/m}$ resonant unit ($4.0\leftrightarrow 11.2\,\mathrm{Hz}$) & $\$165.00$ \\
+\texttt{IND-S02} & Stamped spring-steel $A_3$ arch cluster + EPDM stops & Galvanized $1095/5160$ arches ($0.00\,\mathrm{W}$ static hold) & $\$145.00$ \\
+\texttt{IND-S03} & Topological perimeter coupling tie-beams & Enforces $|c_1|=1$ chiral routing around defects & $\$110.00$ \\
+\multicolumn{3}{r}{\textbf{Seismic Barrier Total ($\$54.6\mathrm{k}$ per $130\,\mathrm{m}$ school/hospital):}} & \textbf{\$420.00/m} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, World-Shaping Deployment, and Honest Limits}
+\label{sec:impact}
+%======================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_t18_3_bom_and_societal_impact.png}
+  \caption{\textbf{(a)} Itemized DIY benchtop BOM totaling $\$164.50 < \$180$. \textbf{(b)} Log-scale deployment cost comparing SYS-18 clinical pods ($\$142.00$) and $130\,\mathrm{m}$ school/hospital seismic barriers ($\$54.6\mathrm{k}$) against conventional ICU soundproof retrofits ($\$18.5\mathrm{k}$) and base isolation ($\$420\mathrm{k}$).}
+  \label{fig:t18-3-impact}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{ICU Sleep, Delirium Reduction, and Healing:} Hospital ICU alarm and HVAC peaks routinely reach $68\,\mathrm{dBA}$, driving sleep fragmentation and delirium well above the WHO $45\,\mathrm{dBA}$ nighttime threshold~\cite{WHO2018Noise,Elliott2012ANC}. Physical doors impede emergency visibility and infection-control airflow. SYS-18's doorless $-29.80\,\mathrm{dB}$ holographic canopy drops $68.0\,\mathrm{dBA}$ peaks to \textbf{$38.2\,\mathrm{dBA}$} across $150\text{--}500\,\mathrm{Hz}$ at \textbf{$\$142.00$} per bed ($130.3\times$ cheaper than $\$18{,}500$ architectural door isolation retrofits, Figure~\ref{fig:t18-3-impact}(b)).
+  \item \textbf{Sterile Touchless Surgical Controls \& Assistive Mid-Air Braille:} The co-located $40\,\mathrm{kHz}$ shock-free focus ($19.26\,\mathrm{mN}$, $11.0\,\mathrm{mm}$ FWHM, $9.6\times$ above the $\sim 2\,\mathrm{mN}$ human fingertip detection threshold) enables sterile, glove-free intraoperative gesture confirmation and dynamic refreshable mid-air Braille dot patterns without mechanical wear or $>\$3{,}500$ piezoelectric pins.
+  \item \textbf{Urban \& eVTOL Acoustic Mitigation:} Pairing the $-94.73\,\mathrm{dB}$ Kovacic--SUSY coiled-space liner with open-air $\mathrm{dS}_4$ Webster ventilated baffles and holographic canopies attenuates low-frequency urban traffic and electric vertical takeoff and landing (eVTOL) rotor harmonics ($150\text{--}700\,\mathrm{Hz}$) on balconies and classrooms without sealing natural ventilation.
+  \item \textbf{Earthquake-Resilient Schools and Hospitals:} Protecting a $40\times 25\,\mathrm{m}$ ($130\,\mathrm{m}$ perimeter) rural school or clinic with SYS-18's zero-power bistable topological barrier costs \textbf{$\$54{,}600$} versus $\$420{,}000$ for conventional elastomeric base-isolation retrofits (saving \textbf{$\$365{,}400$} per facility), requires $0.00\,\mathrm{W}$ grid power during blackouts, and preserves $-30.97\,\mathrm{dB}$ protection even after $3$ perimeter pillars fail during aftershocks~\cite{Brule2014Seismic}.
+  \item \textbf{Honest Diffraction, Viscothermal, and Seismic Limits:} We explicitly fence four physical boundaries: (i) the $0.50\,\mathrm{m}$ active quiet bubble hits its fundamental diffraction ceiling at $f_{\mathrm{diff}}=686\,\mathrm{Hz}$ ($2R_{\mathrm{bubble}}=\lambda$), degrading to $-4.20\,\mathrm{dB}$ at $1200\,\mathrm{Hz}$ unless backed by passive Kovacic--SUSY absorbers; (ii) $40\,\mathrm{kHz}$ ultrasonic air absorption ($\sim 1.3\,\mathrm{dB/m}$ at $50\%$ RH) plus the $M_a < 0.05$ shock-free bound limits practical tactile throw to $\sim 0.15\text{--}0.45\,\mathrm{m}$; (iii) sub-$5\,\mathrm{mm}$ coiled-space acoustic ducts incur viscothermal Stokes boundary-layer attenuation ($\delta_v=\sqrt{2\nu_{\mathrm{kin}}/\omega}$); and (iv) the seismic barrier deflects $2\text{--}15\,\mathrm{Hz}$ Rayleigh surface waves and does not protect against deep near-vertical body shear waves or soil liquefaction.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+SYS-18 demonstrates that Kovacic--SUSY impedance matching, $\mathrm{dS}_4$ Webster acoustics, Whitney $A_3$ bistable latches, $q=7$ topological Chern edge routing, and Q11's \texttt{MUSCLKTHyperbolicSolver} unite into a reproducible wave-control architecture: $-29.80\,\mathrm{dB}$ doorless quiet bubbles, $19.26\,\mathrm{mN}$ shock-free $40\,\mathrm{kHz}$ mid-air haptics, and $-34.75\,\mathrm{dB}$ ($-30.97\,\mathrm{dB}$ 3-defect) zero-power seismic barriers, anchored by an open-source $\$164.50$ DIY bench kit.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

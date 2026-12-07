@@ -1,0 +1,6 @@
+element_type,quadrature_order,lbb_stable,max_detF_err,max_spurious_pressure_kPa,P_crit_3D_kPa,spurious_to_Pcrit_ratio,empirical_singularity_slope_beta,q_max_integrable,q_crit_3_threshold,passes_sobolev_piola_9_4,cavitation_artifact_warning,diagnostic_status
+P1_T4_disp,1,False,44.35313971950686,1508006.7504632336,85.0,17741.25588780275,0.7227642604666241,4.150730970099668,2.25,False,True,FAIL (Volumetric locking + spurious hydrostatic cavitation spike)
+H8_1pt_reduced,1,False,34.18631433969638,139614.8025059612,85.0,1642.527088305426,0.7975170532290556,3.7616750486442165,2.25,False,True,FAIL (Illegal 1-pt quadrature: spurious hourglass cavitation)
+H8_8pt_full_disp,2,False,6.039613253960852e-14,32745.3636657493,85.0,385.2395725382271,0.6376893840552847,4.704484777403655,2.25,False,True,FAIL (Volumetric locking + spurious hydrostatic cavitation spike)
+P2_T10_disp,2,False,2.864375403532904e-14,338.73835467447793,85.0,3.9851571138173876,0.7556984369918278,3.969837508122889,2.25,False,True,WARN (Pure displacement P2: unstabilized near J=1 singularity)
+Q2_P1_mixed_LBB,3,True,3.597122599785507e-14,1.2230216839270724e-12,85.0,1.4388490399142028e-14,0.803426262610769,3.734007885492028,2.25,True,False,"PASS (LBB-stable, q > 9/4 Sobolev-Piola safe)"

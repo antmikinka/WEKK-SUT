@@ -1,0 +1,19 @@
+tier,subsystem,item_id,component,spec,qty,unit_cost_usd,ext_cost_usd,notes
+DIY_Tabletop_SYS14,Tile_Memory_Harvester,DIY-01,1095 Spring-steel feeler ribbon assortment,"50, 60, 75, 100 um x 6 mm strips (4-bit arches + harvester)",1,14.0,14.0,38x below yield strain; >1e5 cycle endurance
+DIY_Tabletop_SYS14,Tile_Webster_Acoustic,DIY-02,3D-printed PLA tile frame & folded dS4 Webster core,"120x120x28 mm, 2-pass serpentine sinh channels (180 g PLA)",1,4.5,4.5,Fits 220 mm FDM bed; f_cut = 343.0 Hz
+DIY_Tabletop_SYS14,Tile_Memory_Harvester,DIY-03,N52 NdFeB magnet kit (proof masses + harvester),4x 4x2 mm proof magnets + 2x 8x4 mm harvester magnet (8 g),1,8.0,8.0,Sets 2g/4g/8g/16g thresholds & 0.85 N/A coil coupling
+DIY_Tabletop_SYS14,Tile_RF_Power,DIY-04,1000-turn 38 AWG pickup coil + Schottky + 470 uF cap,"120 Ohm coil, BAT54S bridge, low-leakage tantalum bank",1,11.5,11.5,Zero electrochemical batteries; 225 uJ/burst
+DIY_Tabletop_SYS14,Tile_RF_Power,DIY-05,4x Micro-reed switches + ultra-low-power BLE/433MHz beacon,Passive 0-W bit readout + 0 dBm sub-GHz/BLE TX module,1,16.5,16.5,Burst cadence ~0.16 s at 1g / ~1.05 s at 0.35g
+DIY_Tabletop_SYS14,Soft_Gripper,DIY-06,Ecoflex 00-30 & Dragon Skin 10 NV trial kit,mu=34 kPa (surgical) & 75 kPa (prosthetic) + latch pads,1,36.0,36.0,Castable 2-finger Miura-ori fingers + rebound dampers
+DIY_Tabletop_SYS14,Soft_Gripper,DIY-07,3D-printed Miura-ori split mold + 0.3 mm PET stiffeners,"h/w_c = 0.333 (< 0.6095 crit), 6 pleats/finger",1,6.0,6.0,Enforces SM_cav >= 1.98 across full grip stroke
+DIY_Tabletop_SYS14,Soft_Gripper,DIY-08,60 mL syringe + silicone tubing + pressure/vacuum gauge,"-100 to +150 kPa dial gauge, Luer tees",1,18.5,18.5,Manual pneumatic actuation & release verification
+DIY_Tabletop_SYS14,Test_Rig,DIY-09,50 mm 5 W shaker exciter + PAM8403 amp + M3/M4 hardware,12-56 Hz broadband drive + fine pre-compression screws,1,16.0,16.0,Tabletop vibration & shock calibration fixture
+Industrial_Tile_10k,Tile_Memory_Harvester,IND-T01,Progressive-die stamped 1095/301 spring array,Integrated 4-bit graded arches + broadband harvester strip,1,1.85,1.85,10k-unit reel stamping; precision cam pre-compression
+Industrial_Tile_10k,Tile_Webster_Acoustic,IND-T02,Injection-molded GF-PP/ABS tile + folded dS4 channels,120x120x28 mm snap-fit clamshell with 4 Webster ducts,1,2.4,2.4,Amortized 2-cavity steel mold over 10k tiles
+Industrial_Tile_10k,Tile_Elastomer,IND-T03,Overmolded silicone latch damper pads + IP67 seal,Shore 00-30 rebound-arrest cushions + perimeter gasket,1,0.85,0.85,Prevents >5x shock rebound unlatching
+Industrial_Tile_10k,Tile_Sensors,IND-T04,Bonded NdFeB magnets + 4x SMD micro-reed/Hall sensors,Passive non-volatile state sensing (0 W standby),1,2.1,2.1,Polled only during RF wake window
+Industrial_Tile_10k,Tile_RF_Power,IND-T05,Planar PCB coil + nanopower PMIC + 470 uF supercap,"BQ25570-class cold-start boost, zero batteries",1,3.35,3.35,20+ year maintenance-free deployment life
+Industrial_Tile_10k,Tile_RF_Power,IND-T06,Sub-GHz / BLE SoC + PCB antenna + automated RF test,"STM32WL/nRF52 class, conformal coated",1,2.65,2.65,Total industrial tile = $13.20 < $15.00
+Industrial_Gripper_10k,Soft_Gripper,IND-G01,LSR injection-overmolded Miura-ori 2-finger bellows,"Medical-grade silicone (h/w_c=0.333), PA12 inserts",1,8.4,8.4,LBB Q2-P1 verified; cavitation-proof to >1e5 cycles
+Industrial_Gripper_10k,Soft_Gripper,IND-G02,Injection-molded palm manifold + A3 overload fuse,Quick-swap bayonet wrist + mechanical relief valve,1,4.2,4.2,Protects hinge from external impact spikes
+Industrial_Gripper_10k,Soft_Gripper,IND-G03,Micro-diaphragm pneumatic pump + solenoid + P-sensor,"0-75 kPa closed-loop drive, 6 V Li-ion/USB-C pack",1,14.8,14.8,Total industrial gripper = $27.40 vs $5k-$30k hands

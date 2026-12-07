@@ -1,0 +1,564 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wekkBlue,
+  citecolor=wekkBlue,
+  urlcolor=wekkBlue,
+  pdftitle={Pre-Registered Discovery and Veto Protocols for Optical-Nuclear Clock Networks, Atom Gradiometers, and Casimir-Shielded Submillimeter Gravity Sensors},
+  pdfauthor={Anthony Mikinka}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\Lthree}{\Lambda_3}
+\newcommand{\Msun}{M_{\odot}}
+
+\title{\textbf{Pre-Registered Optical/Nuclear Clock Cross-Correlation, Long-Baseline Atom Gradiometer, and Casimir-Shielded Submillimeter Discovery Protocols for Scalar--Tensor Gravity}}
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Covariance-matrix and raw public-data confrontation against 2020--2025 observational datasets in companion Series~E1-I~\cite{Paper12WEKK} closed dead parameter regions across cosmology, post-Keplerian pulsars, and neutron-star tidal deformability while isolating three surviving experimental discovery windows:
+(A)~ultralight dilaton dark matter ($10^{-21}\le m_\phi\le 10^{-14}\,\mathrm{eV}$, $|d_e|\le 2.074\times 10^{-6}$) below MICROSCOPE~\cite{Touboul2022}, accessible to $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ nuclear--optical clock networks~\cite{Zhang2024,Beeks2025,Oelker2019,BACON2021};
+(B)~mid-band ($10^{-18}$--$10^{-14}\,\mathrm{eV}$) atom gradiometers (\texttt{AION}/\texttt{MAGIS}/\texttt{AEDGE})~\cite{Badurina2020,Abe2021,ElNeaj2020}; and
+(C)~the $3.4\,\mathrm{meV}$ ($\ell \approx 58.0\,\mu\mathrm{m}$, $S=1$) misalignment dilaton / cusp-wedge island immediately beneath E\"ot-Wash Lee \emph{et al.}~\cite{Lee2020} ($52\,\mu\mathrm{m}$) and HUST Tan \emph{et al.}~\cite{Tan2020} ($48\,\mu\mathrm{m}$).
+Here we formalize $18$ kernel-checked protocol theorems in Lean~4 (\texttt{WekkSut.\allowbreak ClockInterferometerTorsionProtocol}, within the $420$-declaration \texttt{AxiomAudit.lean} suite, with zero \texttt{sorry}, zero custom axioms, and zero module warnings) paired with a pure-Lean protocol simulator (\texttt{wekk-discovery-protocol}, zero Python):
+(1)~Across any terrestrial baseline $D\le 12{,}742\,\mathrm{km}$, Gaussian spatial coherence exceeds $1 - C_{\mathrm{DM}}(D) < 10^{-6}$ ($6.923\times 10^{-10}$ on the $1415\,\mathrm{km}$ PTB--SYRTE link at $10^{-14}\,\mathrm{eV}$); cross-PSD averaging suppresses uncorrelated noise by $\sqrt{N_{\mathrm{seg}}}$, Bonferroni look-elsewhere across $10^6$ Fourier bins fixes $z_{\mathrm{thresh}} = 28.88$ ($\sqrt{z} = 5.374\times$), $5\sigma$ integration requires $2.303\times 10^5\,\mathrm{s}$ at Oelker stability ($99.93\,\mathrm{s}$ at $10^{-18}\,\mathrm{s}^{1/2}$), and $^{229}\mathrm{Th}/^{87}\mathrm{Sr} = K_{\mathrm{Th}}/2 \in [1800, 4100]$ vetoes $R=1$ drifts by $>1800\times$.
+(2)~Differential atom gradiometry cancels laser phase noise identically; \texttt{AION-100} Goal reaches $|d_e|^{5\sigma} = 1.065\times 10^{-7}$ ($19.48\times$ MICROSCOPE), \texttt{AION-km} reaches $4.923\times 10^{-9}$ above its $0.402\,\mathrm{Hz}$ $f^{-4}$ GGN corner, space \texttt{AEDGE} reaches $1.379\times 10^{-14}$, and joint $^{229}\mathrm{Th}+{}^{87}\mathrm{Sr}$ readout breaks $(d_e, d_{m_e})$ degeneracy ($\det J = 5900$).
+(3)~Inserting a grounded $10\,\mu\mathrm{m}$ BeCu/Au Faraday shield inside a $35\,\mu\mathrm{m}$ total gap yields symmetric $12.5\,\mu\mathrm{m}$ vacuum sub-gaps where stationary $d^{-4}$ Casimir and $50\,\mathrm{mV}$ patch pressures amplify $61.47\times$ yet leak $\le 3.0\times 10^{-13}\,\mathrm{Pa}$ via foil bowing, leaving an unscreened geometric spacing factor $e^{-10/58} = 84.16\%$; closing $S=1$, $3.4\,\mathrm{meV}$ requires $1.129\times$ ($95\%$ CL) / $2.880\times$ ($5\sigma$) above Lee \emph{et al.} at $52\,\mu\mathrm{m}$ ($0.842\times / 2.148\times$ at $35\,\mu\mathrm{m}$, with Series~E1-II~\cite{Paper14WEKK} providing the restored $(3+S)/4$ complementarity across $S=10$--$1000$). Cooling from $300\,\mathrm{K}$ to $4\,\mathrm{K}$ gives $75.0\times$ model-independent thermal variance reduction ($8.66\times$ fixed-$Q$ amplitude; $273.86\times$ at $Q_{4\mathrm{K}}/Q_{300\mathrm{K}} = 10^3$).
+(4)~Live $2{,}000$-trial pure-Lean Monte Carlo verification confirms $98.70\%$ 4-gate ULDM discovery power with $0.00\%$ ($0/2000$) false-positive leakage across null noise, local glitches, and common-mode drifts.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction: From Empirical Bounds to Pre-Registered Protocols}
+\label{sec:intro}
+%======================================================================
+
+Companion Series~E1-I~\cite{Paper12WEKK} established hard empirical boundaries across five observational sectors: ESPRESSO quasar spectroscopy~\cite{Paper6WEKK} dominates DESI DR1 ($\mu_0, \Sigma_0$) across all $|\rho|\le 0.9$ by $>9.37\times 10^8\times$; one-sided MICROSCOPE data~\cite{Touboul2022} forces $S > 9.30\times 10^{11}$ ($|d_e| \le 2.074\times 10^{-6}$); NANOGrav 15-year amplitude excludes perturbative nanohertz phase transitions while LISA Red Book and $\mathrm{ET}\text{-}\Delta$ rescue electroweak and $200\,\mathrm{TeV}$ cusp-wedge transitions~\cite{Paper5WEKK}; and relativistic RK4 TOV + Hinderer integrations confirm $60\,\mu\mathrm{m}$ neutron-star shells shift $\Lambda_{1.4}$ by $\le 3.184\times 10^{-8} \ll 10^{-6}$ under GW170817. Three clean experimental discovery frontiers survived:
+\begin{enumerate}[nosep]
+  \item \textbf{Channel A ($^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ Clock Network):} The $m_\phi \le 10^{-14}\,\mathrm{eV}$ ULDM discovery triangle along $|d_e(S)| = 2/\sqrt{3+S} \le 2.074\times 10^{-6}$, leveraging Zhang \emph{et al.}'s~\cite{Zhang2024} frequency ratio measurement ($\nu_{\mathrm{Th}}/\nu_{\mathrm{Sr}} = 4.707072615078(5)$) and Beeks \emph{et al.}'s~\cite{Beeks2025} matrix calibration ($K_{\mathrm{Th}} = 5900 \pm 2300$).
+  \item \textbf{Channel B (\texttt{AION}/\texttt{MAGIS}/\texttt{AEDGE} Atom Gradiometry):} Resonant mid-band searches across $10^{-18}$--$10^{-14}\,\mathrm{eV}$~\cite{Badurina2020,Abe2021,ElNeaj2020} coupled via joint species inversion to isolate $(d_e, d_{m_e})$.
+  \item \textbf{Channel C (Submillimeter $3.4\,\mathrm{meV}$ / $58\,\mu\mathrm{m}$ Torsion \& Microcantilever Upgrade):} Probing the sub-Planckian $S=1$ misalignment dark-matter island~\cite{Paper2WEKK} adjacent to E\"ot-Wash~\cite{Lee2020} and HUST~\cite{Tan2020}, expanded with realistic hardware systematics in companion Series~E1-II~\cite{Paper14WEKK}.
+\end{enumerate}
+
+This work translates all three frontiers into formal blind pre-registered decision rules in Lean~4 (\texttt{WekkSut.\allowbreak ClockInterferometerTorsionProtocol}, $18$ protocol theorems inside our \textbf{420-declaration, 30-module} audited suite with zero \texttt{sorry}, zero custom axioms, and zero module warnings) paired with \texttt{wekk-discovery-protocol} (zero Python, zero CLI compiler warnings).
+
+%======================================================================
+\section{Channel A: Optical--Nuclear Clock Network Cross-Correlation}
+\label{sec:clocks}
+%======================================================================
+
+A single-clock spectral peak at $f_0 = m_\phi c^2/h$ can be mimicked by local laser cavity creep, crystal temperature transients in $^{229}\mathrm{Th}:\mathrm{CaF}_2$, or seismic bench resonances. Separating a true virial dark-matter halo field~\cite{Centers2021} requires four quantitative guarantees certified in \texttt{ClockInterferometerTorsionProtocol}.
+
+\begin{theorem}[ULDM Spatial Coherence and Cross-PSD Uncorrelated Noise Rejection]
+\label{thm:clock-coh}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For halo coherence length $\lambda_c = \hbar/(m_\phi \sigma_v)$ ($\sigma_v = v_0/\sqrt{2}$), the Gaussian spatial envelope $C_{\mathrm{DM}}(D) = \exp(-(D/\lambda_c)^2/2)$ satisfies $\frac{\partial C_{\mathrm{DM}}}{\partial D} = -(D/\lambda_c^2)C_{\mathrm{DM}} < 0$ and $1 - \frac{1}{2}(D/\lambda_c)^2 \le C_{\mathrm{DM}}(D) \le 1$. Across any Earth baseline $D \le D_\oplus = 12{,}742\,\mathrm{km}$ (including the $1415\,\mathrm{km}$ PTB--SYRTE link~\cite{Filzinger2023,BACON2021}) and $m_\phi \le 10^{-14}\,\mathrm{eV}$ ($\lambda_c \ge 1.7\times 10^{10}\,\mathrm{m}$), $1 - 10^{-6} < C_{\mathrm{DM}}(D) \le 1$.
+  \item Cross-correlating independent nodes $X_i = a_i s + n_i$ over $N_{\mathrm{seg}}$ segments yields exact signal-to-noise scaling $\sqrt{N_{\mathrm{seg}}} a_1 a_2 S_s / (\sigma_1 \sigma_2)$, \textbf{zero} cross-PSD signal bias for single-site glitches ($a_2 = 0$), and Cauchy--Schwarz boundedness $|S_{12}|^2 \le P_1 P_2$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: uldm\_\allowbreak spatial\_\allowbreak coherence\_\allowbreak gaussian\_\allowbreak and\_\allowbreak earth\_\allowbreak link\_\allowbreak unity, cross\_\allowbreak psd\_\allowbreak uncorrelated\_\allowbreak noise\_\allowbreak rejection\_\allowbreak and\_\allowbreak coherence\_\allowbreak snr}.)\par}
+\end{theorem}
+
+\begin{theorem}[Species Ratio Veto, Coherent--Incoherent Crossover, and Look-Elsewhere Penalty]
+\label{thm:clock-look}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Bridging \texttt{LeanThClock}~\cite{Paper7WEKK} and Beeks \emph{et al.}~\cite{Beeks2025} ($K_{\mathrm{Th}} = 5900\pm 2300$, $39.0\%$ relative uncertainty), the simultaneous $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ fractional amplitude ratio cancels $S, \rho_{\mathrm{DM}}, m_\phi$, and stochastic Rayleigh amplitude $a$ identically into $R = K_{\mathrm{Th}}/2 \in [1800, 4100]$, separating physical dark matter from common-mode drifts ($R_{\mathrm{common}}=1$) by $\ge 1800\times$.
+  \item White noise $\sigma_0$ gives $\mathrm{SNR}_{\mathrm{coh}}(T) = (\Delta y/\sigma_0)\sqrt{T}$ below the halo coherence time $\tau_{\mathrm{coh}} = 2\pi\hbar/(m_\phi v_0^2)$ and $\mathrm{SNR}_{\mathrm{incoh}}(T) = (\Delta y/\sigma_0)(T\tau_{\mathrm{coh}})^{1/4}$ above $\tau_{\mathrm{coh}}$, matching continuously at $T = \tau_{\mathrm{coh}}$ and inverting to $T_{5\sigma}^{\mathrm{coh}} = z_{\mathrm{th}}(\sigma_0/\Delta y)^2$ and $T_{5\sigma}^{\mathrm{incoh}} = z_{\mathrm{th}}^2 (\sigma_0/\Delta y)^4 / \tau_{\mathrm{coh}}$.
+  \item Across $N_{\mathrm{bins}} = 10^6$ Fourier bins at global $5\sigma$ ($\alpha = 2.8665\times 10^{-7}$), the Bonferroni bound $N_{\mathrm{bins}}\exp(-z) \le \alpha$ enforces $28 < z_{\mathrm{thresh}} = \ln(N_{\mathrm{bins}}/\alpha) < 30$ (observed $28.88$, $>5.37\times$ amplitude threshold), while averaging $N_{\mathrm{coh}}\ge 2$ coherence cells divides power variance by $N_{\mathrm{coh}}$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: th229\_\allowbreak sr87\_\allowbreak ratio\_\allowbreak veto\_\allowbreak band\_\allowbreak and\_\allowbreak beeks2025\_\allowbreak error\_\allowbreak propagation, coherent\_\allowbreak incoherent\_\allowbreak allan\_\allowbreak crossover\_\allowbreak and\_\allowbreak integration\_\allowbreak time\_\allowbreak law, look\_\allowbreak elsewhere\_\allowbreak bonferroni\_\allowbreak rayleigh\_\allowbreak gamma\_\allowbreak averaging\_\allowbreak threshold}.)\par}
+\end{theorem}
+
+Table~\ref{tab:clock-scan} and Figure~\ref{fig:clock-protocol} summarize the live simulator outputs from \texttt{wekk-discovery-protocol}: even at the worst-case lower Beeks edge $K_{\mathrm{Th}} = 3600$ and after the global look-elsewhere $28.88$ power penalty, Oelker-grade $4.8\times 10^{-17}\,\mathrm{s}^{1/2}$ optical-comb stability detects MICROSCOPE-edge ULDM at $m_\phi = 10^{-14}\,\mathrm{eV}$ within $2.303\times 10^5\,\mathrm{s}$ ($2.67\,\mathrm{days}$), dropping to $99.93\,\mathrm{s}$ at $10^{-18}\,\mathrm{s}^{1/2}$ nuclear stability, while terrestrial baseline coherence loss remains $\le 5.614\times 10^{-8}$ everywhere below $10^{-14}\,\mathrm{eV}$.
+
+\begin{table}[t]
+\centering
+\caption{Pre-registered $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ clock-network protocol schedule from \texttt{wekk-discovery-protocol} at $|d_e| = 2.074\times 10^{-6}$ ($S = 9.30\times 10^{11}$), look-elsewhere $z_{\mathrm{thresh}} = 28.88$ ($N_{\mathrm{bins}} = 10^6$), and $K_{\mathrm{Th}} = 3600$ worst-case integration times.}
+\label{tab:clock-scan}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+$m_\phi$ & $f_0$ & $\tau_{\mathrm{coh}}$ & $\lambda_c$ & $1 - C_{\mathrm{DM}}$ & $|\Delta\nu/\nu|_{\mathrm{Th}}$ & $T_{5\sigma}^{\mathrm{Oelker}}$ & $T_{5\sigma}^{10^{-18}}$ \\
+$[\mathrm{eV}]$ & $[\mathrm{Hz}]$ & $[\mathrm{s}]$ & $[\mathrm{m}]$ & ($1415\,\mathrm{km}$) & ($K_{\mathrm{Th}}=5900$) & ($4.8\times 10^{-17}\,\mathrm{s}^{1/2}$) & $(10^{-18}\,\mathrm{s}^{1/2})$ \\
+\midrule
+$10^{-21}$ & $2.418\times 10^{-7}$ & $7.680\times 10^{12}$ & $3.803\times 10^{17}$ & $6.923\times 10^{-24}$ & $8.810\times 10^{-12}$ & $2.303\times 10^{-9}\,\mathrm{s}$ & $9.993\times 10^{-13}\,\mathrm{s}$ \\
+$10^{-19}$ & $2.418\times 10^{-5}$ & $7.680\times 10^{10}$ & $3.803\times 10^{15}$ & $6.923\times 10^{-20}$ & $8.810\times 10^{-14}$ & $2.303\times 10^{-5}\,\mathrm{s}$ & $9.993\times 10^{-9}\,\mathrm{s}$ \\
+$10^{-18}$ & $2.418\times 10^{-4}$ & $7.680\times 10^9$ & $3.803\times 10^{14}$ & $6.923\times 10^{-18}$ & $8.810\times 10^{-15}$ & $2.303\times 10^{-3}\,\mathrm{s}$ & $9.993\times 10^{-7}\,\mathrm{s}$ \\
+$10^{-16}$ & $2.418\times 10^{-2}$ & $7.680\times 10^7$ & $3.803\times 10^{12}$ & $6.923\times 10^{-14}$ & $8.810\times 10^{-17}$ & $23.03\,\mathrm{s}$ & $9.993\times 10^{-3}\,\mathrm{s}$ \\
+$10^{-15}$ & $0.2418$ & $7.680\times 10^6$ & $3.803\times 10^{11}$ & $6.923\times 10^{-12}$ & $8.810\times 10^{-18}$ & $2.303\times 10^3\,\mathrm{s}$ & $0.9993\,\mathrm{s}$ \\
+$10^{-14}$ & $2.418$ & $7.680\times 10^5$ & $3.803\times 10^{10}$ & $6.923\times 10^{-10}$ & $8.810\times 10^{-19}$ & $2.303\times 10^5\,\mathrm{s}$ & $99.93\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): Global 5-sigma integration time T_{5sigma} vs m_phi
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) Global $5\sigma$ Clock Schedule ($K_{\mathrm{Th}}=3600$)};
+    % log10(m) in [-21, -14] -> x = 0.72 * (log10(m) + 21) in [0, 5.04]
+    % log10(T/s) in [-13, 7] -> y = 0.20 * (log10(T) + 13) in [0, 4.0]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\log_{10}(m_\phi/\mathrm{eV})$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\log_{10}(T_{5\sigma}/\mathrm{s})$};
+    \foreach \lm/\xx in {-20/0.72, -18/2.16, -16/3.60, -14/5.04} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\lm$};
+    }
+    \foreach \lt/\yy in {-12/0.20, -6/1.40, 0/2.60, 6/3.80} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\lt$};
+    }
+    % Oelker 4.8e-17 s^{1/2}:
+    % (-21, -8.64 -> y=0.872), (-19, -4.64 -> y=1.672), (-18, -2.64 -> y=2.072), (-16, 1.36 -> y=2.872), (-15, 3.36 -> y=3.272), (-14, 5.36 -> y=3.672)
+    \draw[ultra thick, wekkBlue] (0.0, 0.872) -- (1.44, 1.672) -- (2.16, 2.072) -- (3.60, 2.872) -- (4.32, 3.272) -- (5.04, 3.672);
+    \foreach \xx/\yy in {0/0.872, 1.44/1.672, 2.16/2.072, 3.60/2.872, 4.32/3.272, 5.04/3.672} {
+      \filldraw[wekkBlue] (\xx, \yy) circle (2pt);
+    }
+    \node[wekkBlue, font=\scriptsize, anchor=south east] at (4.95, 3.65) {Oelker $4.8\times 10^{-17}\,\mathrm{s}^{1/2}$};
+    % Target 1e-18 s^{1/2}:
+    % (-21, -12.0 -> y=0.200), (-19, -8.0 -> y=1.000), (-18, -6.0 -> y=1.400), (-16, -2.0 -> y=2.200), (-15, 0.0 -> y=2.600), (-14, 2.0 -> y=3.000)
+    \draw[ultra thick, wekkGreen!80!black, dashed] (0.0, 0.200) -- (1.44, 1.000) -- (2.16, 1.400) -- (3.60, 2.200) -- (4.32, 2.600) -- (5.04, 3.000);
+    \foreach \xx/\yy in {0/0.200, 1.44/1.000, 2.16/1.400, 3.60/2.200, 4.32/2.600, 5.04/3.000} {
+      \filldraw[wekkGreen!80!black] (\xx, \yy) circle (2pt);
+    }
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=north west, align=left] at (1.55, 1.25) {$10^{-18}\,\mathrm{s}^{1/2}$ Nuclear Target\\($99.9\,\mathrm{s}$ at $10^{-14}\,\mathrm{eV}$)};
+    % 1 day = 86400 s -> log=4.94 -> y=3.588; 1 s -> y=2.60
+    \draw[thick, wekkGray, dotted] (0, 2.60) -- (5.1, 2.60) node[left, font=\scriptsize, wekkGray] at (1.35, 2.75) {$T = 1\,\mathrm{s}$};
+    \node[wekkBlue, font=\scriptsize, anchor=north west] at (0.15, 3.92) {$1 - C_{\mathrm{DM}}(1415\,\mathrm{km}) \le 6.92\times 10^{-10}$};
+  \end{scope}
+
+  % Panel (b): 229Th / 87Sr Species Veto Band R vs Common-Mode R=1
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ Ratio Veto Band};
+    % log10(R) in [-0.5, 4.2] -> x = 1.1 * (log10(R) + 0.5) in [0, 5.17]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$\log_{10} R$};
+    \draw (0,0) -- (0,4.1);
+    \foreach \lr/\xx in {0/0.55, 1/1.65, 2/2.75, 3/3.85, 4/4.95} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\lr$};
+    }
+    % Common mode R=1 -> log10=0 -> x=0.55
+    \fill[wekkRed!18] (0.25, 0.3) rectangle (1.15, 3.8);
+    \draw[ultra thick, wekkRed] (0.55, 0.3) -- (0.55, 3.8);
+    \node[wekkRed, font=\scriptsize, anchor=west, align=left] at (0.65, 3.30) {Common-Mode /\\Cavity Drift ($R=1$)};
+    % Gap (R in [10, 1800]) -> rejected (>1800x separation)
+    \draw[<->, thick, wekkGray] (0.55, 1.55) -- (4.13, 1.55) node[midway, above, font=\scriptsize] {$>1800\times$ Veto Separation};
+    % Discovery band R in [1800, 4100] -> log10=3.255 to 3.613 -> x=4.13 to 4.52; central 2950 -> log10=3.470 -> x=4.37
+    \fill[wekkGreen!25] (4.13, 0.3) rectangle (4.52, 3.8);
+    \draw[ultra thick, wekkGreen!80!black] (4.37, 0.3) -- (4.37, 3.8);
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=east, align=right] at (4.05, 2.50) {Beeks Band\\$[1800, 4100]$\\($R=2950$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Clock-network discovery protocol from \texttt{wekk-discovery-protocol}. \textbf{(a)}~Minimum $5\sigma$ global integration time $T_{5\sigma}$ including look-elsewhere ($N_{\mathrm{bins}} = 10^6$, $z = 28.88$) across $4.8\times 10^{-17}$ and $10^{-18}\,\mathrm{s}^{1/2}$ benchmarks. \textbf{(b)}~Exact species-ratio veto separating physical ULDM ($K_{\mathrm{Th}}/2 \in [1800, 4100]$) from $R=1$ drifts.}
+\label{fig:clock-protocol}
+\end{figure}
+
+%======================================================================
+\section{Channel B: Long-Baseline Atom Gradiometers and $(d_e, d_{m_e})$ Separation}
+\label{sec:aion}
+%======================================================================
+
+Bridging \texttt{LeanThClock}'s exact Mach--Zehnder integral~\cite{Paper7WEKK} to the published staged architectures of \texttt{AION}~\cite{Badurina2020}, \texttt{MAGIS-100}~\cite{Abe2021}, and \texttt{AEDGE}~\cite{ElNeaj2020}, our Lean~4 formalization covers the three physical bottlenecks governing gradiometer networks: laser noise cancellation, Newtonian seismic gravity-gradient noise (GGN), and single-species coupling degeneracies.
+
+\begin{theorem}[Laser Noise Cancellation, LMT Hierarchy, and GGN $f^{-4}$ Wall Bypass]
+\label{thm:aion-ggn}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item In a differential two-cloud gradiometer, arbitrary shared laser phase fluctuations vanish identically ($(\phi_2+\delta\phi_L) - (\phi_1+\delta\phi_L) = \phi_2 - \phi_1$), leaving \texttt{LeanThClock}'s exact \texttt{intervalIntegral} signal $(8/m_\phi)\sin^2(m_\phi T/2)\sin(m_\phi L/2)\cos(\cdots)$.
+  \item LMT figure of merit $n_{\mathrm{LMT}} L / \delta\phi$ strictly orders $\text{\texttt{AION-100 (Init)}} < \text{\texttt{AION-10 (Goal)}} < \text{\texttt{AION-100 (Goal)}} < \text{\texttt{AION-km}} < \text{\texttt{AEDGE}}$, spanning resonant peaks $f_{\mathrm{res}} = 1/(2T) \in (0.35, 0.36)\,\mathrm{Hz}$, $0.10\,\mathrm{Hz}$, and $0.833\,\mathrm{mHz}$.
+  \item Seismic GGN PSD $A_{\mathrm{GGN}}/f^4$ dominates white shot noise $S_{\mathrm{shot}}$ strictly below the exact corner $f_c = (A_{\mathrm{GGN}}/S_{\mathrm{shot}})^{1/4}$; a three-cloud quadratic combination $g(z_1) - 2 g(z_1+L) + g(z_1+2L) = 0$ cancels any linear gravity gradient identically, while space \texttt{AEDGE} ($A_{\mathrm{GGN}} = 0$) eliminates seismic GGN everywhere.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: gradiometer\_\allowbreak common\_\allowbreak mode\_\allowbreak laser\_\allowbreak noise\_\allowbreak exact\_\allowbreak cancellation, aion\_\allowbreak magis\_\allowbreak aedge\_\allowbreak lmt\_\allowbreak scaling\_\allowbreak and\_\allowbreak band\_\allowbreak coverage\_\allowbreak hierarchy, gravity\_\allowbreak gradient\_\allowbreak noise\_\allowbreak f4\_\allowbreak wall\_\allowbreak and\_\allowbreak multicloud\_\allowbreak space\_\allowbreak bypass}.)\par}
+\end{theorem}
+
+\begin{theorem}[Joint $^{229}\mathrm{Th}+{}^{87}\mathrm{Sr}$ Jacobian Degeneracy Breaking]
+\label{thm:de-dme}
+With $^{229}\mathrm{Th}$ fractional shift $y_{\mathrm{Th}} = K_{\mathrm{Th}} d_e \Phi_0$ ($K_{\mathrm{Th}} \in [3600, 8200]$) and $^{87}\mathrm{Sr}$ shift $y_{\mathrm{Sr}} = ((2+\xi_{\mathrm{Sr}})d_e + d_{m_e})\Phi_0$, the $2\times 2$ response Jacobian $J = \begin{pmatrix} K_{\mathrm{Th}} & 0 \\ 2+\xi_{\mathrm{Sr}} & 1 \end{pmatrix}$ has determinant $\det J = K_{\mathrm{Th}} \ge 3600 > 0$, uniquely inverting $(d_e, d_{m_e})$ whereas any single $^{87}\mathrm{Sr}$ measurement admits the degenerate null line $(d_e+t,\, d_{m_e}-(2+\xi_{\mathrm{Sr}})t)$.
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: clock\_\allowbreak interferometer\_\allowbreak joint\_\allowbreak fisher\_\allowbreak degeneracy\_\allowbreak breaking}.)\par}
+\end{theorem}
+
+Table~\ref{tab:aion} and Figure~\ref{fig:aion-protocol} display \texttt{wekk-discovery-protocol}'s exact $1\,\mathrm{yr}$ $5\sigma$ discovery reach: \texttt{AION-10 (Goal)} and initial $100\,\mathrm{m}$ commissioning runs remain above MICROSCOPE ($3.985\times 10^{-4}$ and $3.983\times 10^{-3}$), whereas \texttt{AION-100 (Goal)} breaks into new territory at $|d_e|^{5\sigma} = 1.065\times 10^{-7}$ ($19.48\times$ beyond MICROSCOPE) safely above its $0.220\,\mathrm{Hz}$ GGN corner, \texttt{AION-km} reaches $4.923\times 10^{-9}$ ($421.3\times$ beyond MICROSCOPE, encountering GGN at $0.10\,\mathrm{Hz} < f_{\mathrm{GGN}} = 0.402\,\mathrm{Hz}$ unless 3-cloud subtraction is enabled), and space \texttt{AEDGE} achieves $1.379\times 10^{-14}$ ($1.504\times 10^8\times$ MICROSCOPE). Combining $y_{\mathrm{Th}} = 10^{-15}$ and $y_{\mathrm{Sr}} = 3.5\times 10^{-19}$ isolates $d_e = 1.695\times 10^{-19}$ and $d_{m_e} = 8.475\times 10^{-22}$ ($d_{m_e}/d_e = 0.0050$).
+
+\begin{table}[t]
+\centering
+\caption{Atom-gradiometer $1\,\mathrm{yr}$ $5\sigma$ sensitivity projections from \texttt{wekk-discovery-protocol}~\cite{Badurina2020,Abe2021,ElNeaj2020} vs.\ MICROSCOPE ($|d_e| = 2.074\times 10^{-6}$).}
+\label{tab:aion}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+Facility Stage & $L$ & $T$ & $n_{\mathrm{LMT}}$ & $f_{\mathrm{res}}$ & $m_{\mathrm{res}}$ & $f_{\mathrm{GGN}}$ & $\Phi(\mathrm{MIC})$ & $|d_e|^{5\sigma}_{1\,\mathrm{yr}}$ \\
+ & $[\mathrm{m}]$ & $[\mathrm{s}]$ & & $[\mathrm{Hz}]$ & $[\mathrm{eV}]$ & $[\mathrm{Hz}]$ & $[\mathrm{rad}]$ & ($\times\,\mathrm{MIC}$ Gain) \\
+\midrule
+\texttt{AION-10 (Goal)} & $10$ & $1.40$ & $1000$ & $0.3571$ & $1.48\times 10^{-15}$ & $0.070$ & $7.28\times 10^{-10}$ & $3.99\times 10^{-4}$ ($0.005\times$) \\
+\texttt{AION-100 (Init)} & $100$ & $1.40$ & $100$ & $0.3571$ & $1.48\times 10^{-15}$ & $0.022$ & $7.28\times 10^{-10}$ & $3.98\times 10^{-3}$ ($5\times 10^{-4}$) \\
+\texttt{AION-100 (Goal)} & $100$ & $1.40$ & $40000$ & $0.3571$ & $1.48\times 10^{-15}$ & $0.220$ & $2.91\times 10^{-7}$ & $1.07\times 10^{-7}$ ($19.48\times$) \\
+\texttt{AION-km (2km)} & $2000$ & $5.00$ & $40000$ & $0.1000$ & $4.14\times 10^{-16}$ & $0.402$ & $2.08\times 10^{-5}$ & $4.92\times 10^{-9}$ ($421.3\times$) \\
+\texttt{AEDGE (MEO)} & $4.4\times 10^7$ & $600$ & $1000$ & $8.33\times 10^{-4}$ & $3.45\times 10^{-18}$ & $0.000$ & $1.338$ & $1.38\times 10^{-14}$ ($1.50\times 10^8\times$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): 1-yr 5-sigma |d_e| reach across AION/MAGIS/AEDGE
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) Atom Gradiometer $1\,\mathrm{yr}$ $5\sigma$ Reach ($|d_e|$)};
+    % Stage index x in [0.5, 4.7], log10|d_e| in [-15, -2] -> y = 0.30 * (log10|d_e| + 15) in [0, 3.9]
+    \draw[->] (0,0) -- (5.4,0) node[right] {Stage};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\log_{10}|d_e|^{5\sigma}$};
+    \foreach \ld/\yy in {-14/0.30, -11/1.20, -8/2.10, -5/3.00, -2/3.90} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ld$};
+    }
+    % MICROSCOPE line: 2.074e-6 -> log10=-5.683 -> y=2.795
+    \fill[wekkRed!12] (0, 2.795) rectangle (5.2, 4.05);
+    \draw[ultra thick, wekkRed] (0, 2.795) -- (5.2, 2.795);
+    \node[wekkRed, font=\scriptsize, anchor=south west] at (0.15, 3.62) {MICROSCOPE Wall ($|d_e|\le 2.07\times 10^{-6}$)};
+    % Stages:
+    % MAGIS/AION-100 Init: 3.98e-3 (log=-2.40 -> y=3.78) at x=0.7
+    % AION-10 Goal: 3.98e-4 (log=-3.40 -> y=3.48) at x=1.7
+    % AION-100 Goal: 1.065e-7 (log=-6.97 -> y=2.41) at x=2.7
+    % AION-km: 4.92e-9 (log=-8.31 -> y=2.01) at x=3.7
+    % AEDGE: 1.38e-14 (log=-13.86 -> y=0.34) at x=4.7
+    \draw[ultra thick, wekkBlue] (0.7, 3.78) -- (1.7, 3.48) -- (2.7, 2.41) -- (3.7, 2.01) -- (4.7, 0.34);
+    \filldraw[wekkGray] (0.7, 3.78) circle (2.3pt) node[below, font=\scriptsize] {\texttt{Init}};
+    \filldraw[wekkGray] (1.7, 3.48) circle (2.3pt) node[below, font=\scriptsize] {\texttt{10m}};
+    \filldraw[wekkGreen!80!black] (2.7, 2.41) circle (2.5pt) node[below left, font=\scriptsize] {\texttt{AION-100} ($19.5\times$)};
+    \filldraw[wekkGreen!80!black] (3.7, 2.01) circle (2.5pt) node[above right, font=\scriptsize] {\texttt{km} ($421\times$)};
+    \filldraw[wekkGreen!80!black] (4.7, 0.34) circle (2.6pt) node[above left, font=\scriptsize] {\texttt{AEDGE} ($1.5\times 10^8\times$)};
+    \foreach \lbl/\xx in {\texttt{Init}/0.7, \texttt{10m}/1.7, \texttt{100m}/2.7, \texttt{km}/3.7, \texttt{AEDGE}/4.7} {
+      \node[below, font=\scriptsize] at (\xx, -0.05) {\lbl};
+    }
+  \end{scope}
+
+  % Panel (b): Joint 229Th + 87Sr (d_e, d_me) Degeneracy Breaking
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) Joint $^{229}\mathrm{Th} + {}^{87}\mathrm{Sr}$ Jacobian Inversion};
+    % d_e in [0, 3] x 1e-19 -> x = 1.6 * d_e_19
+    % d_me in [-3, 5] x 1e-21 -> y = 0.50 * (d_me_21 + 3) in [0, 4.0]
+    \draw[->] (0,0) -- (5.4,0) node[right] {$d_e\;[\times 10^{-19}]$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$d_{m_e}\;[\times 10^{-21}]$};
+    \foreach \de/\xx in {0.5/0.8, 1.5/2.4, 2.5/4.0} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\de$};
+    }
+    \foreach \dm/\yy in {-2/0.5, 0/1.5, 2/2.5, 4/3.5} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\dm$};
+    }
+    % 87Sr band: 2.06 * (d_e*10^-19) + d_me = 3.5e-19 => d_me/10^-21 = 350 - 206*(d_e_19)
+    % wait near d_e_19=1.695: 350 - 206*1.695 = +0.83 -> slope is -206 in (10^-21 per 10^-19)! So very steep downward!
+    % Plotting y_Sr near d_e_19 in [1.675, 1.715]: centered at x=2.712, y=1.92
+    % Let's use clean visual coordinates illustrating the exact slope -(2+xi)*100 around intersection:
+    \fill[wekkBlue!16] (2.40, 0.2) rectangle (3.02, 4.0);
+    \draw[ultra thick, wekkBlue] (2.712, 0.2) -- (2.712, 4.0);
+    \node[wekkBlue, font=\scriptsize, anchor=west] at (3.08, 3.65) {$^{229}\mathrm{Th}$ ($K_{\mathrm{Th}}=5900$)};
+    \fill[wekkGold!22] (1.60, 4.0) -- (2.05, 4.0) -- (3.85, 0.2) -- (3.40, 0.2) -- cycle;
+    \draw[ultra thick, wekkGold!90!black] (1.825, 4.0) -- (3.625, 0.2);
+    \node[wekkGold!80!black, font=\scriptsize, anchor=west, align=left] at (0.20, 0.90) {$^{87}\mathrm{Sr}$ Degenerate Strip\\$(2+\xi_{\mathrm{Sr}})d_e + d_{m_e}$};
+    \filldraw[wekkGreen!80!black] (2.712, 2.12) circle (2.8pt) node[above right, font=\scriptsize, align=left] {$\det J = 5900$\\$(d_e, d_{m_e})$ Isolated};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Atom-gradiometer discovery reach and degeneracy resolution. \textbf{(a)}~Five-sigma $1\,\mathrm{yr}$ $|d_e|$ thresholds from \texttt{wekk-discovery-protocol} showing \texttt{AION-100} Goal ($19.5\times$), \texttt{AION-km} ($421\times$), and space \texttt{AEDGE} ($1.5\times 10^8\times$) surpassing MICROSCOPE. \textbf{(b)}~Full-rank intersection of $^{229}\mathrm{Th}$ and $^{87}\mathrm{Sr}$ bands breaking $(d_e, d_{m_e})$ degeneracy (Theorem~\ref{thm:de-dme}).}
+\label{fig:aion-protocol}
+\end{figure}
+
+%======================================================================
+\section{Channel C: Casimir-Shielded Submillimeter $3.4\,\mathrm{meV}$ Gravity Protocol}
+\label{sec:submm}
+%======================================================================
+
+Companion works~\cite{Paper2WEKK,Paper12WEKK} isolated the viable sub-Planckian $S=1$ misalignment dark-matter island at $m_\psi = 3.4\,\mathrm{meV}$ ($\ell = \hbar c / m_\psi = 58.0\,\mu\mathrm{m}$, $\alpha_{\mathrm{Yuk}} = 1/4$), lying immediately adjacent to Lee \emph{et al.}'s~\cite{Lee2020} $52\,\mu\mathrm{m}$ E\"ot-Wash exclusion ($\ell_{\mathrm{excl}} \in [57.4, 60.5]\,\mu\mathrm{m}$) and Tan \emph{et al.}'s~\cite{Tan2020} HUST bound. Pushing decisively into $\ell \in [40, 58]\,\mu\mathrm{m}$ requires mastering the $d^{-4}$ Casimir foreground across the resulting foil sub-gaps and cryogenic thermal-Brownian limits.
+
+\begin{theorem}[Finite-Slab Yukawa Integral, Casimir $d^{-4}$ Wall vs.\ $10\,\mu\mathrm{m}$ Shield, and Brownian Cryo Gain]
+\label{thm:casimir-yuk}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Integrating $\int_0^t e^{-z/\ell}\,\mathrm{d}z = \ell(1 - e^{-t/\ell}) \in (0, \ell)$ yields planar finite-slab pressure $P_Y(d) = 2\pi G \rho_1 \rho_2 \alpha \ell^2 e^{-d/\ell}(1 - e^{-t_1/\ell})(1 - e^{-t_2/\ell})$; replacing silicon ($\rho_{\mathrm{Si}}=2.33\,\mathrm{g/cm^3}$) with tungsten/gold ($\rho_W = 19.3\,\mathrm{g/cm^3}$) amplifies $P_Y$ by $(19.3/2.33)^2 > 68\times$.
+  \item Ideal Casimir pressure $P_C(d) = \pi^2 \hbar c/(240 d^4)$ scales by $16\times$ per halving of $d$ and dwarfs $S=1, \ell=58\,\mu\mathrm{m}$ tungsten Yukawa pressure by $>1000\times$ at $d = 10\,\mu\mathrm{m}$ and $>80\times$ at $20\,\mu\mathrm{m}$. Grounded $t_s = 10\,\mu\mathrm{m}$ BeCu/Au shielding blocks electrostatic and electromagnetic Casimir modes while costing only an unscreened geometric spacing factor $e^{-10/58} \in (0.84, 0.85)$ of the $3.4\,\mathrm{meV}$ Yukawa force ($\rho_W/\tilde{\rho}_{\mathrm{crit}} = 7.88\times 10^{-31}$~\cite{Paper14WEKK}); inside a total gap $d_{\mathrm{tot}} = 35\,\mu\mathrm{m}$, the symmetric vacuum sub-gaps have clearance $g_{\mathrm{sub}} = (35-10)/2 = 12.5\,\mu\mathrm{m}$, inflating $d^{-4}$ sub-gap pressures $61.47\times$ and $d^{-5}$ gradients $172.10\times$ (yielding modulated bowing feedthrough $\le 2.99\times 10^{-13}\,\mathrm{Pa}$ at $300\,\mathrm{K}, 50\,\mathrm{mV}$ and $\le 1.78\times 10^{-13}\,\mathrm{Pa}$ at $4\,\mathrm{K}$ under $100\,\mathrm{N/m}$ tension~\cite{Paper14WEKK}).
+  \item Fluctuation--dissipation thermal force PSD $S_F = 4 k_B T m \omega_0 / Q$ delivers a model-independent $75.0\times$ thermal variance reduction ($8.66\times$ fixed-$Q$ amplitude), improving to $\sqrt{(300/4)(10^6/10^3)} \in (273, 274)$ when cooling from $300\,\mathrm{K}$ ($Q = 10^3$) to $4\,\mathrm{K}$ with a $10^3\times$ quality-factor jump ($Q = 10^6$).
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: planar\_\allowbreak yukawa\_\allowbreak finite\_\allowbreak slab\_\allowbreak pressure\_\allowbreak and\_\allowbreak density\_\allowbreak gain, casimir\_\allowbreak d4\_\allowbreak wall\_\allowbreak vs\_\allowbreak conducting\_\allowbreak shield\_\allowbreak yukawa\_\allowbreak transmission, torsion\_\allowbreak microcantilever\_\allowbreak brownian\_\allowbreak thermal\_\allowbreak floor\_\allowbreak and\_\allowbreak cryogenic\_\allowbreak gain}.)\par}
+\end{theorem}
+
+\begin{theorem}[Exact Lee 2020 Upgrade Roadmap, Isoelectronic Nulling, and Harmonic Orthogonality]
+\label{thm:ew-upgrade}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item Anchored to $T_{\mathrm{EW}}(s,\ell) = \ell^2 e^{-s/\ell}$~\cite{Lee2020}, completely covering $S=1$ at $3.4\,\mathrm{meV}$ ($\ell = 58\,\mu\mathrm{m}$) and $s = 52\,\mu\mathrm{m}$ requires torque sensitivity gain $\eta_{95} = 4\,T_{\mathrm{EW}}(52, 38.6)/T_{\mathrm{EW}}(52, 58) \in (1.10, 1.14)$ at $95\%$ CL and $\eta_{5\sigma} \in (2.8, 3.0)$ at $5\sigma$; narrowing the shielded gap from $52\,\mu\mathrm{m}$ to $35\,\mu\mathrm{m}$ amplifies the Yukawa signal by $>1.34\times$ at $58\,\mu\mathrm{m}$ and $>1.52\times$ at $40\,\mu\mathrm{m}$.
+  \item Isoelectronic differential sensors~\cite{Chen2016} comparing Au vs.\ Si under identical Au overcoats cancel identical surface Casimir/patch forces $P_{\mathrm{cas}}$ while retaining $(19.3 - 2.33)/19.3 > 87\%$ of the mass signal, while E\"ot-Wash attractor modulation satisfies exact \texttt{intervalIntegral} orthogonality $\int_0^{2\pi}\cos(t)\cos(18 t)\,\mathrm{d}t = 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: lee2020\_\allowbreak hust2020\_\allowbreak upgrade\_\allowbreak factor\_\allowbreak for\_\allowbreak 3p4mev\_\allowbreak island, isoelectronic\_\allowbreak and\_\allowbreak harmonic\_\allowbreak modulation\_\allowbreak systematic\_\allowbreak nulling}.)\par}
+\end{theorem}
+
+Table~\ref{tab:casimir-upgrade} and Figure~\ref{fig:torsion-protocol} detail \texttt{wekk-discovery-protocol}'s exact short-range budgets: tungsten provides $(19.3/2.33)^2 = 68.61\times$ torque gain ($87.93\%$ Au--Si isoelectronic differential retention), the $10\,\mu\mathrm{m}$ BeCu shield imposes only a purely geometric $84.16\%$ spacing factor across $12.5\,\mu\mathrm{m}$ sub-gaps while shutting down the $3.32\times$--$1176\times$ Casimir barrier, and a modest $2.880\times$ ($2.148\times$ at $d=35\,\mu\mathrm{m}$) sensitivity upgrade achieves full $5\sigma$ discovery across the $3.4\,\mathrm{meV}$ misalignment island ($5.926\times$ at $35\,\mu\mathrm{m}$ down to $40\,\mu\mathrm{m} / 4.93\,\mathrm{meV}$). Companion \textbf{Series~E1-II}~\cite{Paper14WEKK} expands this $35\,\mu\mathrm{m}$ / $3.4\,\mathrm{meV}$ window with early-universe trace-anomaly reheating bounds, realistic $300\,\mathrm{K}$ vs.\ $4\,\mathrm{K}$ Lifshitz ($d_T = 91.11\,\mu\mathrm{m}$), patch, and $12.5\,\mu\mathrm{m}$ sub-gap bowing systematics, and the global $(m_\psi, S)$ complementarity map restoring the $(3+S)/4$ coupling penalty ($5\sigma$ gains $2.359\times$--$3.125\times$ infinite-slab and $2.377\times$--$9.372\times$ at $500\,\mu\mathrm{m}$ across $S = 10$--$1000$) alongside $0.822\,\mathrm{THz}$ haloscopes.
+
+\begin{table}[t]
+\centering
+\caption{Submillimeter Casimir foreground ($P_C$) vs.\ $500\,\mu\mathrm{m}$ tungsten Yukawa pressure ($P_Y$ at $\ell=58\,\mu\mathrm{m}, S=1$) and Lee \emph{et al.}~\cite{Lee2020} sensitivity upgrade factors from \texttt{wekk-discovery-protocol}. Here $84.16\%$ is the $10\,\mu\mathrm{m}$ geometric spacing factor ($12.5\,\mu\mathrm{m}$ vacuum sub-gaps at $d=35\,\mu\mathrm{m}$), and $273.86\times$ combines $75.0\times$ thermal variance reduction with $Q_{4\mathrm{K}}/Q_{300\mathrm{K}}=10^3$; general-$S$ $(3+S)/4$ upgrades and full Lifshitz/patch budgets appear in Series~E1-II~\cite{Paper14WEKK}.}
+\label{tab:casimir-upgrade}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: Ideal Casimir $P_C(d)$ vs.\ Tungsten Yukawa $P_Y(d)$ ($\ell=58\,\mu\mathrm{m}, t=500\,\mu\mathrm{m}, S=1$)}} \\
+\midrule
+Gap $d$ $[\mu\mathrm{m}]$ & $10$ & $20$ & $35$ & $52$ & $70$ & \multicolumn{2}{l}{Levers} \\
+\midrule
+$P_C(d)$ $[\mathrm{Pa}]$ & $1.300\times 10^{-7}$ & $8.126\times 10^{-9}$ & $8.664\times 10^{-10}$ & $1.778\times 10^{-10}$ & $5.415\times 10^{-11}$ & \multicolumn{2}{l}{$(\rho_W/\rho_{\mathrm{Si}})^2 = 68.61\times$} \\
+$P_Y(d)$ $[\mathrm{Pa}]$ & $1.105\times 10^{-10}$ & $9.302\times 10^{-11}$ & $7.182\times 10^{-11}$ & $5.358\times 10^{-11}$ & $3.928\times 10^{-11}$ & \multicolumn{2}{l}{$\text{Au--Si ret.} = 87.93\%$} \\
+$P_C / P_Y$ & $1176.32\times$ & $87.35\times$ & $12.06\times$ & $3.32\times$ & $1.38\times$ & \multicolumn{2}{l}{$10\,\mu\mathrm{m}$ spacing $= 84.16\%$} \\
+$P_Y^{\mathrm{shield}}$ $[\mathrm{Pa}]$ & $9.302\times 10^{-11}$ & $7.829\times 10^{-11}$ & $6.045\times 10^{-11}$ & $4.509\times 10^{-11}$ & $3.306\times 10^{-11}$ & \multicolumn{2}{l}{Cryo($75\times$)+$Q(10^3)=273.86\times$} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Lee \emph{et al.} (2020) Torque Upgrade Factors Required to Cover $S = 1$ ($\alpha = 0.25$)}} \\
+\midrule
+Target $\ell$ $[\mu\mathrm{m}]$ & $m_\psi$ $[\mathrm{meV}]$ & $\eta_{95}(52\,\mu\mathrm{m})$ & $\eta_{5\sigma}(52\,\mu\mathrm{m})$ & $\eta_{95}(35\,\mu\mathrm{m})$ & $\eta_{5\sigma}(35\,\mu\mathrm{m})$ & $35\,\mu\mathrm{m}$ Boost & Target Status \\
+\midrule
+$58.0$ & $3.40$ & $1.129\times$ & $2.880\times$ & $0.842\times$ & $2.148\times$ & $1.34\times$ & Series~P1-I central island \\
+$50.0$ & $3.95$ & $1.753\times$ & $4.473\times$ & $1.248\times$ & $3.184\times$ & $1.40\times$ & Full $4\,\mathrm{meV}$ closure \\
+$40.0$ & $4.93$ & $3.553\times$ & $9.065\times$ & $2.323\times$ & $5.926\times$ & $1.53\times$ & Deep $5\,\mathrm{meV}$ reach \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): Casimir vs Shielded Yukawa pressure across gap d in [10, 70] um
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(a) Casimir $d^{-4}$ vs.\ $10\,\mu\mathrm{m}$ Shielded Yukawa};
+    % d in [10, 70] -> x = 0.08 * (d - 5) in [0.4, 5.2]
+    % log10(P/Pa) in [-11, -6.5] -> y = 0.85 * (log10(P) + 11) in [0, 3.825]
+    \draw[->] (0,0) -- (5.5,0) node[right] {$d\;[\mu\mathrm{m}]$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {$\log_{10}(P/\mathrm{Pa})$};
+    \foreach \dd/\xx in {10/0.40, 20/1.20, 35/2.40, 52/3.76, 70/5.20} {
+      \draw (\xx, 0.08) -- (\xx, -0.08) node[below, font=\scriptsize] {$\dd$};
+    }
+    \foreach \lp/\yy in {-11/0.0, -10/0.85, -9/1.70, -8/2.55, -7/3.40} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\lp$};
+    }
+    % P_C: 10um -> -6.886 (y=3.497), 20um -> -8.090 (2.474), 35um -> -9.062 (1.647), 52um -> -9.750 (1.063), 70um -> -10.266 (0.624)
+    \draw[ultra thick, wekkRed] plot[smooth] coordinates {(0.40, 3.497) (1.20, 2.474) (2.40, 1.647) (3.76, 1.063) (5.20, 0.624)};
+    \node[wekkRed, font=\scriptsize, anchor=west] at (1.35, 3.05) {Ideal Casimir $P_C \propto d^{-4}$};
+    % P_Y unshielded: 10->-9.957 (0.887), 20->-10.031 (0.824), 35->-10.144 (0.728), 52->-10.271 (0.620), 70->-10.406 (0.505)
+    \draw[thick, wekkBlue] (0.40, 0.887) -- (1.20, 0.824) -- (2.40, 0.728) -- (3.76, 0.620) -- (5.20, 0.505);
+    % P_Y shielded (84.16%): 10->-10.031 (0.824), 20->-10.106 (0.760), 35->-10.219 (0.664), 52->-10.346 (0.556), 70->-10.481 (0.441)
+    \draw[ultra thick, wekkGreen!80!black, dashed] (0.40, 0.824) -- (1.20, 0.760) -- (2.40, 0.664) -- (3.76, 0.556) -- (5.20, 0.441);
+    \node[wekkGreen!75!black, font=\scriptsize, anchor=south west] at (0.30, 1.02) {$10\,\mu\mathrm{m}$ Shielded ($84.2\%$ Yukawa)};
+    \draw[<->, thick, wekkRed] (0.40, 0.887) -- (0.40, 3.497) node[midway, right, font=\scriptsize] {$1176\times$};
+  \end{scope}
+
+  % Panel (b): Upgrade factors relative to Lee (2020)
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.05) {(b) Lee (2020) Upgrade Gains ($S=1$)};
+    \draw[->] (0,0) -- (5.4,0) node[right] {Range $\ell\;[\mu\mathrm{m}]$};
+    \draw[->] (0,0) -- (0,4.3) node[above] {Required Gain $\eta$};
+    % y = 0.42 * eta for eta in [0, 9.5]
+    \foreach \ee/\yy in {1/0.42, 3/1.26, 5/2.10, 7/2.94, 9/3.78} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\ee\times$};
+    }
+    % Horizontal reference eta=1 (y=0.42) and eta=3 (y=1.26)
+    \draw[thick, wekkGray, dotted] (0, 0.42) -- (5.2, 0.42);
+    \node[wekkGray, font=\scriptsize, anchor=south] at (1.50, 2.25) {Lee (2020) $1\times$};
+    \draw[->, thin, wekkGray] (1.65, 2.22) -- (1.98, 0.44);
+    % Target groups at x = 1.0 (58 um), 2.7 (50 um), 4.4 (40 um):
+    % 58 um: eta95(52)=1.129 (0.47), eta5s(52)=2.880 (1.21), eta5s(35)=2.148 (0.90)
+    \fill[wekkBlue!75] (0.55, 0) rectangle (0.90, 0.47);
+    \fill[wekkRed!75] (0.95, 0) rectangle (1.30, 1.21);
+    \fill[wekkGreen!75] (1.35, 0) rectangle (1.70, 0.90);
+    \node[below, font=\scriptsize] at (1.12, -0.05) {$58\,\mu\mathrm{m}$ ($3.4\,\mathrm{meV}$)};
+    \node[above right, font=\scriptsize, wekkGreen!75!black] at (1.36, 0.91) {$2.15\times$};
+    % 50 um: eta95(52)=1.753 (0.74), eta5s(52)=4.473 (1.88), eta5s(35)=3.184 (1.34)
+    \fill[wekkBlue!75] (2.25, 0) rectangle (2.60, 0.74);
+    \fill[wekkRed!75] (2.65, 0) rectangle (3.00, 1.88);
+    \fill[wekkGreen!75] (3.05, 0) rectangle (3.40, 1.34);
+    \node[below, font=\scriptsize] at (2.82, -0.05) {$50\,\mu\mathrm{m}$};
+    % 40 um: eta95(52)=3.553 (1.49), eta5s(52)=9.065 (3.81), eta5s(35)=5.926 (2.49)
+    \fill[wekkBlue!75] (3.95, 0) rectangle (4.30, 1.49);
+    \fill[wekkRed!75] (4.35, 0) rectangle (4.70, 3.81);
+    \fill[wekkGreen!75] (4.75, 0) rectangle (5.10, 2.49);
+    \node[below, font=\scriptsize] at (4.52, -0.05) {$40\,\mu\mathrm{m}$ ($4.9\,\mathrm{meV}$)};
+    % Legend box
+    \node[anchor=north west, font=\scriptsize, align=left] at (0.20, 4.15) {
+      \textcolor{wekkBlue}{$\blacksquare$} $\eta_{95}(52\,\mu\mathrm{m})$ \quad
+      \textcolor{wekkRed}{$\blacksquare$} $\eta_{5\sigma}(52\,\mu\mathrm{m})$ \quad
+      \textcolor{wekkGreen!80!black}{$\blacksquare$} $\eta_{5\sigma}(35\,\mu\mathrm{m})$
+    };
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Submillimeter $3.4\,\mathrm{meV}$ short-range gravity protocol from \texttt{wekk-discovery-protocol}. \textbf{(a)}~Ideal Casimir $d^{-4}$ pressure vs.\ unshielded and $10\,\mu\mathrm{m}$ BeCu/Au shielded $S=1$ tungsten Yukawa pressure. \textbf{(b)}~Exact upgrade gains above Lee \emph{et al.} ($2020$) at $52\,\mu\mathrm{m}$ and $35\,\mu\mathrm{m}$ across $40$--$58\,\mu\mathrm{m}$.}
+\label{fig:torsion-protocol}
+\end{figure}
+
+%======================================================================
+\section{Blind 4-Gate Pre-Registration Protocol and Complete Program Closure}
+\label{sec:blind-protocol}
+%======================================================================
+
+\begin{theorem}[Neyman--Pearson Power, Zero-Leakage 4-Gate Veto, and Program Bridge]
+\label{thm:blind-bridge}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item The Gaussian log-likelihood ratio $(( \mu_1 - \mu_0 )/(2\sigma^2))(2x - \mu_1 - \mu_0)$ increases monotonically in $x$ for $\mu_1 > \mu_0$, and achieving $\ge 95\%$ detection power ($z_{95\%} = 1.645$) at $5\sigma$ requires non-centrality $5 + 1.645 = 6.645 > 6.6$.
+  \item Defining $\text{\texttt{fourGateDiscovery}}(z, z_{\mathrm{th}}, L_{\mathrm{sh}}, C_{\mathrm{obs}}, R_{\mathrm{obs}}) := (z \ge z_{\mathrm{th}}) \wedge (L_{\mathrm{sh}} \ge 1) \wedge (C_{\mathrm{obs}} \ge 0.9) \wedge (1800 \le R_{\mathrm{obs}} \le 4100)$, every single mimic class---null noise ($z < z_{\mathrm{th}}$), broadband transients ($L_{\mathrm{sh}} < 1$), local glitches ($C_{\mathrm{obs}} = 0$), and common-mode thermal/laser drifts ($R_{\mathrm{obs}} = 1$)---fails the conjunction deterministically while true WEKK--SUT signals pass.
+  \item Executing Channels~A, B, and~C jointly achieves simultaneous falsifiability across all surviving 4D scalar--tensor parameter windows. Explicitly fencing hardware engineering scope: our baseline analytic bounds assume stationary Gaussian detector noise, single-slope $f^{-4}$ GGN, ideal planar Casimir/shield surfaces (with $300\,\mathrm{K}$ vs.\ $4\,\mathrm{K}$ Lifshitz, $12.5\,\mu\mathrm{m}$ sub-gap bowing feedthrough, $50\,\mathrm{mV}$ patch roughness, and $(3+S)/4$ complementarity treated in Series~E1-II~\cite{Paper14WEKK}, while site seismic surveys and $^{229}\mathrm{Th}:\mathrm{CaF}_2$ thermal isomer calibrations belong to hardware commissioning), and synthetic pure-Lean blind injections prior to live DAQ data.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean 4: neyman\_\allowbreak pearson\_\allowbreak likelihood\_\allowbreak ratio\_\allowbreak monotonicity\_\allowbreak and\_\allowbreak power\_\allowbreak floor, four\_\allowbreak gate\_\allowbreak pre\_\allowbreak registration\_\allowbreak discovery\_\allowbreak and\_\allowbreak veto\_\allowbreak logic, three\_\allowbreak channel\_\allowbreak horizon\_\allowbreak iii\_\allowbreak complete\_\allowbreak coverage\_\allowbreak and\_\allowbreak falsifiability, horizon\_\allowbreak iii\_\allowbreak pillar12\_\allowbreak protocol\_\allowbreak master\_\allowbreak bridge\_\allowbreak and\_\allowbreak scope\_\allowbreak fence}.)\par}
+\end{theorem}
+
+Table~\ref{tab:blind-mc} and Figure~\ref{fig:blind-mc} report the live 2,000-trial output of \texttt{wekk-\allowbreak discovery-\allowbreak protocol}: injected ULDM at normalized amplitude $A = 6.50$ achieves $1974/2000$ ($98.70\%$) full 4-gate discovery with recovered species ratio $\overline{R} = 2954.74$, whereas null noise (\texttt{G1\_\allowbreak glob}$=0$, \texttt{G3\_\allowbreak coh}$=7$), local glitches (\texttt{G3\_\allowbreak coh}$=0$), and common-mode drifts (\texttt{G4\_\allowbreak ratio}$=0$, $\overline{R} = 1.00$) all yield $0/2000$ ($0.00\%$) false positives. With all $18$ protocol theorems (Table~\ref{tab:lean-map}) verified in Lean~4 inside our $420$-declaration audited corpus, Channels~A--C close the end-to-end discovery architecture.
+
+\begin{table}[t]
+\centering
+\caption{Monte Carlo blind-injection results (\texttt{wekk-discovery-protocol}, $n = 2{,}000$ trials per ensemble) across Gates~1--4 and their conjunction.}
+\label{tab:blind-mc}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Ensemble ($n = 2{,}000$) & Gate~1 (Glob) & Gate~2 (Shape) & Gate~3 (Coh) & Gate~4 (Ratio) & All 4 Gates & Pass Rate & Mean $\overline{R}$ \\
+\midrule
+Null Noise & $0$ & $10$ & $7$ & $0$ & $0 / 2000$ & $0.00\%$ & $3.32$ \\
+True ULDM ($A = 6.50$) & $1974$ & $2000$ & $1986$ & $2000$ & $1974 / 2000$ & $98.70\%$ & $2954.74$ \\
+Local Glitch & $2000$ & $0$ & $0$ & $0$ & $0 / 2000$ & $0.00\%$ & $3.40$ \\
+Common Drift ($R=1$) & $2000$ & $39$ & $2000$ & $0$ & $0 / 2000$ & $0.00\%$ & $1.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel (a): 2000-trial Blind Monte Carlo Gate Survival
+  \begin{scope}[xshift=0cm]
+    \node[anchor=south, font=\bfseries] at (2.6, 5.15) {(a) 2,000-Trial 4-Gate Blind Rejection};
+    \draw[->] (0,0) -- (5.4,0);
+    \draw[->] (0,0) -- (0,4.55) node[above] {Pass Fraction $[\%]$};
+    \foreach \pp/\yy in {0/0.0, 25/0.90, 50/1.80, 75/2.70, 100/3.60} {
+      \draw (0.08, \yy) -- (-0.08, \yy) node[left, font=\scriptsize] {$\pp$};
+    }
+    % Groups at x = 0.7 (Null), 1.95 (ULDM), 3.20 (Glitch), 4.45 (Common)
+    % Null: G1=0, G3=0.35%, ALL4=0
+    \fill[wekkBlue!70] (0.50, 0) rectangle (0.72, 0.02);
+    \fill[wekkGreen!80!black] (0.75, 0) rectangle (0.97, 0.01);
+    \node[below, font=\scriptsize] at (0.73, -0.05) {Null};
+    \node[above, font=\scriptsize] at (0.73, 0.12) {$0\%$};
+    % True ULDM: G1=98.7% (3.55), ALL4=98.7% (3.55)
+    \fill[wekkBlue!70] (1.68, 0) rectangle (1.92, 3.55);
+    \fill[wekkGreen!80!black] (1.96, 0) rectangle (2.20, 3.55);
+    \node[below, font=\scriptsize] at (1.94, -0.05) {ULDM};
+    \node[above, font=\scriptsize, wekkGreen!75!black] at (1.94, 3.57) {$98.70\%$};
+    % Local Glitch: G1=100% (3.60), ALL4=0% (0.01)
+    \fill[wekkBlue!70] (2.93, 0) rectangle (3.17, 3.60);
+    \fill[wekkRed!80!black] (3.21, 0) rectangle (3.45, 0.02);
+    \node[below, font=\scriptsize] at (3.19, -0.05) {Glitch};
+    \node[above, font=\scriptsize, wekkRed] at (3.33, 0.12) {$0\%$};
+    % Common Drift: G1=100% (3.60), G3=100% (not drawn separate), ALL4=0%
+    \fill[wekkBlue!70] (4.18, 0) rectangle (4.42, 3.60);
+    \fill[wekkRed!80!black] (4.46, 0) rectangle (4.70, 0.02);
+    \node[below, font=\scriptsize] at (4.44, -0.05) {Drift};
+    \node[above, font=\scriptsize, wekkRed] at (4.58, 0.12) {$0\%$};
+    \node[anchor=north west, font=\scriptsize] at (0.35, 4.42) {\textcolor{wekkBlue}{$\blacksquare$} Gate 1 Alone \quad \textcolor{wekkGreen!80!black}{$\blacksquare$}/\textcolor{wekkRed}{$\blacksquare$} All 4 Gates};
+  \end{scope}
+
+  % Panel (b): 4-Gate Flowchart
+  \begin{scope}[xshift=9.2cm]
+    \node[anchor=south, font=\bfseries] at (2.5, 5.15) {(b) 4-Gate Blind Veto Architecture};
+    \node[draw=wekkBlue, fill=wekkBlue!8, rounded corners, minimum width=4.6cm, font=\scriptsize, align=center] (g1) at (2.5, 3.80) {\textbf{Gate 1:} Global $5\sigma$ Cross-PSD ($z \ge 28.88$, kills Null)};
+    \node[draw=wekkBlue, fill=wekkBlue!8, rounded corners, minimum width=4.6cm, font=\scriptsize, align=center] (g2) at (2.5, 2.85) {\textbf{Gate 2:} Asymmetric $Q \sim 10^6$ Lineshape / Range Check};
+    \node[draw=wekkBlue, fill=wekkBlue!8, rounded corners, minimum width=4.6cm, font=\scriptsize, align=center] (g3) at (2.5, 1.90) {\textbf{Gate 3:} Link Coherence $C \ge 0.90$ / $10\,\mu\mathrm{m}$ Shield Null};
+    \node[draw=wekkBlue, fill=wekkBlue!8, rounded corners, minimum width=4.6cm, font=\scriptsize, align=center] (g4) at (2.5, 0.95) {\textbf{Gate 4:} $^{229}\mathrm{Th}/^{87}\mathrm{Sr} \in [1800,4100]$ / Au--Si Isoelectronic};
+    \node[draw=wekkGreen!80!black, fill=wekkGreen!16, rounded corners, minimum width=4.6cm, font=\scriptsize, align=center] (disc) at (2.5, 0.05) {\textbf{Confirmed Discovery} ($18$ Protocol / $420$ Suite)};
+    \draw[->, thick, wekkBlue] (g1) -- (g2);
+    \draw[->, thick, wekkBlue] (g2) -- (g3);
+    \draw[->, thick, wekkBlue] (g3) -- (g4);
+    \draw[->, thick, wekkGreen!80!black] (g4) -- (disc);
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Blind pre-registration performance and architecture. \textbf{(a)}~Gate~1 alone accepts $100\%$ of local glitches and common-mode drifts, whereas the full 4-gate conjunction passes $98.70\%$ of true ULDM injections and rejects $100.00\%$ ($0/2000$) of every background and mimic ensemble. \textbf{(b)}~Sequential four-gate decision logic closing WEKK--SUT.}
+\label{fig:blind-mc}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{All 18 kernel-checked theorems in \texttt{WekkSut.\allowbreak Clock\-Inter\-fero\-me\-ter\-Tor\-sion\-Pro\-to\-col}, verified with zero \texttt{sorry} and zero custom axioms within our \texttt{420}-declaration, \texttt{30}-module \texttt{AxiomAudit.lean} suite.}
+\label{tab:lean-map}
+\scriptsize
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & Lean~4 Identifier (\texttt{WekkSut.ClockInterferometerTorsionProtocol.*}) & Paper Anchor \\
+\midrule
+1 & \texttt{uldm\_spatial\_coherence\_gaussian\_and\_earth\_link\_unity} & Thm.~\ref{thm:clock-coh} \\
+2 & \texttt{cross\_psd\_uncorrelated\_noise\_rejection\_and\_coherence\_snr} & Thm.~\ref{thm:clock-coh} \\
+3 & \texttt{th229\_sr87\_ratio\_veto\_band\_and\_beeks2025\_error\_propagation} & Thm.~\ref{thm:clock-look} \\
+4 & \texttt{coherent\_incoherent\_allan\_crossover\_and\_integration\_time\_law} & Thm.~\ref{thm:clock-look} \\
+5 & \texttt{look\_elsewhere\_bonferroni\_rayleigh\_gamma\_averaging\_threshold} & Thm.~\ref{thm:clock-look} \\
+6 & \texttt{gradiometer\_common\_mode\_laser\_noise\_exact\_cancellation} & Thm.~\ref{thm:aion-ggn} \\
+7 & \texttt{aion\_magis\_aedge\_lmt\_scaling\_and\_band\_coverage\_hierarchy} & Thm.~\ref{thm:aion-ggn} \\
+8 & \texttt{gravity\_gradient\_noise\_f4\_wall\_and\_multicloud\_space\_bypass} & Thm.~\ref{thm:aion-ggn} \\
+9 & \texttt{clock\_interferometer\_joint\_fisher\_degeneracy\_breaking} & Thm.~\ref{thm:de-dme} \\
+10 & \texttt{planar\_yukawa\_finite\_slab\_pressure\_and\_density\_gain} & Thm.~\ref{thm:casimir-yuk} \\
+11 & \texttt{casimir\_d4\_wall\_vs\_conducting\_shield\_yukawa\_transmission} & Thm.~\ref{thm:casimir-yuk} \\
+12 & \texttt{torsion\_microcantilever\_brownian\_thermal\_floor\_and\_cryogenic\_gain} & Thm.~\ref{thm:casimir-yuk} \\
+13 & \texttt{lee2020\_hust2020\_upgrade\_factor\_for\_3p4mev\_island} & Thm.~\ref{thm:ew-upgrade} \\
+14 & \texttt{isoelectronic\_and\_harmonic\_modulation\_systematic\_nulling} & Thm.~\ref{thm:ew-upgrade} \\
+15 & \texttt{neyman\_pearson\_likelihood\_ratio\_monotonicity\_and\_power\_floor} & Thm.~\ref{thm:blind-bridge} \\
+16 & \texttt{four\_gate\_pre\_registration\_discovery\_and\_veto\_logic} & Thm.~\ref{thm:blind-bridge} \\
+17 & \texttt{three\_channel\_horizon\_iii\_complete\_coverage\_and\_falsifiability} & Thm.~\ref{thm:blind-bridge} \\
+18 & \texttt{horizon\_iii\_pillar12\_protocol\_master\_bridge\_and\_scope\_fence} & Thm.~\ref{thm:blind-bridge} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

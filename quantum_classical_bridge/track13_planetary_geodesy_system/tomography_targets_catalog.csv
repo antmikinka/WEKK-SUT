@@ -1,0 +1,4 @@
+target,true_depth_m,recovered_centroid_m,peak_delta_gz_uGal,peak_Gamma_zz_E,noise_floor_gz_uGal,noise_floor_gzz_E
+Pre-Eruption Magma Inflation,3500.0,4355.368699430565,547.4783796984573,1.5539568370883798,1.4999999999999998,0.08
+Groundwater Aquifer Depletion,120.0,197.1298930906025,46.339838753581354,0.7322290131633595,1.0,0.25
+Buried Tunnel / Void (2.5m eq. radius),15.0,22.70209565195001,73.05828407249558,49.544572402604274,1.4999999999999998,1.5

@@ -1,0 +1,8 @@
+subsystem_id,subsystem,hardware_spec,verified_metric,mass_kg,power_W,unit_cost_kUSD
+SYS13-CLK,Transportable 87Sr Optical Lattice Clock (QFI-Scheduled),"N=2000 atoms, T_opt=0.737 s, T_d=0.40 s, 13 dB OAT squeezing (C0=0.969)","sigma_y(1s)=1.32e-17, tau_1cm=146.7 s (1.45x QFI gain; Th-229:CaF2 upgrade 46.3 ms)",185.0,620.0,380.0
+SYS13-LNK,Phase-Stabilized Optical Fiber & Comb Link,1550 nm bidirectional Doppler-canceled telecom fiber + Er-fiber optical frequency comb,Link floor 3.0e-17/tau; 2-node 1000s dh=0.542 cm; SCR_GR=1.0,35.0,180.0,115.0
+SYS13-GRD,3-Cloud AION/MAGIS Mobile Atom Gradiometer Truss,"3-cloud Sr-87 Bragg truss L=1.5 m, n_LMT=40, 10 dB SSS (tower option L=10 m, n_LMT=200)",Van 0.022 E/rtHz (667x GGN null); Tower 0.10 mE/rtHz (100.5x GGN null),140.0,480.0,440.0
+SYS13-IMU,Q9 Anti-Stiction MEMS IMU + Tactical FOG Hybrid,100x100 um2 (k=0.1 N/m) & 1x1 mm2 (k=1 mN/m) Au/Si proof-mass array + 1e-5 deg/rtHz FOG,DR_safe=0.345/3.285 um (50 mV patch); unwraps 3.13e-09 g fringe hops,12.0,28.0,42.0
+SYS13-MNT,Q11 Cavitation-Safe Elastomer Shock-Isolation Mounts,"4x Shore 60A Polyurethane isolators (A_pad=50 cm^2, mu=2.5 MPa) + active piezo stage",P_crit=6250 kPa vs 5g shock 1030 kPa (SF=6.07x; silicone FAILS),24.0,35.0,18.0
+SYS13-ATM,Barometric Atmospheric-Loading & Hydrological Station,Dual MEMS barometers (0.02 hPa) + TDR soil-moisture probe + edge GPU Tikhonov solver,Subtracts 4.20 uGal storm front to 0.21 uGal residual,14.0,45.0,22.0
+SYS13-TOTAL,Complete Mobile Field Node (Van-Mountable),Integrated 6-subsystem closed-loop geodesy & gravity-imaging payload,<=4.50 m 4-hr GPS-free nav + 1 cm geoid + 129.0 m void depth (SNR=5),410.0,1388.0,1017.0

@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkPurple}{HTML}{5B3A70}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{SYS-17: A Deep-Space (Lunar/Mars) and 4,000\,m Abyssal-Ocean Quantum PNT and Passive Gravity-Gradient Cartography System}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autonomous navigation inside Lunar South Pole permanently shadowed craters (PSRs) and 4,000\,m abyssal ocean trenches shares a common physical bottleneck: Global Navigation Satellite Systems (GNSS) are completely unavailable, RF links are occluded or skin-depth extinguished, and active acoustic sonar ($230\,\mathrm{dB}$ re $1\,\mu\mathrm{Pa}$) disturbs deep-diving marine mammals. Synthesizing companion Series~Q3 (Quantum Fisher Information [QFI] spin squeezing), Q6 (Vainshtein clock-screening split), Q7 and Q11 (elastomer cavitation threshold $P_{\mathrm{crit}} = \frac{5}{2}\mu$ and \texttt{MUSCLKTHyperbolicSolver}), Q8 and Q12 ($-109.57\,\mathrm{dB}$ reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Sagnac gyroscopes), and Q9 and Q13 (dead-time chronometric geodesy, 3-cloud AION/MAGIS gravity-gradient noise [GGN] nulling, Casimir--Lifshitz MEMS anti-stiction, and Li--Oldenburg Tikhonov inversion), we design, symbolically verify in \texttt{SymPy} ($13/13$ zero-residual theorems), anchor to SHA-256-verified public data (\texttt{9/9} files in \texttt{data/MANIFEST.sha256}), and simulate end-to-end the dual-domain \textbf{SYS-17} pod architecture.
+(1)~\emph{Integrated Pod Physics (\S\ref{sec:t171}):} General-relativistic Virial reduction yields an exact Lunar Coordinated Time (LTC) rate offset of $+56.02\,\mu\mathrm{s/day}$ ($16.79\,\mathrm{km/day}$ uncorrected ranging drift) and Mars Areocentric offset $+487.7\,\mu\mathrm{s/day}$, while Q6 Vainshtein screening preserves $\mathrm{SCR}_{\mathrm{GR}} = 1.0$. Dead-time QFI-scheduled $13\,\mathrm{dB}$ $^{87}\mathrm{Sr}$ ($T_{\mathrm{opt}}=0.737\,\mathrm{s}$) and $^{229}\mathrm{Th}:\mathrm{CaF}_2$ clocks hold 24-hr autonomous errors to $0.026\,\mathrm{ns}$ ($0.78\,\mathrm{cm}$) and $2.59\,\mathrm{ps}$ ($0.78\,\mathrm{mm}$). Coupling a $667.2\times$-GGN-nulled 3-cloud gradiometer ($0.0216\,\mathrm{E/\sqrt{Hz}}$ at $L=1.5\,\mathrm{m}$), a $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ Sagnac gyro ($0.0313\,\mathrm{deg/\sqrt{hr}}$ ARW, $2.63\times 10^{-6}\,\mathrm{deg/hr}$ facet bias), Q9 anti-stiction MEMS fringe-unwrapping ($\mathrm{DR}_{\mathrm{safe}} = 0.345 / 3.285\,\mu\mathrm{m}$), and void-free crosslinked PU-75D potting ($\mu=20\,\mathrm{MPa}$, $P_{\mathrm{crit}}=50.0\,\mathrm{MPa}$ vs.\ $40.60\,\mathrm{MPa}$ abyssal pressure; \texttt{MUSCL-KT} $\mathrm{TVD}=1.0000$) secures survival across both extremes.
+(2)~\emph{Dual-Mission Digital Twins (\S\ref{sec:t172}):} Closed-loop 3-state Schuler Extended Kalman Filter (EKF) fusion bounds 4-hr Zero-GPS horizontal RMS drift to $3.04\,\mathrm{m}$ in a $21.6\,\mathrm{km}$ Lunar PSR traverse (vs.\ $1{,}850\,\mathrm{m}$ unmapped and $113.2\,\mathrm{km}$ MEMS) and $4.53\,\mathrm{m}$ in a $25.9\,\mathrm{km}$ 4,000\,m abyssal AUV survey with $0\,\mathrm{dB}$ sonar emission (vs.\ $2{,}356\,\mathrm{m}$ marine FOG), simultaneously mapping mascons, PSR ice lenses, lava tubes, seamounts, subsea internet cables, and hydrothermal vents (55\,m vent ROC AUC rising from $0.616$ to $1.000$) under an explicit Gauss non-uniqueness fence.
+(3)~\emph{Dual-Pod BOM \& Treaty Governance (\S\ref{sec:t173}--\S\ref{sec:societal}):} Itemized pods total $55.0\,\mathrm{kg}$ / $162.5\,\mathrm{W}$ / $\$947\mathrm{k}$ (\textbf{SYS-17L}) and $58.0\,\mathrm{kg}$ / $114.5\,\mathrm{W}$ / $\$672\mathrm{k}$ (\textbf{SYS-17A}), advancing Artemis/LunaNet timing, sonar-free oceanography, subsea cable defense, abyssal search-and-rescue, and Outer Space Treaty / UNCLOS / BBNJ governance.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Cross-Track Synthesis}
+\label{sec:intro}
+%======================================================================
+
+Two of the highest-impact navigation frontiers of the coming decade---sustained lunar/Martian surface exploration under Artemis/LunaNet and autonomous 4,000\,m abyssal-ocean surveying---occur in strictly GNSS-denied domains. Inside Lunar South Pole permanently shadowed regions (PSRs, $40\text{--}110\,\mathrm{K}$), direct Earth line-of-sight is blocked by crater rims while uncompensated relativistic Lunar Coordinated Time (LTC) drift accumulates $+56.02\,\mu\mathrm{s/day}$ ($16.79\,\mathrm{km/day}$ of light-time ranging error)~\cite{AshbyPatla2024,Turyshev2024LTC}. At $4{,}000\,\mathrm{m}$ ocean depth ($40.60\,\mathrm{MPa}$ ambient pressure), radio waves attenuate within centimeters, classical inertial units drift kilometers over 4\,hr, and $230\,\mathrm{dB}$ multibeam active sonar harms deep-diving cetaceans~\cite{Cox2009Sonar}.
+
+System~17 (\textbf{SYS-17}, Track~17) unifies eight prior WEKK--SUT tracks inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track17\_\allowbreak deepspace\_\allowbreak ocean\_\allowbreak pnt/} into a shared quantum--photonic PNT core deployed across two hardened pods:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Q3, Q6 \& Q9 Relativistic Clock \& Sensor Core:} Dead-time-optimal spin-squeezed optical/nuclear clocks~\cite{Huelga1997,Escher2011,Zhang2024,PaperQ3WEKK,PaperQ9WEKK}, verified unscreened ($\mathrm{SCR}_{\mathrm{GR}} = 1.0$) against Q6's Babichev Vainshtein scalar screening~\cite{Babichev2011,PaperQ6WEKK}, coupled to a 3-cloud AION/MAGIS atom gradiometer~\cite{Badurina2020,Abe2021MAGIS,Badurina2023GGN} and Casimir--Lifshitz anti-stiction MEMS fringe-unwrapping~\cite{PaperQ9WEKK}.
+  \item \textbf{Q8 \& Q12 Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Sagnac Gyroscope:} Foundry $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$ Kovacic--SUSY $\nu=1$ taper ($|R|^2 = -109.57\,\mathrm{dB}$) achieving $0.0313\,\mathrm{deg/\sqrt{hr}}$ angle random walk (ARW) and $2.63\times 10^{-6}\,\mathrm{deg/hr}$ facet backscatter bias~\cite{PaperQ8WEKK,PaperQ12WEKK}.
+  \item \textbf{Q7 \& Q11 Abyssal Cavitation \& Shock Protection:} Exact neo-Hookean cavitation bound $P_{\mathrm{crit}} = \frac{5}{2}\mu$~\cite{Ball1982Cavitation,PaperQ7WEKK,PaperQ11WEKK} selecting vacuum-degassed crosslinked PU-75D potting ($P_{\mathrm{crit}} = 50.0\,\mathrm{MPa} > 40.60\,\mathrm{MPa}$) verified against nonlinear hydrostatic shocks via Track~11's \texttt{MUSCLKTHyperbolicSolver}~\cite{PaperQ11WEKK}.
+  \item \textbf{Q13 Dual-Mission EKF \& Gravity-Gradient Cartography:} 3-state Schuler-coupled EKF map matching and Li--Oldenburg depth-weighted Tikhonov inversion~\cite{LiOldenburg1996,PaperQ13WEKK}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.95cm,
+  box/.style={draw,thick,rounded corners=3pt,align=center,font=\scriptsize,inner sep=5pt},
+  arr/.style={-{Stealth[length=2.2mm]},thick}
+]
+  % Top Core Layer
+  \node[box,draw=wekkBlue,fill=wekkBlue!8,text width=4.4cm] (clk) {%
+    \textbf{\color{wekkBlue}QFI Clock \& LTC Engine (Q3/Q6/Q9)}\\
+    Space $^{87}\mathrm{Sr}$ / $^{229}\mathrm{Th}:\mathrm{CaF}_2$ ($13\,\mathrm{dB}$ SSS)\\
+    LTC $+56.02\,\mu\mathrm{s/d}$ ($16.79\,\mathrm{km/d}$ uncorr.)\\
+    24h holdover $0.026\,\mathrm{ns}$ ($0.78\,\mathrm{cm}$), $\mathrm{SCR}_{\mathrm{GR}}=1$
+  };
+  \node[box,draw=wekkGreen,fill=wekkGreen!8,text width=4.85cm,right=of clk] (grd) {%
+    \textbf{\color{wekkGreen}3-Cloud Gradiometer (Q9/Q13)}\\
+    Weights $(w_1,w_2,w_3)$ null linear GGN\\
+    $L=1.5\,\mathrm{m}$: $0.0216\,\mathrm{E/\sqrt{Hz}}$ ($667\times$)\\
+    $L=0.75\,\mathrm{m}$: $0.0376\,\mathrm{E/\sqrt{Hz}}$ ($1334\times$)
+  };
+  \node[box,draw=wekkGold,fill=wekkGold!8,text width=4.4cm,right=of grd] (gyr) {%
+    \textbf{\color{wekkGold}Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Gyro (Q8/Q12)}\\
+    Kovacic--SUSY PT $|R|^2 = -109.57\,\mathrm{dB}$\\
+    $L_{\mathrm{opt}}=8.69\,\mathrm{m}$ $\Rightarrow 0.0313\,\mathrm{deg/\sqrt{hr}}$\\
+    Facet bias $2.63\times 10^{-6}\,\mathrm{deg/hr}$
+  };
+
+  % Middle Fusion & Hardening Layer
+  \node[box,draw=wekkPurple,fill=wekkPurple!8,text width=6.6cm,below=0.95cm of grd] (ekf) {%
+    \textbf{\color{wekkPurple}Closed-Loop 3-State Schuler EKF \& Li--Oldenburg Inversion}\\
+    Fuses $30\,\mathrm{s}$ $\Gamma_{zz}$ map match + Q9 MEMS ($\mathrm{DR}_{\mathrm{safe}}=0.345/3.285\,\mu\mathrm{m}$) + $\mathrm{Si}_3\mathrm{N}_4$ gyro\\
+    Zero GPS / Zero Sonar ($0\,\mathrm{dB}$) $|$ $13/13$ SymPy zero residuals $|$ $9/9$ MANIFEST OK
+  };
+
+  % Bottom Dual Deployed Pods
+  \node[box,draw=wekkBlue,fill=wekkBlue!10,text width=6.7cm,below left=0.95cm and -1.8cm of ekf] (lunar) {%
+    \textbf{\color{wekkBlue}SYS-17L: Lunar South Pole PSR Pod ($55\,\mathrm{kg}, 162.5\,\mathrm{W}, \$947\mathrm{k}$)}\\
+    4-hr Zero-GPS EKF: \textbf{$3.04\,\mathrm{m}$ RMS} (vs.\ $1{,}850\,\mathrm{m}$ unmapped)\\
+    Maps basaltic mascon ($+60.1\,\mathrm{E}$), PSR ice ($-66.8\,\mathrm{E}$), lava tube ($-373.5\,\mathrm{E}$)
+  };
+  \node[box,draw=wekkRed,fill=wekkRed!8,text width=7.0cm,below right=0.95cm and -1.8cm of ekf] (abyss) {%
+    \textbf{\color{wekkRed}SYS-17A: 4,000\,m Abyssal AUV Pod ($58\,\mathrm{kg}, 114.5\,\mathrm{W}, \$672\mathrm{k}$)}\\
+    Q7/Q11 PU-75D potting ($P_{\mathrm{crit}}=50.0\,\mathrm{MPa} > 40.6\,\mathrm{MPa}$, $\mathrm{TVD}=1.000$)\\
+    4-hr $0\,\mathrm{dB}$ EKF: \textbf{$4.53\,\mathrm{m}$ RMS}; $55\,\mathrm{m}$ vent ROC AUC $= 1.000$
+  };
+
+  \draw[arr,wekkBlue] (clk.east) -- node[above,font=\tiny]{LTC} (grd.west);
+  \draw[arr,wekkGold] (gyr.west) -- node[above,font=\tiny]{Phase} (grd.east);
+  \draw[arr,wekkBlue] (clk.south) |- (ekf.west);
+  \draw[arr,wekkGreen] (grd.south) -- (ekf.north);
+  \draw[arr,wekkGold] (gyr.south) |- (ekf.east);
+  \draw[arr,wekkBlue] (ekf.south -| lunar.north) -- node[left,font=\tiny]{Lunar PSR} (lunar.north);
+  \draw[arr,wekkRed] (ekf.south -| abyss.north) -- node[right,font=\tiny]{40\,MPa AUV} (abyss.north);
+\end{tikzpicture}}
+\caption{\textbf{Native vector schematic of the dual-domain SYS-17 quantum PNT architecture.} A shared QFI clock, 3-cloud GGN-nulled atom gradiometer, reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Sagnac gyro, and Q9 anti-stiction MEMS core feeds a 3-state Schuler EKF and Tikhonov inverter deployed in both Lunar South Pole PSR (\textbf{SYS-17L}) and 4,000\,m cavitation-proof abyssal AUV (\textbf{SYS-17A}) pods.}
+\label{fig:tikz_sys17}
+\end{figure}
+
+%======================================================================
+\section{T17.1: Relativistic Timekeeping, Sensor Pod Physics, and 40\,MPa Potting}
+\label{sec:t171}
+%======================================================================
+
+Figure~\ref{fig:tikz_sys17} and Figure~\ref{fig:sys17_arch} summarize the SYS-17 physical architecture, with all $8/8$ core invariants verified to exact zero residual in \texttt{SymPy} inside \texttt{t17\_1\_\allowbreak lunar\_\allowbreak ltc\_\allowbreak pod\_\allowbreak physics.py}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys17_architecture_schematic.png}
+  \caption{\textbf{SYS-17 system architecture and dynamically verified dataflow ledger.} Every metric is populated directly from \texttt{results\_track17.json}, linking QFI clocks, 3-cloud gradiometry, $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ gyroscopes, and Q7/Q11 $40\,\mathrm{MPa}$ cavitation-proof potting to the Lunar PSR and Abyssal AUV digital twins.}
+  \label{fig:sys17_arch}
+\end{figure}
+
+\begin{theorem}[SYS-17 Relativistic, Photonic, and Cavitation Invariants]
+\label{thm:t171}
+Under weak-field general relativity, Markovian dephasing $\gamma_\phi$ with dead time $T_d$, and incompressible neo-Hookean elasticity:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Lunar Coordinated Time (LTC) Virial Reduction:} In the Earth--Moon barycentric frame, $v_M = \frac{M_\oplus}{M_\oplus+M_M}v_{\mathrm{rel}}$ and $v_\oplus = \frac{M_M}{M_\oplus+M_M}v_{\mathrm{rel}}$ with $v_{\mathrm{rel}}^2 = G(M_\oplus+M_M)/a_{\mathrm{EM}}$ satisfy $\frac{G(M_\oplus - M_M)}{a_{\mathrm{EM}}} + \frac{1}{2}(v_M^2 - v_\oplus^2) \equiv \frac{3}{2}\frac{G(M_\oplus - M_M)}{a_{\mathrm{EM}}}$, fixing the secular LTC--TT rate offset at $(W_{0,\oplus} - W_{0,M} - \frac{3}{2}\frac{G(M_\oplus - M_M)}{a_{\mathrm{EM}}})/c^2$ ($+56.02\,\mu\mathrm{s/day}$ including $-0.005\,\mu\mathrm{s/day}$ solar tidal term).
+  \item \textbf{Q6 Screening Split \& Dead-Time QFI:} Metric redshift satisfies $\mathrm{SCR}_{\mathrm{GR}} = 1$ even when Galileon screening suppresses local $S=1$ scalar fluctuations by $1/Z_t$ ($\mathrm{SCR}_\oplus = 2.74\times 10^{-21}$), while dead-time QFI clock optimality obeys $(x+2x_d)(e^x - 1 + \xi_0^2) - x(x+x_d)e^x = 0$ ($x = 2\gamma_\phi T$).
+  \item \textbf{3-Cloud Nulling \& Optimal Sagnac Coil:} Weights $(w_1, w_2, w_3) = (L_{23}/L_{12}, -(L_{12}+L_{23})/L_{12}, 1)$ cancel $\phi_L$, vibration $a_{\mathrm{vib}}$, and linear gravity $g_0 + g_1 z$ identically; minimizing shot-noise ARW $\propto e^{\alpha_{\mathrm{Np}} L/2}/L$ gives exact $L_{\mathrm{opt}} = 2/\alpha_{\mathrm{Np}}$.
+  \item \textbf{Void-Free Elastomer Cavitation \& MEMS Pull-In:} A micro-void of radius $R_0$ in elastomer of shear modulus $\mu$ and surface tension $\gamma_s$ cavitates strictly above $P_{\mathrm{onset}} = \lim_{\lambda\to\infty}\frac{1}{2}\mu(5 - 4\lambda^{-1} - \lambda^{-4}) + \frac{2\gamma_s}{R_0} = \frac{5}{2}\mu + \frac{2\gamma_s}{R_0}$, while power-law Casimir/patch MEMS attraction snaps at $d_{\mathrm{stict}}/d_{0,\mathrm{crit}} = n/(n+1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $8$ algebraic, differential, and limit expressions evaluate to exact \texttt{0} residual in \texttt{SymPy} inside \texttt{t17\_1\_lunar\_ltc\_pod\_physics.py}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_t171_ltc_clock_gyro_cavitation.png}
+  \caption{\textbf{T17.1 core pod physics.} \textbf{(a)}~Uncorrected LTC drift ($+56.02\,\mu\mathrm{s/day} \Rightarrow 16.79\,\mathrm{km/day}$) vs.\ 13\,dB QFI-scheduled $^{87}\mathrm{Sr}$, $^{171}\mathrm{Yb}$, and $^{229}\mathrm{Th}:\mathrm{CaF}_2$ pod clocks with realistic BBR/cavity systematic floors. \textbf{(b)}~Chip-facet IFOG backscatter bias ($60\,\mathrm{dB}$ EOM) cut from $193.3\,\mathrm{deg/hr}$ (abrupt) to $2.63\times 10^{-6}\,\mathrm{deg/hr}$ via Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ tapers. \textbf{(c)}~Q7/Q11 cavitation safety $P_{\mathrm{crit}} = \frac{5}{2}\mu$ against $40.59\,\mathrm{MPa}$ abyssal hydrostatic head.}
+  \label{fig:t171_physics}
+\end{figure}
+
+Figure~\ref{fig:t171_physics} and Table~\ref{tab:t171} establish four hardware engineering results:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{LTC, Mars MTC \& QFI Clock Holdover:} Evaluating Theorem~\ref{thm:t171} with $W_{0,\oplus} = 62{,}636{,}856\,\mathrm{m^2/s^2}$ and $R_M = 1{,}737.4\,\mathrm{km}$ yields $\mathrm{LTC} - \mathrm{TT} = +56.020\,\mu\mathrm{s/day}$ ($\Delta f/f = +6.4838\times 10^{-10}$, monthly eccentricity amplitude $\pm 0.475\,\mu\mathrm{s}$) and Mars $\mathrm{MTC} - \mathrm{TT} = +487.7\,\mu\mathrm{s/day}$ ($\pm 11.43\,\mathrm{ms}$ annual eccentricity modulation). With $13\,\mathrm{dB}$ squeezing ($\xi_0^2 = 0.05$) and conservative pod BBR/cavity drift floors ($3\times 10^{-16}$ for $^{87}\mathrm{Sr}$, $3\times 10^{-17}$ for $^{229}\mathrm{Th}:\mathrm{CaF}_2$), 24-hr autonomous blackout holdover stays at $0.0259\,\mathrm{ns}$ ($0.777\,\mathrm{cm}$) and $2.59\,\mathrm{ps}$ ($0.078\,\mathrm{cm}$). Because Lunar gravity is $1.622\,\mathrm{m/s^2}$, the 1-cm chronometric slope is $\Delta f/f = 1.805\times 10^{-19}/\mathrm{cm}$ (vs.\ $1.091\times 10^{-18}/\mathrm{cm}$ on Earth and $4.148\times 10^{-19}/\mathrm{cm}$ on Mars).
+  \item \textbf{3-Cloud Gradiometry \& $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ Gyro:} At $\lambda_R = 1\,\mathrm{km}$, 3-cloud nulling suppresses seismic/microseism GGN by $667.2\times$ in the $L=1.5\,\mathrm{m}$ Lunar truss ($0.0216\,\mathrm{E/\sqrt{Hz}}$) and $1{,}333.8\times$ in the $L=0.75\,\mathrm{m}$ AUV pod ($0.0376\,\mathrm{E/\sqrt{Hz}}$). Exact 400-slice 1D Helmholtz TMM confirms $|R|^2 = -109.57\,\mathrm{dB}$ (unitarity error $1.33\times 10^{-15}$) on $500\,\mathrm{nm}$ $\mathrm{Si}_3\mathrm{N}_4$, hitting $0.0313\,\mathrm{deg/\sqrt{hr}}$ ARW at $L_{\mathrm{opt}} = 8.69\,\mathrm{m}$ ($0.01\,\mathrm{dB/cm}$) and dropping modulated IFOG facet bias from $193.3\,\mathrm{deg/hr}$ (abrupt $-30.9\,\mathrm{dB}$) and $20.2\,\mathrm{deg/hr}$ (linear $-40.7\,\mathrm{dB}$) to $2.63\times 10^{-6}\,\mathrm{deg/hr}$. Q9 Casimir--Lifshitz MEMS ($\mathrm{DR}_{\mathrm{safe}} = 0.345 / 3.285\,\mu\mathrm{m}$ at $50\,\mathrm{mV}$ patches) unwraps $3.13\times 10^{-9}\,g$ fringe hops.
+  \item \textbf{40\,MPa Cavitation-Proof Potting \& Shock Capture:} At $4{,}000\,\mathrm{m}$ depth ($40.59\,\mathrm{MPa}$), soft silicones ($\mu = 0.034\text{--}0.60\,\mathrm{MPa}$, $P_{\mathrm{crit}} = 0.085\text{--}1.50\,\mathrm{MPa}$) and Shore~60A PU ($6.25\,\mathrm{MPa}$) fail by cavitation under pressure-reversal or constrained thermal/shock tension ($8.5\,\mathrm{MPa}$). Vacuum-degassed ($<1\,\mathrm{mbar}$) crosslinked \textbf{PU-75D} ($\mu=20.0\,\mathrm{MPa}$) achieves $P_{\mathrm{crit}} = 50.0\,\mathrm{MPa}$ ($P_{\mathrm{onset}}=50.013\,\mathrm{MPa}$ at $R_0=5\,\mu\mathrm{m}$), providing a $1.23\times$ full-head safety factor ($5.88\times$ vs.\ $8.5\,\mathrm{MPa}$ housed shock) with $1.69\%$ bulk compressibility. Invoking Track~11's \texttt{MUSCLKTHyperbolicSolver} read-only confirms shock-free stress-wave transmission ($\mathrm{TVD}=1.0000$, mass drift $8.75\times 10^{-6}$ vs.\ Lax--Wendroff $\mathrm{TVD}=1.67$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{T17.1 relativistic clock schedule ($\xi_0^2=0.05, 13\,\mathrm{dB}$) and 4,000\,m abyssal elastomer cavitation audit.}
+\label{tab:t171}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: QFI Pod Clocks ($\mathrm{LTC}=+56.02\,\mu\mathrm{s/day}$, $\mathrm{MTC}=+487.7\,\mu\mathrm{s/day}$, $\mathrm{SCR}_{\mathrm{GR}}=1.0$)}} \\
+\midrule
+Clock Tier & $T_{\mathrm{opt}}$ [s] & QFI Gain & $\sigma_y(1\,\mathrm{s})$ & 24-hr Holdover [ns / cm] & $\tau_{1\mathrm{cm}}^{\mathrm{Moon}}$ [s] \\
+\midrule
+Space-Compact $^{87}\mathrm{Sr}$ ($N=2000$) & $0.737$ & $1.451\times$ & $1.32\times 10^{-17}$ & $0.0259$ / $0.777$ & $5{,}361.7$ \\
+Compact $^{171}\mathrm{Yb}$ ($N=10^4$) & $0.963$ & $1.585\times$ & $3.37\times 10^{-18}$ & $0.0104$ / $0.311$ & $348.0$ \\
+Solid-State $^{229}\mathrm{Th}:\mathrm{CaF}_2$ ($N=10^5$) & $0.975$ & $1.677\times$ & $2.35\times 10^{-19}$ & $0.0026$ / $0.078$ & $1.7$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Q7/Q11 Void-Free Elastomer Potting Audit at $4{,}000\,\mathrm{m}$ Depth ($P_{\mathrm{abyss}} = 40.59\,\mathrm{MPa}$)}} \\
+\midrule
+Elastomer / Potting Material & $\mu$ [MPa] & $P_{\mathrm{crit}}=\frac{5}{2}\mu$ [MPa] & SF vs.\ $40.6\,\mathrm{MPa}$ & SF vs.\ $8.5\,\mathrm{MPa}$ Shock & Verdict \\
+\midrule
+Ecoflex 00-30 / Dragon Skin 10 NV & $0.034$ / $0.075$ & $0.085$ / $0.188$ & $0.002\times$ / $0.005\times$ & $0.010\times$ / $0.022\times$ & \texttt{FAIL\_CAVITATION} \\
+Sylgard 184 PDMS / PU Shore 60A & $0.60$ / $2.50$ & $1.50$ / $6.25$ & $0.037\times$ / $0.154\times$ & $0.176\times$ / $0.735\times$ & \texttt{FAIL\_CAVITATION} \\
+Polyurethane Shore 85A & $10.0$ & $25.0$ & $0.616\times$ & $2.94\times$ & \texttt{PASS\_HOUSED\_ONLY} \\
+\textbf{Void-Free PU-75D (SYS-17A)} & \textbf{20.0} & \textbf{50.0} & \textbf{1.23}$\times$ & \textbf{5.88}$\times$ & \textbf{\texttt{PASS\_40MPa\_FULL}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{T17.2: Dual-Mission Zero-GPS EKF and Gravity-Gradient Cartography}
+\label{sec:t172}
+%======================================================================
+
+In \texttt{t17\_2\_\allowbreak dual\_\allowbreak mission\_\allowbreak ekf\_\allowbreak tomography.py}, we verify all $9/9$ files in \texttt{data/MANIFEST.sha256} read-only, prove $5/5$ potential-field and EKF Riccati theorems in \texttt{SymPy} ($\nabla^2 U = 0$, 3D mascon/seamount $\Gamma_{zz}$ zero-crossing $|x|=\sqrt{2}z_0$, 2D lava-tube/cable zero-crossing $|x|=z_0$, Gauss flux depth-invariance $\iint\Delta g_z\,\mathrm{d}A = 2\pi G\Delta M$, and steady-state discrete Riccati fixed point $P_\infty$), and simulate 25 seeded Monte Carlo 4-hr traverses under a 3-state Schuler-coupled inertial EKF ($\mathbf{x} = [\delta x, \delta v, \delta\theta]^T$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_t172_lunar_south_pole_ekf_mascon.png}
+  \caption{\textbf{Mission A: Lunar South Pole PSR crater traverse ($21.6\,\mathrm{km}, 4\,\mathrm{hr}$, Zero GPS).} \textbf{(a)}~3-state Schuler EKF horizontal error ($3.04\,\mathrm{m}$ RMS vs.\ $1{,}850\,\mathrm{m}$ unmapped $\mathrm{Si}_3\mathrm{N}_4$+atom and $646\,\mathrm{m}$ FOG). \textbf{(b)}~Forward $\Delta g_z$ and 3-cloud $\Gamma_{zz}$ across mascon, PSR ice lens, and lava tube. \textbf{(c--d)}~True density contrast vs.\ Li--Oldenburg ($\beta=1.45$) Tikhonov recovery.}
+  \label{fig:t172_lunar}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_t172_abyssal_trench_auv_survey.png}
+  \caption{\textbf{Mission B: 4,000\,m Abyssal Trench AUV survey ($25.9\,\mathrm{km}, 4\,\mathrm{hr}$, Zero GPS, $0\,\mathrm{dB}$ sonar).} \textbf{(a)}~Drift comparison ($4.53\,\mathrm{m}$ RMS vs.\ $2{,}356\,\mathrm{m}$ FOG and $6{,}719\,\mathrm{m}$ unmapped). \textbf{(b--c)}~Passive signature and Tikhonov bathymetry/subsurface inversion over seamount, hydrothermal sulfide mound, and subsea cable trench. \textbf{(d)}~1,000-trial ROC at $55\,\mathrm{m}$ range ($\mathrm{AUC}: 0.616 \to 0.999 \to 1.000$) with Gauss non-uniqueness fence ($\texttt{0.0}$ rel.\ diff.).}
+  \label{fig:t172_abyssal}
+\end{figure}
+
+Figures~\ref{fig:t172_lunar}--\ref{fig:t172_abyssal} and Table~\ref{tab:t172} establish both mission digital twins:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Mission A — Lunar South Pole PSR ($g_M = 1.622\,\mathrm{m/s^2}$, $T_{S,M} = 108.4\,\mathrm{min}$):} Unmapped $0.0313\,\mathrm{deg/\sqrt{hr}}$ $\mathrm{Si}_3\mathrm{N}_4$ gyro + cold-atom propagation drifts $1{,}849.6\,\mathrm{m}$ over 4\,hr, whereas $30\,\mathrm{s}$ gravity-gradient map matching locks SYS-17L to \textbf{3.04\,m RMS} ($p_{95} = 6.01\,\mathrm{m}$) while mapping a $450\,\mathrm{m}$-deep basaltic mascon ($+2{,}700\,\mu\mathrm{Gal}, +60.1\,\mathrm{E}$), a $65\,\mathrm{m}$-deep PSR water-ice lens ($-797\,\mu\mathrm{Gal}, -66.8\,\mathrm{E}$), and a $60\,\mathrm{m}$-deep lava tube ($-5{,}350\,\mu\mathrm{Gal}, -373.5\,\mathrm{E}$).
+  \item \textbf{Mission B — 4,000\,m Abyssal Trench AUV ($0\,\mathrm{dB}$ Acoustic Emission, $0.15\,\mathrm{m/s}$ Cross-Current):} With zero active sonar (preventing $230\,\mathrm{dB}$ whale disturbance~\cite{Cox2009Sonar}) and zero GPS/DVL, SYS-17A bounds 4-hr drift to \textbf{4.53\,m RMS} ($p_{95} = 8.85\,\mathrm{m}$, vs.\ $2{,}356\,\mathrm{m}$ FOG and $6{,}719\,\mathrm{m}$ unmapped) while resolving an unmapped seamount ($+7{,}911\,\mu\mathrm{Gal}, +260.0\,\mathrm{E}$), a hydrothermal sulfide mound ($+4{,}111\,\mu\mathrm{Gal}, +389.1\,\mathrm{E}$), and a subsea fiber-optic cable trench ($-789.5\,\mu\mathrm{Gal}, -115.4\,\mathrm{E}$).
+  \item \textbf{Stealth Vent ROC \& Gauss Non-Uniqueness Fence:} For a $7.5\,\mathrm{m}$-radius hydrothermal chimney at $55\,\mathrm{m}$ stand-off ($1{,}000$-trial Monte Carlo), 3-cloud microseism nulling raises detection AUC from $0.616$ (2-cloud, $\sigma_\Gamma = 12\,\mathrm{E}$) to $0.999$ (3-cloud, $1.0\,\mathrm{E}$) and $1.000$ (SYS-17A fused, $0.35\,\mathrm{E}$). Equal-mass concentric spheres ($R_1=3\,\mathrm{m}$ vs.\ $R_2=6\,\mathrm{m}$) yield \texttt{0.0} exterior field discrepancy, enforcing the mandatory Gauss non-uniqueness fence.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{T17.2 dual-mission 4-hr Zero-GPS EKF drift and passive gravity-gradient cartography summary (\texttt{mission\_targets\_track17.csv}).}
+\label{tab:t172}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Mission & Mapped Target / Baseline & Depth / Range [m] & Peak $\Delta g_z$ [$\mu$Gal] & Peak $\Gamma_{zz}$ [E] & 4-hr Drift / ROC AUC \\
+\midrule
+Lunar PSR ($21.6\,\mathrm{km}$) & Basaltic Mascon Plug & $450$ & $+2{,}699.9$ & $+60.1$ & SYS-17L EKF: \textbf{3.04\,m} RMS \\
+Lunar PSR ($21.6\,\mathrm{km}$) & PSR Water-Ice Lens & $65$ & $-796.9$ & $-66.8$ & ($p_{95}=6.01\,\mathrm{m}$; unmapped $1{,}850\,\mathrm{m}$) \\
+Lunar PSR ($21.6\,\mathrm{km}$) & Buried Lava Tube Void & $60$ & $-5{,}350.1$ & $-373.5$ & (FOG $645.7\,\mathrm{m}$; MEMS $113.2\,\mathrm{km}$) \\
+\midrule
+Abyssal AUV ($25.9\,\mathrm{km}$) & Unmapped Basaltic Seamount & $170$ & $+7{,}911.2$ & $+260.0$ & SYS-17A EKF: \textbf{4.53\,m} RMS \\
+Abyssal AUV ($25.9\,\mathrm{km}$) & Hydrothermal Vent ($0\,\mathrm{dB}$) & $60$ ($55$ ROC) & $+4{,}110.8$ & $+389.1$ & ROC AUC: $0.616 \to 0.999 \to \mathbf{1.000}$ \\
+Abyssal AUV ($25.9\,\mathrm{km}$) & Subsea Fiber-Optic Cable Trench & $55$ & $-789.5$ & $-115.4$ & (FOG $2{,}356\,\mathrm{m}$; unmapped $6{,}719\,\mathrm{m}$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{T17.3: Itemized Dual-Pod Bill of Materials}
+\label{sec:t173}
+%======================================================================
+
+Table~\ref{tab:bom} presents the itemized Bill of Materials exported dynamically from verified T17.1/T17.2 subsystem budgets into \texttt{sys17\_bom.csv}. The Lunar PSR pod (\textbf{SYS-17L}) totals $55.0\,\mathrm{kg}$, $162.5\,\mathrm{W}$, and $\$947\mathrm{k}$ USD; the 4,000\,m Abyssal AUV pod (\textbf{SYS-17A}) totals $58.0\,\mathrm{kg}$, $114.5\,\mathrm{W}$, and $\$672\mathrm{k}$ USD.
+
+\begin{table}[t]
+\centering
+\caption{T17.3 itemized dual-pod Bill of Materials matching \texttt{sys17\_bom.csv}.}
+\label{tab:bom}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Pod & ID & Subsystem & Verified Engineering Metric & Mass [kg] & Power [W] & Cost [\$k] \\
+\midrule
+SYS-17L & \texttt{SYS17L-CLK} & Space-Compact $^{87}\mathrm{Sr}$ Clock (LTC) & LTC $+56.02\,\mu\mathrm{s/d}$; 24h $0.026\,\mathrm{ns}$ ($0.78\,\mathrm{cm}$) & $22.0$ & $65.0$ & $\$420\mathrm{k}$ \\
+SYS-17L & \texttt{SYS17L-GRD} & 3-Cloud Gradiometer ($L=1.5\,\mathrm{m}$) & $0.0216\,\mathrm{E/\sqrt{Hz}}$ ($667.2\times$ GGN null) & $18.5$ & $55.0$ & $\$390\mathrm{k}$ \\
+SYS-17L & \texttt{SYS17L-GYR} & Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Gyro & $|R|^2=-109.57\,\mathrm{dB}$, ARW $0.0313^\circ/\sqrt{\mathrm{hr}}$ & $1.2$ & $6.5$ & $\$18\mathrm{k}$ \\
+SYS-17L & \texttt{SYS17L-IMU} & Q9 Anti-Stiction MEMS + Mounts & $\mathrm{DR}_{\mathrm{safe}}=0.345/3.285\,\mu\mathrm{m}$; $3.13\times 10^{-9}\,g$ unwrap & $3.8$ & $8.0$ & $\$24\mathrm{k}$ \\
+SYS-17L & \texttt{SYS17L-COM} & PSR Radiator \& Flight Avionics & 4-hr Zero-GPS EKF $3.04\,\mathrm{m}$ RMS & $9.5$ & $28.0$ & $\$95\mathrm{k}$ \\
+\midrule
+\textbf{SYS-17L} & \texttt{SYS17L-TOTAL} & \textbf{Complete Lunar PSR Pod} & \textbf{5-subsystem flight payload} & \textbf{55.0} & \textbf{162.5} & \textbf{\$947k} \\
+\midrule
+SYS-17A & \texttt{SYS17A-GRD} & Compact 3-Cloud Gradiometer ($0.75\,\mathrm{m}$) & $0.0376\,\mathrm{E/\sqrt{Hz}}$ ($1334\times$ 1\,km GGN); $0\,\mathrm{dB}$ sonar & $16.0$ & $52.0$ & $\$360\mathrm{k}$ \\
+SYS-17A & \texttt{SYS17A-GYR} & Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Gyro & $|R|^2=-109.57\,\mathrm{dB}$, ARW $0.0313^\circ/\sqrt{\mathrm{hr}}$ & $1.2$ & $6.5$ & $\$18\mathrm{k}$ \\
+SYS-17A & \texttt{SYS17A-CLK} & Compact Holdover Clock + MEMS & 24h $0.026\,\mathrm{ns}$; $\mathrm{DR}_{\mathrm{safe}}=3.285\,\mu\mathrm{m}$ & $11.5$ & $34.0$ & $\$210\mathrm{k}$ \\
+SYS-17A & \texttt{SYS17A-POT} & Ti-6Al-4V Hull + Q11 PU-75D Potting & $P_{\mathrm{crit}}=50.0\,\mathrm{MPa}$ vs.\ $40.6\,\mathrm{MPa}$ ($1.23\times$ SF) & $24.0$ & $0.0$ & $\$48\mathrm{k}$ \\
+SYS-17A & \texttt{SYS17A-CPU} & Stealth EKF \& Bathymetry GPU & 4-hr $0\,\mathrm{dB}$ EKF $4.53\,\mathrm{m}$ RMS; vent AUC $1.000$ & $5.3$ & $22.0$ & $\$36\mathrm{k}$ \\
+\midrule
+\textbf{SYS-17A} & \texttt{SYS17A-TOTAL} & \textbf{Complete 4,000\,m Abyssal AUV Pod} & \textbf{5-subsystem 40\,MPa stealth payload} & \textbf{58.0} & \textbf{114.5} & \textbf{\$672k} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, Treaty Governance, and Honest Operational Fences}
+\label{sec:societal}
+%======================================================================
+
+Unifying cislunar quantum timing with sonar-free abyssal navigation delivers five world-shaping capabilities:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Artemis and LunaNet Relativistic Timekeeping:} Locking lunar assets to the $+56.02\,\mu\mathrm{s/day}$ LTC frame with QFI-scheduled optical clocks eliminates $16.79\,\mathrm{km/day}$ ranging drift, enabling precision South Pole PSR landings, autonomous rover water-ice prospecting ($-66.8\,\mathrm{E}$), and safe lava-tube shelter mapping ($-373.5\,\mathrm{E}$)~\cite{Zuber2013GRAIL}.
+  \item \textbf{Mapping the 75\% Unmapped Ocean Floor Without Sonar Disturbance:} Replacing $230\,\mathrm{dB}$ multibeam active sonar with $0\,\mathrm{dB}$ passive 3-cloud gravity-gradient cartography maps abyssal seamounts ($+260\,\mathrm{E}$) and chemosynthetic hydrothermal ecosystems ($+389\,\mathrm{E}$, $\mathrm{AUC}=1.000$) without inducing stranding or behavioral trauma in beaked and sperm whales~\cite{Cox2009Sonar}.
+  \item \textbf{Subsea Internet-Cable and Energy-Pipeline Protection:} Over $98\%$ of intercontinental internet traffic traverses subsea fiber cables; SYS-17A passively detects buried cable-trench disturbances ($-115.4\,\mathrm{E}$) and anchor-drag hazards without broadcasting acoustic beacons.
+  \item \textbf{Deep-Ocean Search-and-Rescue and Under-Ice Operations:} Holding $4.53\,\mathrm{m}$ 4-hr drift amid $0.15\,\mathrm{m/s}$ currents and steep trench walls enables reliable black-box, wreck, and sub-ice-shelf recovery where acoustic multipath fails.
+  \item \textbf{Space and Maritime Treaty Governance:} Deployment demands binding governance under the Outer Space Treaty / Artemis Accords (open, interoperable LTC standards and PSR heritage-site preservation) and UNCLOS / BBNJ (High Seas Biodiversity Treaty) acoustic-quietness sanctuaries, paired with dual-use transparency to deter covert seabed-infrastructure tampering.
+\end{enumerate}
+
+\paragraph{Honest Operational \& Physical Fences.}
+Four strict engineering boundaries remain: (1)~Gauss's flux theorem enforces exact density--volume non-uniqueness (\texttt{0.0} exterior difference), so mass-vs.-depth disambiguation requires sparse radar, optical, or seismic priors; (2)~3-cloud gradiometry cancels linear GGN ($>667\times$ at $1\,\mathrm{km}$), but high-frequency ($>1\,\mathrm{Hz}$) thruster/rover vibration still requires mechanical isolation; (3)~PU-75D potting ($P_{\mathrm{crit}}=50.0\,\mathrm{MPa}$) must be vacuum-degassed below $1\,\mathrm{mbar}$ to suppress bubble-collapse micro-fracturing; and (4)~prototype pod costs ($\$947\mathrm{k}$ / $\$672\mathrm{k}$) target flagship missions until wafer-scale $^{229}\mathrm{Th}$ and integrated PIC atom traps mature (2028--2035).
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

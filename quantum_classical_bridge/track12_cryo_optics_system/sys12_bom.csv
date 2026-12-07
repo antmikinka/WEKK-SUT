@@ -1,0 +1,10 @@
+tier,subsystem,component,anchor_track,unit_qty,prototype_cost_usd,volume_10k_unit_usd,trl,key_spec
+Tier1_CryoOptical_1kQubit_Module,4.2K_AQFP_Logic,4.2 K Nb/AlOx/Nb AQFP Syndrome & 16:1 TDM Demux Chip (1000-gate block),Q10 (T10.1),1 die,4200.0,180.0,4,"12 zJ/op chip (16.9 aJ wall-plug), 5 GHz, BER < 1e-19"
+Tier1_CryoOptical_1kQubit_Module,4.2K_Kovacic_SUSY_PIC,500 nm Si3N4 + Heterogeneous TFLN/BTO Modulator & SUSY MUX PIC,Q1/Q8 (T8.1),1 die (32-ch),4700.0,240.0,4,"|R|^2 = -109.6 dB coupler, 97.2% TE1 MUX, V_pi*L = 1.6-2.4 V*cm"
+Tier1_CryoOptical_1kQubit_Module,4.2K_YIG_Chern_Isolator,4.2 K 10 GHz YIG Photonic-Crystal Chern Readout Isolator Bank (N52 yoke),Q4/Q8 (T8.2),1 bank (c1=1..3),815.0,210.0,3,"87.2 dB ISO (c1=1) / 45.7 dB (c1=2), S21 = -0.73 dB, 0 W static magnet"
+Tier1_CryoOptical_1kQubit_Module,Cryo_Fiber_and_Flex,SMF-28 Vacuum Feedthrough + NbTi 50 um-Pitch Micro-Flex (4.2K->20mK),SYS-12,1 fiber + 256 flex,1650.0,145.0,5,10.2 uW/fiber @ 50K; zero optical fiber below 4.2 K
+Tier1_CryoOptical_1kQubit_Module,300K_Laser_and_RX,32-ch C-Band DWDM Laser Comb + Cryo-PD/TIA & FPGA Control Rack,SYS-12,1 rack slice,14500.0,1950.0,6,"RIN <= -150 dBc/Hz, BER < 1e-15 @ -24 dBm, 1 Gbps/ch"
+Tier2_Chip_Gyro_LiDAR,Si3N4_Sagnac_FMCW_PIC,500 nm Annealed Si3N4 PIC (8 m Sagnac Spiral + Kovacic-SUSY Tapers + FMCW),Q1/Q8 (T8.1),1 die (20x20 mm),3500.0,28.0,5,"0.01-0.03 dB/cm loss, 100% MC yield < -40 dB, ARW 0.031 deg/sqrt(hr)"
+Tier2_Chip_Gyro_LiDAR,Optical_Source_EOM,1550 nm Chirped Tunable Laser Diode + SLD + Phase Modulator,SYS-12,1 module,1850.0,95.0,7,"4.0 GHz chirp (3.75 cm range res), 10 mW launch power"
+Tier2_Chip_Gyro_LiDAR,Detection_and_DSP,Balanced InGaAs Photodiodes + Low-Noise TIA + Embedded ADC/FPGA,SYS-12,1 PCB,620.0,42.0,8,"250 MS/s beat FFT, simultaneous R (0-200 m) & v (+-50 m/s)"
+Tier2_Chip_Gyro_LiDAR,Packaging_and_Optics,Hermetic Ceramic Package + PM Fiber Pigtails + Collimator Lens,SYS-12,1 assembly,480.0,35.0,7,Shock-hardened MEMS-scale housing (< 35 g)

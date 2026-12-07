@@ -1,0 +1,116 @@
+\begin{thebibliography}{10}
+
+\bibitem{RandallSundrum1999a}
+Lisa Randall and Raman Sundrum.
+\newblock A large mass hierarchy from a small extra dimension.
+\newblock {\em Physical Review Letters}, 83(17):3370--3373, 1999.
+
+\bibitem{RandallSundrum1999b}
+Lisa Randall and Raman Sundrum.
+\newblock An alternative to compactification.
+\newblock {\em Physical Review Letters}, 83(23):4690--4693, 1999.
+
+\bibitem{KarchRandall2001}
+Andreas Karch and Lisa Randall.
+\newblock Locally localized gravity.
+\newblock {\em Journal of High Energy Physics}, 05:008, 2001.
+
+\bibitem{DeWolfeFreedmanGubserKarch2000}
+Oliver DeWolfe, Daniel~Z. Freedman, Steven~S. Gubser, and Andreas Karch.
+\newblock Modeling the fifth dimension with scalars and gravity.
+\newblock {\em Physical Review D}, 62(4):046008, 2000.
+
+\bibitem{BakGutperleHirano2003}
+Dongsu Bak, Michael Gutperle, and Shinji Hirano.
+\newblock A dilatonic deformation of {$AdS_5$} and its field theory dual.
+\newblock {\em Journal of High Energy Physics}, 05:072, 2003.
+
+\bibitem{Gubser2000}
+Steven~S. Gubser.
+\newblock Curvature singularities: the good, the bad, and the naked.
+\newblock {\em Advances in Theoretical and Mathematical Physics},
+  4(3):679--745, 2000.
+
+\bibitem{BransDicke1961}
+Carl Brans and Robert~H. Dicke.
+\newblock Mach's principle and a relativistic theory of gravitation.
+\newblock {\em Physical Review}, 124(3):925--935, 1961.
+
+\bibitem{Bergmann1968}
+Peter~G. Bergmann.
+\newblock Comments on the scalar-tensor theory.
+\newblock {\em International Journal of Theoretical Physics}, 1(1):25--36,
+  1968.
+
+\bibitem{Wagoner1970}
+Robert~V. Wagoner.
+\newblock Scalar-tensor theory and gravitational waves.
+\newblock {\em Physical Review D}, 1(12):3209--3216, 1970.
+
+\bibitem{ChamblinReall1999}
+Harvey~A. Chamblin and Harvey~S. Reall.
+\newblock Dynamic dilatonic domain walls.
+\newblock {\em Nuclear Physics B}, 562(1--2):133--157, 1999.
+
+\bibitem{Kovacic1986}
+Jerald~J. Kovacic.
+\newblock An algorithm for solving second order linear homogeneous differential
+  equations.
+\newblock {\em Journal of Symbolic Computation}, 2(1):3--43, 1986.
+
+\bibitem{Smith1984}
+Carolyn~J. Smith.
+\newblock A discussion and implementation of {Kovacic}'s algorithm for ordinary
+  differential equations.
+\newblock Technical Report CS-84-35, Department of Computer Science, University
+  of Waterloo, 1984.
+
+\bibitem{AcostaHumanez2009}
+Primitivo~B. Acosta-Hum{\'a}nez, David Bl{\'a}zquez-Sanz, and Claudia~A.
+  Vargas-Contreras.
+\newblock On {Hamiltonian} potentials with quartic polynomial normal
+  variational equations.
+\newblock {\em Nonlinear Studies}, 16(4):299--313, 2009.
+
+\bibitem{PaperM1I}
+Anthony Mikinka.
+\newblock Continuous ($c^0$) boundary inextendability and compensated
+  compactness in five-dimensional scalar--tensor warped spacetimes
+  (series~m1-i).
+\newblock Preprint, Series~M1-I, \url{https://github.com/antmikinka/wekk-suk},
+  2026.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+
+\bibitem{PaperM2II}
+Anthony Mikinka.
+\newblock Universal coupling-blind graviton localization, exact tensor--scalar
+  supersymmetric spectra, and higuchi mass gaps in curved five-dimensional
+  scalar--tensor braneworlds (series~m2-ii).
+\newblock Preprint, Series~M2-II, \url{https://github.com/antmikinka/wekk-suk},
+  2026.
+
+\bibitem{PaperM2III}
+Anthony Mikinka.
+\newblock Two-brane goldberger--wise radion stabilization and holographic
+  {$\mathrm{AdS}_5/\mathrm{CFT}_4$} entanglement (series~m2-iii).
+\newblock Preprint, Series~M2-III,
+  \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\bibitem{Paper7}
+Anthony Mikinka.
+\newblock \texttt{LeanKovacic}, \texttt{LeanScalarTensor}, and a pure-lean
+  {$^{229}\mathrm{Th}$}/atom-interferometer scalar--tensor pipeline.
+\newblock Preprint, \url{https://github.com/antmikinka/wekk-suk}, 2026.
+
+\end{thebibliography}

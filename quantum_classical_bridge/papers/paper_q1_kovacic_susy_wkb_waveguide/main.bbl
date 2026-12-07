@@ -1,0 +1,90 @@
+\begin{thebibliography}{10}
+
+\bibitem{PaperM2I}
+Anthony Mikinka.
+\newblock Exact integrability, differential-galois sensitivity, and
+  inverse-kovacic design of five-dimensional scalar--tensor braneworlds (series
+  {M2-I}).
+\newblock WEKK--SUT Corpus
+  (\texttt{papers/paper\_m2\_1\_5d\_kovacic\_inverse\_braneworlds}), 2026.
+
+\bibitem{PaperM2II}
+Anthony Mikinka.
+\newblock Universal coupling-blind graviton localization, exact tensor--scalar
+  supersymmetric spectra, and higuchi mass gaps in curved five-dimensional
+  scalar--tensor braneworlds (series {M2-II}).
+\newblock WEKK--SUT Corpus
+  (\texttt{papers/paper4\_universal\_kk\_graviton\_spectra}), 2026.
+
+\bibitem{Witten1981}
+Edward Witten.
+\newblock Dynamical breaking of supersymmetry.
+\newblock {\em Nuclear Physics B}, 188(3):513--554, 1981.
+
+\bibitem{CooperKhareSukhatme1995}
+Fred Cooper, Avinash Khare, and Uday Sukhatme.
+\newblock Supersymmetry and quantum mechanics.
+\newblock {\em Physics Reports}, 251(5--6):267--385, 1995.
+
+\bibitem{Kovacic1986}
+Jerald~J. Kovacic.
+\newblock An algorithm for solving second order linear homogeneous differential
+  equations.
+\newblock {\em Journal of Symbolic Computation}, 2(1):3--43, 1986.
+
+\bibitem{ComtetBandraukCampbell1985}
+Alain Comtet, Andr{\'e}~D. Bandrauk, and David~K. Campbell.
+\newblock Exactness of semiclassical bound state energies for supersymmetric
+  quantum mechanics.
+\newblock {\em Physics Letters B}, 150(1--3):159--162, 1985.
+
+\bibitem{Langer1937}
+Rudolph~E. Langer.
+\newblock On the connection formulas and the solutions of the wave equation.
+\newblock {\em Physical Review}, 51(8):669--676, 1937.
+
+\bibitem{Webster1919}
+Arthur~Gordon Webster.
+\newblock Acoustical impedance, and the theory of horns and of the phonograph.
+\newblock {\em Proceedings of the National Academy of Sciences}, 5(7):275--282,
+  1919.
+
+\bibitem{PaperE1II}
+Anthony Mikinka.
+\newblock Early-universe trace-anomaly stabilization, realistic
+  $20$--$52\,\mu\mathrm{m}$ casimir systematics, and the $3.4\,\mathrm{meV}$
+  submillimeter misalignment dark-matter map (series {E1-II}).
+\newblock WEKK--SUT Corpus
+  (\texttt{papers/paper14\_submm\_dark\_matter\_casimir\_35um}), 2026.
+
+\bibitem{Gendenshtein1983}
+L.~{\'E}. Gendenshtein.
+\newblock Derivation of exact spectra of the {S}chr{\"o}dinger equation by
+  means of supersymmetry.
+\newblock {\em JETP Letters}, 38(6):356--359, 1983.
+
+\bibitem{Higuchi1987}
+Atsushi Higuchi.
+\newblock Forbidden mass range for spin-2 field theory in de {S}itter
+  spacetime.
+\newblock {\em Nuclear Physics B}, 282:397--436, 1987.
+
+\bibitem{GarrigaSasaki2000}
+Jaume Garriga and Misao Sasaki.
+\newblock Brane-world creation and black holes.
+\newblock {\em Physical Review D}, 62(4):043523, 2000.
+
+\bibitem{Kapner2007}
+D.~J. Kapner, T.~S. Cook, E.~G. Adelberger, J.~H. Gundlach, B.~R. Heckel, C.~D.
+  Hoyle, and H.~E. Swanson.
+\newblock Tests of the gravitational inverse-square law below the dark-energy
+  length scale.
+\newblock {\em Physical Review Letters}, 98(2):021101, 2007.
+
+\bibitem{Lee2020}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel.
+\newblock New test of the gravitational $1/r^2$ law at separations down to
+  $52\,\mu\mathrm{m}$.
+\newblock {\em Physical Review Letters}, 124(10):101101, 2020.
+
+\end{thebibliography}

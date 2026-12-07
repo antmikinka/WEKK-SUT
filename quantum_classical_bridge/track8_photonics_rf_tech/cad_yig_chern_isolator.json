@@ -1,0 +1,157 @@
+{
+  "device": "10 GHz Topological YIG Microwave Chern Isolator (c_1 = 1..3)",
+  "hardware_dimensions": {
+    "carrier_frequency_GHz": 10.0,
+    "wavelength_free_space_mm": 29.9792458,
+    "lattice_constant_a_mm": 12.0,
+    "yig_rod_radius_mm": 1.65,
+    "yig_rod_height_mm": 5.0,
+    "parallel_plate_gap_mm": 5.0,
+    "grid_size_Lx_Ly": [
+      20,
+      18
+    ],
+    "active_footprint_mm": [
+      240.0,
+      216.0,
+      5.0
+    ],
+    "port_interface": "WR-90 X-band / 50-Ohm SMA probe coupled to top edge (4 lattice sites)",
+    "absorber": "Eccosorb MF-117 / CR-117 bottom-edge strip (rows y=0,1)"
+  },
+  "yig_material_and_polder_tensor": {
+    "eps_r": 15.0,
+    "tan_delta_300K": 0.0002,
+    "tan_delta_4K": 5e-05,
+    "four_pi_Ms_G": 1780.0,
+    "bias_H0_Oe": 1850.0,
+    "f_GHz": 10.0,
+    "f_M_GHz": 4.982663220000001,
+    "f_H_GHz": 5.1786106499999995,
+    "mu_r": 0.6474095306172776,
+    "kappa_r": -0.6808591979833865,
+    "gyrotropy_ratio_abs": 1.0516669368988374,
+    "mu_eff_voigt": -0.0686275765853096
+  },
+  "chern_bands_summary": {
+    "c1_1": {
+      "fhs_topology": {
+        "M": 1,
+        "q_lat": 7,
+        "c1_fhs_signed": -1,
+        "c1_fhs_abs": 1,
+        "c1_fhs_raw": -1.0000000000000004,
+        "e_mid_GHz_offset": -2.132564668912321,
+        "bandgap_GHz": 1.1707548046549479
+      },
+      "clean_10GHz": {
+        "S21_dB": -0.7252990413189504,
+        "S12_dB": -87.92328226143597,
+        "isolation_dB": 87.19798322011702,
+        "T21_channel_sum": 0.846194300562873
+      },
+      "defect_10GHz": {
+        "S21_dB": -0.7641735357317968,
+        "S12_dB": -87.93355262563195,
+        "isolation_dB": 87.16937908990015,
+        "T21_channel_sum": 0.8386536595900826
+      }
+    },
+    "c1_2": {
+      "fhs_topology": {
+        "M": 2,
+        "q_lat": 9,
+        "c1_fhs_signed": -2,
+        "c1_fhs_abs": 2,
+        "c1_fhs_raw": -2.0000000000000018,
+        "e_mid_GHz_offset": -1.4788935854215488,
+        "bandgap_GHz": 0.77088904065027
+      },
+      "clean_10GHz": {
+        "S21_dB": -1.163527046417894,
+        "S12_dB": -46.894424995558246,
+        "isolation_dB": 45.73089794914035,
+        "T21_channel_sum": 1.4321021344382714
+      },
+      "defect_10GHz": {
+        "S21_dB": -1.3777016916162288,
+        "S12_dB": -46.82349043698109,
+        "isolation_dB": 45.44578874536486,
+        "T21_channel_sum": 1.4177472232168928
+      }
+    },
+    "c1_3": {
+      "fhs_topology": {
+        "M": 3,
+        "q_lat": 11,
+        "c1_fhs_signed": -3,
+        "c1_fhs_abs": 3,
+        "c1_fhs_raw": -2.9999999999999982,
+        "e_mid_GHz_offset": -1.1156779020813135,
+        "bandgap_GHz": 0.5597679492395644
+      },
+      "clean_10GHz": {
+        "S21_dB": -1.2598459654496024,
+        "S12_dB": -29.48023974977143,
+        "isolation_dB": 28.22039378432183,
+        "T21_channel_sum": 1.5504601661658377
+      },
+      "defect_10GHz": {
+        "S21_dB": -1.6095152973826146,
+        "S12_dB": -29.54439993743195,
+        "isolation_dB": 27.934884640049336,
+        "T21_channel_sum": 1.3433944324003415
+      }
+    }
+  },
+  "trivial_baseline_10GHz": {
+    "clean_S21_dB": -19.699721817752792,
+    "clean_S12_dB": -19.69972181775281,
+    "clean_isolation_dB": 1.7763568394002505e-14,
+    "defect_S21_dB": -18.778269046677853,
+    "defect_isolation_dB": 1.7763568394002505e-14
+  },
+  "disorder_monte_carlo_10GHz": {
+    "seed": 20260802,
+    "N_mc": 30,
+    "rod_detuning_MHz": 120.0,
+    "n_missing_boundary_rods": 3,
+    "c1_1_S21_mean_dB": -0.7564324832318781,
+    "c1_1_S21_min_dB": -0.8697384205831199,
+    "c1_1_ISO_mean_dB": 86.81157097469541,
+    "c1_1_ISO_min_dB": 85.18922492684169,
+    "c1_2_S21_mean_dB": -1.2714817832998453,
+    "c1_2_ISO_mean_dB": 45.36888082161102,
+    "trivial_S21_mean_dB": -18.20667434048779,
+    "trivial_S21_min_dB": -21.997670619659473,
+    "trivial_ISO_mean_dB": 3.730349362740526e-15
+  },
+  "bom_and_trl": {
+    "TRL": 4,
+    "trl_summary": "TRL 4 for single-channel (c1=1) room-temp/4K YIG photonic-crystal isolator breadboard; TRL 3 for multi-channel (c1=2,3) multiplexed cryo-qubit readout.",
+    "bom": [
+      {
+        "item": "Single-crystal YIG ferrite rods (d=3.3 mm, h=5.0 mm, qty 360, bulk batch)",
+        "est_cost_usd": 420
+      },
+      {
+        "item": "CNC-machined OFHC copper / 6061-Al parallel-plate housing + WR-90/SMA launchers",
+        "est_cost_usd": 240
+      },
+      {
+        "item": "N52 NdFeB Halbach / soft-iron yoke magnet assembly (0.185 T uniform gap)",
+        "est_cost_usd": 110
+      },
+      {
+        "item": "Eccosorb CR-117 epoxy absorber strip (bottom-edge termination)",
+        "est_cost_usd": 45
+      }
+    ],
+    "est_prototype_cost_usd": 815
+  },
+  "honest_scope_fences": [
+    "Cryogenic stage placement: pure YIG exhibits a rare-earth impurity damping peak near 30-50 K and requires permanent-magnet thermalization; practical cryo-qubit readout places YIG isolators at the 4 K stage (not 10 mK mixing chamber unless using low-loss epitaxial/doped YIG or JJ parametric isolators).",
+    "Footprint trade-off: a 20x18 PhC lattice (240x216 mm) is bulky compared to a 15 mm commercial 4 K ferrite junction circulator; the architectural advantage here is multi-channel (c1=2,3) defect-immune routing rather than miniaturization.",
+    "NEGF tight-binding models the topological Wannier/resonator bands calibrated to 10 GHz YIG rod coupling; full 3D HFSS/COMSOL eigenmode tuning of rod diameter is needed before CNC machining."
+  ]
+}

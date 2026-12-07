@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=wekkBlue,
+  citecolor=wekkBlue,
+  urlcolor=wekkBlue,
+  pdftitle={Six-Dimensional Monopole Flux Stabilization, Green-Schwarz Chiral Anomaly Cancellation, and Eleven-Dimensional Witten M^{m,n} Geometry},
+  pdfauthor={Anthony Mikinka}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\dS}{\mathrm{dS}}
+\newcommand{\Mink}{\mathrm{Mink}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\Adj}{\mathrm{adj}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\texorpdfstring{\textbf{Six-Dimensional Monopole Flux Stabilization, Green--Schwarz Chiral Anomaly Cancellation, and Eleven-Dimensional Witten $M^{m,n}$ Geometry}\\[0.4em]
+\large Exact Radion Stability, Anomaly Factorization Cones, Bulk $T^2/\mathbb{Z}_2$ Three-Generation Structure, and Universal Coupling Traps Verified in Lean~4}{Six-Dimensional Monopole Flux Stabilization, Green-Schwarz Anomaly Cancellation, and Eleven-Dimensional Witten M(m,n) Geometry}}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Five-dimensional scalar--tensor and $U(1)$ Kaluza--Klein reductions encounter two structural walls established in companion works: smooth compactified 5D Minkowski or de Sitter vacua are forbidden without brane sources, and realizing the twelve-generator Standard Model gauge group $G_{\mathrm{SM}} = SU(3)_C \times SU(2)_L \times U(1)_Y$ via compact internal isometries requires internal dimension at least $d_{\min} = 7$ ($D_{\min} = 11 > 5$). Here we present a unified, self-contained mathematical and physical theory of the two canonical higher-dimensional ultraviolet completions---six-dimensional flux-stabilized manifolds and eleven-dimensional homogeneous spaces $M^{m,n}$---backing all $36$ core theorems with kernel-checked Lean~4 proofs (\texttt{v4.14.0} + Mathlib across \texttt{WekkSut.\allowbreak HigherDimFluxAndWittenKK} [$18$ theorems] and \texttt{WekkSut.\allowbreak GreenSchwarzChiral6D} [$18$ theorems] inside our $420$-declaration, $30$-module audited suite with zero \texttt{sorry} and zero custom axioms).
+
+In \textbf{six-dimensional $S^2$ monopole compactifications}, we prove the general $D=n+d$ Einstein-frame radion kinetic law ($C_{\mathrm{kin}} = -d(n+d-2)\beta^2/(n-2)$, yielding $-3/2$ in 5D, $-4$ in 6D, and $-63/2$ in 11D), exact \texttt{HasDerivAt} Freund--Rubin extrema and canonical radion mass $m_{\mathrm{rad}}^2 = s/R_+^2$ ($s=\sqrt{1-3\epsilon}$), pure-flux ($\Lambda_6 = 0$) scale-separation locking $L_{\AdS} = 3R_+$ with integer CFT dimension $\Delta = 6$, the de Sitter window $\epsilon \in (0,1/3)$ across the Coleman--De Luccia ($\epsilon=3/25$) and principal/complementary ($\epsilon=8/25$) phase boundaries, $S^2$ monopole Dirac spectra bypassing Lichnerowicz, exact \texttt{6D}$\to$\texttt{4D} anomaly equivalence alongside a single-chirality no-go and Ramanujan chiral witness, and scale-free topological gauge unification $g_{SU(2)}^2/e_4^2 = 12 y_+/n_m^2$ ($\sin^2\theta_{\mathrm{6D}} = 1/4$ at Minkowski $n_m = 2$). Extending to \textbf{6D Green--Schwarz ($B_2 \wedge F^2$) anomaly cancellation}, we derive the gravitational $H - V + 29T = 273$ law and $\frac{T-9}{128}(\tr R^2)^2$ residual, classify $SO(1,1)$ dilaton kinetic positivity cones $g_i^{-2}(\phi) = a_i e^\phi + \tilde a_i e^{-\phi} > 0$, establish general $SU(N)$ quartic trace identities ($SU(5)$ lock $n_{\mathbf{5}} - 3n_{\mathbf{10}} = 10$), prove heterotic $K3$ $E_7 \times E_7$ ($e^{2\phi} > |k|$) and $E_7 \times E_8$ ($e^{2\phi} > 6$) factorizations, compute $\mathbf{912}$ trace indices under $SU(8) \subset E_7$ to prove the full 10-monomial factorization of the Salam--Sezgin RSSS $E_6 \times E_7 \times U(1)_R$ model ($e^{2\phi} > 9$), resolve single-chirality $U(1)$ anomalies for all $T < 9$ vs.\ $T > 9$/rank-$>2$ walls, and derive the St\"uckelberg hypercharge masslessness lock $c_{YX} = 0$. In the \textbf{bulk 6D Standard Model and $T^2/\Z_2$ orbifolds}, $\tr R^4 = 0$ forces $n_\nu = 1$ right-handed neutrino $N_-$, a single $B_2$ factorizes all 10 monomials of $I_8^{\mathrm{SM}}$, global $\pi_6(SU(2)) = \Z_{12}$ cancellation forces $3 \mid n_g$ ($n_g = 3$), 4D hypercharge uniqueness and 6D $SU(5)/SO(10)$ ($\sin^2\theta_W = 3/8$) hold, magnetized $T^2/\Z_2$ three-generation fluxes ($M \in \{4,5,6,7,8\}$) satisfy Yukawa triads $M_L + M_R = M_H$, and zero-curvature $T^2$ locks $\Lambda_6 < 0$ uniquely into $\AdS_4$ with $m_{\mathrm{rad}}^2 L_{\AdS}^2 = 9$ (matching the $s \to \infty$ limit of curved $S^2$). Finally, in \textbf{eleven dimensions on Witten's $M^{m,n} \to \CP^2 \times S^2$}, we prove the Gysin Spin criterion ($m$ odd, $n$ even), O'Neill Ricci/scalar curvature, IVT existence and uniqueness of the Einstein metric $t = b/a \in (4,12)$, Sasakian-Einstein volume ratio $\Vol(M^{3,2})/\Vol(S^7) = 27/128$, the universal gauge-coupling trap $\frac{2}{3} < g_3^2/g_2^2 < 1$ ($8/9$ at $M^{3,2}$), and the smooth Lichnerowicz plus odd-dimension chirality obstruction.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Structural Scope Fence}
+\label{sec:intro}
+%======================================================================
+
+Establishing an ultraviolet-complete unification of gravity and gauge forces above four dimensions confronts two crisp obstructions certified across companion five-dimensional studies~\cite{SeriesM1I,SeriesM2I,SeriesP1I}: (i)~pure 5D scalar--tensor warped reductions with vacuum or bulk cosmological constant forbid smooth compactified $M_4$ or $\dS_4$ vacua unless localized brane sources or extra-dimensional fluxes are introduced, and (ii)~compact $U(1)$ isometries fall short of the twelve-generator Standard Model gauge group $G_{\mathrm{SM}} = SU(3)_C \times SU(2)_L \times U(1)_Y$ by $11$ gauge bosons and $6$ internal dimensions (\texttt{witten\_\allowbreak 1981\_\allowbreak kk\_\allowbreak minimal\_\allowbreak dimension}). Stepping up to $D = 6$ stabilizes the radion in Minkowski or de Sitter space while generating 4D chiral fermions via magnetic $S^2$ monopole flux or magnetized $T^2/\Z_2$ orbifolds and cancelling anomalies via the generalized Green--Schwarz--Sagnotti--West (GSSW) mechanism~\cite{FreundRubin1980,RandjbarDaemiSalamStrathdee1983,SalamSezgin1984,GreenSchwarz1984,GreenSchwarzWest1985,Sagnotti1992,Erler1994,DobrescuPoppitz2001}. Reaching all $12$ Standard Model gauge bosons by pure internal isometries instead pushes minimally to $D = 11$ homogeneous spaces $M^{m,n} \to \CP^2 \times S^2$~\cite{Witten1981,CastellaniDAuriaFre1984,DuffNilssonPope1986}.
+
+Consistent with strict mathematical rigor, our formalization explicitly separates proved positive constructions from six irreducible structural boundaries across the $5\mathrm{D} \to 6\mathrm{D} \to 11\mathrm{D}$ ladder:
+\begin{enumerate}[label=\textbf{(W\arabic*)},leftmargin=2.4em]
+  \item \textbf{6D Pure-$S^2$ Gauge Deficit \& Scale-Separation Lock:} Pure 6D Einstein--Maxwell on $S^2$ realizes only $SU(2)\times U(1)$ ($4$ generators, still missing $SU(3)_C$), and pure-flux Freund--Rubin with $\Lambda_6 = 0$ locks $L_{\AdS} = 3R_+$ (zero parametric scale separation, $\Delta = 6$)~\cite{BoussoDeWolfeMyers2003,Apers2022}; only opposite-chirality matter or Green--Schwarz inflows cancel single-chirality $U(1)$ anomalies (Theorem~\ref{thm:6d-chiral}).
+  \item \textbf{Dilaton Kinetic Positivity Cones ($T=1$):} Opposite-sign anomaly coefficients $(a_i, \tilde a_i)$ restrict ghost-free gauge couplings $g_i^{-2}(\phi) = a_i e^\phi + \tilde a_i e^{-\phi} > 0$ to finite dilaton windows terminating at strong-coupling walls ($e^{2\phi} = -\tilde a_i/a_i$; Section~\ref{sec:sugra}).
+  \item \textbf{Tensor-Count \& Multi-$U(1)$ Rank Bounds:} Real single-tensor Green--Schwarz factorization of single-chirality $U(1)$ anomalies holds unconditionally for $T < 9$, fails for $T > 9$ when $12(T-9)S_4 > S_2^2$, and is obstructed for $3\times 3$ non-degenerate multi-$U(1)$ matrices in $T = 1$ ($\rank \le 2$; Theorem~\ref{thm:single-chirality-stueck}).
+  \item \textbf{Hypercharge Masslessness:} Background flux along an anomalous $U(1)_X$ induces a St\"uckelberg mass for $U(1)_Y$ unless the Green--Schwarz mixing coefficient vanishes ($c_{YX} = 0$).
+  \item \textbf{Flat-$T^2$ Radion Stabilization Obstruction:} Replacing curved $S^2$ with flat $T^2$ ($\mathcal{R}_{T^2} = 0$) removes the $-2\chi_0 u^2$ curvature term from the Freund--Rubin potential, eliminating all $\Mink_4$ and $\dS_4$ minima and locking $\Lambda_6 < 0$ solely into $\AdS_4$ with universal mass ratio $m_{\mathrm{rad}}^2 L_{\AdS}^2 = 9$ (Theorem~\ref{thm:t2-ads4}).
+  \item \textbf{11D Smooth Chirality Obstruction \& 1-Loop Benchmark:} Every smooth Einstein $M^{m,n}$ manifold has strictly positive scalar curvature $R_7 > 0$ and odd internal dimension $d = 7$, forbidding net smooth 4D chiral fermions without singular $G_2$ holonomy or 10D/Ho\v{r}ava--Witten boundaries, while the $M^{3,2}$ gauge-ratio benchmark $\alpha_3/\alpha_2 = 8/9$ in SM vs.\ MSSM omits 2-loop and KK threshold corrections (Theorem~\ref{thm:11d-trap}).
+\end{enumerate}
+
+All $36$ core theorems spanning Theorems~\ref{thm:6d-radion}--\ref{thm:11d-trap} are formally proved in Lean~4~v4.14.0~\cite{deMouraUllrich2021} + Mathlib~\cite{Mathlib2020} across \texttt{WekkSut.\allowbreak HigherDim\allowbreak FluxAndWittenKK} ($18$ theorems) and \texttt{WekkSut.\allowbreak GreenSchwarz\allowbreak Chiral6D} ($18$ theorems), verified inside our $420$-declaration, $30$-module \texttt{AxiomAudit.\allowbreak lean} suite with zero \texttt{sorry}, zero custom axioms, and zero Python dependencies (Tables~\ref{tab:lean-registry-h1a} and~\ref{tab:lean-registry-h1b}). Companion pure-Lean algorithmic software is documented in \textbf{Series~S1-I}~\cite{SeriesS1I}.
+
+%======================================================================
+\section{General Radion Kinetic Law \& 6D \texorpdfstring{$S^2$}{S2} Monopole Phase Diagram}
+\label{sec:6d-radion}
+%======================================================================
+
+Under dimensional reduction of $S_D = \int d^D x\sqrt{-g_D}\,\chi_0 R_D$ on $ds_D^2 = e^{2\alpha\rho(x)} g_{\mu\nu}dx^\mu dx^\nu + R_0^2 e^{2\beta\rho(x)} d\Omega_d^2$ ($D = n + d$, $n > 2$), integrating out $\bar\Box\ln\Omega$ yields a total derivative plus $+2(D-1)(D-2)\alpha^2$. Retaining all kinetic contributions yields an exact closed-form radion kinetic law across arbitrary spacetime dimensions.
+
+\begin{theorem}[General $D = n+d$ Kinetic Sign \& 6D Freund--Rubin Extrema]
+\label{thm:6d-radion}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{General Kinetic Coefficient:} With the Einstein-frame Weyl choice $\alpha = -\frac{d}{n-2}\beta$, the kinetic prefactor $(D-1)(D-2)\alpha^2 - d(d+1)(\beta-\alpha)^2$ equals $-\frac{d(n+d-2)}{n-2}\beta^2 < 0$ for all $n > 2, d > 0, \beta \neq 0$, giving $-\frac{3}{2}\beta^2$ (5D), $-4\beta^2$ (6D), and $-\frac{63}{2}\beta^2$ (11D).
+  \item \textbf{Exact 6D Extrema \& Canonical Radion Mass:} For $\Lambda_6 = \frac{\chi_0}{q_m^2}(1+\epsilon)$ with $\epsilon < 1/3$, $s = \sqrt{1-3\epsilon} > 0$, $y_\pm = \frac{2\pm s}{3}$, $u_\pm = \frac{2y_\pm}{q_m^2}$, and $R_+^2 = 1/u_+$, the potential $V_{\mathrm{FR}}(u) = u(2\Lambda_6 - 2\chi_0 u + \frac{1}{2}\chi_0 q_m^2 u^2)$ obeys $V_{\mathrm{FR}}'(u_\pm) = 0$, $V_{\mathrm{FR}}''(u_\pm) = \pm 2\chi_0 s$, $V_{\mathrm{FR}}(u_+) = 2\chi_0 u_+^2(1-y_+)$, $\Lambda_4 = \frac{1-y_+}{R_+^2}$, $H_4^2 = \frac{1-y_+}{3R_+^2}$, and canonical radion mass $m_{\mathrm{rad}}^2 = \frac{3y_+ - 2}{R_+^2} = \frac{s}{R_+^2}$ (matching $\frac{1}{2}m_{\mathrm{KK},\ell=1}^2$ at $\epsilon = 0$).
+  \item \textbf{$\AdS_4$ Stability \& $\Delta = 6$ ($\Lambda_6 = 0$):} Across $\epsilon < 0$ ($y_+ > 1$), $m_{\mathrm{rad}}^2 L_{\AdS}^2 = \frac{9s}{s-1} > 9 > -\frac{9}{4}$ (BF-stable). At $\Lambda_6 = 0$ ($\epsilon = -1$, $s = 2$, $y_+ = 4/3$, $R_+^2 = 3q_m^2/8$), covariant 6D Einstein--Maxwell locks $L_{\AdS} = 3R_+$, $m_{\mathrm{rad}}^2 = 2/R_+^2$, and $m_{\mathrm{rad}}^2 L_{\AdS}^2 = 18 = \Delta(\Delta-3)$ with exact integer CFT dimension $\Delta = 6$.
+  \item \textbf{$\dS_4$ Thresholds \& Higuchi Safety ($\epsilon \in (0,1/3)$):} Barrier height is $V_{\mathrm{FR}}(u_-) - V_{\mathrm{FR}}(u_+) = \frac{16\chi_0}{27 q_m^4}s^3 > 0$; principal/complementary crossover $\frac{m_{\mathrm{rad}}^2}{H_4^2} = \frac{9s}{1-s} = \frac{9}{4}$ occurs at $s = \frac{1}{5}$ ($y_+ = \frac{11}{15}$, $\epsilon = \frac{8}{25}$); Coleman--De Luccia / Hawking--Moss barrier-top threshold $\frac{|m_{\mathrm{top}}^2|}{H_{\mathrm{top}}^2} = \frac{9s}{1+s} = 4$ occurs at $s = \frac{4}{5}$ ($\epsilon = \frac{3}{25}$); and all $\ell \ge 1$ spin-2 KK modes obey $\frac{\ell(\ell+1)}{R_+^2} > 9(2H_4^2) > 2H_4^2$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: kk\_\allowbreak einstein\_\allowbreak frame\_\allowbreak radion\_\allowbreak kinetic\_\allowbreak coeff}, \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak exact\_\allowbreak roots\_\allowbreak and\_\allowbreak canonical\_\allowbreak mass}, \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak ads4\_\allowbreak pure\_\allowbreak flux\_\allowbreak delta\_\allowbreak six\_\allowbreak and\_\allowbreak bf\_\allowbreak stability}, \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak ds4\_\allowbreak phase\_\allowbreak transitions\_\allowbreak and\_\allowbreak higuchi\_\allowbreak safety}.)\par}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  \draw[->] (-0.3,0) -- (11.7,0) node[right,font=\scriptsize] {$\epsilon = \frac{\Lambda_6 q_m^2}{\chi_0} - 1$};
+  \fill[wekkBlue!10] (0,-0.45) rectangle (3.9,1.25);
+  \fill[wekkGreen!12] (3.9,-0.45) rectangle (6.2,1.25);
+  \fill[wekkGold!15] (6.2,-0.45) rectangle (8.7,1.25);
+  \fill[wekkRed!12] (8.7,-0.45) rectangle (10.5,1.25);
+  \draw[thick] (0,0) -- (10.5,0);
+
+  \foreach \x/\lbl in {1.2/$\epsilon=-1$ ($\Lambda_6=0$), 3.9/$\epsilon=0$ ($M_4$), 6.2/$\epsilon=\frac{3}{25}$, 8.7/$\epsilon=\frac{8}{25}$, 10.5/$\epsilon=\frac{1}{3}$} {
+    \draw[thick] (\x,-0.15) -- (\x,0.15);
+    \node[below,font=\scriptsize,align=center] at (\x,-0.45) {\lbl};
+  }
+  \node[font=\scriptsize,align=center] at (1.95,0.65) {\textbf{BF-Stable $\AdS_4$}\\$\epsilon=-1\!: L_{\AdS}=3R_+,\,\Delta=6$};
+  \node[font=\scriptsize,align=center] at (5.05,0.65) {\textbf{CdL $\dS_4$}\\$|m_{\mathrm{top}}^2|>4H_{\mathrm{top}}^2$};
+  \node[font=\scriptsize,align=center] at (7.45,0.65) {\textbf{HM Principal}\\$m_{\mathrm{rad}}^2 > \frac{9}{4}H_4^2$};
+  \node[font=\scriptsize,align=center] at (9.60,0.65) {\textbf{Compl.}\\$m^2<\frac{9}{4}H_4^2$};
+  \node[font=\scriptsize,above] at (4.6,1.35) {\textbf{Minkowski} ($y_+=1$, $m_{\mathrm{rad}}^2 = \frac{1}{2}m_{\mathrm{KK},\ell=1}^2$, $\sin^2\theta_{6\mathrm{D}}=1/4$ at $n_m=2$)};
+  \node[font=\scriptsize,align=center] at (11.15,0.65) {Saddle\\($s=0$)};
+\end{tikzpicture}%
+}
+\caption{Exact phase structure of 6D $S^2$ monopole Freund--Rubin vacua verified in Theorems~\ref{thm:6d-radion} and~\ref{thm:6d-chiral}, from pure-flux $\AdS_4$ ($\epsilon = -1$, $\Delta = 6$) through Minkowski ($\epsilon = 0$) and the $\dS_4$ Coleman--De Luccia ($\epsilon = 3/25$), principal-series ($\epsilon = 8/25$), and saddle-node ($\epsilon = 1/3$) boundaries.}
+\label{fig:6d-phases}
+\end{figure}
+
+%======================================================================
+\section{6D Monopole Chiral Fermions, Anomalies, and Topological Coupling Lock}
+\label{sec:6d-chiral}
+%======================================================================
+
+Threading Dirac monopole flux $n_m$ across $S^2$ overcomes the Lichnerowicz positivity barrier on positively curved internal spaces, yielding massless chiral 4D fermions whose gauge-coupling ratio locks purely to discrete topological data~\cite{RandjbarDaemiSalamStrathdee1983,Weinberg1983}.
+
+\begin{theorem}[Monopole Dirac Zero Modes, Single-Chirality No-Go \& Weinberg Lock]
+\label{thm:6d-chiral}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Monopole Dirac Spectrum:} On $S^2$ of radius $R$ with integer flux $N = |q n_m|$, angular level $j = \frac{N-1}{2} + k$ has eigenvalue $\lambda^2 = k(k+N)/R^2$: for $N \ge 1$, $k = 0$ gives $N$ chiral zero modes (bypassing Lichnerowicz $1/(2R^2)$), whereas $N = 0$ gives $\lambda^2 = (k+1)^2/R^2 \ge 1/R^2 > \frac{1}{4}R_{S^2}$.
+  \item \textbf{6D$\to$4D Anomalies, Single-Chirality No-Go \& Ramanujan Witness:} For 6D Weyl charges $(\chi_i, q_i)$, 4D zero-mode anomaly sums obey $\sum_i (\chi_i n_m q_i) q_i^3 = n_m \sum_i \chi_i q_i^4$ and $\sum_i (\chi_i n_m q_i) q_i = n_m \sum_i \chi_i q_i^2$. Single-chirality matter ($\forall i, \chi_i = 1, \exists i, q_i \neq 0$) strictly fails ($\sum \chi_i q_i^4 > 0$). By Ramanujan's Eisenstein identity, $q_+ = (1,9,10)$ ($\chi=+1$) vs.\ $q_- = (5,6,11)$ ($\chi=-1$) yields a chiral, disjoint, anomaly-free witness with $\sum\chi = \sum\chi q^2 = \sum\chi q^4 = 0$ and chiral index $-2 \neq 0$.
+  \item \textbf{Weinberg $S^2$ Average \& Topological Coupling Lock:} Integration by parts gives $\int_0^\pi \sin^3\theta\,d\theta = \frac{4}{3}$, hence $\langle\sin^2\theta\rangle = \frac{2}{3}$ and $g_{SU(2)}^2 = \frac{3}{\MPl^2 R_+^2}$. Under Dirac quantization $q_m = n_m/(2e_6)$ and $e_4^2 = e_6^2/(4\pi R_+^2)$, all dimensionful scales cancel:
+  \begin{equation}
+  \label{eq:6d-coupling}
+    \frac{g_{SU(2)}^2}{e_4^2} = \frac{12 y_+}{n_m^2}, \qquad
+    \sin^2\theta_{\mathrm{6D}} = \frac{n_m^2}{12 y_+ + n_m^2}
+    \quad \Bigl(= \frac{1}{4}\text{ at Minkowski } y_+=1,\, n_m=2\Bigr),
+  \end{equation}
+  yielding $16/n_m^2$ at pure $\AdS_4$ ($y_+ = 4/3$) and $8/n_m^2$ at the $\dS_4$ inflection ($y_+ = 2/3$).
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: monopole\_\allowbreak dirac\_\allowbreak spectrum\_\allowbreak and\_\allowbreak lichnerowicz\_\allowbreak bypass}, \texttt{sixd\_\allowbreak to\_\allowbreak fourd\_\allowbreak anomaly\_\allowbreak equivalence\_\allowbreak and\_\allowbreak single\_\allowbreak chirality\_\allowbreak nogo}, \texttt{weinberg\_\allowbreak s2\_\allowbreak killing\_\allowbreak average\_\allowbreak intervalIntegral}, \texttt{sixd\_\allowbreak monopole\_\allowbreak topological\_\allowbreak coupling\_\allowbreak lock}.)\par}
+\end{theorem}
+
+%======================================================================
+\section{6D \texorpdfstring{$\mathcal{N}=(1,0)$}{N=(1,0)} Green--Schwarz Cancellation, Dilaton Cones \& RSSS}
+\label{sec:sugra}
+%======================================================================
+
+Theorem~\ref{thm:6d-chiral}(ii) proves that pure perturbative fermion loops of one chirality can never cancel 6D anomalies on their own. Six dimensions nevertheless enjoy the generalized GSSW mechanism~\cite{GreenSchwarz1984,GreenSchwarzWest1985,Sagnotti1992,Erler1994}: whenever irreducible quartic traces ($\tr R^4$ and non-factorizable $\tr F^4$) vanish and the remaining 8-form anomaly polynomial factorizes into a quadratic form of signature $(1,T)$ matching the $SO(1,T)$ tensor sector ($1$ self-dual $B_2^+$ plus $T$ anti-self-dual $B_2^-$), tree-level $B_2 \wedge X_4$ exchange cancels the 1-loop anomaly identically.
+
+\subsection{Gravitational Polynomials ($\hat{A}_8$, $L_8$) and the $H - V + 29T = 273$ Law}
+
+Denote $r := \tr R^2$ and $r_4 := \tr R^4$, with Pontryagin invariants $p_1^2 = r^2/4$ and $p_2 = r^2/8 - r_4/4$. In 6D $\mathcal{N}=(1,0)$ supergravity with $H$ hypermultiplets, $V$ vector multiplets, and $T$ tensor multiplets, the 8-form gravitational anomaly densities follow Alvarez-Gaum\'e--Witten~\cite{AlvarezGaumeWitten1984} and Green--Schwarz--West~\cite{GreenSchwarzWest1985}:
+
+\begin{theorem}[6D Gravitational Anomaly Polynomials \& 273-Law]
+\label{thm:grav-273}
+Under $p_1^2 = r^2/4$ and $p_2 = r^2/8 - r_4/4$:
+\begin{equation}
+  \hat{A}_8 = \frac{r_4 + \frac{5}{4} r^2}{5760}, \qquad
+  I_{3/2}^{\mathrm{grav}} = \frac{245\,r_4 - \frac{215}{4} r^2}{5760}, \qquad
+  -\frac{1}{8} L_8 = \frac{28\,r_4 - 10\,r^2}{5760}.
+\end{equation}
+Adding the gravity multiplet ($I_{3/2}^{\mathrm{grav}} - \frac{1}{8}L_8$), $T$ anti-self-dual tensor multiplets ($-T(-\frac{1}{8}L_8 + \hat{A}_8)$), and $(V-H)$ Weyl gauginos/hyperinos gives vanishing $\tr R^4$ if and only if
+\begin{equation}
+  H - V + 29 T = 273,
+  \qquad
+  I_8^{\mathrm{grav}} = \frac{T - 9}{128}\, r^2,
+  \label{eq:273-law}
+\end{equation}
+matching the $SO(1,T)$ anomaly-lattice norm $a\cdot a = 9 - T$~\cite{KumarMorrisonTaylor2010}. In particular, $T=9$ ($H-V=12$) has $I_8^{\mathrm{grav}} = 0$, while $T=1$ ($H-V=244$) fixes $I_8^{\mathrm{grav}} = -\frac{1}{16} r^2$.
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: sixd\_\allowbreak gravitational\_\allowbreak anomaly\_\allowbreak ahat\_\allowbreak hirzebruch\_\allowbreak and\_\allowbreak 273\_\allowbreak law}.)\par}
+\end{theorem}
+
+\subsection{$SO(1,1)$ Factorization, Dilaton Cones, $SU(N)$ Traces \& Heterotic $K3$ Vacua}
+
+For $T=1$, one dilaton $\phi$ pairs the self-dual and anti-self-dual 2-forms into $B_2^\pm$ with Green--Schwarz anomaly factorization~\cite{Sagnotti1992}:
+
+\begin{theorem}[$SO(1,1)$ Factorization, $SU(N)$ Quartic Traces \& $K3$ Completions]
+\label{thm:so11-sun-k3}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{$SO(1,1)$ Lattice \& Kinetic Positivity:} Any $k$-factor polynomial $-\frac{1}{16}(r - \sum_i a_i u_i)(r - \sum_i \tilde a_i u_i)$ equals $-\frac{1}{16}r^2 + \frac{1}{16} r\sum_i(a_i + \tilde a_i)u_i - \frac{1}{16}(\sum_i a_i u_i)(\sum_i \tilde a_i u_i)$. The physical gauge kinetic coefficient $g_i^{-2}(\phi) = a_i e^\phi + \tilde a_i e^{-\phi}$ is strictly positive for all $\phi \in \R$ when $a_i > 0, \tilde a_i \ge 0$; obeys $g_i^{-2}(\phi) > 0 \iff e^{2\phi} > -\tilde a_i/a_i$ when $a_i > 0 > \tilde a_i$; and is never positive when $a_i, \tilde a_i \le 0$.
+  \item \textbf{Exact $SU(N)$ Trace Identities:} For any traceless Cartan diagonal $x_1,\dots,x_N$ ($\sum_a x_a = 0$, $t_2 = \sum x_a^2$, $t_4 = \sum x_a^4$), the adjoint and antisymmetric $\Lambda^2$ traces satisfy identically
+  \begin{equation}
+    \tr_{\Adj} F^4 = 2N t_4 + 6 t_2^2,
+    \qquad
+    \tr_{\Lambda^2} F^4 = (N - 8) t_4 + 3 t_2^2,
+  \end{equation}
+  with automatic reduction $t_4 = \frac{1}{2}t_2^2$ for $N=2,3$. Irreducible $t_4$ cancellation holds iff $n_{\mathbf{N}} + (N-8)n_{\Lambda^2} = 2N$, giving $n_{\mathbf{5}} - 3n_{\mathbf{10}} = 10$ for $SU(5)$.
+  \item \textbf{Heterotic $K3$ $E_7 \times E_7$ \& $E_7 \times E_8$:} For $T=1$ $K3$ instantons $(12+2k, 12-2k)$ ($V = 266$, $n_{1,2} = 4 \pm k$ hypers of $\mathbf{56}$, $H_{\mathrm{neut}} = 62$, $H-V=244$) with $u_i = \frac{1}{6}\tr_{\mathbf{56}}F_i^2$, $I_8 = -\frac{1}{16}(r - u_1 - u_2)(r - ku_1 + ku_2)$ identically and stays ghost-free iff $e^{2\phi} > |k|$. At the $(24,0)$ $E_7 \times E_8$ endpoint ($V=381$, $n_1=10$, $H_{\mathrm{neut}}=65$), $I_8 = -\frac{1}{16}(r - u_1 - u_2)(r - 6u_1 + 6u_2)$ with ghost-free cone $e^{2\phi} > 6$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: gssw\_\allowbreak so1t\_\allowbreak factorization\_\allowbreak and\_\allowbreak dilaton\_\allowbreak kinetic\_\allowbreak cone}, \texttt{sun\_\allowbreak quartic\_\allowbreak trace\_\allowbreak identities\_\allowbreak and\_\allowbreak irreducible\_\allowbreak t4\_\allowbreak cancellation}, \texttt{heterotic\_\allowbreak k3\_\allowbreak e7\_\allowbreak e7\_\allowbreak and\_\allowbreak e7\_\allowbreak e8\_\allowbreak green\_\allowbreak schwarz\_\allowbreak factorization}.)\par}
+\end{theorem}
+
+\subsection{Exceptional $\mathbf{912}$ Weights, RSSS $E_6 \times E_7 \times U(1)_R$ Factorization \& Bypass}
+
+The gauged 6D $\mathcal{N}=(1,0)$ Salam--Sezgin RSSS model~\cite{SalamSezgin1984,RandjbarDaemiSalamSezginStrathdee1985} replaces $K3$ singlets by a single half-hypermultiplet in $(\mathbf{1}, \mathbf{912})$ of $E_6 \times E_7 \times U(1)_R$, giving $V = 78 + 133 + 1 = 212$, $H = 912/2 = 456$, and $H - V = 244$ with zero neutral hypermultiplets. Decomposing $E_7 \supset SU(8)$ and $E_6 \supset SU(6) \times SU(2)$ establishes its exact 10-monomial anomaly polynomial and dilaton stability window (Figure~\ref{fig:dilaton-cones}).
+
+\begin{theorem}[RSSS $E_6 \times E_7 \times U(1)_R$ Exact Factorization \& $e^{2\phi} > 9$ Cone]
+\label{thm:rsss}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Cartan Weight Evaluation of $\mathbf{912}$ \& $E_6$:} Evaluating $H = \mathrm{diag}(1,-1,0^6) \in SU(8) \subset E_7$ across $\mathbf{56} = \mathbf{28}\oplus\overline{\mathbf{28}}$, $\mathbf{133} = \mathbf{63}\oplus\mathbf{70}$, and $\mathbf{912} = \mathbf{36}\oplus\overline{\mathbf{36}}\oplus\mathbf{420}\oplus\overline{\mathbf{420}}$ ($\mathbf{420} = (\overline{\mathbf{8}}\otimes\Lambda^3(\mathbf{8}))\ominus\mathbf{28}$) yields exact traces $\tr_{\mathbf{56}}(H^2, H^4) = (24,24)$, $\tr_{\mathbf{133}}(H^2, H^4) = (72,96)$, and $\tr_{\mathbf{912}}(H^2, H^4) = (720, 1488)$, proving $\tr_{\mathbf{912}} F^2 = 30 \tr_{\mathbf{56}} F^2$ and $\tr_{\mathbf{912}} F^4 = \frac{31}{12}(\tr_{\mathbf{56}} F^2)^2$; similarly for $E_6$, $\tr_{\mathbf{78}} F^4 = \frac{1}{32}(\tr_{\mathbf{78}} F^2)^2$.
+  \item \textbf{Exact 10-Monomial Factorization:} With $v_6 = \frac{1}{12}\tr_{\mathbf{78}} F_6^2$, $v_7 = \frac{1}{6}\tr_{\mathbf{56}} F_7^2$, and $f_R = F_R^2$ (incorporating the spin-3/2 $U(1)_R$ terms $+\frac{19}{96} r f_R + \frac{5}{24} f_R^2$), the complete 6D RSSS 8-form factorizes identically across all 10 monomials:
+  \begin{equation}
+    I_8^{\mathrm{RSSS}} = -\frac{1}{16}\bigl(r - v_6 - 3v_7 - 4f_R\bigr)\bigl(r + 3v_6 - 9v_7 + 36 f_R\bigr).
+    \label{eq:rsss-fac}
+  \end{equation}
+  Simultaneous ghost-free positivity ($g_6^{-2} > 0$, $g_7^{-2} > 0$, $g_R^{-2} > 0$) holds \emph{if and only if} $e^{2\phi} > 9$ ($\phi > \ln 3$), with $U(1)_R$ hitting strong coupling first at $e^{2\phi} = 9$ and $E_6$ at $e^{2\phi} = 3$, while $E_7$ stays positive everywhere.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: exceptional\_\allowbreak e6\_\allowbreak e7\_\allowbreak 912\_\allowbreak trace\_\allowbreak indices\_\allowbreak from\_\allowbreak su8\_\allowbreak weights}, \texttt{rsss\_\allowbreak e6\_\allowbreak e7\_\allowbreak u1r\_\allowbreak ten\_\allowbreak monomial\_\allowbreak factorization\_\allowbreak and\_\allowbreak ghost\_\allowbreak free\_\allowbreak cone}.)\par}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[xscale=0.96, yscale=0.88, >=Stealth]
+    \draw[thick, ->] (0,0) -- (11.2,0) node[right, font=\small] {$e^{2\phi}$};
+    \foreach \x/\lbl in {0/0, 1/1, 2/2, 3/3, 6/6, 9/9} {
+      \draw (\x, 0.12) -- (\x, -0.12) node[below, font=\scriptsize] {\lbl};
+    }
+
+    \fill[wekkGreen!25] (0,4.2) rectangle (10.8,4.7);
+    \draw[wekkGreen, thick] (0,4.2) -- (10.8,4.2) (0,4.7) -- (10.8,4.7);
+    \node[anchor=west, font=\scriptsize] at (0.15,4.45)
+      {$K3\ E_7\times E_7\ (k=0)$ \& $SU(5)\ (n_{\mathbf{10}} \ge 2)$: globally ghost-free $\forall \phi \in \R$};
+
+    \fill[wekkRed!18] (0,3.3) rectangle (2,3.8);
+    \fill[wekkBlue!20] (2,3.3) rectangle (10.8,3.8);
+    \draw[wekkRed, very thick] (2,3.25) -- (2,3.85);
+    \node[anchor=west, font=\scriptsize] at (2.15,3.55)
+      {$K3\ E_7\times E_7\ (|k|=2)$: ghost-free cone $e^{2\phi} > |k|$};
+
+    \fill[wekkRed!18] (0,2.4) rectangle (6,2.9);
+    \fill[wekkBlue!20] (6,2.4) rectangle (10.8,2.9);
+    \draw[wekkRed, very thick] (6,2.35) -- (6,2.95);
+    \node[anchor=west, font=\scriptsize] at (6.12,2.65)
+      {$E_7\times E_8\ (24,0)$: $e^{2\phi} > 6$};
+
+    \fill[wekkRed!22] (0,1.5) rectangle (3,2.0);
+    \fill[wekkGold!22] (3,1.5) rectangle (9,2.0);
+    \fill[wekkGreen!25] (9,1.5) rectangle (10.8,2.0);
+    \draw[wekkRed, dashed, thick] (3,1.45) -- (3,2.05);
+    \draw[wekkRed, very thick] (9,1.45) -- (9,2.05);
+    \node[font=\scriptsize] at (1.5,1.75) {$E_6, U(1)_R$ ghost};
+    \node[font=\scriptsize] at (6.0,1.75) {$E_6$ OK, $U(1)_R$ ghost};
+    \node[font=\scriptsize, wekkGreen!80!black, anchor=west] at (9.1,1.75) {$e^{2\phi}>9$};
+    \node[anchor=east, font=\scriptsize] at (-0.1,1.75) {RSSS};
+
+    \draw[thick, wekkGray, rounded corners=3pt] (-0.15,0.32) rectangle (10.95,1.18);
+    \node[font=\scriptsize, align=center] at (5.4,0.75)
+      {\textbf{Single-Chirality $U(1)$ Anomaly Bypass (Thm.~\ref{thm:single-chirality-stueck}):}\\$T<9 \implies$ real factorization $\forall S_2,S_4>0$;\quad $T>9$ fails if $12(T-9)S_4 > S_2^2$};
+  \end{tikzpicture}%
+  }
+  \caption{Dilaton gauge-kinetic positivity cones $g_i^{-2}(\phi) = a_i e^\phi + \tilde a_i e^{-\phi} > 0$ across 6D $\mathcal{N}=(1,0)$ Green--Schwarz completions. Symmetric $K3$ $E_7 \times E_7$ ($k=0$) and $SU(5)$ models with $n_{\mathbf{10}} \ge 2$ remain positive everywhere; $E_7 \times E_8$ terminates at $e^{2\phi} = 6$; and Salam--Sezgin RSSS $E_6 \times E_7 \times U(1)_R$ is simultaneously ghost-free if and only if $e^{2\phi} > 9$.}
+  \label{fig:dilaton-cones}
+\end{figure}
+
+\subsection{Single-Chirality Green--Schwarz Bypass \& St\"uckelberg Hypercharge Lock}
+
+\begin{theorem}[Single-Chirality Bypass \& St\"uckelberg Massless Hypercharge]
+\label{thm:single-chirality-stueck}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{$T < 9$ Bypass vs.\ $T > 9$ \& Rank Obstructions:} Extending Theorem~\ref{thm:6d-chiral}(ii) ($S_2 = \sum_i \chi_i q_i^2 > 0$, $S_4 = \sum_i \chi_i q_i^4 > 0$), for \emph{every} $T < 9$ the anomaly polynomial $\frac{T-9}{128} r^2 - \frac{S_2}{96} rf + \frac{S_4}{24} f^2$ factorizes over $\R$ into $\frac{T-9}{128}(r - \alpha_+ f)(r - \alpha_- f)$ with $\alpha_+ > 0 > \alpha_-$ and ghost-free cone $e^{2\phi} > -\alpha_-/\alpha_+$. Conversely, for $T > 9$ real single-tensor factorization fails whenever $12(T-9)S_4 > S_2^2$, and in $T=1$ any symmetric $3\times 3$ multi-$U(1)$ matrix with $\det M \neq 0$ fails $v w^T + w v^T$ factorization.
+  \item \textbf{6D$\to$4D St\"uckelberg Descent:} On $M_4 \times \Sigma_2$ with background $U(1)_X$ flux $M_X \neq 0$, the St\"uckelberg mass-squared matrix $M^2_{\mathrm{St\ddot{u}ck}} = f_a^2 M_X^2 \begin{psmallmatrix} c_{XX}^2 & c_{XX} c_{YX} \\ c_{XX} c_{YX} & c_{YX}^2 \end{psmallmatrix}$ has $\det = 0$, trace $f_a^2 M_X^2 (c_{XX}^2 + c_{YX}^2)$, gives $A_X$ positive mass when $c_{XX} \neq 0$ while canceling the induced 4D triangle anomaly $M_X A_{6\mathrm{D}}$, and keeps hypercharge $e_Y = (0,1)^T$ strictly massless \emph{if and only if} $c_{YX} = 0$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: single\_\allowbreak chirality\_\allowbreak gs\_\allowbreak bypass\_\allowbreak and\_\allowbreak multi\_\allowbreak u1\_\allowbreak rank\_\allowbreak criterion}, \texttt{sixd\_\allowbreak to\_\allowbreak fourd\_\allowbreak gs\_\allowbreak stueckelberg\_\allowbreak inflow\_\allowbreak and\_\allowbreak massless\_\allowbreak hypercharge}.)\par}
+\end{theorem}
+
+%======================================================================
+\section{Bulk 6D Standard Model, $\pi_6(SU(2))=\Z_{12}$ Law \& Magnetized $T^2/\Z_2$ Fluxes}
+\label{sec:sm-orbifold}
+%======================================================================
+
+When $G_{\mathrm{SM}}$ and chiral quarks/leptons $(Q_+, L_+; U_-, D_-, E_-)$ with $n_\nu$ sterile neutrinos $N_-$ propagate in 6D bulk~\cite{DobrescuPoppitz2001}, local and global 6D anomaly cancellation imposes far tighter constraints than four dimensions alone.
+
+\begin{theorem}[6D SM Right-Handed Neutrino, Single-$B_2$ Factorization \& $\Z_{12}$ $n_g = 3$ Law]
+\label{thm:sm6d}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Irreducible Anomalies Force $n_\nu = 1$:} Pure $SU(3)_C^4$, mixed $R^2 SU(3)_C^2$, and $SU(3)_C^3 U(1)_Y$ ($2\cdot\frac{1}{6} - \frac{2}{3} - (-\frac{1}{3}) = 0$) cancel automatically, while the net Weyl $\tr R^4$ count $8 - (7 + n_\nu) = 0$ holds \emph{if and only if} $n_\nu = 1$.
+  \item \textbf{Exact 10-Monomial Single-$B_2$ Factorization:} Summed directly from SM hypercharges $(1/6, -1/2, 2/3, -1/3, -1, 0)$ with $\tr_{\mathbf{3}} F_3^2 = t_3$, $\tr_{\mathbf{2}} F_2^2 = t_2$, $F_Y^2 = y$, the 8-form anomaly polynomial of $n_g$ generations is identically rank-1:
+  \begin{equation}
+    I_8^{\mathrm{SM}}(n_g; r, t_3, t_2, y) = \frac{n_g}{48}(2t_2 - y)(-r + 6t_3 + 2t_2 + 3y),
+    \label{eq:sm6d-fac}
+  \end{equation}
+  expanding identically to $n_g(-\frac{1}{24}r t_2 + \frac{1}{48}ry + \frac{1}{4}t_3 t_2 - \frac{1}{8}t_3 y + \frac{1}{12}t_2^2 + \frac{1}{12}t_2 y - \frac{1}{16}y^2)$ and canceled by a single 2-form $B_2$ without exotic charged matter.
+  \item \textbf{Global $\pi_6(SU(2)) = \Z_{12}$ Law ($3 \mid n_g$):} While $\pi_6(SU(3)) = \Z_6$~\cite{BershadskyVafa1997} vanishes identically ($(2-2)n_g = 0$), $\pi_6(SU(2)) = \Z_{12}$ requires $6 \mid (3+1)n_g$, which holds \emph{if and only if} $3 \mid n_g$---eliminating $n_g = 1, 2$ and forcing $n_g = 3$ as the minimal bulk generation count.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: sixd\_\allowbreak sm\_\allowbreak irreducible\_\allowbreak anomalies\_\allowbreak force\_\allowbreak right\_\allowbreak handed\_\allowbreak neutrino}, \texttt{sixd\_\allowbreak sm\_\allowbreak single\_\allowbreak b2\_\allowbreak green\_\allowbreak schwarz\_\allowbreak factorization\_\allowbreak exact}, \texttt{dobrescu\_\allowbreak poppitz\_\allowbreak global\_\allowbreak su2\_\allowbreak z12\_\allowbreak three\_\allowbreak generations\_\allowbreak law}.)\par}
+\end{theorem}
+
+\begin{theorem}[4D Hypercharge Uniqueness \& 6D $SU(5)/SO(10)$ GUT Embeddings]
+\label{thm:4d-gut}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{4D Anomaly Closure \& Hypercharge Uniqueness:} All six 4D SM anomaly conditions cancel per generation, and conversely for any $Y_Q \neq 0$ the four 4D anomaly equations uniquely force $Y_L = -3Y_Q$, $Y_E = -6Y_Q$, and $(Y_U, Y_D) = (4Y_Q, -2Y_Q)$ or $(-2Y_Q, 4Y_Q)$.
+  \item \textbf{6D $SU(5)/SO(10)$ \& $\sin^2\theta_W = 3/8$:} Inside $\mathbf{16} = \mathbf{10}\oplus\overline{\mathbf{5}}\oplus\mathbf{1}$, $\sum T_3^2/\sum Q^2 = 3/8$ (contrasted with Section~\ref{sec:6d-chiral}'s $S^2$ monopole value $1/4$). In 6D $T=1$ $\mathcal{N}=(1,0)$ $SU(5)$ SUGRA ($n_{\mathbf{5}} = 10 + 3n_{\mathbf{10}}$, $H_{\mathrm{neut}} = 218 - 25n_{\mathbf{10}} \ge 0$), $I_8^{SU(5)} = -\frac{1}{16}(r - 2t_2)(r - (n_{\mathbf{10}} - 2)t_2)$ identically, achieving global dilaton positivity $\forall \phi \in \R$ iff $n_{\mathbf{10}} \ge 2$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: fourd\_\allowbreak sm\_\allowbreak complete\_\allowbreak anomaly\_\allowbreak cancellation\_\allowbreak and\_\allowbreak hypercharge\_\allowbreak uniqueness}, \texttt{sixd\_\allowbreak su5\_\allowbreak and\_\allowbreak so10\_\allowbreak gut\_\allowbreak green\_\allowbreak schwarz\_\allowbreak embeddings}.)\par}
+\end{theorem}
+
+To realize three chiral generations and Yukawa hierarchies geometrically, we thread quantized magnetic flux $M \in \N_{\ge 1}$ through flat $T^2$ (area $\calA > 0$) and its $\Z_2$ orbifold $T^2/\Z_2$~\cite{IbanezMarchesanoRabadan2001,CremadesIbanezMarchesano2004,AbeKobayashiOhki2008} (Figure~\ref{fig:sm-t2-vs-s2}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[>=Stealth]
+    \begin{scope}[shift={(0,0)}]
+      \draw[thick, wekkGray, rounded corners=4pt] (-0.2,-0.3) rectangle (7.4,4.2);
+      \node[font=\small\bfseries, wekkBlue] at (3.6, 3.85) {(A) 6D SM Chiral \& Flux Closure};
+
+      \node[draw=wekkBlue, fill=wekkBlue!10, rounded corners=2pt, font=\scriptsize, align=center, minimum width=6.4cm]
+        at (3.6, 3.15) {$\tr R^4 = 0 \implies n_\nu = 1$ ($N_-$ forced)};
+      \draw[->, thick] (3.6, 2.83) -- (3.6, 2.55);
+
+      \node[draw=wekkBlue, fill=wekkBlue!10, rounded corners=2pt, font=\scriptsize, align=center, minimum width=6.4cm]
+        at (3.6, 2.22) {Single $B_2$: $I_8^{\mathrm{SM}} = \frac{n_g}{48}(2t_2-y)(-r+6t_3+2t_2+3y)$};
+      \draw[->, thick] (3.6, 1.90) -- (3.6, 1.62);
+
+      \node[draw=wekkGreen, fill=wekkGreen!12, rounded corners=2pt, font=\scriptsize, align=center, minimum width=6.4cm]
+        at (3.6, 1.28) {$\pi_6(SU(2))=\Z_{12} \implies 6 \mid 4n_g \iff 3 \mid n_g$ ($n_g = 3$)};
+      \draw[->, thick] (3.6, 0.96) -- (3.6, 0.68);
+
+      \node[draw=wekkGold, fill=wekkGold!12, rounded corners=2pt, font=\scriptsize, align=center, minimum width=6.4cm]
+        at (3.6, 0.32) {$T^2/\Z_2$: $M \in \{4,5,6,7,8\}$, $M_L+M_R=M_H$, $c_{YX}=0$};
+    \end{scope}
+
+    \begin{scope}[shift={(8.1,0)}]
+      \draw[thick, wekkGray, rounded corners=4pt] (-0.2,-0.3) rectangle (7.2,4.2);
+      \node[font=\small\bfseries, wekkBlue] at (3.6, 3.85) {(B) Flat-$T^2$ ($\AdS_4$) vs.\ Curved-$S^2$};
+
+      \draw[->] (0.6, 1.6) -- (6.5, 1.6) node[right, font=\scriptsize] {$u$};
+      \draw[->] (0.6, 0.2) -- (0.6, 3.20) node[right, font=\scriptsize] {$V(u)$};
+
+      \draw[thick, dashed, wekkGray] (0.6,1.6) .. controls (2.2,2.1) and (3.6,2.7) .. (4.4,3.15);
+      \node[font=\scriptsize, wekkGray, anchor=west] at (4.45, 3.05) {$T^2,\ \Lambda_6 \ge 0$};
+
+      \draw[very thick, wekkRed]
+        plot[domain=0.6:4.35, samples=60, smooth] (\x, {1.6 - 0.85*(\x-0.6) + 0.08*(\x-0.6)^3});
+      \fill[wekkRed] (2.48, 0.53) circle (2pt);
+      \node[font=\scriptsize, wekkRed, align=left, anchor=north west] at (2.55, 0.55)
+        {Flat $T^2$ ($\Lambda_6<0$):\\$\AdS_4$ only, $m^2 L^2 = 9$};
+
+      \draw[thick, wekkGreen]
+        plot[domain=0.6:5.30, samples=60, smooth] (\x, {1.6 + 1.1*(\x-0.6) - 0.62*(\x-0.6)^2 + 0.09*(\x-0.6)^3});
+      \fill[wekkGreen] (3.40, 1.60) circle (2pt);
+      \node[font=\scriptsize, wekkGreen, align=left, anchor=south west] at (3.48, 1.72)
+        {Curved $S^2$: $\Mink_4 / \dS_4$\\($m^2 L_{\AdS}^2 = 18$ at $\Lambda_6=0$)};
+    \end{scope}
+  \end{tikzpicture}%
+  }
+  \caption{\textbf{(A)} Complete 6D Standard Model anomaly and orbifold flux chain: $N_-$ necessity, exact single-$B_2$ factorization, $\pi_6(SU(2))=\Z_{12}$ forcing $n_g=3$, and magnetized $T^2/\Z_2$ 3-generation fluxes with massless hypercharge. \textbf{(B)} Radion stabilization contrast: removing $S^2$ curvature eliminates $\Mink_4/\dS_4$ vacua on flat $T^2$, locking $\Lambda_6 < 0$ into $\AdS_4$ with $m_{\mathrm{rad}}^2 L_{\AdS}^2 = 9$.}
+  \label{fig:sm-t2-vs-s2}
+\end{figure}
+
+\begin{theorem}[Magnetized $T^2$ Landau Spectrum, $T^2/\Z_2$ 3-Generation Classification \& Yukawa Rules]
+\label{thm:orbifold}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{$T^2$ Landau Spectrum:} On $T^2$ of area $\calA > 0$ with flux $\int_0^{2\pi} \frac{M}{2\pi}\,d\theta = M \ge 1$, Landau KK levels $m_n^2 = \frac{4\pi M}{\calA} n$ vanish at $n=0$ ($M$ chiral zero modes) with gap $\frac{4\pi M}{\calA} > 0$ for $n \ge 1$.
+  \item \textbf{Complete $T^2/\Z_2$ 3-Generation Classification:} Defining $n_+^{(0,0)}(M) := \lfloor M/2\rfloor + 1$ and $n_-^{(0,0)}(M) := \lfloor(M-1)/2\rfloor$, index conservation $n_+^{(0,0)}(M) + n_-^{(0,0)}(M) = M$ holds for all $M \ge 1$. Exactly three generations occur for $(0,0)$ even parity iff $M \in \{4, 5\}$, $(0,0)$ odd parity iff $M \in \{7, 8\}$, and $(1/2,1/2)$ shifted even flux iff $M = 6$.
+  \item \textbf{Yukawa Flux Rule:} Trilinear wave-function overlaps obey $M_L + M_R = M_H$ and modular triad selection $i + j \equiv k \pmod{\gcd(M_L, M_R, M_H)}$, witnessed by $(3,3,6)$ on $T^2$ and $(4,4,8)$ on $T^2/\Z_2$ ($n_+(4)=3$, $n_+(8)=5$), with $Y \propto g_6^2 \sqrt{2 M_L M_R / M_H}/\calA$.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: magnetized\_\allowbreak t2\_\allowbreak landau\_\allowbreak dirac\_\allowbreak spectrum\_\allowbreak and\_\allowbreak s2\_\allowbreak comparison}, \texttt{magnetized\_\allowbreak t2\_\allowbreak z2\_\allowbreak orbifold\_\allowbreak zero\_\allowbreak modes\_\allowbreak and\_\allowbreak three\_\allowbreak gen\_\allowbreak classification}, \texttt{magnetized\_\allowbreak t2\_\allowbreak yukawa\_\allowbreak flux\_\allowbreak selection\_\allowbreak and\_\allowbreak flavor\_\allowbreak triad\_\allowbreak rule}.)\par}
+\end{theorem}
+
+\begin{theorem}[Flat-$T^2$ $\AdS_4$ Obstruction vs.\ Curved $S^2$]
+\label{thm:t2-ads4}
+Without internal curvature, the 6D flat-$T^2$ radion effective potential is $V_{T^2}(u) = 2\Lambda_6 u + \frac{1}{2}\chi_0 q_m^2 u^3$ ($\chi_0 > 0, q_m \neq 0$).
+\begin{enumerate}[label=(\roman*),nosep]
+  \item For every $\Lambda_6 \ge 0$, $V_{T^2}'(u) = 2\Lambda_6 + \frac{3}{2}\chi_0 q_m^2 u^2 > 0$ on all $u > 0$: no $\Mink_4$ or $\dS_4$ extremum exists.
+  \item For $\Lambda_6 < 0$, the unique positive extremum $u_* = \sqrt{-4\Lambda_6 / (3\chi_0 q_m^2)}$ is a strict minimum ($V_{T^2}''(u_*) = 3\chi_0 q_m^2 u_* > 0$) with strictly negative energy $V_{T^2}(u_*) = \frac{4}{3}\Lambda_6 u_* < 0$ ($\AdS_4$ only) and exact universal mass-squared product
+  \begin{equation}
+    m_{\mathrm{rad}}^2 L_{\AdS}^2 = \left(\frac{3}{2}q_m^2 u_*^2\right)\left(\frac{6}{q_m^2 u_*^2}\right) = 9,
+  \end{equation}
+  matching the exact $s \to \infty$ zero-curvature limit $\lim_{s\to\infty}\frac{9s}{s-1} = 9$ of Theorem~\ref{thm:6d-radion}(iii)'s curved-$S^2$ formula and unifying both 6D flux regimes cleanly in Lean~4.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: flat\_\allowbreak t2\_\allowbreak radion\_\allowbreak ads4\_\allowbreak obstruction\_\allowbreak vs\_\allowbreak s2\_\allowbreak curvature\_\allowbreak stabilization}, \texttt{horizon\_\allowbreak ii\_\allowbreak pillar9\_\allowbreak 6d\_\allowbreak green\_\allowbreak schwarz\_\allowbreak chiral\_\allowbreak unification\_\allowbreak bridge}.)\par}
+\end{theorem}
+
+%======================================================================
+\section{11D Witten \texorpdfstring{$M^{m,n}$}{M(m,n)} Einstein Uniqueness \& Universal Coupling Trap}
+\label{sec:11d-witten}
+%======================================================================
+
+While 6D completions generate chirality via $S^2$ monopole flux or $T^2/\Z_2$ orbifolds, realizing all $12$ Standard Model gauge bosons cleanly by pure geometry pushes up to Witten's homogeneous $S^1$-bundles $E_{m,n} = M^{m,n} \to \CP^2 \times S^2$ with 3-scale O'Neill submersion metric $ds_7^2 = \frac{1}{a}g_{\CP^2} + \frac{1}{b}g_{S^2} + c(d\psi + m A_{\CP^2} + n A_{S^2})^2$~\cite{Witten1981,CastellaniDAuriaFre1984,WangZiller1990}.
+
+\begin{theorem}[$M^{m,n}$ Spin Criterion, Unique Einstein Metric \& Sasakian Volume]
+\label{thm:11d-einstein}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Gysin Spin Criterion:} $w_2(E_{m,n}) = \pi^*(1,0) \bmod \langle(m,n)\rangle$ vanishes in $\Z_2^2$ iff $m \equiv 1 \pmod 2$ and $n \equiv 0 \pmod 2$ (Spin: $M^{3,2}$, $S^5\times S^2$; Non-spin: $\CP^2\times S^3$, $E_{1,1}$).
+  \item \textbf{Exact O'Neill Ricci \& Cubic Reduction:} At $a, t = b/a > 0$ ($c=1$), $\Ric_{\CP^2} = \Ric_{S^2} = \Ric_{S^1}$ holds iff $a = \frac{48}{48m^2 + n^2 t^2}$ and
+  \begin{equation}
+  \label{eq:einstein-cubic}
+    P_{m,n}(t) := n^2 t^2(t - 12) + 48 m^2(t - 4) = 0.
+  \end{equation}
+  \item \textbf{Existence \& Uniqueness via IVT:} Since $\frac{d}{dt}\bigl[\frac{t^2(12-t)}{t-4}\bigr] = -\frac{2t((t-6)^2+12)}{(t-4)^2} < 0$ on $(4,\infty)$ and $P_{m,n}(4) = -128n^2 < 0 < 384m^2 = P_{m,n}(12)$, EVERY pair $m \neq 0, n \neq 0$ admits a \emph{unique} Einstein metric $t_* \in (4, 12)$, with $M^{3,2}$ uniquely at $t_* = 6$ ($a = \frac{4}{3}, b = 8, c = \frac{1}{16}$ at $\Ric_7 = 6 g_7$).
+  \item \textbf{Sasakian-Einstein $M^{3,2}$ Volume:} At $\Ric_7 = 6 g_7$, $\Vol(M^{3,2}) = \frac{9\pi^4}{128} = \frac{27}{128}\Vol(S^7)$~\cite{FabbriEtAl1999} ($\frac{128}{27} \in (4.74, 4.75)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Coupling Trap, 1-Loop RG \& 11D Chirality Obstruction]
+\label{thm:11d-trap}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Universal Coupling Trap ($\alpha_3/\alpha_2 \in (2/3, 1)$):} On every Einstein $M^{m,n}$ solution, the gauge ratio obeys
+  \begin{equation}
+  \label{eq:coupling-trap}
+    \frac{g_3^2}{g_2^2}(t) = \frac{2/(3b) + n^2/12}{1/(8a) + m^2/24} = \frac{32(7t - 12)}{t^2(36 - t)},
+    \quad \frac{d}{dt}\!\left(\frac{g_3^2}{g_2^2}\right) = \frac{64(7t^2 - 144t + 432)}{t^3(36-t)^2} < 0,
+  \end{equation}
+  strictly decreasing from $1$ ($S^5\times S^2$, $t=4$) through $8/9$ ($M^{3,2}$, $t=6$) to $2/3$ ($\CP^2\times S^3$, $t=12$). Thus EVERY Einstein $M^{m,n}$ obeys $\frac{2}{3} < \frac{\alpha_3}{\alpha_2} < 1$.
+  \item \textbf{1-Loop RG Crossing Window (Benchmark):} For $\alpha_3^{-1}(M_Z) = 8.5, \alpha_2^{-1}(M_Z) = 29.6$, 1-loop overshoot $\Delta L = \frac{2\pi(1-r)\alpha_2^{-1}(L_\times)}{b_2 - rb_3} > 0$ places $L_{8/9}^{\mathrm{SM}} \in (45.3, 45.4)$ (trans-Planckian) vs.\ $L_{8/9}^{\mathrm{MSSM}} \in (37.7, 37.8)$ (near $\ln(\MPl/M_Z)$), subject to 2-loop and KK threshold corrections.
+  \item \textbf{Lichnerowicz + Odd-Dim Chirality Obstruction \& Ladder:} Every Einstein $M^{m,n}$ has $R_7 = \frac{84(t+12)}{48m^2 + n^2 t^2} > 0$ ($\|\psi\| = 0$) and odd dimension $7 \bmod 2 = 1$, forcing zero smooth 4D chirality---contrasting 5D ($1$ gen, $C_{\mathrm{kin}} = -3/2$), 6D ($4$ gen, $C_{\mathrm{kin}} = -4$, flux-chiral), and 10D/singular-$G_2$/Ho\v{r}ava--Witten exits.
+\end{enumerate}
+{\footnotesize\raggedright\noindent(\texttt{Lean~4: witten\_\allowbreak mpqr\_\allowbreak gysin\_\allowbreak spin\_\allowbreak structure\_\allowbreak criterion}, \texttt{witten\_\allowbreak mpqr\_\allowbreak oneill\_\allowbreak ricci\_\allowbreak and\_\allowbreak scalar\_\allowbreak curvature}, \texttt{witten\_\allowbreak mpqr\_\allowbreak einstein\_\allowbreak cubic\_\allowbreak reduction}, \texttt{witten\_\allowbreak mpqr\_\allowbreak unique\_\allowbreak einstein\_\allowbreak metric\_\allowbreak existence}, \texttt{sasakian\_\allowbreak einstein\_\allowbreak m32\_\allowbreak exact\_\allowbreak volume\_\allowbreak ratio}, \texttt{witten\_\allowbreak mpqr\_\allowbreak killing\_\allowbreak norms\_\allowbreak and\_\allowbreak exact\_\allowbreak coupling\_\allowbreak formula}, \texttt{witten\_\allowbreak mpqr\_\allowbreak universal\_\allowbreak coupling\_\allowbreak trap\_\allowbreak two\_\allowbreak thirds\_\allowbreak to\_\allowbreak one}, \texttt{one\_\allowbreak loop\_\allowbreak rg\_\allowbreak m32\_\allowbreak planck\_\allowbreak crossing\_\allowbreak window}, \texttt{lichnerowicz\_\allowbreak and\_\allowbreak odd\_\allowbreak dim\_\allowbreak chirality\_\allowbreak obstruction\_\allowbreak 11d}, \texttt{dimensional\_\allowbreak unification\_\allowbreak ladder\_\allowbreak 5d\_\allowbreak 6d\_\allowbreak 10d\_\allowbreak 11d}.)\par}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \draw[->] (0,0) -- (6.1,0) node[right,font=\scriptsize] {$t = b/a$};
+  \draw[->] (0,0) -- (0,3.8) node[above,font=\scriptsize] {$g_3^2/g_2^2$};
+  \fill[wekkBlue!8] (1.0,1.6) rectangle (5.0,3.0);
+  \draw[dashed,wekkGray] (0,1.6) -- (5.5,1.6);
+  \draw[dashed,wekkGray] (0,3.0) -- (5.5,3.0);
+  \draw[dashed,wekkGray] (1.0,0) -- (1.0,3.0);
+  \draw[dashed,wekkGray] (2.0,0) -- (2.0,2.53);
+  \draw[dashed,wekkGray] (5.0,0) -- (5.0,1.6);
+  \node[left,font=\scriptsize] at (0,3.0) {$1$};
+  \node[left,font=\scriptsize] at (0,2.53) {$\frac{8}{9}$};
+  \node[left,font=\scriptsize] at (0,1.6) {$\frac{2}{3}$};
+  \node[below,font=\scriptsize] at (1.0,0) {$4$};
+  \node[below,font=\scriptsize] at (2.0,0) {$6$};
+  \node[below,font=\scriptsize] at (5.0,0) {$12$};
+  \draw[wekkBlue, ultra thick] plot[smooth] coordinates {(1.0,3.0) (2.0,2.533) (3.0,2.133) (4.0,1.816) (5.0,1.6)};
+  \fill[wekkRed] (1.0,3.0) circle (2.2pt) node[above right,font=\scriptsize] {$S^5\!\times\!S^2$};
+  \fill[wekkRed] (2.0,2.533) circle (2.2pt) node[above right,font=\scriptsize] {$M^{3,2}$};
+  \fill[wekkRed] (5.0,1.6) circle (2.2pt) node[above right,font=\scriptsize] {$\CP^2\!\times\!S^3$};
+
+  \begin{scope}[xshift=7.8cm, yshift=0.3cm]
+    \node[draw=wekkGray, rounded corners=3pt, fill=wekkGray!8, text width=5.6cm, font=\scriptsize, align=left] at (2.8,2.85)
+      {\textbf{5D} ($U(1)$, $1$ gen, $C_{\mathrm{kin}}=-3/2$): No smooth $M_4$/$\dS_4$ vacua; deficit $11$ gens.};
+    \node[draw=wekkGreen, rounded corners=3pt, fill=wekkGreen!10, text width=5.6cm, font=\scriptsize, align=left] at (2.8,1.55)
+      {\textbf{6D} ($SU(2)\times U(1)$, $4$ gen, $C_{\mathrm{kin}}=-4$): $S^2$/GSSW gives $\AdS_4/\Mink_4/\dS_4$ + chiral modes ($n_g=3$ on $T^2/\Z_2$).};
+    \node[draw=wekkBlue, rounded corners=3pt, fill=wekkBlue!10, text width=5.6cm, font=\scriptsize, align=left] at (2.8,0.15)
+      {\textbf{11D} ($G_{\mathrm{SM}}$, $12$ gen, $C_{\mathrm{kin}}=-63/2$): Unique $M^{m,n}$ $t\in(4,12)$, $\alpha_3/\alpha_2\in(2/3,1)$, $R_7>0$ forces singular $G_2$/10D chirality.};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Left: Universal monotone gauge-coupling trap $\frac{2}{3} < \frac{g_3^2}{g_2^2}(t) < 1$ across all Einstein $M^{m,n}$ manifolds ($t \in [4, 12]$, Theorem~\ref{thm:11d-trap}). Right: Unified $5\mathrm{D} \to 6\mathrm{D} \to 11\mathrm{D}$ dimensional, kinetic, and chirality ladder (Theorem~\ref{thm:11d-trap}(iii)).}
+\label{fig:11d-trap}
+\end{figure}
+
+%======================================================================
+\section{Conclusions \& Complete 36-Theorem Machine-Checked Registry}
+\label{sec:audit}
+%======================================================================
+
+Taken together, Theorems~\ref{thm:6d-radion}--\ref{thm:11d-trap} chart both the exact stabilization and anomaly-cancellation exits above five dimensions and their structural walls: curved $S^2$ monopole flux opens BF-stable $\AdS_4$ ($\Delta = 6$), Minkowski ($\sin^2\theta_{\mathrm{6D}} = 1/4$), and Coleman--De Luccia/Higuchi-safe $\dS_4$ windows; 6D Green--Schwarz inflow extends single-chirality viability to all $T < 9$, fixes $K3$ ($e^{2\phi}>6$) and RSSS $E_6\times E_7\times U(1)_R$ ($e^{2\phi}>9$) dilaton cones, forces $n_\nu = 1$ and $\pi_6(SU(2))=\Z_{12} \implies n_g = 3$ in bulk 6D SM + $T^2/\Z_2$ orbifolds, and isolates the flat-$T^2$ $\AdS_4$ lock ($m_{\mathrm{rad}}^2 L_{\AdS}^2 = 9$); and 11D homogeneous $M^{m,n}$ spaces yield $G_{\mathrm{SM}}$ isometries with unique Einstein metrics $t \in (4,12)$ trapped in $\frac{2}{3} < \alpha_3/\alpha_2 < 1$ while requiring singular $G_2$ or boundary chirality. Tables~\ref{tab:lean-registry-h1a} and~\ref{tab:lean-registry-h1b} index all $36$ audited Lean~4 declarations verified without \texttt{sorry} inside our $420$-declaration, $30$-module corpus.
+
+\begin{table}[t]
+\centering
+\caption{Kernel-audited Lean~4 registry (Part~I: \texttt{WekkSut.HigherDimFluxAndWittenKK}, $1$--$18$), verified inside \texttt{lean/AxiomAudit.lean} ($420$ total declarations, zero \texttt{sorry}, standard axioms only).}
+\label{tab:lean-registry-h1a}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{4.7cm} c >{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+\# & Mathematical / Physical Result & Ref. & Lean~4 Audited Theorem Identifier \\
+\midrule
+1 & General $D=n+d$ kinetic $C_{\mathrm{kin}} = -\frac{d(n+d-2)}{n-2}\beta^2$ & \S\ref{sec:6d-radion} & \texttt{kk\_\allowbreak einstein\_\allowbreak frame\_\allowbreak radion\_\allowbreak kinetic\_\allowbreak coeff} \\
+2 & Exact 6D $u_\pm$ \texttt{HasDerivAt} \& $m_{\mathrm{rad}}^2 = s/R_+^2$ & \S\ref{sec:6d-radion} & \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak exact\_\allowbreak roots\_\allowbreak and\_\allowbreak canonical\_\allowbreak mass} \\
+3 & $\AdS_4$ BF stability \& pure-FR $\Delta=6$ ($L_{\AdS}=3R_+$) & \S\ref{sec:6d-radion} & \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak ads4\_\allowbreak pure\_\allowbreak flux\_\allowbreak delta\_\allowbreak six\_\allowbreak and\_\allowbreak bf\_\allowbreak stability} \\
+4 & $\dS_4$ $\epsilon=\frac{8}{25}, \frac{3}{25}$ thresholds \& spin-2 Higuchi & \S\ref{sec:6d-radion} & \texttt{freund\_\allowbreak rubin\_\allowbreak 6d\_\allowbreak ds4\_\allowbreak phase\_\allowbreak transitions\_\allowbreak and\_\allowbreak higuchi\_\allowbreak safety} \\
+5 & $S^2$ monopole Dirac $k(k+N)/R^2$ \& $N$ zero modes & \S\ref{sec:6d-chiral} & \texttt{monopole\_\allowbreak dirac\_\allowbreak spectrum\_\allowbreak and\_\allowbreak lichnerowicz\_\allowbreak bypass} \\
+6 & 6D$\to$4D anomalies, single-$\chi$ no-go \& Ramanujan witness & \S\ref{sec:6d-chiral} & \texttt{sixd\_\allowbreak to\_\allowbreak fourd\_\allowbreak anomaly\_\allowbreak equivalence\_\allowbreak and\_\allowbreak single\_\allowbreak chirality\_\allowbreak nogo} \\
+7 & FTC \texttt{intervalIntegral} $\int_0^\pi \sin^3\theta\,d\theta = 4/3$ & \S\ref{sec:6d-chiral} & \texttt{weinberg\_\allowbreak s2\_\allowbreak killing\_\allowbreak average\_\allowbreak intervalIntegral} \\
+8 & Topological lock $g_{SU(2)}^2/e_4^2 = 12 y_+/n_m^2$ ($\sin^2\theta=1/4$) & \S\ref{sec:6d-chiral} & \texttt{sixd\_\allowbreak monopole\_\allowbreak topological\_\allowbreak coupling\_\allowbreak lock} \\
+9 & Gysin Spin criterion ($m$ odd, $n$ even) on $M^{m,n}$ & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak gysin\_\allowbreak spin\_\allowbreak structure\_\allowbreak criterion} \\
+10 & O'Neill Ricci/scalar curvature \& landmarks ($t=4,6,12$) & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak oneill\_\allowbreak ricci\_\allowbreak and\_\allowbreak scalar\_\allowbreak curvature} \\
+11 & Einstein cubic reduction $n^2t^2(t-12)+48m^2(t-4)=0$ & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak einstein\_\allowbreak cubic\_\allowbreak reduction} \\
+12 & IVT existence \& uniqueness ($t \in (4,12)$, $M^{3,2}$ $t=6$) & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak unique\_\allowbreak einstein\_\allowbreak metric\_\allowbreak existence} \\
+13 & Sasakian-Einstein $\Vol(M^{3,2})/\Vol(S^7) = 27/128$ & \S\ref{sec:11d-witten} & \texttt{sasakian\_\allowbreak einstein\_\allowbreak m32\_\allowbreak exact\_\allowbreak volume\_\allowbreak ratio} \\
+14 & $M^{m,n}$ Killing norms \& $g_3^2/g_2^2 = \frac{32(7t-12)}{t^2(36-t)}$ & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak killing\_\allowbreak norms\_\allowbreak and\_\allowbreak exact\_\allowbreak coupling\_\allowbreak formula} \\
+15 & Universal trap $\frac{2}{3} < \frac{\alpha_3}{\alpha_2} < 1$ & \S\ref{sec:11d-witten} & \texttt{witten\_\allowbreak mpqr\_\allowbreak universal\_\allowbreak coupling\_\allowbreak trap\_\allowbreak two\_\allowbreak thirds\_\allowbreak to\_\allowbreak one} \\
+16 & 1-loop RG SM vs.\ MSSM $L_{8/9}$ Planck window & \S\ref{sec:11d-witten} & \texttt{one\_\allowbreak loop\_\allowbreak rg\_\allowbreak m32\_\allowbreak planck\_\allowbreak crossing\_\allowbreak window} \\
+17 & Lichnerowicz $R_7 > 0$ \& odd-dim chirality obstruction & \S\ref{sec:11d-witten} & \texttt{lichnerowicz\_\allowbreak and\_\allowbreak odd\_\allowbreak dim\_\allowbreak chirality\_\allowbreak obstruction\_\allowbreak 11d} \\
+18 & $5\mathrm{D} \to 6\mathrm{D} \to 10\mathrm{D} \to 11\mathrm{D}$ unification ladder & \S\ref{sec:11d-witten} & \texttt{dimensional\_\allowbreak unification\_\allowbreak ladder\_\allowbreak 5d\_\allowbreak 6d\_\allowbreak 10d\_\allowbreak 11d} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Kernel-audited Lean~4 registry (Part~II: \texttt{WekkSut.GreenSchwarzChiral6D}, $19$--$36$), verified inside \texttt{lean/AxiomAudit.lean} ($420$ total declarations, zero \texttt{sorry}, standard axioms only).}
+\label{tab:lean-registry-h1b}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{4.7cm} c >{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+\# & Mathematical / Physical Result & Ref. & Lean~4 Audited Theorem Identifier \\
+\midrule
+19 & $\hat{A}_8, L_8, I_{3/2}$ exact; $H - V + 29T = 273$; $\frac{T-9}{128} r^2$ & \S\ref{sec:sugra} & \texttt{sixd\_\allowbreak gravitational\_\allowbreak anomaly\_\allowbreak ahat\_\allowbreak hirzebruch\_\allowbreak and\_\allowbreak 273\_\allowbreak law} \\
+20 & General $SO(1,1)$ factorization \& $g_i^{-2}(\phi)$ kinetic cones & \S\ref{sec:sugra} & \texttt{gssw\_\allowbreak so1t\_\allowbreak factorization\_\allowbreak and\_\allowbreak dilaton\_\allowbreak kinetic\_\allowbreak cone} \\
+21 & $SU(N)$ $\Adj$/$\Lambda^2$ quartic traces; $n_{\mathbf{5}} - 3n_{\mathbf{10}} = 10$ & \S\ref{sec:sugra} & \texttt{sun\_\allowbreak quartic\_\allowbreak trace\_\allowbreak identities\_\allowbreak and\_\allowbreak irreducible\_\allowbreak t4\_\allowbreak cancellation} \\
+22 & $K3$ $E_7\times E_7$ ($e^{2\phi}>|k|$) \& $E_7\times E_8$ ($e^{2\phi}>6$) & \S\ref{sec:sugra} & \texttt{heterotic\_\allowbreak k3\_\allowbreak e7\_\allowbreak e7\_\allowbreak and\_\allowbreak e7\_\allowbreak e8\_\allowbreak green\_\allowbreak schwarz\_\allowbreak factorization} \\
+23 & $E_7$ $\mathbf{56},\mathbf{133},\mathbf{912}$ ($30$, $31/12$) \& $E_6$ via $SU(8)$ & \S\ref{sec:sugra} & \texttt{exceptional\_\allowbreak e6\_\allowbreak e7\_\allowbreak 912\_\allowbreak trace\_\allowbreak indices\_\allowbreak from\_\allowbreak su8\_\allowbreak weights} \\
+24 & RSSS 10-monomial factorization; ghost-free iff $e^{2\phi} > 9$ & \S\ref{sec:sugra} & \texttt{rsss\_\allowbreak e6\_\allowbreak e7\_\allowbreak u1r\_\allowbreak ten\_\allowbreak monomial\_\allowbreak factorization\_\allowbreak and\_\allowbreak ghost\_\allowbreak free\_\allowbreak cone} \\
+25 & $T<9$ single-chirality bypass vs.\ $T>9$ \& rank $>2$ walls & \S\ref{sec:sugra} & \texttt{single\_\allowbreak chirality\_\allowbreak gs\_\allowbreak bypass\_\allowbreak and\_\allowbreak multi\_\allowbreak u1\_\allowbreak rank\_\allowbreak criterion} \\
+26 & St\"uckelberg $M^2_{\mathrm{St\ddot{u}ck}}$ ($\det=0$); $e_Y$ massless $\iff c_{YX}=0$ & \S\ref{sec:sugra} & \texttt{sixd\_\allowbreak to\_\allowbreak fourd\_\allowbreak gs\_\allowbreak stueckelberg\_\allowbreak inflow\_\allowbreak and\_\allowbreak massless\_\allowbreak hypercharge} \\
+27 & $SU(3)^4, R^2 SU(3)^2, SU(3)^3 U(1)_Y = 0$; $\tr R^4=0 \iff n_\nu=1$ & \S\ref{sec:sm-orbifold} & \texttt{sixd\_\allowbreak sm\_\allowbreak irreducible\_\allowbreak anomalies\_\allowbreak force\_\allowbreak right\_\allowbreak handed\_\allowbreak neutrino} \\
+28 & $\frac{n_g}{48}(2t_2-y)(-r+6t_3+2t_2+3y)$ across 10 monomials & \S\ref{sec:sm-orbifold} & \texttt{sixd\_\allowbreak sm\_\allowbreak single\_\allowbreak b2\_\allowbreak green\_\allowbreak schwarz\_\allowbreak factorization\_\allowbreak exact} \\
+29 & $\pi_6(SU(2))=\Z_{12}$ forces $6\mid 4n_g \iff 3\mid n_g$ ($n_g=3$) & \S\ref{sec:sm-orbifold} & \texttt{dobrescu\_\allowbreak poppitz\_\allowbreak global\_\allowbreak su2\_\allowbreak z12\_\allowbreak three\_\allowbreak generations\_\allowbreak law} \\
+30 & All 6 4D anomalies vanish; unique $Y$ up to $U \leftrightarrow D$ & \S\ref{sec:sm-orbifold} & \texttt{fourd\_\allowbreak sm\_\allowbreak complete\_\allowbreak anomaly\_\allowbreak cancellation\_\allowbreak and\_\allowbreak hypercharge\_\allowbreak uniqueness} \\
+31 & $\mathbf{16}$ $\sin^2\theta_W = 3/8$; 6D $SU(5)$ GS ($n_{\mathbf{10}}\ge 2$ global) & \S\ref{sec:sm-orbifold} & \texttt{sixd\_\allowbreak su5\_\allowbreak and\_\allowbreak so10\_\allowbreak gut\_\allowbreak green\_\allowbreak schwarz\_\allowbreak embeddings} \\
+32 & Flat $T^2$ Landau $m_n^2 = (4\pi M/\calA)n$ vs.\ $S^2$ monopole & \S\ref{sec:sm-orbifold} & \texttt{magnetized\_\allowbreak t2\_\allowbreak landau\_\allowbreak dirac\_\allowbreak spectrum\_\allowbreak and\_\allowbreak s2\_\allowbreak comparison} \\
+33 & $n_++n_-=M$; $3$-gen iff $M\in\{4,5,6,7,8\}$ & \S\ref{sec:sm-orbifold} & \texttt{magnetized\_\allowbreak t2\_\allowbreak z2\_\allowbreak orbifold\_\allowbreak zero\_\allowbreak modes\_\allowbreak and\_\allowbreak three\_\allowbreak gen\_\allowbreak classification} \\
+34 & $M_L+M_R=M_H$, $\gcd$ flavor triad \& $\calA^{-1}$ scaling & \S\ref{sec:sm-orbifold} & \texttt{magnetized\_\allowbreak t2\_\allowbreak yukawa\_\allowbreak flux\_\allowbreak selection\_\allowbreak and\_\allowbreak flavor\_\allowbreak triad\_\allowbreak rule} \\
+35 & $\Lambda_6 \ge 0$ runaway; $\Lambda_6<0 \implies \AdS_4$ ($m^2 L_{\AdS}^2=9$) & \S\ref{sec:sm-orbifold} & \texttt{flat\_\allowbreak t2\_\allowbreak radion\_\allowbreak ads4\_\allowbreak obstruction\_\allowbreak vs\_\allowbreak s2\_\allowbreak curvature\_\allowbreak stabilization} \\
+36 & Unified 6D monopole/Green--Schwarz/orbifold bridge & \S\ref{sec:sm-orbifold} & \texttt{horizon\_\allowbreak ii\_\allowbreak pillar9\_\allowbreak 6d\_\allowbreak green\_\allowbreak schwarz\_\allowbreak chiral\_\allowbreak unification\_\allowbreak bridge} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+{\raggedright\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

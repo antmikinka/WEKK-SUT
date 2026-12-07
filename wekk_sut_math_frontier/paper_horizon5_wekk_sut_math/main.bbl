@@ -1,0 +1,67 @@
+\begin{thebibliography}{10}
+
+\bibitem{CremadesIbanezMarchesano2004}
+D.~Cremades, L.~E. Ib\'a{\~n}ez, and F.~Marchesano.
+\newblock Computing {Yukawa} couplings from magnetized extra dimensions.
+\newblock {\em Journal of High Energy Physics}, 2004(05):079, 2004.
+
+\bibitem{Filzinger2023}
+Melina Filzinger, S\"oren D\"orscher, Richard Lange, Jonathan Klose, Matthias
+  Steinel, Ekkehard Peik, and Nils Huntemann.
+\newblock Improved limits on the coupling of ultralight bosonic dark matter to
+  photons from optical atomic clock comparisons.
+\newblock {\em Physical Review Letters}, 130:253001, 2023.
+
+\bibitem{GengKarch2020}
+Hao Geng and Andreas Karch.
+\newblock Massive islands.
+\newblock {\em Journal of High Energy Physics}, 2020(09):121, 2020.
+
+\bibitem{KoivistoMotaZumalacarregui2012}
+Tomi~S. Koivisto, David~F. Mota, and Miguel Zumalac\'arregui.
+\newblock Screening modifications of gravity through disformally coupled
+  fields.
+\newblock {\em Physical Review Letters}, 109:241102, 2012.
+
+\bibitem{Sbierski2018}
+Jan Sbierski.
+\newblock The {$C^0$}-inextendability of the {Schwarzschild} spacetime and the
+  spacelike diameter in {Lorentzian} geometry.
+\newblock {\em Journal of Differential Geometry}, 108(2):319--378, 2018.
+
+\bibitem{WEKKSUT_H1_I}
+{WEKK--SUT Collaboration}.
+\newblock {Series H1-I}: {6D/11D} flux stabilization, {Witten} {$M^{m,n}$}, and
+  {Green--Schwarz} chiral {SM} compactifications, 2026.
+\newblock Repository manuscript
+  \texttt{paper\_h1\_1\_6d\_11d\_flux\_witten\_green\_schwarz/}.
+
+\bibitem{WEKKSUT_M1_II}
+{WEKK--SUT Collaboration}.
+\newblock {Series M1-II (Paper 8B)}: {Orlicz} weak continuity, non-compact
+  escape walls, box-dimension-4 obstructions, and {Poincar\'e}
+  {$\mathrm{AdS}_4$} null closures, 2026.
+\newblock Repository manuscript
+  \texttt{papers/paper8b\_c0\_frontier\_orlicz\_escape\_boxdim4/}.
+
+\bibitem{WEKKSUT_M2_II_III}
+{WEKK--SUT Collaboration}.
+\newblock {Series M2-II \& M2-III}: Universal {SUSY} {KK} graviton/radion
+  spectra and {Laplace}-peak holographic islands, 2026.
+\newblock Repository manuscripts
+  \texttt{paper4\_universal\_kk\_graviton\_spectra/} and
+  \texttt{paper4b\_goldberger\_wise\_holographic\_entanglement/}.
+
+\bibitem{WEKKSUT_P1_II_III}
+{WEKK--SUT Collaboration}.
+\newblock {Series P1-II \& P1-III}: Cusp-wedge {Whitneys} phase transitions and
+  luminal cubic {Galileon} cosmology, 2026.
+\newblock Repository manuscripts \texttt{paper5\_cusp\_wedge\_ns\_gw\_plasma/}
+  and \texttt{paper6\_luminal\_galileon\_dilaton\_cosmology/}.
+
+\bibitem{Witten1981}
+Edward Witten.
+\newblock Search for a realistic {Kaluza--Klein} theory.
+\newblock {\em Nuclear Physics B}, 186(3):412--428, 1981.
+
+\end{thebibliography}

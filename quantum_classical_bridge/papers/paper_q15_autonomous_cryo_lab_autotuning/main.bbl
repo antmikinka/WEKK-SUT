@@ -1,0 +1,85 @@
+\begin{thebibliography}{10}
+
+\bibitem{Krinner2019CryoSetup}
+Sebastian Krinner, Simon Storz, Philipp Kurpiers, Paul Magnard, Johannes
+  Heinsoo, Raphael Keller, Janis L{\"u}tolf, Christopher Eichler, and Andreas
+  Wallraff.
+\newblock Engineering cryogenic setups for 100-qubit scale superconducting
+  circuit systems.
+\newblock {\em EPJ Quantum Technology}, 6:2, 2019.
+
+\bibitem{PaperQ2}
+Anthony Mikinka.
+\newblock Whitney {$A_3$} cusp catastrophe and second-order quantum--thermal
+  crossover in {Josephson} and gravitational potentials ({Paper Q2}), 2026.
+\newblock WEKK-SUT Quantum--Classical Bridge Series, \texttt{paper\_q2}.
+
+\bibitem{PaperQ10}
+Anthony Mikinka.
+\newblock Zeptojoule {$A_3$}-cusp {AQFP} switching, primary {MQT} millikelvin
+  thermometry, and qubit-bath {Fisher}-zero avoidance ({Paper Q10}), 2026.
+\newblock WEKK-SUT Quantum--Classical Bridge Series, \texttt{paper\_q10}.
+
+\bibitem{Kurkijarvi1972}
+Juhani Kurkij{\"a}rvi.
+\newblock Intrinsic fluctuations in a superconducting ring closed with a
+  {Josephson} junction.
+\newblock {\em Physical Review B}, 6(3):832--835, 1972.
+
+\bibitem{FultonDunkleberger1974}
+T.~A. Fulton and L.~N. Dunkleberger.
+\newblock Lifetime of the zero-voltage state in {Josephson} tunnel junctions.
+\newblock {\em Physical Review B}, 9(11):4760--4768, 1974.
+
+\bibitem{PaperQ5}
+Anthony Mikinka.
+\newblock Laplace {Page}-time extremality, multi-qubit quantum-circuit {Page}
+  curves, and {Laplace} {Fisher}-zero singularities ({Paper Q5}), 2026.
+\newblock WEKK-SUT Quantum--Classical Bridge Series, \texttt{paper\_q5}.
+
+\bibitem{BraunsteinCaves1994}
+Samuel~L. Braunstein and Carlton~M. Caves.
+\newblock Statistical distance and the geometry of quantum states.
+\newblock {\em Physical Review Letters}, 72(22):3439--3443, 1994.
+
+\bibitem{Blais2021cQED}
+Alexandre Blais, Arne~L. Grimsmo, S.~M. Girvin, and Andreas Wallraff.
+\newblock Circuit quantum electrodynamics.
+\newblock {\em Reviews of Modern Physics}, 93(2):025005, 2021.
+
+\bibitem{Takeuchi2013}
+Naoki Takeuchi, Dan Ozawa, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock An adiabatic quantum flux parametron as an ultra-low-power logic
+  device.
+\newblock {\em Superconductor Science and Technology}, 26(3):035010, 2013.
+
+\bibitem{Takeuchi2014Rev}
+Naoki Takeuchi, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock Reversible logic gate using adiabatic superconducting devices.
+\newblock {\em Scientific Reports}, 4:6354, 2014.
+
+\bibitem{PaperQ9}
+Anthony Mikinka.
+\newblock {QFI}-optimal chronometric geodesy, {Casimir}--{Lifshitz} {MEMS}
+  anti-stiction, and $4\,\mathrm{K}$ cryogenic metrology ({Paper Q9}), 2026.
+\newblock WEKK-SUT Quantum--Classical Bridge Series, \texttt{paper\_q9}.
+
+\bibitem{SpeakeTrenkel2003}
+C.~C. Speake and C.~Trenkel.
+\newblock Forces between conducting surfaces due to spatial variations of
+  surface potential.
+\newblock {\em Physical Review Letters}, 90(16):160403, 2003.
+
+\bibitem{PaperQ11}
+Anthony Mikinka.
+\newblock Sobolev--{Piola} elastomer cavitation diagnostics and
+  singularity-safe scientific-computing kernels ({Paper Q11}), 2026.
+\newblock WEKK-SUT Quantum--Classical Bridge Series, \texttt{paper\_q11}.
+
+\bibitem{KurganovTadmor2000}
+Alexander Kurganov and Eitan Tadmor.
+\newblock New high-resolution central schemes for nonlinear conservation laws
+  and convection--diffusion equations.
+\newblock {\em Journal of Computational Physics}, 160(1):241--282, 2000.
+
+\end{thebibliography}

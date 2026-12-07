@@ -1,0 +1,119 @@
+\begin{thebibliography}{10}
+
+\bibitem{Shen2017PhotonicAI}
+Yichen Shen, Nicholas~C. Harris, Scott Skirlo, Mihika Prabhu, Tom Baehr-Jones,
+  Michael Hochberg, Xin Sun, Shijie Zhao, Hugo Larochelle, Dirk Englund, and
+  Marin Solja{\v{c}}i{\'c}.
+\newblock Deep learning with coherent nanophotonic circuits.
+\newblock {\em Nature Photonics}, 11:441--446, 2017.
+
+\bibitem{Clements2016Interferometer}
+William~R. Clements, Peter~C. Humphreys, Benjamin~J. Metcalf, W.~Steven
+  Kolthammer, and Ian~A. Walmsley.
+\newblock Optimal design for universal multiport interferometers.
+\newblock {\em Optica}, 3:1460--1465, 2016.
+
+\bibitem{Shastri2021PhotonicsAI}
+Bhavin~J. Shastri, Alexander~N. Tait, Thomas Ferreira~de Lima, Wolfram H.~P.
+  Pernice, Harish Bhaskaran, C.~David Wright, and Paul~R. Prucnal.
+\newblock Photonics for artificial intelligence and neuromorphic computing.
+\newblock {\em Nature Photonics}, 15:102--114, 2021.
+
+\bibitem{Takeuchi2013AQFP}
+Naoki Takeuchi, Dan Ozawa, Yuki Yamanashi, and Nobuyuki Yoshikawa.
+\newblock An adiabatic quantum flux parametron as an ultra-low-power logic
+  device.
+\newblock {\em Superconductor Science and Technology}, 26:035010, 2013.
+
+\bibitem{PaperQ1}
+Anthony Mikinka.
+\newblock {Paper Q1}: {Kovacic}-to-{SUSY-QM} isomorphism, exact
+  {SWKB}/{Langer-WKB} correspondence, {K\"all\'en--Lehmann} bridge, and
+  classical waveguide analogs, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q1\_kovacic\_susy\_wkb\_waveguide}.
+
+\bibitem{PaperQ8}
+Anthony Mikinka.
+\newblock {Paper Q8}: {Kovacic}--{SUSY} foundry $\mathrm{Si}_3\mathrm{N}_4$
+  reflectionless photonic couplers, $10\,\mathrm{GHz}$ topological {YIG}
+  {Chern} isolators, and $<\$30$ {3D}-printed acoustic {Webster} horns, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q8\_kovacic\_susy\_photonic\_chern\_rf}.
+
+\bibitem{KayMoses1956}
+Irvin Kay and Harry~E. Moses.
+\newblock Reflectionless transmission through dielectrics and scattering
+  potentials.
+\newblock {\em Journal of Applied Physics}, 27:1503--1508, 1956.
+
+\bibitem{Miri2013SUSYOptics}
+Mohammad-Ali Miri, Matthias Heinrich, Ramy El-Ganainy, and Demetrios~N.
+  Christodoulides.
+\newblock Supersymmetric optical structures.
+\newblock {\em Physical Review Letters}, 110:233902, 2013.
+
+\bibitem{PaperQ4}
+Anthony Mikinka.
+\newblock {Paper Q4}: Quantum {Hall} flux isomorphisms, de {Sitter} flux-vacuum
+  instanton crossovers, and eleven-dimensional {Witten} $m^{m,n}$ coupling
+  confrontation, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q4\_6d\_11d\_quantum\_hall\_flux\_witten}.
+
+\bibitem{PaperQ10}
+Anthony Mikinka.
+\newblock {Paper Q10}: Cryogenic {$A_3$}-cusp {AQFP} switching, primary {MQT}
+  millikelvin thermometry, {DIY} buckling-arch memory, and qubit-bath
+  {Fisher}-zero avoidance, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q10\_a3\_cusp\_aqfp\_thermometry\_readout}.
+
+\bibitem{HaldaneRaghu2008}
+F.~D.~M. Haldane and S.~Raghu.
+\newblock Possible realization of directional optical waveguides in photonic
+  crystals with broken time-reversal symmetry.
+\newblock {\em Physical Review Letters}, 100:013904, 2008.
+
+\bibitem{PaperQ12}
+Anthony Mikinka.
+\newblock {Paper Q12}: Cryogenic quantum-optical million-qubit interconnect and
+  chip-scale reflectionless $\mathrm{Si}_3\mathrm{N}_4$ {Sagnac} gyroscope /
+  {FMCW} {LiDAR} system, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q12\_cryo\_optical\_interconnect\_gyro}.
+
+\bibitem{Eltes2020CryoBTO}
+Felix Eltes, Gerardo~E. Villarreal-Garcia, Daniele Caimi, Heinz Siegwart,
+  Antonio~A. Gentile, Andy Hart, Pascal Stark, Graham~D. Marshall, Mark~G.
+  Thompson, Jorge Barreto, Jean Fompeyrine, and Stefan Abel.
+\newblock An integrated optical modulator operating at cryogenic temperatures.
+\newblock {\em Nature Materials}, 19:1164--1168, 2020.
+
+\bibitem{PaperQ11}
+Anthony Mikinka.
+\newblock {Paper Q11}: {Piola--Kirchhoff} elastomer cavitation, {Miura}-ori
+  origami compliant hinges, and singularity-safe unitary solver kernels, 2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q11\_piola\_cavitation\_origami\_unitary\_solvers}.
+
+\bibitem{PaperQ15}
+Anthony Mikinka.
+\newblock {Paper Q15}: Autonomous quantum cryo-lab-on-a-chip: Closed-loop {MQT}
+  thermometry, {AQFP} multiplexing, and {Fisher}-zero adaptive autotuning,
+  2026.
+\newblock WEKK--SUK Quantum--Classical Bridge Series,
+  \texttt{paper\_q15\_autonomous\_cryo\_lab\_autotuning}.
+
+\bibitem{Petermann1995Feedback}
+Klaus Petermann.
+\newblock External optical feedback phenomena in semiconductor lasers.
+\newblock {\em IEEE Journal of Selected Topics in Quantum Electronics},
+  1:480--489, 1995.
+
+\bibitem{AllenDynes1975Tc}
+Philip~B. Allen and R.~C. Dynes.
+\newblock Transition temperature of strong-coupled superconductors reanalyzed.
+\newblock {\em Physical Review B}, 12:905--922, 1975.
+
+\end{thebibliography}

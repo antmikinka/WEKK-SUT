@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,calc}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkGray}{HTML}{4A5568}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\numberwithin{equation}{section}
+\emergencystretch=2.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\divop}{\operatorname{div}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\What}{\widehat{W}}
+\newcommand{\gtilde}{\tilde{g}}
+\newcommand{\ghat}{\hat{g}}
+\newcommand{\Rhat}{\hat{R}}
+\newcommand{\shat}{\hat{s}}
+
+\title{\texorpdfstring{\textbf{Continuous ($C^0$) Boundary Inextendability and Compensated Compactness in Five-Dimensional Scalar--Tensor Warped Spacetimes}\\[0.4em]
+\large Adapted-Chart Lorentzian Rigidity, 4D Piola \texttt{div-curl} Closure, Measure Compression, and Rotating-Null Analysis with Machine-Checked Lean~4 Verification}{Continuous (C0) Boundary Inextendability and Compensated Compactness in 5D Warped Spacetimes}}
+
+\author{Anthony Mikinka}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a comprehensive continuous ($C^0$) metric inextendability theory for singular five-dimensional scalar--tensor warped product spacetimes $d\shat^2 = e^{2\sigma(y)} g_{\mu\nu}(x)\,dx^\mu dx^\nu + dy^2$ whose constant-coupling ($\kappa = 4 + 3\omega \in (1/4,4)$) asymptotic power-law singularity $\sigma(u) = \alpha_0(\kappa)\ln u + \sigma_*$ (stable under subleading curved-base remainders $(1+r(u))$ with $|r(u)|\le 1/2$) puts the metric into conformal normal form
+\[
+  d\shat^2 = C v^{-2p}\bigl(g_{\mu\nu}(x)\,dx^\mu dx^\nu + dv^2\bigr),
+  \qquad p(\kappa) = \frac{2-\sqrt{\kappa}}{3\sqrt{\kappa}} \in (0,1),
+  \qquad k := \frac{p}{1-p} > 0,
+\]
+with finite interior collar volume throughout Regime~III ($\frac{25}{16} < \kappa < 4$, where $p \in (0,1/5)$ and $k \in (0,1/4)$), and a unique real-analytic ($C^\omega$) continuation at the right endpoint $\kappa = 4$ ($p = k = 0$). Without invoking intrinsic-distance or geodesic-shortcut arguments, and proving explicitly that curl-PDE Stokes circulation around shrinking rectangles is a tautological identity, we develop an adapted-chart Lorentzian rigidity calculus across four progressively weaker analytic tiers:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \textbf{Adapted-Chart Rigidity, 2D Inextendability, and 5D Convergent-Jacobian Closure:} We derive exact frontier metric identities, the tangential-average integrating-factor ODE $\frac{d}{dt}(t^k G(t)) = t^k D(t)$, the Lorentzian Witt collinearity lemma, an exact $5\times 5$ block determinant factorization $\det\gtilde = (C')^8(\det\What)^2\det g$ (together with subleading remainder stability under $(1+r(u))$, $|r|\le 1/2$), and an automatic $O(t)$ FTC bootstrap removing the $x \to x_*$ hypothesis for bounded rows. This closes the two-dimensional model unconditionally for all $p \in (0,1)$ (breaking precisely at $p = 0$) and rules out every Jacobian-convergent 5D extension ($\What \to \What_0$), bounded or unbounded in $u$.
+  \item \textbf{Non-Oscillatory Null-Divergent (ANCS) Closure Across All Ranks:} Using a Rank-$1$ Symmetrized Outer Product Lemma, Lorentzian $n_0^\perp$ positive-semidefiniteness, and a Generalized $5\times 5$ Rank-$\le 2$ Finisher, we close the entire fixed-null non-oscillatory divergent regime across all frontier block ranks $\rank(S_0)\in\{0,1,2,3,4\}$.
+  \item \textbf{Dual Closure of Oscillatory Sectors \texttt{(a1)}/\texttt{(a2)} and Gradient Young Measures:} Combining 4D Lebesgue change of variables with a 4D hypercube Murat--Tartar \texttt{div-curl} Null-Lagrangian identity for Piola divergence-free cofactors ($\divop_Z \cof^\mu(\What) = 0$), we close Sector~\texttt{(a1)} unconditionally with zero $L^p$ or non-oscillation bounds on $\What$ (plus weak $O(t^{-\gamma})$ cofactors for $\gamma < 1$ and Ball--Murat--Kinderlehrer--Pedregal Young-measure rigidity), and close boost-balanced oscillatory Sector~\texttt{(a2)} without $x \to x_*$ via both exact transverse cofactor scale cancellation ($t^{-k}\cdot t^k = 1$) and anisotropic 4D box volume compression $O(t^3)$.
+  \item \textbf{Codimension $d \le 3$ Limits and Generalized Rotating-Null Continuum $\alpha \in (0, k]$:} We prove the codimension threshold $k(\kappa) < 1/3 \iff \kappa > 64/49 < 25/16$, ruling out all Lipschitz/Minkowski continuous limit sets of codimension $4 - d \ge 1$ ($d\in\{0,1,2,3\}$) throughout Regime~III while verifying clean turn-off at the real-analytic endpoint $\kappa = 4$, and close the rotating-null continuum $n(Z,t) = n_0 + t^\alpha e(Z) + \frac{1}{2}t^{2\alpha}|e(Z)|^2\bar{n}_0$ for all $\alpha \in (0,k]$ via universal singular matching ($2\alpha - 2k - 1 \le -1$), the ODE $c\langle E,E'\rangle = \alpha|E|^2$, logarithmic elimination ($c = 0 \implies E \equiv 0$), and degenerate 1D null-curve / 2:1 boost obstructions.
+\end{enumerate}
+All $27$ core algebraic, real-calculus, measure-theoretic, compensated-compactness, and Lorentzian-geometric theorems---together with the curved-ODE subleading remainder-stability theorem in Module~29 (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}) of the $408$-declaration / $29$-module verified suite---are machine-checked in Lean~4 (\texttt{v4.14.0} + Mathlib) with zero \texttt{sorry} and zero custom axioms, while three remaining pathological behaviors---non-compact base escape, box-dimension-4 space-filling limits, and uncontrolled $\|\cof\|_{L^1}\gtrsim t^{-1}$---are cleanly delineated into a sharp frontier scope fence examined in a companion continuation.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction, Warped Singular Geometry, and Honest Scope}
+\label{sec:intro}
+%======================================================================
+
+Determining the lowest regularity threshold across which a spacetime boundary can or cannot be continuously extended is a central theme in modern mathematical general relativity~\cite{Sbierski2018,GallowayLing2017,GrafLing2018,GallowayLingSbierski2018,Sbierski2022Duke,Sbierski2024IMRN,Sbierski2025ATMP,Sbierski2026Invent}. Five-dimensional warped product geometries of the form
+\begin{equation}
+\label{eq:warped-metric}
+  d\shat^2 = e^{2\sigma(y)}\,g_{\mu\nu}(x)\,dx^\mu dx^\nu + dy^2,
+  \qquad R_{\mu\nu}(g) = \Lambda_4\,g_{\mu\nu},
+\end{equation}
+arise universally in Kaluza--Klein compactifications, braneworld cosmology, and five-dimensional scalar--tensor gravity, where the vacuum ($V \equiv 0$) warped field equations for a Brans--Dicke scalar $\chi(y) > 0$ with coupling $\omega(\chi)$ read
+\begin{equation}
+\label{eq:st-field-eqs}
+  6\chi\sigma'^2 - 2\Lambda_4\chi e^{-2\sigma} + 4\sigma'\chi' = \frac{\omega(\chi)}{2\chi}\chi'^2, \qquad
+  \frac{d}{dy}\bigl(e^{4\sigma}\chi'\sqrt{3\omega(\chi)+4}\bigr) = 0
+\end{equation}
+on the non-ghost domain $W(\chi) := 3\omega(\chi) + 4 > 0$. In companion work~\cite{PaperM2I},~\eqref{eq:st-field-eqs} is integrated via the Einstein-frame warp cube $Z := \chi e^{3\sigma}$ and canonical phase $d\Theta := \frac{\sqrt{W(\chi)}}{2\chi}d\chi$ into the master curved-slice ODE $(dZ/d\Theta)^2 = Z^2 + \frac{12\Lambda_4}{C_*^2}Z^4$, classifying all curved solutions for the running inverse-scalar coupling $\omega(\chi) = a/\chi - b$. Crucially, the $\chi \to 0^+$ boundary behavior splits sharply between running and constant couplings: for running $\omega(\chi) = a/\chi - b$ ($a > 0$), $W(\chi) \sim 3a/\chi \to +\infty$ drives $|\Theta(\chi)| \sim \sqrt{3a}\,\chi^{-1/2} \to \infty$ and finite-distance \emph{exponential} warp collapse $e^{2\sigma} \sim \chi^{-2/3} e^{-\frac{2}{3}|\Theta|} \to 0$~\cite{PaperM2I}; by contrast, for constant coupling $\omega \in (-5/4, 0)$ indexed by $\kappa := 4 + 3\omega \in (1/4, 4)$, $W(\chi) \equiv \kappa$ gives $e^{\Theta} \propto \chi^{\sqrt{\kappa}/2}$ and $Z \sim Z_0 \chi^{\sqrt{\kappa}/2}(1 + O(\chi^{\sqrt{\kappa}}))$ as $\chi \to 0^+$, so local vacuum balance ($\chi \propto u^{3/(2\sqrt{\kappa}-1)}$ with $u := y - y_{\min} \to 0^+$) yields the finite proper-distance power-law blow-up family
+\begin{equation}
+\label{eq:warp-asymp}
+  \sigma(u) = \alpha_0(\kappa)\ln u + \sigma_* + \frac{1}{2}\ln\bigl(1 + r(u)\bigr),
+  \qquad \alpha_0(\kappa) := \frac{\sqrt{\kappa} - 2}{2(2\sqrt{\kappa} - 1)} < 0
+  \qquad \Bigl(\frac{1}{4} < \kappa < 4\Bigr),
+\end{equation}
+where $r(u)$ encodes subleading curved-base ($\Lambda_4 \neq 0$, giving $r(u) = O(u^{2(1-\alpha_0)})$) and higher-order coupling perturbations satisfying $|r(u)| \le 1/2$ near $u = 0$. Along~\eqref{eq:warp-asymp} ($e^{2\sigma} = e^{2\sigma_*} u^{2\alpha_0}(1+r(u))$), the five-dimensional Ricci scalar diverges as $\Rhat \sim 4\alpha_0(2 - 5\alpha_0)u^{-2} \to -\infty$, immediately excluding all $C^2$, $C^{1,1}$, $W^{1,2}_{\mathrm{loc}}$, and $L^1_{\mathrm{loc}}$-curvature extensions throughout $(1/4, 4)$. Because the five-dimensional interior volume element satisfies $\frac{1}{4}u^{4\alpha_0} \le (1+r(u))^2 u^{4\alpha_0} \le \frac{9}{4}u^{4\alpha_0}$ whenever $|r(u)| \le 1/2$, infinite collar-volume divergence excludes continuous ($C^0$) extensions whenever $4\alpha_0 \le -1 \iff \kappa \le 25/16$, partitioning $(1/4, 4)$ into three geometric regimes (Figure~\ref{fig:e4-regimes}):
+\begin{itemize}[nosep]
+  \item \textbf{Regime~I} $(1/4, 16/25]$: $\alpha_0 \le -1$ (null geodesically complete, infinite collar volume);
+  \item \textbf{Regime~II} $(16/25, 25/16]$: $-1 < \alpha_0 \le -1/4$ (null incomplete, infinite collar volume);
+  \item \textbf{Regime~III} $(25/16, 4)$: $-1/4 < \alpha_0 < 0$ (null incomplete, \emph{finite} interior collar volume).
+\end{itemize}
+At the right endpoint $\kappa = 4$, $\alpha_0(4) = 0$ and the warp factor approaches a finite limit $\sigma \to \sigma_0$, admitting a unique real-analytic ($C^\omega$) continuation across $u = 0$. Consequently, the finite-volume window $\kappa \in (25/16, 4)$ cannot be ruled out by collar-volume arguments. Moreover, because $\{u = 0\}$ is a \emph{timelike} and \emph{null-incomplete} boundary ($p < 1/2$) on which $(M,\ghat)$ fails to be globally hyperbolic, causal-diamond and holonomy obstructions built for globally hyperbolic timelike-complete spacetimes~\cite{GallowayLingSbierski2018}, spacelike Schwarzschild/FLRW singularities~\cite{Sbierski2018,Sbierski2025ATMP}, or $C^{0,1}_{\mathrm{loc}}$ weak null singularities~\cite{Sbierski2022Duke,Sbierski2024IMRN,Sbierski2026Invent} cannot be applied directly without unproven boundary-confinement hypotheses on the unknown extension.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Left panel: p(kappa) and k(kappa) across Regimes I-III
+  \begin{scope}
+    \draw[->] (0,0) -- (7.5,0) node[right, font=\small] {$\kappa$};
+    \draw[->] (0,0) -- (0,4.5) node[above, font=\small] {Exponents};
+    % Shaded regimes (x = 1.6 * kappa)
+    % kappa=0.25 -> x=0.40; kappa=16/25=0.64 -> x=1.024; kappa=64/49=1.306 -> x=2.09; kappa=25/16=1.5625 -> x=2.50; kappa=4 -> x=6.40
+    \fill[wekkRed!10] (0.40,0) rectangle (1.024,4.0);
+    \fill[wekkGold!12] (1.024,0) rectangle (2.50,4.0);
+    \fill[wekkBlue!10] (2.50,0) rectangle (6.40,4.0);
+    % Axes ticks
+    \foreach \kx/\lbl/\yy in {0.40/$\tfrac{1}{4}$/-0.25, 1.024/$\tfrac{16}{25}$/-0.25, 2.09/$\tfrac{64}{49}$/-0.68, 2.50/$\tfrac{25}{16}$/-0.25, 6.40/$4$/-0.25} {
+      \draw (\kx,0.08) -- (\kx,-0.08);
+      \node[font=\scriptsize] at (\kx,\yy) {\lbl};
+    }
+    \draw[dotted, wekkGray] (2.09,0) -- (2.09,-0.45);
+    \foreach \yy/\lbl in {0.8/0.2, 2.0/0.5, 4.0/1.0} {
+      \draw (0.08,\yy) -- (-0.08,\yy) node[left, font=\scriptsize] {\lbl};
+    }
+    \draw[dashed, wekkGray!70] (0,0.8) -- (6.4,0.8);
+    \draw[dashed, wekkGray!70] (0,2.0) -- (6.4,2.0);
+    \draw[dashed, wekkGray!70] (1.024,0) -- (1.024,4.0);
+    \draw[dashed, wekkGray!70] (2.50,0) -- (2.50,4.0);
+    \draw[dashed, wekkGray!70] (2.09,0) -- (2.09,1.333);
+    % p(kappa) curve: (x, 4*p)
+    % pts: (0.25,1)->(0.4,4.0), (0.36,0.778)->(0.576,3.112), (0.49,0.619)->(0.784,2.476), (0.64,0.5)->(1.024,2.0), (0.81,0.407)->(1.296,1.628), (1.0,0.333)->(1.60,1.333), (1.306,0.25)->(2.09,1.0), (1.5625,0.2)->(2.50,0.8), (2.25,0.111)->(3.60,0.444), (3.0,0.0516)->(4.80,0.206), (4.0,0)->(6.40,0)
+    \draw[ultra thick, wekkBlue] plot[smooth] coordinates {(0.40,4.000) (0.576,3.112) (0.784,2.476) (1.024,2.000) (1.296,1.628) (1.60,1.333) (2.09,1.000) (2.50,0.800) (3.60,0.444) (4.80,0.206) (6.40,0.000)};
+    % k(kappa) = p/(1-p) curve clipped at y=4 (kappa >= 0.64)
+    % (0.64,1.0)->(1.024,4.0), (0.81,0.688)->(1.296,2.752), (1.0,0.5)->(1.60,2.0), (1.306,0.333)->(2.09,1.333), (1.5625,0.25)->(2.50,1.0), (2.25,0.125)->(3.60,0.5), (3.0,0.0544)->(4.80,0.218), (4.0,0)->(6.40,0)
+    \draw[ultra thick, wekkRed, dashed] plot[smooth] coordinates {(1.024,4.000) (1.296,2.752) (1.60,2.000) (2.09,1.333) (2.50,1.000) (3.60,0.500) (4.80,0.218) (6.40,0.000)};
+    % Landmarks
+    \filldraw[wekkBlue] (1.024,2.0) circle (2.2pt);
+    \filldraw[wekkBlue] (2.50,0.8) circle (2.2pt);
+    \filldraw[wekkRed] (2.09,1.333) circle (2.2pt);
+    \filldraw[wekkRed] (2.50,1.0) circle (2.2pt);
+    \filldraw[black] (6.40,0.0) circle (2.4pt) node[above right, font=\scriptsize] {$C^\omega$ ($p=k=0$)};
+    % Annotations
+    \node[font=\scriptsize, wekkRed!85!black] at (0.71,3.75) {I};
+    \node[font=\scriptsize, wekkGold!85!black] at (1.76,3.75) {II};
+    \node[font=\scriptsize, wekkBlue] at (4.45,3.75) {Regime III (Finite Collar Volume)};
+    \node[font=\scriptsize, wekkBlue, anchor=west] at (2.8,1.55) {$p(\kappa)=\dfrac{2-\sqrt{\kappa}}{3\sqrt{\kappa}}$};
+    \node[font=\scriptsize, wekkRed, anchor=west] at (2.8,2.55) {$k(\kappa)=\dfrac{p}{1-p}$};
+    \node[font=\scriptsize, wekkRed!90!black, anchor=west] at (2.15,3.05) {$k<\tfrac{1}{3}$ for $\kappa>\tfrac{64}{49}$};
+    \node[font=\scriptsize, align=center] at (3.6,-1.15) {(a) Conformal exponent $p(\kappa)$ and adapted exponent $k(\kappa)$};
+  \end{scope}
+
+  % Right panel: Compact Regime III parameter landmarks
+  \begin{scope}[xshift=8.6cm]
+    \node[draw, rounded corners=4pt, thick, fill=gray!8, text width=5.6cm, align=left, font=\scriptsize, inner sep=6pt] at (2.8,2.2) {%
+      \textbf{Exact Threshold Landmarks:}\\[4pt]
+      $\bullet\;\kappa=\tfrac{1}{4}$: $p \to 1^-$ (left end)\\[2pt]
+      $\bullet\;\kappa=\tfrac{16}{25}$: $p=\tfrac{1}{2}$, $k=1$ (null completeness cutoff)\\[2pt]
+      $\bullet\;\kappa=1$: $p=\tfrac{1}{3}$, $k=\tfrac{1}{2}$ (interior ref.)\\[2pt]
+      $\bullet\;\kappa=\tfrac{64}{49}$: $k=\tfrac{1}{3}$ (codim-$3$ barrier cutoff)\\[2pt]
+      $\bullet\;\kappa=\tfrac{25}{16}$: $p=\tfrac{1}{5}$, $k=\tfrac{1}{4}$ (collar-volume wall)\\[2pt]
+      $\bullet\;\kappa\in(\tfrac{25}{16},4)$: Regime~III ($p\in(0,\tfrac{1}{5}),\;k\in(0,\tfrac{1}{4})$)\\[2pt]
+      $\bullet\;\kappa=4$: $p=k=0$ ($C^\omega$ extendable)
+    };
+    \node[font=\scriptsize, align=center] at (2.8,-1.15) {(b) Critical thresholds across $\kappa \in (\tfrac{1}{4},4)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Conformal normal-form exponents $p(\kappa)$ and $k(\kappa) = p/(1-p)$ across Regimes~I--III (Theorem~\ref{thm:RW1PPR4-1} and Theorem~\ref{thm:codim-endpoint}), isolating finite-volume Regime~III ($\frac{25}{16} < \kappa < 4$) and the exact real-analytic extendable endpoint $\kappa = 4$.}
+\label{fig:e4-regimes}
+\end{figure}
+
+\subsection{Summary of Results and Delineated Frontier Fence}
+
+Without invoking intrinsic-distance or geodesic-shortcut arguments and proving explicitly that curl-PDE Stokes circulation is an exact identity, this paper establishes a unified four-tier $C^0$-inextendability theory mapped in Figure~\ref{fig:closure-map}:
+\begin{enumerate}[label=\textbf{(\Roman*)}]
+  \item \textbf{Adapted-Chart Rigidity, Determinant Factorization, and Convergent Jacobians (Sections~\ref{sec:normal-form}--\ref{sec:2d-5d-conv}):}
+  Transforming the leading power-law end~\eqref{eq:warped-metric}--\eqref{eq:warp-asymp} into the conformal normal form $C v^{-2p}(g_{\mu\nu}dx^\mu dx^\nu + dv^2)$ (Theorem~\ref{thm:RW1PPR4-1}), we build an exact chart-based adapted rigidity framework combining metric Identities~(I)--(III), the tangential-average integrating-factor law $\frac{d}{dt}(t^k G) = t^k D$, Lorentzian Witt collinearity (Theorem~\ref{thm:RW1PPR4-2}), a $5\times 5$ block determinant identity $\det\gtilde = (C')^8(\det\What)^2\det g$, subleading curved-ODE remainder stability under $(1+r(u))$ with $|r(u)| \le 1/2$ (Proposition~\ref{prop:remainder-stability}), and an automatic FTC bootstrap removing $x \to x_*$ for bounded rows (Theorem~\ref{thm:det-fac}). This closes the 2D model unconditionally for all $p \in (0,1)$ with exact breakdown at $p = 0$ (Theorem~\ref{thm:2d-c0}) and rules out all 5D pointwise-convergent Jacobian extensions ($\What \to \What_0$, Theorem~\ref{thm:5d-sectors}).
+  \item \textbf{Non-Oscillatory Null-Divergent (ANCS) Closure Across All Ranks (Section~\ref{sec:ancs-closure}):}
+  Overcoming the indefinite $(1,3)$ boost counterexample $\What(t) = \diag(t^{-k}, t^k, 1, 1)$ (Example~\ref{ex:boost-balanced}) via a Rank-$1$ Symmetrized Outer Product Lemma, $n_0^\perp$ positive-semidefiniteness, and a Generalized $5\times 5$ Rank-$\le 2$ Finisher (Lemmas~\ref{lem:rank1-outer}--\ref{lem:gen-rank2-finisher}), we exclude all non-oscillatory null-divergent $C^0$ extensions across every block rank $\rank(S_0) \in \{0,1,2,3,4\}$ (Theorem~\ref{thm:ancs-closure}).
+  \item \textbf{4D Piola \texttt{div-curl}, Lebesgue Measure Compression, and Oscillatory Sectors \texttt{(a1)}/\texttt{(a2)} (Section~\ref{sec:piola-a1-a2}):}
+  Proving exact 4D Piola cofactor divergence-freeness $\divop_Z \cof^\mu(\What) = 0$ and hypercube Murat--Tartar \texttt{div-curl} integration by parts (Theorem~\ref{thm:piola-mt}), we close Sector~\texttt{(a1)} unconditionally with zero $L^p$ or non-oscillation bounds on $\What$, cover weak cofactors $O(t^{-\gamma})$ ($\gamma < 1$) and Gradient Young Measures with barycenter $0$ (Theorem~\ref{thm:a1-ym}), and close boost-balanced oscillatory Sector~\texttt{(a2)} without $x \to x_*$ via both exact transverse $t^{-k}\cdot t^k = 1$ cofactor cancellation and anisotropic $O(t^3)$ box compression (Theorem~\ref{thm:a2-closure}).
+  \item \textbf{Codimension $d \le 3$ Limits, Endpoint Check, and Generalized Rotating-Null Continuum $\alpha \in (0, k]$ (Section~\ref{sec:codim-rot}):}
+  We prove $k(\kappa) < 1/3 \iff \kappa > 64/49 < 25/16$, ruling out every non-constant continuous limit set of codimension $4-d \ge 1$ ($d\in\{0,1,2,3\}$) throughout Regime~III while verifying clean turn-off at $\kappa = 4$ (Theorem~\ref{thm:codim-endpoint}), and generalize the rotating-null ansatz $n(Z,t) = n_0 + t^\alpha e(Z) + \frac{1}{2}t^{2\alpha}|e(Z)|^2\bar{n}_0$ to all fractional exponents $\alpha \in (0,k]$, proving universal singular power $2\alpha - 2k - 1 \le -1$, exact ODE collapse $c\langle E,E'\rangle = \alpha|E|^2$, logarithmic killing ($c=0 \implies E\equiv 0$) under $x^+ \to x_*^+$, and degenerate 1D null-curve / 2:1 boost obstructions for $c\neq 0$ (Theorem~\ref{thm:rot-null}).
+\end{enumerate}
+
+Consistent with strict mathematical honesty, three extreme behaviors lie outside our theorem hypotheses and remain cleanly delineated (Figure~\ref{fig:closure-map}): (a) non-compact base escape ($|g(x(Z,t))| \to \infty$, vacuous on compact Einstein bases), (b) continuous Peano space-filling limit maps $x_0(B_r)$ of Minkowski box dimension $4$ maintaining $\Theta(t^{4k})$ volume compression inside a fractal image, and (c) multi-scale unbounded non-boost-balanced oscillations with $\|\cof(\What)\|_{L^1} \gtrsim t^{-1}$ and no anisotropic box bound. Pushing those three axes further into Sobolev--Orlicz $W^{1,q}$ ($q \ge 16/5$), non-compact exponential escape thresholds, and box-dimension-$4$ Peano/cavitation obstructions is carried out in Companion Paper~M1-II~\cite{PaperM1II}. All $27$ core theorems of the present paper---along with the curved-ODE subleading remainder-stability theorem in Module~29 (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}) of the $408$-declaration / $29$-module verified suite---are kernel-verified in Lean~4 (\texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) with zero \texttt{sorry} and zero custom axioms (Section~\ref{sec:audit}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.80, transform shape,
+  node distance=0.75cm and 0.55cm,
+  closed1/.style={draw, rounded corners=4pt, thick, fill=gray!12, minimum width=3.65cm, minimum height=1.15cm, align=center, font=\scriptsize},
+  closed2/.style={draw, rounded corners=4pt, thick, fill=blue!10, minimum width=3.65cm, minimum height=1.15cm, align=center, font=\scriptsize},
+  fence/.style={draw, dashed, rounded corners=4pt, thick, fill=orange!10, minimum width=3.65cm, minimum height=1.15cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[closed1] (p1) {\textbf{Tier I--II (Secs.~\ref{sec:2d-5d-conv}--\ref{sec:ancs-closure})}\\2D $\forall p\in(0,1)$ (Thm~\ref{thm:2d-c0})\\$\What \to \What_0$ (Thm~\ref{thm:5d-sectors})\\Non-Oscillatory ANCS (Thm~\ref{thm:ancs-closure})};
+  \node[closed2, right=0.85cm of p1] (a1) {\textbf{Tier IIIa: Sector \texttt{(a1)} \& YM}\\Unbounded/Oscillating $\What$\\Area $O(t^{4k+4})$ vs.\ $\Theta(1)$\\Piola $O(t^{1-\gamma})$ ($\gamma < 1$)};
+  \node[closed2, right=0.85cm of a1] (a2) {\textbf{Tier IIIb: Oscillatory \texttt{(a2)}}\\Boost Rows $(t^{-k}, t^k, 1, 1)$\\$\cof(\What)^2_a = \cof(R)^2_a = O(1)$\\Anisotropic Box $O(t^3)$};
+  \node[closed2, below=0.85cm of a1] (codim) {\textbf{Tier IVa: Codim $4-d \ge 1$}\\All $d\in\{0,1,2,3\}$ in $\kappa > \frac{64}{49}$\\Regime~III: $4k < (4-d)(k+1)$\\Turn-off at $\kappa=4$ ($k=0$)};
+  \node[closed2, below=0.85cm of a2] (rot) {\textbf{Tier IVb: Rotating Null $\alpha \in (0,k]$}\\Singularity $t^{2\alpha-2k-1}$\\$c\langle E,E'\rangle = \alpha |E|^2$\\$x^+\to x_*^+ \implies c=0, E\equiv 0$};
+  \node[fence, below=0.85cm of p1] (rem) {\textbf{Delineated Frontier Fence~\cite{PaperM1II}}\\Base escape $|g|\to\infty$ (vacuous compact)\\Box-dim-4 Peano continuous limits\\Uncontrolled $\|\cof\|_{L^1}\gtrsim t^{-1}$};
+  \draw[arr] (p1) -- (a1);
+  \draw[arr] (a1) -- (a2);
+  \draw[arr] (p1) -- (rem);
+  \draw[arr] (a1) -- (codim);
+  \draw[arr] (a2) -- (rot);
+\end{tikzpicture}
+\caption{Complete closure architecture across finite-volume Regime~III ($\frac{25}{16} < \kappa < 4$): adapted-chart convergent and non-oscillatory ANCS exclusions (gray), 4D Piola compensated-compactness and rotating-null closures (blue), and the three delineated frontier hypotheses explored in Companion Paper~M1-II~\cite{PaperM1II} (orange dashed).}
+\label{fig:closure-map}
+\end{figure}
+
+%======================================================================
+\section{Conformal Normal Form, Adapted-Chart Rigidity, and 5D Determinant Factorization}
+\label{sec:normal-form}
+%======================================================================
+
+\subsection{Conformal Normal Form}
+
+\begin{theorem}[Conformal Normal Form of the Leading Power-Law Singularity]
+\label{thm:RW1PPR4-1}
+For every $\kappa \in (1/4,4)$, defining the leading-power transverse conformal coordinate $dv := e^{-\sigma_{\mathrm{lead}}(u)}du = e^{-\sigma_*} u^{-\alpha_0}\,du$ (so $v(u) = A u^{1-\alpha_0} \in (0,v_0)$ with $A := e^{-\sigma_*}/(1-\alpha_0) > 0$) brings the leading constant-$\omega$ asymptotic metric~\eqref{eq:warped-metric},~\eqref{eq:warp-asymp} ($r \equiv 0$) into the smooth-product conformal normal form
+\begin{equation}
+\label{eq:conf-normal}
+  d\shat^2 = C v^{-2p}\bigl(g_{\mu\nu}(x)\,dx^\mu dx^\nu + dv^2\bigr), \qquad
+  p(\kappa) := -\frac{\alpha_0(\kappa)}{1 - \alpha_0(\kappa)} = \frac{2 - \sqrt{\kappa}}{3\sqrt{\kappa}} \in (0,1),
+\end{equation}
+with $C := e^{2\sigma_*} A^{2p} > 0$. The strictly decreasing map $p(\kappa)$ takes the exact threshold values
+\[
+  p(4) = 0, \qquad p\Bigl(\frac{25}{16}\Bigr) = \frac{1}{5}, \qquad p\Bigl(\frac{16}{25}\Bigr) = \frac{1}{2}, \qquad \lim_{\kappa\to 1/4^+} p(\kappa) = 1^-,
+\]
+mapping Regime~III to $(0,1/5)$, Regime~II to $[1/5,1/2)$, and Regime~I to $[1/2,1)$. Moreover, the null affine parameter integral $\int_0 v^{-2p}\,dv$ diverges if and only if $p(\kappa) \ge 1/2 \iff \kappa \le 16/25$.
+\end{theorem}
+
+\begin{proof}
+Since $\alpha_0 < 0$ on $(1/4,4)$, $1 - \alpha_0 = \frac{3\sqrt{\kappa}}{2(2\sqrt{\kappa}-1)} > 1$, so $v(u) = A u^{1-\alpha_0}$ is strictly increasing with $v \to 0^+$ as $u \to 0^+$. Inverting gives $u = (v/A)^{1/(1-\alpha_0)}$ and $e^{2\sigma_{\mathrm{lead}}} = e^{2\sigma_*} u^{2\alpha_0} = C v^{-2p}$ with $p = -\alpha_0/(1-\alpha_0) = (2-\sqrt{\kappa})/(3\sqrt{\kappa})$. Since $1/2 < \sqrt{\kappa} < 2$ on $(1/4,4)$, $0 < 2 - \sqrt{\kappa} < 3\sqrt{\kappa}$, hence $0 < p(\kappa) < 1$. The threshold values and $p(\kappa) \ge 1/2 \iff \kappa \le 16/25$ follow directly.
+\end{proof}
+
+\begin{remark}[Constant-$\omega$ Power-Law Bridge vs.\ Running-$\omega$ Collapse]
+\label{rem:const-vs-running-bridge}
+In~\eqref{eq:st-field-eqs}, the running inverse-scalar model $\omega(\chi) = a/\chi - b$ ($a > 0$, $V \equiv 0$) analyzed in~\cite{PaperM2I} exhibits $W(\chi) = 3\omega(\chi)+4 \sim 3a/\chi \to +\infty$ as $\chi \to 0^+$, causing the canonical phase $|\Theta(\chi)| \sim \sqrt{3a}\,\chi^{-1/2}$ to diverge and forcing exponential warp collapse $e^{2\sigma} \sim \chi^{-2/3}e^{-\frac{2}{3}|\Theta|} \to 0$. In contrast, for constant $\omega \in (-5/4, 0)$ ($\kappa = 4 + 3\omega \in (1/4, 4)$), $W(\chi) \equiv \kappa$ gives $\Theta = \frac{\sqrt{\kappa}}{2}\ln(\chi/\chi_{\mathrm{ref}})$, and the master ODE $(dZ/d\Theta)^2 = Z^2 + \frac{12\Lambda_4}{C_*^2}Z^4$ of~\cite{PaperM2I} yields $Z = \chi e^{3\sigma} \sim Z_0 \chi^{\sqrt{\kappa}/2}(1 + O(\chi^{\sqrt{\kappa}}))$ as $\chi \to 0^+$. Integrating $du/d\chi = \frac{\sqrt{\kappa}}{C_*} e^{4\sigma}$ produces $u \propto \chi^{(2\sqrt{\kappa}-1)/3}(1 + O(\chi^{\sqrt{\kappa}}))$ and hence the exact curved-base expansion $e^{2\sigma(u)} = e^{2\sigma_*} u^{2\alpha_0(\kappa)}(1 + r(u))$ with $r(u) = O(u^{2(1-\alpha_0)}) = O(t^{2(k+1)})$. More generally, any subleading curved-base or running-coupling perturbation entering as $e^{2\sigma(u)} = e^{2\sigma_*} u^{2\alpha_0}(1+r(u))$ ($|r(u)|\le 1/2$) preserves $du = dt$ under the leading conformal coordinate $t = \phi(v(u))$ and replaces~\eqref{eq:conf-normal} by $d\shat^2 = C'^2(1 + r(u(t)))t^{-2k}g_{\mu\nu}(x)\,dx^\mu dx^\nu + dt^2$; stability of the $C^0$ obstruction under this $(1+r(u))$ factor is proved in Proposition~\ref{prop:remainder-stability}.
+\end{remark}
+
+\subsection{Adapted-Chart Rigidity Framework and Curl-PDE Observation}
+
+\begin{definition}[Continuous ($C^0$) Metric Extension]
+A \emph{continuous ($C^0$) extension} across the $v = 0$ frontier consists of a smooth five-dimensional manifold $\widehat{M}$ smoothly embedding the interior $M = M_4 \times (0,v_0)$ and a coordinate chart $Y = (Y^1,\dots,Y^5)$ centered at a frontier point $p_0$ (the limit of an interior sequence with $v \to 0^+$) such that the pullback metric components $\gtilde_{AB}(Y) := \shat(\partial_A, \partial_B)$ extend continuously to $p_0$ with $\det\gtilde(p_0) \neq 0$. No derivative or H\"older bound of any kind is assumed on $\gtilde_{AB}$.
+\end{definition}
+
+Set $\bar{g} := \mathrm{block}(g, 1)$ and introduce the rescaled coframe $\sigma^i := \Omega^{1/2} d\zeta^i$ ($\zeta = (x^\mu, v)$, $\Omega = C v^{-2p}$), so $d\shat^2 = \bar{g}_{ij}\sigma^i\sigma^j$. Because $\sigma^v = C^{1/2} v^{-p} dv$ depends only on $v$ and $1 - p > 0$, it is exact: $\sigma^v = d\phi$ where $\phi(v) := \frac{C^{1/2}}{1-p} v^{1-p}$ has $\phi'(v) = C^{1/2} v^{-p} > 0$. Passing to the \emph{adapted chart} $(Z^a, t)$ ($a=0,1,2,3$) with $t := Z^5 := \phi(v) > 0$ ($t(p_0) = 0$) gives $v = K_v t^{1/(1-p)}$ ($K_v := [(1-p)/C^{1/2}]^{1/(1-p)} > 0$) and normalizes $\sigma^v_A = \delta^5_A$ identically. Define the rescaled Jacobian blocks
+\begin{equation}
+\label{eq:k-What-u}
+  k := \frac{p}{1 - p} > 0, \qquad
+  C' := C^{1/2} K_v^{-p} > 0, \qquad
+  \What^\mu_a := t^{-k}\frac{\partial x^\mu}{\partial Z^a}, \qquad
+  u^\mu := t^{-k}\frac{\partial x^\mu}{\partial t},
+\end{equation}
+in terms of which the conformal metric becomes $d\shat^2 = C'^2 t^{-2k} g_{\mu\nu}(x)\,dx^\mu dx^\nu + dt^2$.
+
+\begin{theorem}[Adapted-Chart Rigidity Package]
+\label{thm:RW1PPR4-2}
+In any hypothetical $C^0$ extension across $v = 0$ for $\kappa \in (1/4,4)$, the rescaled Jacobian variables $(\What, u)$ satisfy:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Exact Metric Identities (I)--(III):}
+  \begin{equation}
+  \label{eq:identities-I-III}
+    \text{(I)}\; S(Z,t) := \What^T g(x(Z,t))\,\What = \frac{\gtilde_{ab}}{C'^2}, \quad
+    \text{(II)}\; g(\What_a, u) = \frac{\gtilde_{a5}}{C'^2}, \quad
+    \text{(III)}\; g(u,u) = \frac{\gtilde_{55} - 1}{C'^2}.
+  \end{equation}
+  As $(Z,t)\to (0,0^+)$, $S(Z,t) \to S_0 := \gtilde_{ab}(0)/C'^2$, $g(\What_a,u) \to L_a/C'^2$, and $g(u,u) \to U_0 := (\gtilde_{55}(0) - 1)/C'^2$ are all finite.
+  \item \textbf{Interior Invertibility and Signature Lemma:} $\det\What(Z,t) \neq 0$ for all $t > 0$, so $S(Z,t)$ has Lorentzian signature $(1,3)$ at every interior point; hence its frontier limit $S_0$ is Lorentzian or degenerate, never definite.
+  \item \textbf{Tangential-Average Integrating-Factor Lemma:} Equality of mixed partials $\partial_a\partial_t x^\mu = \partial_t\partial_a x^\mu$ yields $\partial_a u^\mu = \frac{k}{t}\What^\mu_a + \partial_t\What^\mu_a$. Integrating over any tangential segment $[a_1,b_1]$ at fixed $t > 0$, with $G(t) := \int_{a_1}^{b_1}\What(s,t)\,ds$ and $D(t) := u(b_1,t) - u(a_1,t)$, gives
+  \begin{equation}
+  \label{eq:F1-GODE}
+    \frac{d}{dt}\bigl(t^k G(t)\bigr) = t^k D(t).
+  \end{equation}
+  Consequently, if $|u| \le B$ uniformly and $\lim_{\delta\to 0^+} \delta^k G(\delta) = 0$ (automatic whenever $\What$ is bounded and $k > 0$), then
+  \begin{equation}
+  \label{eq:F1-bound}
+    |G(t)| \le \frac{2 B t}{k + 1} \longrightarrow 0 \qquad (t \to 0^+),
+  \end{equation}
+  with bound independent of the segment width $b_1 - a_1$.
+  \item \textbf{Lorentzian Witt Collinearity Lemma:} In Lorentzian $\R^{1,3}$, any two Minkowski-orthogonal null vectors $n_1, n_2$ ($g(n_i,n_i) = 0$, $g(n_1,n_2) = 0$) are collinear. Hence any mutually orthogonal family of null vectors spans a subspace of dimension at most $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items~(i)--(ii) follow from $\gtilde_{AB} = \bar{g}_{ij}\sigma^i_A\sigma^j_B$ with $\sigma^v_A = \delta^5_A$ and the block-triangular coordinate Jacobian $\det J = [K_v/(1-p)] t^{5k}\det\What \neq 0$ ($t > 0$). For~(iii), $(t^k G)' = k t^{k-1} G + t^k G' = t^k(\frac{k}{t}G + G') = t^k D$; integrating over $[\delta, t]$ and letting $\delta \to 0^+$ with $|D| \le 2B$ gives $t^k |G(t)| \le 2B \int_0^t s^k\,ds = \frac{2B}{k+1} t^{k+1}$. For~(iv), in an orthonormal frame $n_i = (a_i, \mathbf{b}_i)$ with $a_i^2 = |\mathbf{b}_i|^2$, orthogonality gives $\mathbf{b}_1\cdot\mathbf{b}_2 = a_1 a_2$, so Lagrange's identity yields $|\mathbf{b}_1 \times \mathbf{b}_2|^2 = |\mathbf{b}_1|^2|\mathbf{b}_2|^2 - (\mathbf{b}_1\cdot\mathbf{b}_2)^2 = 0$.
+\end{proof}
+
+\begin{remark}[Non-Restrictiveness of Curl-PDE Stokes Circulation]
+\label{rem:stokes-tautology}
+In the adapted chart, the rescaled coframe satisfies the curl equation $d\sigma^i = -(k/t)\,dt\wedge\sigma^i$, or $\partial_a\sigma^i_5 - \partial_t\sigma^i_a = (k/t)\sigma^i_a$. Integrating around a shrinking rectangle $R_{\delta,\varepsilon} = [a_1,b_1]\times[\delta,\varepsilon]$ with $F(t) := \int_{a_1}^{b_1}\sigma^i_a(s,t)\,ds$ gives $\sigma^i_5(b_1,t) - \sigma^i_5(a_1,t) = F'(t) + (k/t)F(t)$, so the counterclockwise boundary circulation satisfies
+\[
+  \oint_{\partial R_{\delta,\varepsilon}} \sigma^i = F(\delta) - F(\varepsilon) + \int_\delta^\varepsilon \Bigl[F'(t) + \frac{k}{t}F(t)\Bigr]dt = \int_\delta^\varepsilon \frac{k}{t}F(t)\,dt = \iint_{R_{\delta,\varepsilon}} d\sigma^i,
+\]
+which holds identically by exactness of $d\zeta^i$ and yields no obstruction. All exclusions below rely instead on~\eqref{eq:identities-I-III}--\eqref{eq:F1-bound}, the $5\times 5$ determinant factorization below, compensated compactness, and Lorentzian matrix rank bounds.
+\end{remark}
+
+\subsection{5D Determinant Factorization and Automatic \texorpdfstring{$O(t)$}{O(t)} Slice Bootstrap}
+
+\begin{theorem}[5D Determinant Factorization, Uniform $|\det\What|$ Floor, and $O(t)$ Bootstrap]
+\label{thm:det-fac}
+Let $M := \begin{pmatrix} C'\What & C'u \\ 0 & 1 \end{pmatrix} \in \R^{5\times 5}$ and $\bar{g} := \diag(g, 1)$. Then $\gtilde = M^T \bar{g} M$ satisfies
+\begin{equation}
+\label{eq:det-fac}
+  \det\gtilde = (C')^8 (\det\What)^2 \det g \qquad (\text{identically for all } \What, g \in \R^{4\times 4},\, u \in \R^4,\, C'\in\R).
+\end{equation}
+Consequently, wherever $|\det\gtilde| \ge \delta_G > 0$ and $|\det g| \le M_g$ ($M_g > 0$) with $C' > 0$,
+\begin{equation}
+\label{eq:detW-floor}
+  |\det\What| \ge \Delta_0 := \sqrt{\frac{\delta_G}{(C')^8 M_g}} > 0.
+\end{equation}
+Moreover, if $|\hat{y}(s)| \le M s^{-\alpha}$ for some $\alpha < k$ on $(0, t)$ (in particular, $\alpha = 0$ when row $\mu$ of $\What$ is bounded) and $(s^k \hat{y}(s))' = s^k D(s)$ with $|D(s)| \le 2B$ on $(0, t]$, then $s^k \hat{y}(s) \to 0$ automatically as $s \to 0^+$ and
+\begin{equation}
+\label{eq:O-t-bootstrap}
+  |\hat{y}(t)| \le \frac{2B}{k+1}\,t \qquad (\text{without assuming } x \to x_*).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Expanding $\det M = (C')^4 \det\What$ and using multiplicativity of determinants gives $\det\gtilde = (\det M)^2 \det\bar{g} = (C')^8(\det\What)^2\det g$, whence~\eqref{eq:detW-floor}. For $\hat{y}^\mu(Z,t) := t^{-k}(x^\mu(Z,t) - x^\mu(0,t))$, integrating $\partial_a u^\mu = \frac{k}{t}\What^\mu_a + \partial_t\What^\mu_a$ from $0$ to $Z$ gives $\partial_t(t^k \hat{y}^\mu) = t^k(u^\mu(Z,t) - u^\mu(0,t))$. Since $|s^k\hat{y}(s)| \le M s^{k-\alpha} \to 0$ as $s \to 0^+$, the Fundamental Theorem of Calculus yields $t^k|\hat{y}(t)| \le \int_0^t 2B s^k\,ds = \frac{2B}{k+1}t^{k+1}$ automatically without assuming $x \to x_*$.
+\end{proof}
+
+\begin{proposition}[Subleading Curved-ODE Remainder Stability]
+\label{prop:remainder-stability}
+Suppose the exact warped metric near $u = y - y_{\min} \to 0^+$ carries a subleading curved-base or running-coupling correction~\eqref{eq:warp-asymp},
+\[
+  d\shat^2 = e^{2\sigma_*} u^{2\alpha_0(\kappa)}\bigl(1 + r(u)\bigr)\,g_{\mu\nu}(x)\,dx^\mu dx^\nu + du^2,
+  \qquad |r(u)| \le \frac{1}{2},
+\]
+so that $\frac{1}{2} \le 1 + r(u) \le \frac{3}{2}$. In the leading-power adapted chart $t = \phi(v(u))$ ($du = dt$ identically, Remark~\ref{rem:const-vs-running-bridge}), set $C'_{\mathrm{eff}}(t) := C'\sqrt{1 + r(u(t))} \in [C'/\sqrt{2}, \sqrt{3/2}\,C']$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Determinant Floor \& $O(t^{4k})$ Volume Stability:} The factorization $\det\gtilde = C'_{\mathrm{eff}}(t)^8 (\det\What)^2 \det g$ preserves the uniform floor $|\det\What| \ge \Delta_0' := \frac{4}{9}\Delta_0 > 0$ (as well as the effective Jacobian floor and $O(t^{4k})$ measure-compression bounds up to explicit $(1+r)$-constants), and the collar-volume density $(1+r)^2 u^{4\alpha_0}$ preserves finite collar volume across Regime~III ($\kappa \in (25/16, 4)$).
+  \item \textbf{Invariance of Inequality-Based and \textup{\texttt{div-curl}} Closures:} Because $\What = t^{-k}\partial_Z x$ and $u = t^{-k}\partial_t x$ do not depend on $r(u(t))$, the mixed-partial identity~\eqref{eq:F1-GODE}, the $O(t)$ bootstrap~\eqref{eq:O-t-bootstrap}, the 4D Piola divergence-free law $\divop_Z \cof^\mu(\What) = 0$, and the Murat--Tartar \textup{\texttt{div-curl}} pairing~\eqref{eq:mt-pairing} remain completely invariant under any remainder $|r(u)| \le \frac{1}{2}$ (cf.\ Lean~4 Module~29, \texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}, theorem \texttt{subleading\_\allowbreak curved\_\allowbreak ode\_\allowbreak remainder\_\allowbreak det\_\allowbreak and\_\allowbreak volume\_\allowbreak stability}).
+  \item \textbf{Exact Cancellation Caveat:} By contrast, exact algebraic cancellations---such as the $\alpha \in (0,k]$ rotating-null exponent matching in Theorem~\ref{thm:rot-null}---depend on term-by-term power alignment rather than pure inequalities and require perturbation-stability of the leading power (e.g.\ $r(u) = O(u^{2(1-\alpha_0)}) = O(t^{2(k+1)})$ in the curved constant-$\omega$ ODE).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $du = e^{\sigma_*} u^{\alpha_0} dv = dt$, only the horizontal metric block acquires the scalar factor $(1 + r(u(t)))$, replacing $C'$ by $C'_{\mathrm{eff}}(t) = C'\sqrt{1+r(u(t))}$ in~\eqref{eq:identities-I-III} and Theorem~\ref{thm:det-fac}. Since $1/2 \le 1 + r \le 3/2$ gives $(C'_{\mathrm{eff}})^4 = (C')^4 (1 + r)^2 \le \frac{9}{4}(C')^4$, we obtain $|\det\What| = \sqrt{|\det\gtilde|/((C'_{\mathrm{eff}})^8|\det g|)} \ge \frac{4}{9}\Delta_0$. Every inequality-based bound in~\eqref{eq:identities-I-III} picks up only the bounded multiplier $(1+r)^{-1} \in [2/3, 2]$, leaving $\frac{d}{dt}(t^k G) = t^k D$,~\eqref{eq:O-t-bootstrap}, Piola $\divop_Z\cof^\mu(\What) = 0$,~\eqref{eq:mt-pairing}, and $O(t^{4k})$ volume compression intact, whereas exact power matching requires $r(u)$ to remain subleading to the matched powers.
+\end{proof}
+
+%======================================================================
+\section{Complete 2D Inextendability and 5D Convergent-Jacobian Exclusions}
+\label{sec:2d-5d-conv}
+%======================================================================
+
+\begin{theorem}[Complete $C^0$-Inextendability of the Two-Dimensional Model]
+\label{thm:2d-c0}
+For every $p \in (0,1)$, the two-dimensional Lorentzian metric $d\shat^2 = v^{-2p}(-dT^2 + dv^2)$ on $\R \times (0,v_0)$ admits no continuous ($C^0$) extension across $v = 0$. At the real-analytic limit $p = 0$ ($k = 0$), the proof breaks precisely at the $k > 0$ damping estimate~\eqref{eq:F1-bound}.
+\end{theorem}
+
+\begin{proof}
+In 2D ($g = -dT^2$, definite), identities~\eqref{eq:identities-I-III} read $-\What^2 = \gtilde_{11}/C'^2$, $-\What u = \gtilde_{12}/C'^2$, and $-u^2 = (\gtilde_{22} - 1)/C'^2$. Continuity of $\gtilde_{11}$ and $\gtilde_{22}$ forces $|u| \le B$ and $|\What| \le M$ near $(0,0)$ (no null escape exists in 1D base signature). Since $k = p/(1-p) > 0$,~\eqref{eq:F1-bound} gives $|G(t)| \le \frac{2Bt}{k+1} \to 0$ on every segment $[s_0-w, s_0+w]$. By continuity of $\What$ in $s$, choosing $w$ so that $|\What(s,t) - \What(s_0,t)| < \eta$ gives $|\What(s_0,t)| \le \frac{Bt}{w(k+1)} + \eta$; sending $t \to 0^+$ then $\eta \to 0^+$ forces $\What(s_0,t) \to 0$. Thus $\gtilde_{11}(0) = -C'^2\lim\What^2 = 0$ and $\gtilde_{12}(0) = -C'^2\lim(\What u) = 0$, whence $\det\gtilde(0) = \gtilde_{11}(0)\gtilde_{22}(0) - \gtilde_{12}(0)^2 = 0$, contradicting $\det\gtilde(0) \neq 0$. At $p = 0$ ($k = 0$), Eq.~\eqref{eq:F1-GODE} reduces to $G'(t) = D(t)$ without $O(t)$ damping, consistent with analytic extendability at $\kappa = 4$.
+\end{proof}
+
+\begin{theorem}[Exclusion of 5D Convergent-Jacobian Extensions]
+\label{thm:5d-sectors}
+For every $\kappa \in (1/4,4)$, any hypothetical $C^0$ extension of~\eqref{eq:conf-normal} with pointwise convergent tangential Jacobian $\What(\cdot,t) \to \What_0$ as $t \to 0^+$ is excluded:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Bounded-$u$ regime} ($u$ bounded near the frontier and $|g(x(Z,t))|$ bounded---automatic for compact Einstein bases):~\eqref{eq:F1-bound} gives $G(t) \to 0$ on every tangential segment, so $\int \What_0\,ds = 0$ on every segment, forcing $\What_0 \equiv 0$, $S_0 = 0$, and $\rank\gtilde(0) \le 2 < 5$, contradiction.
+  \item \textbf{Unbounded-$u$ regime} ($u$ unbounded and $x(Z,t) \to x_*$): integrating $\partial_a u = \frac{k}{t}\What_a + \partial_t\What_a$ gives $u(Z,t) = w(t) + \frac{k}{t}(\What_0\Delta Z + \varepsilon(t,\Delta Z))$ with $\varepsilon \to 0$ ($\Delta Z := Z - Z_{\mathrm{ref}}$, $w(t) := u(Z_{\mathrm{ref}},t)$). Substituting into~\eqref{eq:identities-I-III}(III) yields
+  \[
+    g_*(u,u) = g_*(w,w) + \frac{2k}{t}g_*(w, \What_0\Delta Z) + \frac{k^2}{t^2}Q(\Delta Z) + \text{lower} = O(1),
+  \]
+  where $Q(\Delta Z) := g_*(\What_0\Delta Z, \What_0\Delta Z) = S_0(\Delta Z,\Delta Z)/C'^2$. Along a divergent sequence $|w(t)| \sim t^{-s}$ ($s > 0$): if $s < 1$, $t^{-2}Q$ dominates so $Q \equiv 0$; if $s = 1$ ($w \sim \beta/t$), the $t^{-2}$ coefficient $g_*(\beta,\beta) + 2k g_*(\beta,\What_0\Delta Z) + k^2 Q(\Delta Z) \equiv 0$ forces $g_*(\beta,\beta) = 0$ at $\Delta Z = 0$ and equates a quadratic form to a linear form in $\Delta Z$, forcing $Q \equiv 0$; if $s > 1$, the $t^{-s-1}$ cross-term forces $g_*(\beta,\What_0\Delta Z) \equiv 0$, leaving $t^{-2}Q$ to force $Q \equiv 0$. By polarization $S_0 = 0$, contradicting $\det\gtilde(0) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Non-Oscillatory Null-Divergent (ANCS) Closure Across All Block Ranks}
+\label{sec:ancs-closure}
+%======================================================================
+
+In indefinite $(1,3)$ Lorentzian signature, boundedness of $S(t) = \What^T g \What$ does \emph{not} prevent $\What$ from diverging along a null vector via asymptotic null cancellation:
+\begin{equation}
+\label{eq:ANCS-ansatz}
+  \What(Z,t) = t^{-k} N(Z,t) + V(Z,t), \quad N(Z,t) \to N_0(Z) \neq 0, \quad V(Z,t) \to V_0(Z), \quad x(Z,t) \to x_*,
+\end{equation}
+where $g(x(Z,t)) \to g_*$ has signature $(1,3)$. At order $t^{-2k}$ in~\eqref{eq:identities-I-III}(I), boundedness of $S(t)$ forces $N_0^T g_* N_0 = 0$. By the Witt Collinearity Lemma (Theorem~\ref{thm:RW1PPR4-2}(iv)), $\rank(N_0) \le 1$, so $N_0 = n_0 \otimes \lambda^T$ for a single nonzero null vector $n_0$ ($g_*(n_0,n_0) = 0$) and nonzero covector $\lambda \in \R^4$. At order $t^{-k}$, boundedness of $S(t)$ imposes the cross-orthogonality condition
+\begin{equation}
+\label{eq:ancs-cross}
+  N_0^T g_* V_0 + V_0^T g_* N_0 = 0.
+\end{equation}
+
+Three linear-algebraic lemmas govern~\eqref{eq:ancs-cross} and the frontier metric $\gtilde(0)$.
+
+\begin{lemma}[Rank-$1$ Symmetrized Outer Product Lemma]
+\label{lem:rank1-outer}
+Let $\lambda, w \in \R^4$ with $\lambda \neq 0$. If $\lambda_i w_j + w_i \lambda_j = 0$ for all $i,j \in \{1,2,3,4\}$, then $w = 0$. Consequently, the cross-condition~\eqref{eq:ancs-cross} is equivalent to $g_*(n_0, (V_0)_a) = 0$ for all $a = 1,\dots,4$, i.e., $\im(V_0) \subseteq n_0^\perp$.
+\end{lemma}
+
+\begin{proof}
+Pick $i$ with $\lambda_i \neq 0$. Setting $j = i$ gives $2\lambda_i w_i = 0 \implies w_i = 0$; then for every $j$, $\lambda_i w_j + w_i\lambda_j = \lambda_i w_j = 0 \implies w_j = 0$. Setting $w_a := g_*(n_0, (V_0)_a)$ converts~\eqref{eq:ancs-cross} into $\lambda_a w_b + w_a \lambda_b = 0$.
+\end{proof}
+
+\begin{lemma}[Lorentzian $n_0^\perp$ Positive-Semidefiniteness]
+\label{lem:null-perp-psd}
+In an orthonormal frame of $g_*$ where $g_* = \eta = \diag(-1,1,1,1)$ and $n_0 = (1,1,0,0)$, every vector $v \in n_0^\perp$ ($-v_0 + v_1 = 0$) satisfies $\eta(v,v) = v_2^2 + v_3^2 \ge 0$. Hence, for any $4\times 4$ matrix $V_0$ with $\im(V_0) \subseteq n_0^\perp$, the Gram matrix $V_0^T g_* V_0$ is positive semidefinite of rank at most $2$.
+\end{lemma}
+
+\begin{lemma}[Generalized $5\times 5$ Rank-$\le 2$ Finisher]
+\label{lem:gen-rank2-finisher}
+Let $G = \begin{pmatrix} S & L \\ L^T & d \end{pmatrix}$ be any $5\times 5$ symmetric matrix whose upper-left $4\times 4$ block $S$ satisfies $\rank(S) \le 2$ (equivalently, $\dim\ker(S) \ge 2$). Then $\det G = 0$.
+\end{lemma}
+
+\begin{proof}
+Let $x, y \in \R^4$ be linearly independent vectors in $\ker(S)$, and set $\ell_x := L^T x$, $\ell_y := L^T y$. If $\ell_x = \ell_y = 0$, then $v = (x,0)^T \neq 0$ satisfies $G v = 0$. Otherwise, $v := (\ell_y x - \ell_x y, 0)^T \neq 0$ satisfies $S(\ell_y x - \ell_x y) = 0$ and $L^T(\ell_y x - \ell_x y) = \ell_y\ell_x - \ell_x\ell_y = 0$, so $G v = 0$. In both cases $\det G = 0$.
+\end{proof}
+
+\begin{example}[Boost-Balanced Algebraic Counterexample to $S_0 = 0$]
+\label{ex:boost-balanced}
+Lemma~\ref{lem:gen-rank2-finisher} implies that if $N(Z,t) - N_0(Z) = o(t^{2k})$, then $S_0 = V_0^T g_* V_0$ has $\rank(S_0) \le 2$ and $\det\gtilde(0) = 0$. However,~\eqref{eq:ancs-cross} alone does \emph{not} force $S_0 = 0$: in a null-transverse basis $\{n_0, \bar{n}_0, e_2, e_3\}$ with $g_*(n_0,\bar{n}_0) = -1$ and $g_*(e_i,e_j) = \delta_{ij}$, the boost-balanced matrix
+\[
+  \What(t) = \diag(t^{-k}, t^k, 1, 1) \qquad \text{(carrying an } O(t^k) \text{ conjugate-null mode } N_2 \text{)}
+\]
+yields $S(t) = \What(t)^T g_* \What(t) = \mathrm{block}\!\left(\begin{pmatrix}0&-1\\-1&0\end{pmatrix}, I_2\right)$ identically for all $t > 0$, with full rank $4$ and $\det S_0 = -1 \neq 0$.
+\end{example}
+
+Coupling the algebraic decomposition of $S_0$ to identities~\eqref{eq:identities-I-III}(II)--(III) and the integrating-factor bound~\eqref{eq:F1-bound} closes the entire non-oscillatory null-divergent regime.
+
+\begin{theorem}[Exclusion of Non-Oscillatory Null-Divergent $C^0$ Extensions]
+\label{thm:ancs-closure}
+For every $\kappa \in (1/4,4)$, there is no continuous ($C^0$) extension of~\eqref{eq:conf-normal} of the non-oscillatory null-divergent form
+\begin{equation}
+\label{eq:clean-ancs}
+  \What_a(Z,t) = t^{-k}\lambda_a(Z)\,n_0 + (V_0)_a(Z) + t^k (N_2)_a(Z) + o(t^k), \qquad x(Z,t) \to x_*,
+\end{equation}
+with fixed null vector $n_0$, continuous tangential profiles $\lambda, V_0, N_2$, and $\im(V_0) \subseteq n_0^\perp$.
+\end{theorem}
+
+\begin{proof}
+In a null-transverse basis $\{n_0, \bar{n}_0, e_2, e_3\}$ of $g_*$ ($g_*(n_0,\bar{n}_0) = -1$), write $(V_0)_a = v_a^- n_0 + v_a^{(2)} e_2 + v_a^{(3)} e_3$, $z_a := g_*(n_0,(N_2)_a)$, and $u = u^+ n_0 + u^- \bar{n}_0 + u^2 e_2 + u^3 e_3$. The frontier Gram matrix is
+\begin{equation}
+\label{eq:S0-decomp}
+  S_0 = (v^{(2)})^T v^{(2)} + (v^{(3)})^T v^{(3)} + \lambda z^T + z \lambda^T,
+\end{equation}
+and identity~\eqref{eq:identities-I-III}(II) reads
+\begin{equation}
+\label{eq:II-expanded}
+  -\bigl(t^{-k}\lambda_a + v_a^- + t^k m_a^-\bigr)u^- + t^k z_a u^+ + \bigl(v_a^{(2)} + t^k m_a^{(2)}\bigr)u^2 + \bigl(v_a^{(3)} + t^k m_a^{(3)}\bigr)u^3 + o(\cdot) = \frac{L_a}{C'^2}.
+\end{equation}
+We exhaustively classify $\rank(S_0) \in \{0,1,2,3,4\}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Case $\rank(S_0) \le 2$:} Immediate contradiction with $\det\gtilde(0) \neq 0$ by Lemma~\ref{lem:gen-rank2-finisher}.
+
+  \item \textbf{Case $\rank(S_0) = 4$:} Since~\eqref{eq:S0-decomp} is a sum of two rank-$\le 2$ symmetric matrices, $\{\lambda, z, v^{(2)}, v^{(3)}\}$ forms a basis of $\R^4$. Inverting the leading $4\times 4$ matrix of~\eqref{eq:II-expanded} bounds every component of $u$:
+  \begin{equation}
+  \label{eq:u-bounds}
+    u^+ = O(t^{-k}), \qquad u^- = O(t^k), \qquad u^2 = O(1), \qquad u^3 = O(1).
+  \end{equation}
+  Because $u^2, u^3$ are uniformly bounded and $\What^i_a(Z,t) \to v^{(i)}_a(Z)$ ($i = 2,3$) pointwise with $k > 0$, the integrating-factor bound~\eqref{eq:F1-bound} applies componentwise to $i \in \{2,3\}$: $\int_{a_1}^{b_1} v^{(i)}_a(s)\,ds = 0$ on every tangential segment, forcing $v^{(2)} \equiv 0$ and $v^{(3)} \equiv 0$. Eq.~\eqref{eq:S0-decomp} then collapses to $S_0 = \lambda z^T + z\lambda^T$ of rank $\le 2$, contradicting $\rank(S_0) = 4$.
+
+  \item \textbf{Case $\rank(S_0) = 3$:} Let $\xi_0 \in \ker(S_0) \setminus \{0\}$. Since $\det\gtilde(0) \neq 0$, we must have $\xi_0 \cdot L \neq 0$ (else $(\xi_0,0)^T \in \ker\gtilde(0)$), and $\{\lambda, z, v^{(2)}, v^{(3)}\}$ spans the $3$-plane $\xi_0^\perp \subset \R^4$. Three subcases exhaust all possibilities:
+  \begin{enumerate}[label=\emph{Subcase \arabic*:}]
+    \item $\rank(v^\perp) = 1$ (say $v^{(3)} = 0$, $\{\lambda, z, v^{(2)}\}$ linearly independent). Contracting~\eqref{eq:II-expanded} with the dual basis gives $u^- = O(t^k(1 + |t^k u^3|))$, $u^+ = O(t^{-k}(1 + |t^k u^3|))$, $u^2 = O(1 + |t^k u^3|)$. Substituting into~\eqref{eq:identities-I-III}(III), $g_*(u,u) = -2 u^+ u^- + (u^2)^2 + (u^3)^2 = O(1)$ forces $u^3 = O(1)$, so~\eqref{eq:u-bounds} holds and $\xi_0 \cdot \eqref{eq:II-expanded}$ gives $0 = \xi_0\cdot L/C'^2 \neq 0$, contradiction.
+    \item $\rank(v^\perp) = 2$ with $\lambda \notin \operatorname{span}\{v^{(2)}, v^{(3)}\}$, so $z = c\lambda + c_2 v^{(2)} + c_3 v^{(3)}$. Completing the square in~\eqref{eq:S0-decomp} gives the exact identity
+    \begin{equation}
+    \label{eq:subcase2a-square}
+      (\xi\cdot v^{(2)})^2 + (\xi\cdot v^{(3)})^2 + 2(\xi\cdot\lambda)(\xi\cdot z)
+      = (\xi\cdot v^{(2)} + c_2 \xi\cdot\lambda)^2 + (\xi\cdot v^{(3)} + c_3 \xi\cdot\lambda)^2 + (2c - c_2^2 - c_3^2)(\xi\cdot\lambda)^2.
+    \end{equation}
+    If $2c - c_2^2 - c_3^2 = 0$, then $\rank(S_0) \le 2$, contradiction. If $2c - c_2^2 - c_3^2 \neq 0$, solving~\eqref{eq:II-expanded} in the dual basis of $\{\lambda, v^{(2)}, v^{(3)}\}$ yields leading term $(c_2^2 + c_3^2 - 2c)(t^k u^+)^2 = O(1)$ in~\eqref{eq:identities-I-III}(III), forcing $u^+ = O(t^{-k})$ and~\eqref{eq:u-bounds}; contracting~\eqref{eq:II-expanded} with $\xi_0$ again gives $0 = \xi_0\cdot L/C'^2 \neq 0$, contradiction.
+    \item $\rank(v^\perp) = 2$ with $\lambda = a_2 v^{(2)} + a_3 v^{(3)} \neq 0$ and $z \notin \operatorname{span}\{v^{(2)}, v^{(3)}\}$. Solving~\eqref{eq:II-expanded} in the dual basis of $\{z, v^{(2)}, v^{(3)}\}$ yields $(a_2^2 + a_3^2)(t^{-k} u^-)^2$ dominating~\eqref{eq:identities-I-III}(III) unless $t^{-k} u^- = O(1)$, enforcing~\eqref{eq:u-bounds} and contradicting $\xi_0 \cdot \eqref{eq:II-expanded}$.
+  \end{enumerate}
+\end{itemize}
+All five block-rank cases yield a contradiction.
+\end{proof}
+
+%======================================================================
+\section{4D Piola \texttt{div-curl}, Lebesgue Compression, and Oscillatory Sectors \texttt{(a1)}/\texttt{(a2)}}
+\label{sec:piola-a1-a2}
+%======================================================================
+
+We now lift the non-oscillation and pointwise-convergence assumptions completely, closing the remaining oscillatory sectors on compact Einstein bases via 4D Piola compensated compactness~\cite{Murat1978,Tartar1979,Ball1977} and Lebesgue change of variables.
+
+\subsection{4D Piola Identity and Murat--Tartar \texttt{div-curl} Cube Pairing}
+
+Every smooth interior slice $t > 0$ defines a $C^\infty$ map $y_t(Z) := t^{-k}(x(Z,t) - x_{\mathrm{ref}}(t))$ on a compact cube $Q = \prod_{i=0}^3 [\mathrm{lo}_i, \mathrm{hi}_i] \subset \R^4$, so $D_Z y_t = \What(\cdot,t)$ is identically curl-free ($\partial_a\What^\nu_b = \partial_b\What^\nu_a$ via Schwarz symmetry $H^\nu_{ab} = H^\nu_{ba}$).
+
+\begin{theorem}[4D Piola Identity and Murat--Tartar \texttt{div-curl} Cube Pairing]
+\label{thm:piola-mt}
+Let $y : Q \to \R^4$ be $C^2$ with Jacobian $W = D_Z y$ and symmetric Hessian $H^\nu_{ab} = \partial_a W^\nu_b = H^\nu_{ba}$. Define $\cof(W)^\mu_a := (\adj W)^a_\mu$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Piola Divergence-Free Law:} For every $\mu \in \{0,1,2,3\}$, $\sum_{a=0}^3 \partial_a \cof(W)^\mu_a = 0$ identically and $\sum_{a=0}^3 \partial_a\bigl(y^\mu \cof(W)^\mu_a\bigr) = \det W$.
+  \item \textbf{4D Hypercube \textup{\texttt{div-curl}} IBP:} For any $C^1$ scalar fields $\psi,\varphi$ ($\psi|_{\partial Q} = 0$) and $C^1$ field $B$ ($\divop B = \sum_{a=0}^3 \partial_a B_a = 0$ on $Q$),
+  \begin{equation}
+    \int_Q \psi\,(\nabla\varphi \cdot B)\,d^4Z = -\int_Q \varphi\,(\nabla\psi \cdot B)\,d^4Z.
+  \end{equation}
+  \item \textbf{Weak Determinant Pairing:} Choosing $\varphi = y^\mu$ and $B_a = \cof(W)^\mu_a$ yields, for EVERY $\mu \in \{0,1,2,3\}$,
+  \begin{equation}
+  \label{eq:mt-pairing}
+    \int_Q \psi(Z)\,\det\What(Z,t)\,d^4Z = -\int_Q \hat{y}^\mu(Z,t)\,\sum_{a=0}^3 (\partial_a\psi(Z))\,\cof(\What(Z,t))^\mu_a\,d^4Z.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.80, transform shape,
+  node distance=0.6cm and 0.65cm,
+  blk/.style={draw, rounded corners=4pt, thick, minimum width=3.95cm, minimum height=1.25cm, align=center, font=\scriptsize},
+  kill/.style={draw, rounded corners=4pt, thick, fill=red!10, minimum width=3.95cm, minimum height=1.0cm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+  \node[blk] (d1) {\textbf{Dual Route A: Lebesgue Area}\\$y_t \in \text{Inj}(s)$ + $|\det D y_t| \ge \Delta_0$\\$\Vol_4(y_t(s)) \ge \Delta_0 \Vol_4(s) > 0$};
+  \node[blk, below=0.7cm of d1] (b1) {\textbf{Anisotropic Box Enclosure}\\\texttt{(a1)}: $[-C t, C t]^4 \implies O(t^4)$\\\texttt{(a2)}: $t^{-k}\!\cdot t^{k+1}\!\cdot t\!\cdot t \implies O(t^3)$};
+  \node[kill, below=0.65cm of b1] (k1) {\textbf{Contradiction $\Delta_0 |s| \le O(t^3)\to 0$}\\No $\What$ regularity or $x\to x_*$};
+
+  \node[blk, right=1.8cm of d1] (d2) {\textbf{Dual Route B: Murat--Tartar \texttt{div-curl}}\\Choose transverse row $\mu = 2$ or $3$\\$\int_Q \psi \det\What = -\int_Q \hat{y}^\mu(\nabla\psi\cdot \cof^\mu)$};
+  \node[blk, below=0.7cm of d2] (b2) {\textbf{$t^{-k}\!\cdot t^k = 1$ Cofactor Cancellation}\\Row $0$: $t^{-k}R_0$, Row $1$: $t^k R_1$, Rows $2,3$: $R_{2,3}$\\$\implies |\cof(\What)^2_a| = |\cof(R)^2_a| \le 6 M^3$};
+  \node[kill, below=0.65cm of b2] (k2) {\textbf{Contradiction $\Delta_0 \int \psi \le O(t)\to 0$}\\Works without injectivity or $x\to x_*$};
+
+  \draw[arr] (d1) -- (b1);
+  \draw[arr] (b1) -- (k1);
+  \draw[arr] (d2) -- (b2);
+  \draw[arr] (b2) -- (k2);
+\end{tikzpicture}
+\caption{Dual obstruction architecture of Theorems~\ref{thm:a1-ym} and~\ref{thm:a2-closure}: 4D Lebesgue change of variables (left) needs zero Jacobian bounds on $\What$, whereas 4D Murat--Tartar \texttt{div-curl} transverse cofactor cancellation (right) needs zero injectivity.}
+\label{fig:dual-architecture}
+\end{figure}
+
+\subsection{Dual Closure of Sector \texttt{(a1)}, Young Measures, and Oscillatory Sector \texttt{(a2)}}
+
+Applying Theorem~\ref{thm:det-fac} together with 4D Lebesgue change of variables and Theorem~\ref{thm:piola-mt} closes Sector~\texttt{(a1)} unconditionally, rules out Gradient Young Measures generated by $\What \rightharpoonup 0$~\cite{BallMurat1984,KinderlehrerPedregal1991,Muller1990}, and closes Boost-Balanced Oscillatory Sector~\texttt{(a2)} along both routes in Figure~\ref{fig:dual-architecture}.
+
+\begin{theorem}[Unconditional Sector \texttt{(a1)} and Gradient Young-Measure Rigidity]
+\label{thm:a1-ym}
+Assume $k > 0$ and $|\det\What| \ge \Delta_0 > 0$ on a positive-measure subset $s \subset Q$ (or signed $s_{\mathrm{sign}}\det\What \ge \Delta_0$). Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Unconditional Area Closure (Zero $\What$-Bound):} If $y_t(Z) = t^{-k}(x(Z,t) - x_*)$ is injective on $s$ and satisfies $|y_t^\mu(Z)| \le \frac{2B}{k+1}t$ (from $|u| \le B$, allowing arbitrarily wild unbounded oscillation in $\What$), then $\Delta_0\Vol_4(s) \le \Vol_4(y_t(s)) \le 16\bigl(\frac{2B}{k+1}t\bigr)^4 \to 0$, a contradiction.
+  \item \textbf{Weak/\textup{\texttt{div-curl}} Closure ($O(t^{-\gamma})$ Cofactors):} Without assuming injectivity, if $\bigl|\int_Q \hat{y}^\mu(\nabla\psi\cdot\cof^\mu)\bigr| \le (C_y t)(M_{\cof} t^{-\gamma})$ for any $\gamma < 1$ (e.g.\ $\|\What\|_{L^3} = O(t^{-\gamma/3})$), then $\bigl|\int_Q \psi\det\What\bigr| = O(t^{1-\gamma}) \to 0$, contradicting $\Delta_0 \int_Q\psi \le \bigl|\int_Q\psi\det\What\bigr|$.
+  \item \textbf{Young-Measure Jensen Obstruction:} No gradient Young probability measure $\nu$ supported a.e.\ on $\{A : s_{\mathrm{sign}}\det A \ge \Delta_0 > 0\}$ can have barycenter $0$ and $\int \det A\,d\nu(A) = \det 0 = 0$.
+\end{enumerate}
+\end{theorem}
+
+Next, consider \textbf{Boost-Balanced Oscillatory Sector \texttt{(a2)}} motivated by Example~\ref{ex:boost-balanced}: in the null-transverse frame $\{n_0, \bar{n}_0, e_2, e_3\}$, $\What$ carries row scalings $(t^{-k} R_0, t^k R_1, R_2, R_3)$, where $R(Z,t)$ oscillates arbitrarily at high frequency as $t \to 0^+$ with $|R_{ij}| \le M$. Crucially, choosing a \textbf{transverse} row $\mu \in \{2,3\}$ inside Theorem~\ref{thm:piola-mt} deletes row $\mu$ from the $3\times 3$ minors $\cof(\What)^\mu_a$, leaving rows $(t^{-k}R_0, t^k R_1, R_{5-\mu})$ whose scales multiply to $t^{-k}\cdot t^k \cdot 1 = 1$.
+
+\begin{theorem}[Dual Closure of Boost-Balanced Oscillatory Sector \texttt{(a2)} Without $x \to x_*$]
+\label{thm:a2-closure}
+Let $\What(Z,t)$ be boost-balanced with row scalings $\What_{0j} = t^{-k}R_{0j}$, $\What_{1j} = t^k R_{1j}$, $\What_{2j} = R_{2j}$, $\What_{3j} = R_{3j}$ ($t > 0$, $k > 0$). Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Exact Algebraic Cofactor Scale Cancellation:} For EVERY $a \in \{0,1,2,3\}$ and $\mu \in \{2,3\}$,
+  \[
+    \cof(\What)^\mu_a = \cof(R)^\mu_a \qquad \text{identically in } (t,k),
+  \]
+  and $|R_{ij}| \le M \implies |\cof(\What)^\mu_a| \le 6M^3$ uniformly for all $t > 0$, despite $\What$ diverging as $t^{-k}$ along $n_0$. Coupling this to bounded transverse velocity $|u^2| \le B_2$ (which forces $|\hat{y}^2| \le \frac{2B_2}{k+1}t$ via~\eqref{eq:O-t-bootstrap} without assuming $x \to x_*$) contradicts $\Delta_0\int_Q\psi \le s_{\mathrm{sign}}\int_Q \psi\det\What$ via~\eqref{eq:mt-pairing}.
+  \item \textbf{Anisotropic Box Measure Closure:} Independently, if $y_t(s) \subseteq [-2M t^{-k}, 2M t^{-k}] \times [-C_- t^{k+1}, C_- t^{k+1}] \times [-C_2 t, C_2 t] \times [-C_3 t, C_3 t]$ with $y_t|_s$ injective and $|\det D y_t| \ge \Delta_0$, then $\Vol_4(y_t(s)) \le 32 M C_- C_2 C_3 t^3 \to 0$, contradicting $\Delta_0\Vol_4(s) > 0$.
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Codimension \texorpdfstring{$d \le 3$}{d <= 3} Limits, \texorpdfstring{$\kappa = 4$}{kappa = 4} Endpoint Check, and Rotating-Null Continuum}
+\label{sec:codim-rot}
+%======================================================================
+
+\subsection{Codimension \texorpdfstring{$d \le 3$}{d <= 3} Non-Constant Limits and Breakdown at \texorpdfstring{$\kappa = 4$}{kappa = 4}}
+
+Even when $|u| \le B$ forces uniform convergence $x(\cdot,t) \to x_0$ without $x_0$ being a single point $x_*$, the volume of $x(B_r, t)$ still obeys the adapted-chart scale $\Theta(t^{4k})$ whereas $x(\cdot,t)$ lies inside the $\varepsilon_t$-tubular neighborhood of $K_0 = x_0(B_r)$ with $\varepsilon_t = \frac{B}{k+1}t^{k+1}$.
+
+\begin{theorem}[Regime~III Codimension $d \le 3$ Exclusion and $\kappa = 4$ ($k = 0$) Endpoint Check]
+\label{thm:codim-endpoint}
+Across Regime~III ($\frac{25}{16} < \kappa < 4$), $0 < p(\kappa) < \frac{1}{5}$ and $0 < k(\kappa) = \frac{p}{1-p} < \frac{1}{4}$. Moreover:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item On $\kappa \in (1/4,4)$, $k(\kappa) < \frac{1}{3} \iff \kappa > \frac{64}{49}$, and since $\frac{64}{49} < \frac{25}{16}$, ALL of Regime~III lies strictly inside $k < 1/3$.
+  \item For every $k \in (0, 1/3)$ and every integer dimension $d \in \{0,1,2,3\}$, $4k < (4-d)(k+1)$ strictly; hence any continuous limit $K_0 = x_0(B_r)$ whose tubular volume obeys $\Vol(N_\varepsilon(K_0)) \le C_{\mathrm{tub}}\varepsilon^{4-d}$ yields $c_0 t^{4k} \le C_{\mathrm{tub}}(R_0 t^{k+1})^{4-d}$, forcing a contradiction ($c_0 \le 0$).
+  \item \textbf{Real-Analytic Endpoint Check ($\kappa = 4$):} At $\kappa = 4$, $p(4) = k(4) = 0$, the identity chart $x(Z,t) = Z$ gives $\What = I_4$, $u = 0$, $\det\gtilde = \det g$, $\Vol_4(y_t([0,1]^4)) = 1$, and $4\cdot 0 < (4-4)(0+1)$ fails at $d = 4$---confirming zero false contradictions at the extendable endpoint.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Complete Closure of the Generalized Rotating-Null Continuum \texorpdfstring{$\alpha \in (0, k]$}{alpha in (0, k]}}
+
+Finally, we generalize the rotating-null ansatz from the fixed-$n_0$ expansion~\eqref{eq:clean-ancs} to an \textbf{entire continuous family} of fractional exponents $\alpha \in (0, k]$:
+\begin{equation}
+\label{eq:rot-null}
+  n(Z,t) := n_0 + t^\alpha e(Z) + \frac{1}{2}t^{2\alpha}|e(Z)|^2 \bar{n}_0,
+  \qquad g_*(n(Z,t), n(Z,t)) \equiv 0 \quad \forall\,\alpha\in\R,\; t > 0,
+\end{equation}
+where $|e(Z)|^2 = e_2(Z)^2 + e_3(Z)^2$ in the $\{n_0, \bar{n}_0, e_2, e_3\}$ null-transverse frame ($g_*(n_0,\bar{n}_0) = -1$). Setting $\tilde{z}_a := -g_*(n_0, N_{2,a}^{\mathrm{eff}})$ (opposite sign to $z_a$ in~\eqref{eq:S0-decomp}) records the shifted conjugate-null component.
+
+\begin{theorem}[Fractional-Order Rigidity, Exact Mixed-Partial ODE Collapse, and Null-Curve Classification for $\alpha \in (0,k{]}$]
+\label{thm:rot-null}
+Suppose $\What_a(Z,t) = t^{-k}\lambda_a(Z)\,n(Z,t) + \dots$ solves Identities~\eqref{eq:identities-I-III}(I)--(III) together with $\partial_a u = \frac{k}{t}\What_a + \partial_t\What_a$ and $\partial_a\What_b = \partial_b\What_a$. Then:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Algebraic Rigidity \& Frontier Gram Square Completion:} Order $t^{-3k/2}$ kills longitudinal $\bar{n}_0$-drift ($\beta = 0$), order $t^{-k}$ aligns $w^\perp \propto \lambda$, order $t^{-k/2}$ locks $\gamma^+ = \langle e, v^\perp\rangle - \frac{1}{2}|e|^2\alpha_{\mathrm{vec}}$, and the frontier Gram matrix $S_0$ completes the square identically to $(v^\perp - \alpha_{\mathrm{vec}} e)^T (v^\perp - \alpha_{\mathrm{vec}} e) - \lambda \tilde{z}^T - \tilde{z}\lambda^T$, reducing to Theorem~\ref{thm:ancs-closure}.
+  \item \textbf{Universal Singular Exponent Matching Across ALL $\alpha \in (0,k]$:} Differentiating $t^k \cdot t^{-k}\lambda_a n(Z,t) = \lambda_a n(Z,t)$ kills $n_0$ identically and yields $\partial_a u_{\mathrm{rot}} = \alpha t^{\alpha-k-1}\lambda_a e + \alpha t^{2\alpha-k-1}\lambda_a |e|^2\bar{n}_0$. Curl-freeness aligns $e(Z) = E(\Phi(Z))$ ($\lambda_b \partial_a e = \lambda_a \partial_b e$), and ALL leading terms in Identity~(II) share the singular exponent $2\alpha - 2k - 1 \le -1 < 0$, while both leading terms in Identity~(III) share $2\alpha - 2k - 2 \le -2 < 0$.
+  \item \textbf{ODE Collapse \& Logarithmic Elimination:} With $u^+_{\mathrm{rot}} = c t^{-1-k}$, $u^\perp_{\mathrm{rot}} = t^{\alpha-k-1} v(\Phi)$, $u^-_{\mathrm{rot}} = t^{2\alpha-k-1}(u^-(\Phi) + w_0)$, Identity~(III) gives $\langle E, v\rangle = c |E|^2$, reducing Identity~(II) to $u^- + w_0 = \frac{1}{2}c |E|^2$, whose $\Phi$-derivative forces
+  \begin{equation}
+  \label{eq:rot-ode}
+    c\langle E(\Phi), E'(\Phi)\rangle = \alpha |E(\Phi)|^2.
+  \end{equation}
+  Whenever $x^+(Z,t) \to x_*^+$ remains bounded, boundedness of $\int_\delta^{t_0}(c/s)\,ds = c\ln(t_0/\delta)$ as $\delta \to 0^+$ forces $c = 0$, whence~\eqref{eq:rot-ode} gives $E(\Phi) \equiv 0$ for EVERY $\alpha \in (0,k]$ (reducing unconditionally to Theorem~\ref{thm:ancs-closure}).
+  \item \textbf{$c \neq 0$ Degenerate 1D Null Curve \& 2:1 Boost Obstruction:} Conversely, when $c \neq 0$, Eq.~\eqref{eq:rot-ode} generates an exact one-variable degenerate 1D null curve parameterized by $\xi = Z^1 + c\ln t$:
+  \begin{equation}
+    x^+ = \xi, \qquad x^- = \frac{c}{4\alpha}r_0^2 e^{(2\alpha/c)\xi}, \qquad x^2 = \frac{c}{\alpha}r_0 e^{(\alpha/c)\xi}, \qquad x^3 = 0,
+  \end{equation}
+  whose $(Z^1,Z^1)$, $(Z^1,t)$, and $(t,t)$ pullback components vanish identically ($\rank \le 1$). Furthermore, no 2:1 logarithmic transverse boost ($x^+ = Z^1 + c\ln t$, $x^2 = t^k e^{a Z^1}$) can simultaneously cancel $dt\,dZ^1$ ($2k - 4ac = 0$) and $dt^2/t^2$ ($k^2 - 4ack = 0$) for any $k > 0$, whereas both vanish cleanly at the real-analytic endpoint $k = 0$ ($\kappa = 4$).
+\end{enumerate}
+\end{theorem}
+
+%======================================================================
+\section{Machine-Checked Lean~4 Theorem Ledger and Discussion}
+\label{sec:audit}
+%======================================================================
+
+Every mathematical theorem, derivative identity (\texttt{HasDerivAt}), asymptotic limit (\texttt{Tendsto}), 4D Piola divergence-free law, Lebesgue measure bound, remainder-stability inequality, and Lorentzian rank obstruction in Sections~\ref{sec:normal-form}--\ref{sec:codim-rot} is machine-checked in Lean~4 (\texttt{v4.14.0} + Mathlib~\cite{deMouraUllrich2021,Mathlib2020}) with zero \texttt{sorryAx} and zero custom axioms (strictly \texttt{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:lean-map-m1} indexes all $27$ core Series~M1-I declarations together with the subleading remainder-stability theorem in Module~29 (\texttt{WekkSut.\allowbreak PeanoAdS4CausalObstructions}), verified within the $408$-declaration / $29$-module suite via \texttt{WekkSut.AxiomAudit} (\url{https://github.com/antmikinka/wekk-suk}).
+
+\begin{table}[t]
+\centering
+\caption{Lean~4 kernel-audited correspondence ($27$ core declarations plus Module~29 remainder stability, within $408$ declarations across $29$ modules via \texttt{WekkSut.AxiomAudit}).}
+\label{tab:lean-map-m1}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{6.6cm} @{}}
+\toprule
+Mathematical Result & Lean~4 Module & Lean~4 Audited Theorem Identifier \\
+\midrule
+Thm~\ref{thm:RW1PPR4-1} ($p(\kappa)$ \& null cutoff) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{thm\_\allowbreak RW1PPR4\_\allowbreak 1\_\allowbreak conformal\_\allowbreak exponent} \\
+Thm~\ref{thm:RW1PPR4-2}(iv) (Witt collinearity) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{witt\_\allowbreak orthogonal\_\allowbreak nulls\_\allowbreak collinear} \\
+Lem~\ref{lem:gen-rank2-finisher} ($5\times 5$ Rank-$\le 2$) & \texttt{Kovacic\allowbreak And\allowbreak Inextendability} & \texttt{rank\_\allowbreak le\_\allowbreak two\_\allowbreak finisher\_\allowbreak det\_\allowbreak zero} \\
+\midrule
+Thm~\ref{thm:RW1PPR4-2}(iii) (integrating factor) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr4\_\allowbreak f1\_\allowbreak gode\_\allowbreak integrating\_\allowbreak factor} \\
+Thm~\ref{thm:2d-c0} (2D $C^0$ limit reductio) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr4\_\allowbreak 2d\_\allowbreak c0\_\allowbreak inextendability\_\allowbreak core} \\
+Lem~\ref{lem:rank1-outer} (Rank-$1$ outer product) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr5\_\allowbreak rank1\_\allowbreak sym\_\allowbreak outer\_\allowbreak zero} \\
+Lem~\ref{lem:null-perp-psd} ($n_0^\perp$ semidefiniteness) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr5\_\allowbreak null\_\allowbreak perp\_\allowbreak psd} \\
+Thm~\ref{thm:ancs-closure} ($5\times 5$ block finisher) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr5\_\allowbreak rank\_\allowbreak le2\_\allowbreak block\_\allowbreak det\_\allowbreak zero} \\
+Eq.~\eqref{eq:subcase2a-square} (Subcase~2 square) & \texttt{DeepRelativityAndKK} & \texttt{rw1ppr5\_\allowbreak subcase2a\_\allowbreak square\_\allowbreak completion} \\
+\midrule
+Thm~\ref{thm:det-fac} (5D det factorization) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{adapted\_\allowbreak chart\_\allowbreak 5d\_\allowbreak metric\_\allowbreak det\_\allowbreak factorization} \\
+Thm~\ref{thm:det-fac} (uniform $|\det\What|$ floor) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{uniform\_\allowbreak det\_\allowbreak W\_\allowbreak floor\_\allowbreak from\_\allowbreak C0\_\allowbreak nondegeneracy} \\
+Thm~\ref{thm:det-fac} ($O(t)$ FTC bootstrap) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{bounded\_\allowbreak W\_\allowbreak row\_\allowbreak forces\_\allowbreak O\_\allowbreak t\_\allowbreak rescaled\_\allowbreak slice} \\
+Thm~\ref{thm:piola-mt}(i) (4D Piola $\divop\cof = 0$) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{piola\_\allowbreak cofactor\_\allowbreak div\_\allowbreak free\_\allowbreak 4d} \\
+Thm~\ref{thm:piola-mt}(ii) (4D \texttt{div-curl} IBP) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{div\_\allowbreak curl\_\allowbreak cube\_\allowbreak ibp\_\allowbreak 4d} \\
+Thm~\ref{thm:piola-mt}(iii) (weak det pairing) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{murat\_\allowbreak tartar\_\allowbreak piola\_\allowbreak det\_\allowbreak pairing\_\allowbreak 4d} \\
+Thm~\ref{thm:a1-ym}(i) (\texttt{(a1)} Lebesgue area) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{sector\_\allowbreak a1\_\allowbreak injective\_\allowbreak area\_\allowbreak closure} \\
+Thm~\ref{thm:a1-ym}(ii) (weak \texttt{(a1)} $\gamma < 1$) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{sector\_\allowbreak a1\_\allowbreak murat\_\allowbreak tartar\_\allowbreak weak\_\allowbreak closure} \\
+Thm~\ref{thm:a1-ym}(iii) (Young-measure Jensen) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{gradient\_\allowbreak young\_\allowbreak measure\_\allowbreak barycenter\_\allowbreak zero\_\allowbreak contradiction} \\
+Thm~\ref{thm:a2-closure}(i) ($t^{-k}t^k = 1$ cofactor) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{boost\_\allowbreak balanced\_\allowbreak transverse\_\allowbreak cofactor\_\allowbreak scale\_\allowbreak cancellation} \\
+Thm~\ref{thm:a2-closure}(i) (\texttt{(a2)} \texttt{div-curl}) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{oscillatory\_\allowbreak sector\_\allowbreak a2\_\allowbreak murat\_\allowbreak tartar\_\allowbreak closure} \\
+Thm~\ref{thm:a2-closure}(ii) (\texttt{(a2)} $O(t^3)$ box) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{oscillatory\_\allowbreak sector\_\allowbreak a2\_\allowbreak anisotropic\_\allowbreak box\_\allowbreak closure} \\
+Thm~\ref{thm:codim-endpoint}(i)--(ii) (codim $d\le 3$) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{regime\_\allowbreak III\_\allowbreak codimension\_\allowbreak minkowski\_\allowbreak exclusion} \\
+Thm~\ref{thm:codim-endpoint}(iii) ($\kappa=4$ endpoint check) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{c8a\_\allowbreak k\_\allowbreak zero\_\allowbreak analytic\_\allowbreak e5\_\allowbreak sanity\_\allowbreak battery} \\
+Thm~\ref{thm:rot-null}(i) (fractional Gram sq.) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{rotating\_\allowbreak null\_\allowbreak exact\_\allowbreak and\_\allowbreak fractional\_\allowbreak order\_\allowbreak rigidity} \\
+Thm~\ref{thm:rot-null}(ii) ($2\alpha-2k-1$ match) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{rotating\_\allowbreak null\_\allowbreak pde\_\allowbreak compatibility\_\allowbreak and\_\allowbreak exponent\_\allowbreak matching} \\
+Thm~\ref{thm:rot-null}(iii) (ODE \& $c=0 \implies E\equiv 0$) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{rotating\_\allowbreak null\_\allowbreak ode\_\allowbreak rigidity\_\allowbreak and\_\allowbreak x\_\allowbreak conv\_\allowbreak kills\_\allowbreak rotation} \\
+Thm~\ref{thm:rot-null}(iv) (1D null \& 2:1 boost) & \texttt{Compensated\allowbreak CompactnessC0} & \texttt{logarithmic\_\allowbreak drift\_\allowbreak null\_\allowbreak curve\_\allowbreak and\_\allowbreak 2to1\_\allowbreak boost\_\allowbreak obstruction} \\
+\midrule
+Prop~\ref{prop:remainder-stability} (remainder stability) & \texttt{PeanoAdS4\allowbreak Causal\allowbreak Obstructions} & \texttt{subleading\_\allowbreak curved\_\allowbreak ode\_\allowbreak remainder\_\allowbreak det\_\allowbreak and\_\allowbreak volume\_\allowbreak stability} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It is illuminating to situate these results alongside recent 2018--2026 Lorentzian low-regularity inextendability theory. Causal-diamond, timelike-diameter, and global-hyperbolicity methods resolve timelike-complete globally hyperbolic spacetimes~\cite{GallowayLingSbierski2018} and spacelike boundaries in Schwarzschild and FLRW cosmologies~\cite{Sbierski2018,Sbierski2025ATMP}, while holonomy and curvature-blow-up arguments yield $C^{0,1}_{\mathrm{loc}}$-inextendability (and local uniqueness at Lipschitz regularity versus non-uniqueness below Lipschitz) for weak null singularities~\cite{Sbierski2022Duke,Sbierski2024IMRN,Sbierski2026Invent}. By contrast, finite-volume Regime~III ($\frac{25}{16} < \kappa < 4$) terminates on a \emph{timelike}, \emph{null-incomplete} boundary $\{t = 0\}$ where $(M,\ghat)$ is not globally hyperbolic, so extension-side causal curves can exit $M$ across $\partial M$ and non-uniqueness permits arbitrary low-regularity chart foldings. Chart-based adapted-frame compensated compactness and measure compression bypass those global causal hypotheses completely, remaining stable under subleading curved-ODE remainders (Proposition~\ref{prop:remainder-stability}). Together with Companion Paper~M1-II~\cite{PaperM1II} (which pushes the frontier fence to Sobolev--Orlicz $W^{1,q}$ weak continuity at $q \ge 16/5$, exponential non-compact escape thresholds $\lambda c < 2\eta$, the continuous Minkowski dimension ceiling $d_{\mathrm{crit}}(\kappa) = 4/(k+1) \in (16/5, 4)$, explicit Ball cavitation and Peano-filament/folded-sheet witnesses, and Poincaré $\mathrm{AdS}_4$ causal-obstruction refinements), these results provide a unified, distance-free, machine-checked classification of five-dimensional $C^0$ boundary regularity.
+
+{\sloppy
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+\end{document}

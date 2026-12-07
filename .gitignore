@@ -1,0 +1,27 @@
+# Lean 4 / Lake build caches
+lean/.lake/
+.lake/
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# LaTeX intermediate files (keep tracked main.log where test suites audit it)
+*.aux
+*.blg
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Secrets & OS clutter
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{16pt}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkAmber}{HTML}{B76E00}
+\definecolor{wekkPurple}{HTML}{6C3483}
+\definecolor{wekkSlate}{HTML}{3B4A54}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title{\textbf{Wearable Quantum MEG Helmets and Cavitation-Safe Neural Bio-Interfaces}\\[0.35em]
+\large Integrated Sensor-Noise, Cortical-Localization, Ultrasound-Safety, BOM, and Societal Governance Architecture of System SYS-16 (Track 16 / Paper Q16)}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional $306$-channel fixed liquid-helium magnetoencephalography (MEG) suites require $\sim\$2.0\,\mathrm{M}$ capital, $\sim\$75\,\mathrm{k/yr}$ in helium and shielded-room upkeep, and a rigid $30\text{--}45\,\mathrm{mm}$ scalp-to-coil standoff that degrades pediatric and epilepsy localization under head motion. Synthesizing read-only results from Papers~Q2, Q3, Q7, Q8, Q9, Q10, Q11, Q12, and~Q14, we engineer and verify \textbf{SYS-16}: an integrated $32$-channel wearable quantum MEG helmet paired with a cavitation-safe hydrogel/elastomer and shock-free transcranial ultrasound bio-interface ($16/16$ zero-residual \texttt{SymPy} proofs; $9/9$ verified \texttt{MANIFEST.sha256} datasets). Under Escher--Huelga spin-exchange dephasing ($\gamma_\phi = 45.0\,\mathrm{s^{-1}}$, $T_d = 0.25\,\mathrm{ms}$) and a clinical $250\,\mathrm{Hz}$ MEG bandwidth cap ($T_{\mathrm{cap}} = 2.0\,\mathrm{ms}$), $10\,\mathrm{dB}$ spin squeezing ($\xi_0^2 = 0.10, C_0 = 0.90$) reduces total room-temperature $^{87}\mathrm{Rb}$ OPM sensor noise from $12.41\,\mathrm{fT/\sqrt{Hz}}$ (SQL) to \textbf{$7.33\,\mathrm{fT/\sqrt{Hz}}$} at a $7.5\,\mathrm{mm}$ conformal standoff, while a $4.2\,\mathrm{K}$ Nb rf-SQUID helmet ($\beta_L = 1.519$) read out over two $-109.57\,\mathrm{dB}$ reflectionless Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ fibers and $4.2\,\mathrm{K}$ AQFP multiplexing achieves \textbf{$2.59\,\mathrm{fT/\sqrt{Hz}}$} ($22.6\times$ cryogenic heat-load cut to $0.82\,\mathrm{mW}$, $1.155\,\mathrm{W}$ wall-plug). On off-grid Sarvas spherical-head Tikhonov/sLORETA benchmarks ($N=40$ Monte Carlo trials, $\alpha_{\mathrm{reg}}=0.25$), wearable $32$-channel Cryo-SQUID ($3.20\,\mathrm{mm}$) and OPM-SSS ($6.66\,\mathrm{mm}$, $2.89\times$ higher peak cortical field) outperform motion-corrupted fixed $306$-channel pediatric MEG ($10.44\,\mathrm{mm}$ at $6.5\,\mathrm{mm}$ head shift). Simultaneously, enforcing Ball's $P_{\mathrm{crit}}=\frac{5}{2}\mu$ bound across brain parenchyma ($\mu=1\text{--}3\,\mathrm{kPa}\implies P_{\mathrm{crit}}=2.50\text{--}7.50\,\mathrm{kPa}$) and impedance-matched Alginate $2\,\mathrm{wt}\%$ pads ($Z=1.51\,\mathrm{MRayl}$, $0.017\%$ reflection), Miura-ori conformal hinges ($h/w_c=0.333<0.6095$, $\mathrm{SM}_{\mathrm{cav}}\ge 1.76$), \texttt{Q2-P1} LBB-safe FEA ($1.44\times 10^{-14}\,P_{\mathrm{crit}}$), and $0.50\,\mathrm{MHz}$ transcranial FUS verified shock-free via Q11's \texttt{MUSCLKTHyperbolicSolver} ($\mathrm{TVD}=1.000000$, intracranial $\mathrm{MI}=0.0585$ vs.\ $0.45$ BBB threshold) guarantees tissue safety. Finally, an itemized dual-option BOM (\textbf{$\$14{,}200$} OPM and \textbf{$\$36{,}800$} Cryo-SQUID at $1\mathrm{k}$-unit scale) delivers an \textbf{$80.4\times$} $10$-year TCO reduction alongside explicit neuroethics and FDA Class~II/III governance.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Multi-Track System Architecture}
+\label{sec:intro}
+%======================================================================
+
+High-precision magnetoencephalography (MEG) is the premier non-invasive modality for mapping millisecond-scale cortical oscillations and pre-surgical epileptic foci, yet traditional $306$-channel superconducting quantum interference device (SQUID) helmets remain confined to specialized tertiary centers due to liquid-helium infrastructure, rigid dewar geometry, and multi-million-dollar total cost of ownership (TCO)~\cite{Boto2018}. Meanwhile, emerging wearable optically pumped magnetometers (OPMs) and closed-loop transcranial focused-ultrasound (FUS) neuromodulation interfaces demand rigorous physical guarantees: atomic magnetometers hit fundamental Markovian spin-exchange/dephasing ceilings~\cite{Escher2011,Huelga1997}, cryogenic interconnects hit thermal and optical-feedback floors, and soft neural parenchyma ($\mu \approx 1\text{--}3\,\mathrm{kPa}$) is uniquely vulnerable to mechanical or acoustic cavitation~\cite{Ball1982,Budvytyte2018}.
+
+System \textbf{SYS-16} integrates nine read-only WEKK-SUT bridge tracks into a single clinically deployable neuro-quantum platform:
+\begin{itemize}
+  \item \textbf{Quantum MEG Metrology \& Cryo-Optics (Q2, Q3, Q8, Q9, Q10, Q12):} Combines Q3/Q9's dead-time generalized Escher--Huelga Fisher rate for spin-squeezed $^{87}\mathrm{Rb}$ OPMs with Q2/Q10's $4.2\,\mathrm{K}$ Nb rf-SQUID ($\beta_L=1.519$) and AQFP multiplexing, linked via Q8/Q12's $-109.57\,\mathrm{dB}$ reflectionless Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ photonic taper.
+  \item \textbf{Cavitation-Safe Bio-Interface \& Shock-Free FUS (Q7, Q11, Q14):} Enforces Ball's 3D cavitation bound $P_{\mathrm{crit}}=\frac{5}{2}\mu$, Miura-ori hinge limits $(h/w_c)_{\mathrm{crit}}=0.6095$, $A_3$ mechanical overload clips, \texttt{Q2-P1} LBB-safe finite elements ($q_{\mathrm{crit}}(3)=9/4$), and Q11's conservative \texttt{MUSCLKTHyperbolicSolver}.
+\end{itemize}
+
+Figure~\ref{fig:sys16-arch} summarizes the complete signal, thermal, mechanical, and clinical workflow of SYS-16, with all numeric banners dynamically populated from \texttt{results\_track16.json}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_sys16_architecture_schematic.png}
+  \caption{Integrated SYS-16 system architecture coupling cavitation-safe cortical/hydrogel bio-interfaces (left) with dual wearable $32$-channel quantum MEG sensor options (center) and Tikhonov sLORETA localization plus clinical/neurorights governance (right).}
+  \label{fig:sys16-arch}
+\end{figure}
+
+%======================================================================
+\section{Wearable Quantum MEG Helmet: Escher--Huelga Noise Budget and Cortical Localization}
+\label{sec:meg}
+%======================================================================
+
+\subsection{Clinical Helmet Geometry and Native Vector Architecture}
+
+Figure~\ref{fig:tikz-helmet} presents the layered cross-section of the SYS-16 wearable clinical helmet, pairing a conformal carbon/PA12 shell and Miura-ori suspension liner with either room-temperature spin-squeezed $^{87}\mathrm{Rb}$ OPM pods ($7.5\,\mathrm{mm}$ standoff) or $4.2\,\mathrm{K}$ vacuum-MLI Nb rf-SQUID modules ($12.0\,\mathrm{mm}$ standoff) multiplexed over two $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ optical fibers.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.75cm and 1.35cm,
+  every node/.style={font=\footnotesize},
+  blk/.style={draw, rounded corners=4pt, line width=1.1pt, align=center, inner sep=6pt, minimum height=1.25cm},
+  arr/.style={-{Stealth[length=2.3mm]}, line width=1.2pt}
+]
+  % Top row: Brain -> Bio-Interface -> Sensor Options -> Readout/Localization
+  \node[blk, draw=wekkAmber, fill=wekkAmber!8, text width=3.4cm] (brain)
+    {\textbf{Cortical Parenchyma}\\$\mu=1\text{--}3\,\mathrm{kPa}$, $P_{\mathrm{crit}}=2.5\text{--}7.5\,\mathrm{kPa}$\\Sarvas Dipole $\mathbf{q}\perp\mathbf{r}_0$};
+
+  \node[blk, draw=wekkRed, fill=wekkRed!8, text width=3.6cm, right=of brain] (bio)
+    {\textbf{Cavitation-Safe Bio-Pad}\\Alginate $2\,\mathrm{wt}\%$ ($Z=1.51\,\mathrm{MRayl}$)\\Ecoflex Miura $h/w_c=0.333$\\$P_{\mathrm{contact}}=1.60\,\mathrm{kPa}$, $A_3$ $3.5\,\mathrm{N}$ clip};
+
+  \node[blk, draw=wekkBlue, fill=wekkBlue!8, text width=3.9cm, right=of bio, yshift=0.95cm] (opm)
+    {\textbf{Option A: Squeezed OPM}\\$32\times$ $^{87}\mathrm{Rb}$ pods ($7.5\,\mathrm{mm}$ gap)\\Aerogel pad ($T_{\mathrm{skin}}\le 36.2^\circ\mathrm{C}$)\\$7.33\,\mathrm{fT/\sqrt{Hz}}$ ($250\,\mathrm{Hz}$ MEG)};
+
+  \node[blk, draw=wekkGreen, fill=wekkGreen!8, text width=3.9cm, below=0.55cm of opm] (squid)
+    {\textbf{Option B: $4.2\,\mathrm{K}$ Nb rf-SQUID}\\$32\times$ SQUIDs ($\beta_L=1.519$, $12\,\mathrm{mm}$)\\$2$ fibers ($-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ + AQFP)\\$2.59\,\mathrm{fT/\sqrt{Hz}}$, $0.82\,\mathrm{mW}$ @ $4.2\,\mathrm{K}$};
+
+  \node[blk, draw=wekkSlate, fill=wekkSlate!8, text width=3.5cm, right=of opm, yshift=-0.95cm] (loc)
+    {\textbf{Edge FPGA \& sLORETA}\\Tikhonov $\alpha_{\mathrm{reg}}=0.25$\\Epilepsy: $3.20\text{--}6.66\,\mathrm{mm}$\\Local AES-256 Neurorights};
+
+  % Bottom node: Transcranial FUS Coupler below Bio-Pad
+  \node[blk, draw=wekkPurple, fill=wekkPurple!8, text width=4.4cm, below=0.85cm of bio] (fus)
+    {\textbf{Shock-Free FUS Port ($0.50\,\mathrm{MHz}$)}\\External $\mathrm{MI}=0.22 \to$ Intracranial $\mathrm{MI}=0.0585$\\Q11 \texttt{MUSCL-KT} $\mathrm{TVD}=1.0000$, \texttt{Q2-P1} LBB};
+
+  % Outer conformal helmet frame around Bio-Pad + Sensors + FUS
+  \node[draw=wekkBlue, dashed, line width=1.0pt, rounded corners=6pt, inner sep=10pt,
+        fit=(bio)(opm)(squid)(fus), label={[color=wekkBlue,font=\bfseries\scriptsize]above:SYS-16 Conformal Wearable Helmet \& Bio-Interface Assembly}] (helmetbox) {};
+
+  % Connections
+  \draw[arr, color=wekkAmber] (brain.east) -- node[pos=0.75, above, font=\scriptsize] {$\mathbf{B}(\mathbf{r})$} (bio.west);
+  \draw[arr, color=wekkBlue] (bio.east) |- (opm.west);
+  \draw[arr, color=wekkGreen] (bio.east) |- (squid.west);
+  \draw[arr, color=wekkBlue] (opm.east) -| ([xshift=-0.45cm]loc.west) -- (loc.west);
+  \draw[arr, color=wekkGreen] (squid.east) -| ([xshift=-0.45cm]loc.west) -- (loc.west);
+  \draw[arr, color=wekkPurple] (fus.north) -- node[right, font=\scriptsize] {$0.017\%$ refl.} (bio.south);
+  \draw[arr, color=wekkPurple] (fus.west) -| (brain.south) node[pos=0.75, left, font=\scriptsize] {$|P_{\mathrm{neg}}|=41.4\,\mathrm{kPa}$};
+\end{tikzpicture}%
+}
+\caption{Native vector architecture of the SYS-16 wearable quantum MEG helmet and cavitation-safe bio-interface using relative node positioning, illustrating both Option~A (zero-cryo spin-squeezed OPM) and Option~B ($4.2\,\mathrm{K}$ Nb rf-SQUID with $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ optical readout) alongside the $0.50\,\mathrm{MHz}$ shock-free FUS coupler.}
+\label{fig:tikz-helmet}
+\end{figure}
+
+\subsection{Escher--Huelga Dephasing Ceiling vs.\ Cycle-Capped OPM Squeezing}
+
+All $9/9$ symbolic identities in \texttt{s16\_1\_meg\_qfi\_and\_localization.py} verify to exact `0` residual in \texttt{SymPy}. Following Papers~Q3 and~Q9~\cite{PaperQ3,PaperQ9}, $N_{\mathrm{eff}}$ $^{87}\mathrm{Rb}$ atoms with effective SERF gyromagnetic ratio $\gamma_{\mathrm{eff}}=\gamma_{\mathrm{Rb}}/q_{\mathrm{SE}}=7.330\times 10^9\,\mathrm{rad\,s^{-1}\,T^{-1}}$ ($q_{\mathrm{SE}}=6.0$), spin-exchange/wall dephasing $\gamma_\phi=45.0\,\mathrm{s^{-1}}$, pump/probe dead time $T_d=0.25\,\mathrm{ms}$, contrast $C_0$, and Wineland squeezing $\xi_0^2\in(0,1]$ achieve quantum spin-projection amplitude spectral density
+\begin{equation}
+\label{eq:opm-asd}
+  \sqrt{S_{B,\mathrm{atom}}(T)} = \frac{1}{\gamma_{\mathrm{eff}} C_0}
+  \sqrt{\frac{(T + T_d)\bigl(e^{2\gamma_\phi T} - 1 + \xi_0^2\bigr)}{N_{\mathrm{eff}}\,T^2}}.
+\end{equation}
+Setting $x=2\gamma_\phi T$ and $x_d=2\gamma_\phi T_d$, minimizing Eq.~\eqref{eq:opm-asd} yields $(x+2x_d)(e^x-1+\xi_0^2)=x(x+x_d)e^x$, which reduces identically to Q3's $(1-x)e^x=1-\xi_0^2$ as $x_d\to 0$ and limits unconstrained squeezing to the Escher--Huelga ceiling ($R_{\mathrm{SSS}}/R_{\mathrm{SQL}}\le e$~\cite{Escher2011}). For $N_{\mathrm{eff}}=10^{11}$ at unconstrained $T_{\mathrm{opt}}$, $10\,\mathrm{dB}$ squeezing ($\xi_0^2=0.10, C_0=0.90$) shifts $T_{\mathrm{opt}}$ from $11.35\,\mathrm{ms}$ to $4.91\,\mathrm{ms}$ and improves atomic sensitivity by $1.265\times$ ($7.18\to 5.68\,\mathrm{fT/\sqrt{Hz}}$). However, clinical MEG spikes require $\sim 250\,\mathrm{Hz}$ temporal bandwidth ($T_{\mathrm{cap}}=2.0\,\mathrm{ms}\ll 1/(2\gamma_\phi)$), where dephasing remains unsaturated ($F_{\mathrm{SSS}}/F_{\mathrm{SQL}}\to C_0^2/\xi_0^2$). Inside this cycle-capped window, squeezing cuts atomic projection noise by \textbf{$1.901\times$} ($11.78\to 6.20\,\mathrm{fT/\sqrt{Hz}}$), reducing total OPM noise (including $3.0\,\mathrm{fT/\sqrt{Hz}}$ photon shot noise and $2.5\,\mathrm{fT/\sqrt{Hz}}$ compact $\mu$-metal Johnson noise) from $12.41$ to \textbf{$7.33\,\mathrm{fT/\sqrt{Hz}}$} (Figure~\ref{fig:s16-1-meg}(a,b)).
+
+\subsection{$4.2\,\mathrm{K}$ Nb rf-SQUID + $-109.57\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ Optical Readout}
+
+Option~B pairs Q2/Q10's Nb rf-SQUID ($I_c=2.0\,\mu\mathrm{A}$, $L=250\,\mathrm{pH}$, $\beta_L=1.519$, $2.03\,\mathrm{fT/\sqrt{Hz}}$ intrinsic with a $12\,\mathrm{mm}$ pickup loop) with $1.55\,\mathrm{fT/\sqrt{Hz}}$ MLI shield noise and Q8/Q12's $-109.57\,\mathrm{dB}$ Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ optical taper ($0.45\,\mathrm{fT/\sqrt{Hz}}$ optical floor), achieving \textbf{$2.59\,\mathrm{fT/\sqrt{Hz}}$} combined helmet noise (Figure~\ref{fig:s16-1-meg}(b)). Multiplexing $16\times$ DWDM wavelengths across $\mathrm{TE}_0/\mathrm{TE}_1$ SUSY modes and $4.2\,\mathrm{K}$ AQFP comparators routes all $32$ channels over \textbf{$2$ optical fibers}, cutting $4.2\,\mathrm{K}$ heat load by \textbf{$22.6\times$} ($0.82\,\mathrm{mW}$ vs.\ $18.50\,\mathrm{mW}$ for $32$ CuNi coaxes; $1.155\,\mathrm{W}$ cryocooler wall-plug at $\mathrm{COP}_{\mathrm{real}}^{-1}=1{,}408.6$). Crucially, replacing the $-109.57\,\mathrm{dB}$ taper with an abrupt $-21.11\,\mathrm{dB}$ facet triggers Petermann coherence-collapse RIN ($18.40\,\mathrm{fT/\sqrt{Hz}}$), ruining sensitivity to $18.58\,\mathrm{fT/\sqrt{Hz}}$.
+
+\subsection{32-Sensor Spherical-Shell Cortical Localization vs.\ Fixed 306-Ch LHe MEG}
+
+Using Sarvas's exact spherical conductor forward law~\cite{Sarvas1987}, SymPy proves that radial dipoles ($\mathbf{q}\parallel\mathbf{r}_0$) produce identically zero external field ($\mathbf{q}\times\mathbf{r}_0=\mathbf{0}$, numerically $1.66\times 10^{-29}\,\mathrm{T}$), whereas tangential dipoles ($\mathbf{q}\perp\mathbf{r}_0$) induce radial fields scaling steeply with sensor standoff $R_{\mathrm{sens}}-r_0$. We benchmark $32$-sensor Fibonacci helmet caps against $306$-channel fixed liquid-He dewars ($R_{\mathrm{scalp}}=90\,\mathrm{mm}$, $B_{\mathrm{eff}}=4.0\,\mathrm{Hz}$, $N_{\mathrm{MC}}=40$, \texttt{seed=20261601}) on a $710$-site ($1{,}420$-column) $5$-shell cortical grid ($r\in[52,75]\,\mathrm{mm}$) with off-grid test foci ($2.4\text{--}2.5\,\mathrm{mm}$ offset from nearest grid nodes to avoid any inverse crime) using depth-weighted Tikhonov sLORETA~\cite{PascualMarqui2002} ($\alpha_{\mathrm{reg}}=0.25$).
+
+\begin{table}[ht]
+\centering
+\caption{Off-grid cortical dipole localization ($N=40$ MC, $B_{\mathrm{eff}}=4.0\,\mathrm{Hz}$) and sensor noise summary.}
+\label{tab:s16-1-loc}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccccc}
+\toprule
+Modality ($N_{\mathrm{ch}}$, Standoff) & ASD [$\mathrm{fT/\sqrt{Hz}}$] & M1 Peak [fT] & M1 Err [mm] & Epilepsy Peak [fT] & Epilepsy Err [mm] \\
+\midrule
+\texttt{SYS16\_CryoSQUID} ($32$, $12.0\,\mathrm{mm}$) & \textbf{2.59} & $200.4$ ($23.4\,\mathrm{dB}$) & \textbf{2.50} & $137.7$ ($22.8\,\mathrm{dB}$) & \textbf{3.20} \\
+\texttt{SYS16\_OPM\_SSS} ($32$, $7.5\,\mathrm{mm}$)   & \textbf{7.33} & $260.1$ ($16.2\,\mathrm{dB}$) & \textbf{2.50} & $164.7$ ($15.1\,\mathrm{dB}$) & \textbf{6.66} \\
+\texttt{SYS16\_OPM\_SQL} ($32$, $7.5\,\mathrm{mm}$)   & $12.41$       & $260.1$ ($11.6\,\mathrm{dB}$) & $3.30$        & $164.7$ ($10.5\,\mathrm{dB}$) & $9.95$ \\
+\texttt{Fixed\_306ch\_Static} ($306$, $30\,\mathrm{mm}$) & $3.00$ & $92.4$ ($16.4\,\mathrm{dB}$) & $2.50$ & $79.2$ ($16.6\,\mathrm{dB}$) & $3.06$ \\
+\texttt{Fixed\_306ch\_PedMotion} ($306$, $45+6.5\,\mathrm{mm}$) & $3.00$ & $68.3$ ($13.9\,\mathrm{dB}$) & $3.60$ & $57.0$ ($13.9\,\mathrm{dB}$) & \textbf{10.44} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:s16-1-loc} and Figure~\ref{fig:s16-1-meg}(c,d) confirm two decisive results: (i) bringing $32$ OPM-SSS sensors within $7.5\,\mathrm{mm}$ of the scalp increases peak cortical signal by \textbf{$2.89\times$} over fixed pediatric LHe MEG ($164.7$ vs.\ $57.0\,\mathrm{fT}$), cutting deep temporal-epilepsy error from $9.95\,\mathrm{mm}$ (OPM-SQL) and $10.44\,\mathrm{mm}$ (fixed pediatric motion) to $6.66\,\mathrm{mm}$ (OPM-SSS) and \textbf{$3.20\,\mathrm{mm}$} (Cryo-SQUID, $3.26\times$ tighter); and (ii) sweeping $\alpha_{\mathrm{reg}}\in[10^{-10},10^6]$ falsifies unregularized MNE blowup ($38.4\,\mathrm{mm}$ at $\alpha\le 10^{-3}$) and over-regularized centroid washout ($21.6\,\mathrm{mm}$ at $\alpha\ge 10^2$), pinning the exact minimum at $\alpha_{\mathrm{reg}}=0.25$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_s16_1_meg_noise_and_localization.png}
+  \caption{\textbf{(a)} Escher--Huelga OPM dephasing curves showing unconstrained optima vs.\ $250\,\mathrm{Hz}$ MEG cycle cap ($1.901\times$ atomic gain). \textbf{(b)} Total sensor noise comparison and $-21\,\mathrm{dB}$ abrupt-taper RIN failure. \textbf{(c)} Off-grid cortical dipole localization across Motor M1 ($r\approx 75\,\mathrm{mm}$) and Temporal Epilepsy ($r\approx 58\,\mathrm{mm}$) foci. \textbf{(d)} Tikhonov regularization U-curve across $\alpha_{\mathrm{reg}}\in[10^{-10},10^6]$.}
+  \label{fig:s16-1-meg}
+\end{figure}
+
+%======================================================================
+\section{Cavitation-Safe Neural Bio-Interface and Shock-Free FUS Coupling}
+\label{sec:bio}
+%======================================================================
+
+\subsection{Brain Parenchyma and Coupling Hydrogel Ball Cavitation Bounds}
+
+All $7/7$ symbolic checks in \texttt{s16\_2\_cavitation\_safe\_biointerface.py} verify to exact `0` residual. From Paper~Q7/Q11~\cite{PaperQ7,PaperQ11,Ball1982}, 3D incompressible neo-Hookean cavity growth occurs at $P_{\mathrm{crit}}=\frac{5}{2}\mu$, shifted by micro-defect Laplace capillarity $P_{\mathrm{onset}}(R_0)=\frac{5}{2}\mu + 2\gamma/R_0$ ($\ell_{\mathrm{ec}}=\gamma/\mu$). Applying this bound to brain parenchyma ($\mu=1.0\text{--}3.0\,\mathrm{kPa}$) gives quasi-static tensile thresholds $P_{\mathrm{crit}}=2.50\text{--}7.50\,\mathrm{kPa}$ ($P_{\mathrm{onset}}=24.5\text{--}29.5\,\mathrm{kPa}$ at $R_0=5\,\mu\mathrm{m}$, $\gamma=0.055\,\mathrm{N/m}$, Table~\ref{tab:s16-2-cav} and Figure~\ref{fig:s16-2-cav}(a)). Using Alginate/Gelatin $2\,\mathrm{wt}\%$ hydrogel ($\mu=1.0\,\mathrm{kPa}, Z=1.51\,\mathrm{MRayl}$ matched to brain $1.55\,\mathrm{MRayl}$) limits acoustic power reflection to \textbf{$0.017\%$}, while gentle $1.60\,\mathrm{kPa}$ helmet contact guarded by a $3.50\,\mathrm{N}$ $A_3$ mechanical overload clip maintains static $\mathrm{SM}_{\mathrm{cav}}\ge 1.56$ on soft gray matter and $\ge 53.1$ on Ecoflex~00-30 structural hinges.
+
+\begin{table}[ht]
+\centering
+\caption{Cavitation thresholds ($P_{\mathrm{crit}}=\frac{5}{2}\mu$, Laplace $P_{\mathrm{onset}}$) and acoustic impedance across brain parenchyma and SYS-16 coupling materials.}
+\label{tab:s16-2-cav}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Material / Tissue & $\mu$ [kPa] & $P_{\mathrm{crit}}$ [kPa] & $P_{\mathrm{onset}}$ [kPa] ($R_0$) & $Z$ [MRayl] & Refl. vs.\ Brain & Static SM \\
+\midrule
+Brain Gray Matter (lower)     & $1.0$  & $2.50$  & $24.5$ ($5\,\mu\mathrm{m}$)  & $1.54$ & $0.001\%$ & $1.56$ \\
+Brain Parenchyma (mean)       & $2.0$  & $5.00$  & $27.0$ ($5\,\mu\mathrm{m}$)  & $1.55$ & $0.000\%$ & $3.13$ \\
+Brain White Matter (upper)    & $3.0$  & $7.50$  & $29.5$ ($5\,\mu\mathrm{m}$)  & $1.56$ & $0.001\%$ & $4.69$ \\
+Alginate/Gelatin $2\,\mathrm{wt}\%$ & $1.0$ & $2.50$ & $9.83$ ($15\,\mu\mathrm{m}$) & $1.51$ & \textbf{0.017\%} & $1.56$ \\
+Gelatin $4\,\mathrm{wt}\%$ Cushion  & $6.0$ & $15.0$ & $26.6$ ($10\,\mu\mathrm{m}$) & $1.53$ & $0.004\%$ & $9.38$ \\
+Ecoflex 00-10 Thermal Pad     & $18.0$ & $45.0$  & $53.4$ ($5\,\mu\mathrm{m}$)  & $1.03$ & $4.06\%$  & $28.1$ \\
+Ecoflex 00-30 Miura Liner     & $34.0$ & $85.0$  & $93.4$ ($5\,\mu\mathrm{m}$)  & $1.05$ & $3.70\%$  & $53.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transcranial Mechanical Index, Miura-Ori Liner, \texttt{Q2-P1} FEA, and \texttt{MUSCL-KT} Verification}
+
+At ultrasonic frequencies $f\in[0.25,2.50]\,\mathrm{MHz}$, inertial cavitation scales with the Apfel--Holland Mechanical Index $\mathrm{MI}=P_{\mathrm{neg,MPa}}/\sqrt{f_{\mathrm{MHz}}}$~\cite{ApfelHolland1991} (Figure~\ref{fig:s16-2-cav}(b)). Driving our transcranial FUS port at $f_0=0.50\,\mathrm{MHz}$ and external $\mathrm{MI}=0.22$ ($|P_{\mathrm{neg,ext}}|=155.6\,\mathrm{kPa}$) across $-11.5\,\mathrm{dB}$ cranial attenuation yields intracranial $|P_{\mathrm{neg}}|=41.4\,\mathrm{kPa}$ and \textbf{$\mathrm{MI}_{\mathrm{intra}}=0.0585$}—staying \textbf{$7.69\times$} below the blood-brain-barrier opening threshold ($\mathrm{MI}=0.45$) and \textbf{$32.5\times$} below the FDA limit ($\mathrm{MI}=1.90$), with $I_{\mathrm{SPTA}}=2.76\,\mathrm{mW/cm^2}\ll 720\,\mathrm{mW/cm^2}$.
+
+Conformal helmet suspension hinges follow Paper~Q11/Q14's Miura-ori SVD rule $(h/w_c)_{\mathrm{crit}}=0.6095$~\cite{SchenkGuest2013}: selecting $h/w_c=0.333$ guarantees dynamic $\mathrm{SM}_{\mathrm{cav}}\ge 1.76$ across $\theta\in[15^\circ,88^\circ]$, whereas $h/w_c=1.50$ drops to $0.33$ (Figure~\ref{fig:s16-2-cav}(c)). Auditing 3D contact FEA against $q_{\mathrm{crit}}(3)=9/4$ confirms \texttt{Q2-P1} Taylor--Hood elements suppress spurious pressure to $1.44\times 10^{-14}\,P_{\mathrm{crit}}$, whereas \texttt{P1-T4} ($1.77\times 10^4\,P_{\mathrm{crit}}$) and \texttt{H8-1pt} ($1.64\times 10^3\,P_{\mathrm{crit}}$) hallucinate severe cavitation spikes. Finally, integrating the conservative hydrogel--skull--brain acoustic PDE with Q11's \texttt{MUSCLKTHyperbolicSolver} (\texttt{wekk\_bridge\_kernels.py}, Figure~\ref{fig:s16-2-cav}(d)) achieves \textbf{$\mathrm{TVD}=1.000000$} ($\mathrm{mass\;err}=4.42\times 10^{-4}$, zero shock formation), whereas un-limited Lax--Wendroff at high $\mathrm{MI}=2.40$ invents $\mathrm{TVD}=1.17$ Gibbs pressure overshoots.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_s16_2_cavitation_biointerface_muscl.png}
+  \caption{\textbf{(a)} Ball $P_{\mathrm{crit}}=\frac{5}{2}\mu$ and Laplace $P_{\mathrm{onset}}$ across brain parenchyma and coupling hydrogels. \textbf{(b)} Transcranial Mechanical Index safety window ($\mathrm{MI}_{\mathrm{intra}}=0.0585\ll 0.45$ BBB). \textbf{(c)} Miura-ori hinge $\mathrm{SM}_{\mathrm{cav}}$ and \texttt{Q2-P1} LBB FEA audit. \textbf{(d)} Q11 \texttt{MUSCL-KT} shock-free FUS propagation across hydrogel, skull, and brain.}
+  \label{fig:s16-2-cav}
+\end{figure}
+
+%======================================================================
+\section{Itemized Dual-Option Bill of Materials and 10-Year TCO}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:sys16-bom} reconciles the complete itemized BOM exported in \texttt{sys16\_bom.csv}. At $1{,}000$-unit clinical manufacturing volume, \texttt{SYS16\_OPM\_Wearable\_32ch} totals \textbf{$\$14{,}200$} ($\$48{,}500$ prototype) and \texttt{SYS16\_CryoSQUID\_Optical\_32ch} totals \textbf{$\$36{,}800$} ($\$112{,}400$ prototype), cutting initial CapEx by \textbf{$140.8\times$} and $10$-year clinical TCO by \textbf{$80.4\times$} ($\$34{,}200$ vs.\ $\$2{,}750{,}000$ for fixed $306$-channel liquid-He MEG, Figure~\ref{fig:s16-3-impact}(a)).
+
+\begin{table}[ht]
+\centering
+\caption{Itemized SYS-16 dual-option BOM (\texttt{sys16\_bom.csv}): prototype vs.\ $1\mathrm{k}$-unit hospital scale.}
+\label{tab:sys16-bom}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llrrr}
+\toprule
+ID & Component \& Engineering Specification & Qty & Proto [USD] & $1\mathrm{k}$ Vol [USD] \\
+\midrule
+\multicolumn{5}{l}{\textit{Option A: SYS16\_OPM\_Wearable\_32ch (Room-Temp Spin-Squeezed OPM + Bio-Interface)}} \\
+\texttt{OPM-01} & Spin-squeezed $^{87}\mathrm{Rb}$ OPM pods ($3\times 3\times 3\,\mathrm{mm}$, VCSEL, aerogel, $7.5\,\mathrm{mm}$) & $32$ & $\$21{,}760$ & $\$6{,}240$ \\
+\texttt{OPM-02} & Alginate $2\,\mathrm{wt}\%$ + Ecoflex Miura-ori ($h/w_c=0.333$) + $A_3$ $3.5\,\mathrm{N}$ clip & $32$ & $\$1{,}440$  & $\$384$ \\
+\texttt{OPM-03} & Carbon/PA12 conformal helmet frame + $0.50\,\mathrm{MHz}$ FUS port ($\mathrm{MI}\le 0.22$) & $1$  & $\$2{,}850$  & $\$780$ \\
+\texttt{OPM-04} & Portable $2$-layer $\mu$-metal + active bi-planar nulling booth & $1$  & $\$14{,}200$ & $\$4{,}600$ \\
+\texttt{OPM-05} & $32$-ch FPGA lock-in + real-time Tikhonov sLORETA workstation & $1$  & $\$8{,}250$  & $\$2{,}196$ \\
+\multicolumn{3}{r}{\textbf{Option A Total (10-Yr TCO: $\$68{,}500$ Proto / $\$34{,}200$ $1\mathrm{k}$):}} & \textbf{\$48,500} & \textbf{\$14,200} \\
+\midrule
+\multicolumn{5}{l}{\textit{Option B: SYS16\_CryoSQUID\_Optical\_32ch ($4.2\,\mathrm{K}$ Nb rf-SQUID + $-109\,\mathrm{dB}$ $\mathrm{Si}_3\mathrm{N}_4$ Readout)}} \\
+\texttt{SQD-01} & $4.2\,\mathrm{K}$ Nb rf-SQUID chips ($\beta_L=1.519$) + $12\,\mathrm{mm}$ Nb pickup coils & $32$ & $\$13{,}440$ & $\$3{,}680$ \\
+\texttt{SQD-02} & Kovacic--SUSY $\mathrm{Si}_3\mathrm{N}_4$ ($-109.57\,\mathrm{dB}$) $16$-DWDM $\times$ $2$-mode PIC + AQFP & $2$  & $\$22{,}400$ & $\$6{,}200$ \\
+\texttt{SQD-03} & Vacuum-MLI $4.2\,\mathrm{K}$ conformal cap ($12\,\mathrm{mm}$) + closed-loop cryocooler & $1$  & $\$58{,}000$ & $\$21{,}500$ \\
+\texttt{SQD-04} & Conformal Alginate/Ecoflex Miura-ori bio-interface pads + $A_3$ clip & $32$ & $\$1{,}440$  & $\$384$ \\
+\texttt{SQD-05} & $1550\,\mathrm{nm}$ DWDM laser bank + optical RX + FPGA sLORETA processor & $1$  & $\$17{,}120$ & $\$5{,}036$ \\
+\multicolumn{3}{r}{\textbf{Option B Total (10-Yr TCO: $\$157{,}400$ Proto / $\$81{,}800$ $1\mathrm{k}$):}} & \textbf{\$112,400} & \textbf{\$36,800} \\
+\midrule
+\multicolumn{3}{r}{\textit{Reference: Fixed $306$-ch Liquid-He MEG Suite ($\$2{,}000\mathrm{k}$ CapEx + $\$75\mathrm{k/yr}$ He/MSR):}} & \multicolumn{2}{r}{\textbf{\$2,750,000 (10-Yr TCO)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, Neurorights Governance, and Honest Limits}
+\label{sec:impact}
+%======================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_s16_3_bom_clinical_societal_impact.png}
+  \caption{\textbf{(a)} Hospital CapEx and $10$-year clinical TCO comparison demonstrating $80.4\times$ TCO savings for wearable OPM-SSS vs.\ fixed liquid-He MEG. \textbf{(b)} Verified system-level clinical, cryogenic, and economic improvement factors.}
+  \label{fig:s16-3-impact}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Democratizing Drug-Resistant Epilepsy Surgery:} Roughly $50\,\mathrm{million}$ people worldwide live with epilepsy, and one-third remain drug-resistant; yet fixed $\$2.75\,\mathrm{M}$ LHe MEG suites are absent across most community hospitals and low- and middle-income nations. Deploying $\$14.2\mathrm{k}\text{--}\$36.8\mathrm{k}$ wearable quantum helmets brings sub-$7\,\mathrm{mm}$ (OPM-SSS) to $3.20\,\mathrm{mm}$ (Cryo-SQUID) pre-surgical focus mapping to regional neurology clinics with zero liquid-helium supply chains (Figure~\ref{fig:s16-3-impact}(b)).
+  \item \textbf{Zero-Sedation Pediatric and Infant Neuroimaging:} Infants and children with epilepsy or autism-spectrum disorders cannot hold still inside oversized adult LHe dewars ($45\,\mathrm{mm}$ gap), forcing either $10.44\,\mathrm{mm}$ motion artifacts or risky general anesthesia. SYS-16's conformal helmet moves rigidly with the child's head at $7.5\text{--}12\,\mathrm{mm}$ standoff, boosting cortical signal by $2.89\times$ and eliminating motion blur.
+  \item \textbf{Stroke Rehabilitation, Dementia Tracking, and Non-Invasive BCIs:} High-SNR M1 motor-cortex tracking ($16.2\text{--}23.4\,\mathrm{dB}$) supports longitudinal neuroplasticity monitoring in stroke and early neurodegenerative cohorts, while shock-free low-intensity FUS ($\mathrm{MI}_{\mathrm{intra}}=0.0585$) enables non-invasive bidirectional neuromodulation without craniotomy or micro-cavitation risk.
+  \item \textbf{Neurorights, Cognitive Privacy, and FDA Class~II/III Governance:} High-density neural decoding raises acute cognitive-privacy risks~\cite{Yuste2017}. SYS-16 enforces hardware-level \emph{neurorights by design}: raw cortical time-series remain encrypted on the local helmet FPGA (AES-256) with zero unconsented cloud telemetry, diagnostic MEG imaging maps to FDA Class~II ($510(\mathrm{k})$) predicates while active transcranial FUS triggers Class~III / IDE clinical-trial safety interlocks ($\mathrm{MI}\le 0.22$ hardware clamp).
+  \item \textbf{Honest Physical and Clinical Scope Fences:} Four constraints remain explicitly fenced: (i) purely radial cortical gyral dipoles remain magnetically silent ($\mathbf{q}\times\mathbf{r}_0=\mathbf{0}$), requiring EEG/MRI fusion for complete gyral coverage; (ii) spherical Sarvas modeling neglects CSF/skull conductivity anisotropy, necessitating subject-specific MRI BEM inversion before surgical resection; (iii) $4.2\,\mathrm{K}$ Cryo-SQUIDs still rely on an umbilical pulse-tube cryocooler ($1.155\,\mathrm{W}$ wall-plug for optical/AQFP load plus passive cryostat parasitic heat); and (iv) room-temperature OPMs require $\le \pm 50\,\mathrm{nT}$ background nulling inside the portable booth to avoid SERF dynamic-range saturation.
+\end{enumerate}
+
+%======================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+%======================================================================
+
+SYS-16 proves that quantum-metrology dephasing bounds, reflectionless $\mathrm{Si}_3\mathrm{N}_4$ cryo-photonics, Ball elastomer cavitation mechanics, and TVD hyperbolic wave solvers co-design seamlessly into wearable neuroimaging hardware: $7.33\,\mathrm{fT/\sqrt{Hz}}$ spin-squeezed OPMs ($\$14.2\mathrm{k}$ at $1\mathrm{k}$ scale, $80.4\times$ TCO cut) and $2.59\,\mathrm{fT/\sqrt{Hz}}$ $4.2\,\mathrm{K}$ Cryo-SQUIDs ($3.20\,\mathrm{mm}$ deep epilepsy localization) protected by an impedance-matched, Miura-ori, and $\mathrm{MI}=0.0585$ cavitation-safe bio-interface.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

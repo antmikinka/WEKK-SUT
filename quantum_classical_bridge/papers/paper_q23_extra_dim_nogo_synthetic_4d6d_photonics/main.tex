@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids uninstalled geometry.sty)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids uninstalled booktabs.sty)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+\definecolor{wekkPurple}{HTML}{5B3A70}
+\definecolor{wekkTeal}{HTML}{0D9488}
+\definecolor{wekkBgBlue}{HTML}{EFF6FF}
+\definecolor{wekkBgGreen}{HTML}{ECFDF5}
+\definecolor{wekkBgRed}{HTML}{FFF5F5}
+\definecolor{wekkBgSlate}{HTML}{EDF2F7}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\textbf{Physical Extra-Spacetime No-Go Theorems and a Buildable Synthetic 4D--6D Photonic Frequency-Comb and Spatial-Mode Topological Processor}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Popular narratives frequently conflate extra spacetime dimensions in theoretical physics with macroscopic ``dimensional hopping'' or traversable portals, while simultaneously overlooking how genuine $4\mathrm{D}$--$6\mathrm{D}$ topological physics can be realized cleanly in the internal Hilbert coordinates of guided photons. Here we establish both sides rigorously, verifying $20/20$ exact symbolic identities to zero residual in \texttt{SymPy} and chaining read-only anchors from the \texttt{WEKK--SUK} \texttt{Lean~4} corpus and Papers~Q3, Q4, Q7, and Q8. First (\S\ref{sec:nogo}), we prove Ehrenfest's orbital and atomic instability theorem for $D_{\mathrm{spatial}} > 3$ ($D_{\mathrm{st}} > 4$): every radial equilibrium of $V_{\mathrm{eff}}(r) = -\kappa/r^{D_{\mathrm{st}}-3} + L^2/(2mr^2)$ satisfies $V_{\mathrm{eff}}''(r_0) = n(2-n)\kappa/r_0^{n+2} < 0$ for $D_{\mathrm{spatial}} \ge 5$, while $D_{\mathrm{spatial}} = 4$ exhibits marginal $1/r^2$ fall-to-the-center collapse beyond the Weyl limit-point bound. Combined with \texttt{WEKK--SUK} \texttt{NO-PEAK} bulk ejection (\texttt{Theorem~F4}), \texttt{M1-I/II} $5\mathrm{D}$ $C^0$ metric inextendability, and \texttt{H1-I}/\texttt{Q3} Kaluza--Klein compactification limits ($R_{\mathrm{KK}} \le 58.0\,\mu\mathrm{m}$ sub-mm scalar; $R_{\mathrm{KK}} = 8.40\times 10^{-35}\,\mathrm{m}$ for $11\mathrm{D}$ Witten $M^{3,2}$), macroscopic object traversal into $5\mathrm{D}$/$6\mathrm{D}$/$11\mathrm{D}$ spacetime is mathematically and energetically blocked ($>1.58\times 10^{37}\,\mathrm{J}$ for a $70\,\mathrm{kg}$ object in $11\mathrm{D}$). Second (\S\ref{sec:chern4d}--\S\ref{sec:routing}), we engineer \texttt{SYS-23}: a flat $2\mathrm{D}$ monolithic $\mathrm{Si}_3\mathrm{N}_4$/thin-film $\mathrm{LiNbO}_3$ (TFLN) synthetic $4\mathrm{D}$--$6\mathrm{D}$ photonic topological processor combining Q4 Chern topology, $-109.57\,\mathrm{dB}$ Kovacic--SUSY reflectionless tapers, Q8 $97.19\%$ $\mathrm{TE}_1$ SUSY mode-multiplexers, and $25\,\mathrm{GHz}$ electro-optic frequency-comb modulation. Direct diagonalization of the $4\mathrm{D}$ Dirac--Qi--Wu--Zhang Hamiltonian $H(\mathbf{k}) = \sum_{\mu=1}^5 d_\mu(\mathbf{k})\Gamma_\mu$ on $\mathrm{BZ}^4$ yields second Chern number $C_2 = +1.00000136$ at $N_k=20$ (error $1.36\times 10^{-6} < 10^{-4}$; $9.16\times 10^{-8}$ at $N_k=24$) and protected $3\mathrm{D}$ Weyl boundary cones. Across a $300$-run foundry-disorder Monte Carlo ($\pm 15\,\mathrm{nm}$ bias, $3.0\,\mathrm{nm}$ roughness, $1^\circ$ RF jitter), \texttt{SYS-23} achieves $54.49\,\mathrm{dB}$ median ($45.94\,\mathrm{dB}$ minimum, $100.0\% > 40\,\mathrm{dB}$) non-reciprocal isolation versus $21.40\,\mathrm{dB}$ ($0.0\% > 40\,\mathrm{dB}$) for abrupt tapers, while maintaining $99.94\%$ ($d=8$) and $99.97\%$ ($d=16$) photonic qudit switching fidelity and scaling to $16{,}384$ synthetic $6\mathrm{D}$ modes ($6.4\,\mathrm{Tbps/fiber}$). We conclude with a $\$56{,}000.00$ itemized prototype BOM (\S\ref{sec:bom}) and Societal Impact analysis (\S\ref{sec:societal}).
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Read-Only WEKK--SUK Provenance}
+\label{sec:intro}
+%======================================================================
+
+Extra spatial dimensions appear naturally in Kaluza--Klein (KK) supergravity, string compactifications, and braneworld general relativity, yet persistent claims of macroscopic ``dimensional portals'' or physical $5\mathrm{D}$--$11\mathrm{D}$ hopping violate elementary orbital mechanics, quantum self-adjointness, and experimental gravity bounds~\cite{Ehrenfest1917Dimensions,Lee2020SubmmGravity,Witten1981SearchRealisticKK}. At the same time, modern integrated photonics provides a rigorously validated alternative: by coupling orthogonal optical degrees of freedom—spatial lattice sites, electro-optic frequency-comb harmonics, transverse waveguide modes, and polarization—a strictly planar $2\mathrm{D}$ chip can realize authentic $4\mathrm{D}$--$6\mathrm{D}$ topological bandstructures, nonzero second Chern numbers $C_2 \in \Z$, and non-reciprocal boundary routing for light and quantum information~\cite{QiHughesZhang2008,Price2015FourDQuantumHall,OzawaPrice2019Synthetic,Lustig2019SyntheticTI,Dutt2020SingleRingSynthetic}.
+
+To establish both an airtight mathematical no-go boundary and a buildable photonic processor, Track~23 (\texttt{SYS-23}) chains verified read-only outputs from the \texttt{WEKK--SUK} corpus without modifying any tracked repository file:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Submillimeter Gravity \& KK Bounds (Paper~Q3~\cite{PaperQ3}):} $87$-point E\"ot-Wash torsion-balance data~\cite{Lee2020SubmmGravity} and \texttt{SubmmDarkMatterCasimir.lean} constrain submillimeter Yukawa scalar extra dimensions to $R_{\mathrm{KK}} \le 58.0\,\mu\mathrm{m}$ ($\alpha = 0.25$, $\Delta\chi^2 = 0.253$, $E_{\mathrm{KK},1} = \hbar c / R_{\mathrm{KK}} = 3.40\,\mathrm{meV}$).
+  \item \textbf{$11\mathrm{D}$ Witten $M^{3,2}$ Compactification \& Quantum Hall Analogs (Paper~Q4~\cite{PaperQ4}):} Exact Sasakian-Einstein $M^{3,2}$ volume ratio $27/128$ and gauge-coupling lock $\alpha_3/\alpha_2 = 8/9$ (\texttt{HigherDimFluxAndWittenKK.lean}) confront PDG~2024 MSSM renormalization-group running at $\mu = 0.9649\,M_{\mathrm{Pl,red}} = 2.350\times 10^{18}\,\mathrm{GeV}$, setting $R_{\mathrm{KK}}^{(11\mathrm{D})} = 8.397\times 10^{-35}\,\mathrm{m}$~\cite{Witten1981SearchRealisticKK}.
+  \item \textbf{\texttt{NO-PEAK} Bulk Ejection \& $5\mathrm{D}$ $C^0$ Inextendability (Paper~Q7~\cite{PaperQ7}):} \texttt{Theorem~F4} (\texttt{GeodesicForceLaw.lean}) proves bulk ejection along monotone warped slices ($\sigma' \neq 0$), \texttt{Theorem~W1} (\texttt{WarpDynamics.lean}) rules out the corrected exponential warp ansatz, and \texttt{M1-I/II} (\texttt{CompensatedCompactnessC0.lean}, \texttt{FrontierC0Obstructions.lean}) prove finite-affine $C^0$ metric inextendability throughout Regime~III ($\kappa \in (25/16, 4)$).
+  \item \textbf{Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Photonics, SUSY Mode-MUX \& YIG Chern Ports (Paper~Q8~\cite{PaperQ8}):} $500\,\mathrm{nm}$ LPCVD $\mathrm{Si}_3\mathrm{N}_4$/$\mathrm{SiO}_2$ Kovacic--SUSY $\nu=1$ tapers ($|R|^2 = -109.57\,\mathrm{dB}$ at $1550\,\mathrm{nm}$~\cite{KayMoses1956} vs.\ $-21.39\,\mathrm{dB}$ abrupt), $\nu=2\to 1$ SUSY spatial mode-MUX ($97.19\%$ $\mathrm{TE}_1$ drop, $-30.26\,\mathrm{dB}$ crosstalk~\cite{Miri2013SUSYOptics}), and $|c_1|=1$ YIG boundary isolators ($87.20\,\mathrm{dB}$ isolation).
+\end{enumerate}
+
+All $20/20$ symbolic proofs, numerical $4\mathrm{D}$ Chern integrals, $300$-run Monte Carlo yields, itemized BOM exports, and figures execute deterministically from \texttt{sim\_synth\_dims\_processor.py} (\texttt{9/9 OK} verified against \texttt{data/MANIFEST.sha256}).
+
+%======================================================================
+\section{Extra-Spacetime No-Go Theorems and Compactification Barriers}
+\label{sec:nogo}
+%======================================================================
+
+\begin{theorem}[Ehrenfest $D$-Dimensional Orbital and Atomic Instability]
+\label{thm:ehrenfest}
+Let $D_{\mathrm{st}} = D_{\mathrm{spatial}} + 1 \ge 3$ be the spacetime dimension and $n := D_{\mathrm{st}} - 3 = D_{\mathrm{spatial}} - 2$ the Gauss-law central potential exponent on $S^{D_{\mathrm{spatial}}-1}$. For a particle of mass $m > 0$, angular momentum $L$, and attractive coupling $\kappa > 0$ governed by the radial effective potential $V_{\mathrm{eff}}(r) = -\kappa/r^n + L^2/(2mr^2)$ (verified to exact zero residual in \texttt{SymPy}):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Orbital Stability Criterion:} Any circular extremum $r_0$ satisfying $V_{\mathrm{eff}}'(r_0) = 0$ (for $n \neq 2$) has exact curvature
+  \begin{equation}
+    \left.\frac{d^2 V_{\mathrm{eff}}}{dr^2}\right|_{r=r_0} = \frac{n(2 - n)\kappa}{r_0^{n+2}} = \frac{(D_{\mathrm{st}} - 3)(5 - D_{\mathrm{st}})\kappa}{r_0^{D_{\mathrm{st}} - 1}}.
+    \label{eq:ehrenfest-curv}
+  \end{equation}
+  Hence $D_{\mathrm{st}} = 4$ ($D_{\mathrm{spatial}} = 3, n = 1$) is the \emph{unique} spacetime dimension above $2+1$ supporting stable bound circular orbits ($V_{\mathrm{eff}}''(r_0) = +\kappa/r_0^3 > 0$). For $D_{\mathrm{st}} = 5$ ($n=2$), $V_{\mathrm{eff}}(r) = (L^2/(2m) - \kappa)/r^2$ admits no isolated circular radius; for all $D_{\mathrm{st}} \ge 6$ ($D_{\mathrm{spatial}} \ge 5, n \ge 3$), $V_{\mathrm{eff}}''(r_0) < 0$ strictly (unstable saddle maximum).
+  \item \textbf{Quantum Hydrogenic Atomic Collapse:} Under Heisenberg localization $E(R) = \hbar^2/(2mR^2) - \kappa/R^n$, $D_{\mathrm{spatial}} = 3$ exhibits a unique Bohr ground-state minimum $R_B = \hbar^2/(m\kappa)$ with $E''(R_B) = m^3\kappa^4/\hbar^6 > 0$. At $D_{\mathrm{spatial}} = 4$, the $s$-wave radial centrifugal term $(D_{\mathrm{spatial}}-1)(D_{\mathrm{spatial}}-3)/(4r^2) = 3/(4r^2)$ sits unit distance above the Weyl limit-point threshold $-1/(4r^2)$, so $2m\kappa/\hbar^2 > 1$ triggers fall-to-the-center collapse. For all $D_{\mathrm{spatial}} \ge 5$, every extremum is a local maximum and $\inf_{R>0} E(R) = -\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $V_{\mathrm{eff}}(r)$ twice with respect to $r$ and substituting the equilibrium angular momentum identity $L^2/(m r_0^3) = n\kappa / r_0^{n+1}$ yields Eq.~\eqref{eq:ehrenfest-curv} identically. Replacing $L^2/(2m)$ with $\hbar^2/(2m)$ establishes the quantum energy curvature $E''(R_*)$ at any extremum $R_*$, verifying unbounded fall to $R \to 0^+$ for all $n \ge 3$ and Weyl limit-circle collapse at $n=2$~\cite{Ehrenfest1917Dimensions,Tangherlini1963Schwarzschild}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_extra_dim_nogo_and_kk_bounds.png}
+  \caption{\textbf{Physical Extra-Spacetime No-Go Bounds.} (a) Classical effective potential $V_{\mathrm{eff}}(r)$ showing stable Kepler binding uniquely at $D_{\mathrm{spatial}}=3$ ($D_{\mathrm{st}}=4$) versus $1/r^2$ marginal collapse ($D_{\mathrm{st}}=5$) and unstable maxima ($D_{\mathrm{st}} \ge 6$). (b) Quantum energy $E(R)$ confirming stable Bohr atoms only at $D_{\mathrm{spatial}}=3$. (c) Kaluza--Klein compactification radius $R_{\mathrm{KK}}$ versus single-particle excitation energy $E_{\mathrm{KK}} = \hbar c / R_{\mathrm{KK}}$, contrasting E\"ot-Wash ($58\,\mu\mathrm{m}$, $3.40\,\mathrm{meV}$) and $11\mathrm{D}$ Witten $M^{3,2}$ ($8.40\times 10^{-35}\,\mathrm{m}$, $2.35\times 10^{18}\,\mathrm{GeV}$) against macroscopic human scales ($0.5\,\mathrm{m}$).}
+  \label{fig:nogo}
+\end{figure}
+
+Figure~\ref{fig:nogo} and Table~\ref{tab:nogo} summarize the physical impossibility of macroscopic hopping into $5\mathrm{D}$, $6\mathrm{D}$, or $11\mathrm{D}$ spacetime:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{\texttt{NO-PEAK} Bulk Ejection \& $C^0$ Singularity Wall (\texttt{Q7}):} Even in warped $5\mathrm{D}$ relativity, \texttt{Theorem~F4} (\texttt{GeodesicForceLaw.lean}) proves $dW/d\lambda = \sigma'(y) e^{2(\sigma-\gamma)}|U|_4^2 \neq 0$ along any brane slice $W = U^5 = 0$ where $\sigma' \neq 0$ (\texttt{NO-PEAK}), dynamically ejecting massive geodesics toward decreasing $\sigma$ rather than stabilizing a traversable portal, while \texttt{M1-I/II} Regime~III ($\kappa=2.25$, $p=1/9$, $\alpha_0=-1/8$) terminates infalling null rays at a $C^0$-inextendable singular boundary~\cite{PaperQ7}.
+  \item \textbf{Compactification Size \& Energy Wall (\texttt{H1-I} / \texttt{Q3}):} A $70\,\mathrm{kg}$ human ($R_{\mathrm{obj}} \approx 0.5\,\mathrm{m}$, $\lambda_{\mathrm{dB}} \approx 9.47\times 10^{-37}\,\mathrm{m}$ at $10\,\mathrm{m/s}$, $N_{\mathrm{nuc}} \approx 4.2\times 10^{28}$) exceeds the E\"ot-Wash sub-mm bound ($58.0\,\mu\mathrm{m}$) by $8.62\times 10^3\times$ and the $11\mathrm{D}$ Witten $M^{3,2}$ scale ($8.40\times 10^{-35}\,\mathrm{m}$) by $5.95\times 10^{33}\times$. Merely exciting one KK quantum per nucleon demands $> 2.29\times 10^7\,\mathrm{J}$ (sub-mm scalar) and $> 1.58\times 10^{37}\,\mathrm{J}$ ($8.85\times 10^{-11}\,M_\odot c^2$ for $11\mathrm{D}$ $M^{3,2}$), completely blocking macroscopic extra-spacetime traversal.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of physical extra-spacetime stability, \texttt{WEKK--SUK} geometric obstructions, and macroscopic traversal barriers verified in \texttt{SymPy} ($20/20$ zero residuals) and \texttt{results.json}.}
+\label{tab:nogo}
+\small
+\begin{tabular}{llp{7.8cm}}
+\toprule
+Dimension / Sector & Key Scale / Exponent & Exact Verdict (Physical Extra-Spacetime Hopping Blocked) \\
+\midrule
+$D_{\mathrm{st}}=4$ ($D_{\mathrm{sp}}=3$) & $n=1$, $V_{\mathrm{eff}}''(r_0) = +\kappa/r_0^3$ & Unique stable Kepler orbits and Bohr ground-state atoms \\
+$D_{\mathrm{st}}=5$ ($D_{\mathrm{sp}}=4$) & $n=2$, $3/(4r^2)$ vs $-1/(4r^2)$ & Marginal $1/r^2$ orbit instability; Weyl limit-circle atomic collapse \\
+$D_{\mathrm{st}}=6$ ($D_{\mathrm{sp}}=5$) & $n=3$, $V_{\mathrm{eff}}''(r_0) = -3\kappa/r_0^5$ & Strict orbital maximum; $\inf_{R>0} E(R) = -\infty$ atomic collapse \\
+$D_{\mathrm{st}}=11$ ($D_{\mathrm{sp}}=10$) & $n=8$, $V_{\mathrm{eff}}''(r_0) = -48\kappa/r_0^{10}$ & Strict orbital maximum; $R_{\mathrm{KK}} = 8.40\times 10^{-35}\,\mathrm{m}$ ($E_{\mathrm{human}} > 1.58\times 10^{37}\,\mathrm{J}$) \\
+\texttt{WEKK NO-PEAK} (\texttt{F4/W1}) & $\sigma'(y) \neq 0$, $W=U^5=0$ & Bulk ejection $dW/d\lambda \neq 0$; exponential warp ansatz closed \\
+\texttt{M1-I/II} (\texttt{Q7} Reg.~III) & $\kappa=2.25$, $p=1/9$, $\nu_{\min}=2/3$ & Finite-affine null geodesic termination \& $C^0$ inextendability \\
+\texttt{H1-I} / \texttt{Q3} E\"ot-Wash & $R_{\mathrm{KK}} \le 58.0\,\mu\mathrm{m}$ ($3.40\,\mathrm{meV}$) & Human size ratio $8{,}621\times$; $1$-mode excitation $>2.29\times 10^7\,\mathrm{J}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{SYS-23 Architecture, 4D Dirac Hamiltonian, and Second Chern Number}
+\label{sec:chern4d}
+%======================================================================
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={draw, dashed, rounded corners=4pt, inner sep=9pt, line width=0.9pt},
+  blk/.style={draw, rounded corners=3pt, align=center, fill=white, line width=0.8pt, minimum height=1.18cm, text width=3.45cm},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.95pt}
+]
+% Central Flat 2D Chip Hub (relative positioning)
+\node[blk, draw=wekkGreen] (rings) at (7.0, 4.0) {\textbf{8$\times$8 $\mathrm{Si}_3\mathrm{N}_4$ Ring Array}\\$500\,\mathrm{nm}$ LPCVD ($n=1.996$)\\Spatial dims $(k_x, k_y)$ on $2\mathrm{D}$ die};
+\node[blk, draw=wekkGold, right=0.55cm of rings] (eom) {\textbf{TFLN EOM Synthetic Gauge}\\$25\,\mathrm{GHz}$ RF phase comb\\Freq dim $k_\omega$, Peierls flux $\pi/2$};
+\node[blk, draw=wekkGreen, below=0.60cm of rings] (taper) {\textbf{Kovacic--SUSY Tapers (Q1/Q8)}\\$|R|^2 = -109.57\,\mathrm{dB}$ nominal\\$-57\,\mathrm{dB}$ MC med (kills Fabry--P\'erot)};
+\node[blk, draw=wekkTeal, below=0.60cm of eom] (mux) {\textbf{SUSY $\mathrm{TE}_0/\mathrm{TE}_1$ MUX (Q8)}\\$97.19\%$ $\mathrm{TE}_1$ drop, $-30.3\,\mathrm{dB}$ xtalk\\Mode dim $k_m$ + 6D Pol/Vernier};
+\node[blk, draw=wekkPurple, text width=7.45cm, below=0.60cm of {$(taper.south)!0.5!(mux.south)$}] (port) {\textbf{YIG Chern Port Isolators (Q8 $|c_1|=1$) + $\pm 1\,\mathrm{mK}$ TEC + FPGA RFSoC}\\$87.20\,\mathrm{dB}$ port isolation; locks $25\,\mathrm{GHz}$ FSR; programs $SU(d)$ waveforms (BOM: $\$56{,}000.00$)};
+
+% Left Column: Physical Extra-Spacetime No-Go Fence
+\node[blk, draw=wekkRed, text width=3.15cm, left=1.55cm of rings] (ehr) {\textbf{Ehrenfest $D_{\mathrm{st}} > 4$ No-Go}\\$V_{\mathrm{eff}}''(r_0) < 0$ for $D_{\mathrm{sp}}\ge 5$\\$D_{\mathrm{sp}}\ge 4$ atomic collapse};
+\node[blk, draw=wekkRed, text width=3.15cm] (wekk) at (ehr |- taper) {\textbf{WEKK NO-PEAK \& $C^0$ Wall}\\Theorem~F4 bulk ejection\\M1-I/II Regime~III ($p=1/9$)};
+\node[blk, draw=wekkRed, text width=3.15cm] (kk) at (ehr |- port) {\textbf{H1-I / Q3 KK Barriers}\\$R_{\mathrm{KK}}\le 58\,\mu\mathrm{m}$ ($3.4\,\mathrm{meV}$)\\$11\mathrm{D}\;M^{3,2}$: $8.4\times 10^{-35}\,\mathrm{m}$};
+
+% Right Column: 4D-6D Synthetic Outputs
+\node[blk, draw=wekkBlue, text width=3.15cm, right=1.55cm of eom] (chern) {\textbf{4D Dirac Bloch $H(\mathbf{k})$}\\$C_2 = +1.00000136$ ($N_k=20$)\\$3\mathrm{D}$ Weyl boundary cones};
+\node[blk, draw=wekkBlue, text width=3.15cm] (iso) at (chern |- mux) {\textbf{Non-Reciprocal Routing}\\$300$-MC: $54.49\,\mathrm{dB}$ med ISO\\$100.0\% > 40\,\mathrm{dB}$ ($0.23\,\mathrm{dB}$ IL)};
+\node[blk, draw=wekkTeal, text width=3.15cm] (qudit) at (chern |- port) {\textbf{6D Qudits \& WDM Switch}\\$d=8$: $99.94\%$, $d=16$: $99.97\%$\\$16{,}384$ modes ($6.4\,\mathrm{Tbps/fiber}$)};
+
+% Stage containers
+\node[stage, draw=wekkRed, fill=wekkBgRed, fill opacity=0.35, text opacity=1, fit=(ehr)(wekk)(kk), label={[text=wekkRed]above:\textbf{Spacetime No-Go Fence}}] {};
+\node[stage, draw=wekkGreen, fill=wekkBgGreen, fill opacity=0.30, text opacity=1, fit=(rings)(eom)(taper)(mux)(port), label={[text=wekkGreen]above:\textbf{SYS-23 Flat 2D $\mathrm{Si}_3\mathrm{N}_4$/TFLN Chip}}] {};
+\node[stage, draw=wekkBlue, fill=wekkBgBlue, fill opacity=0.35, text opacity=1, fit=(chern)(iso)(qudit), label={[text=wekkBlue]above:\textbf{4D--6D Synthetic Topology \& Qudits}}] {};
+
+% Redraw foreground nodes cleanly
+\node[blk, draw=wekkGreen] at (rings) {\textbf{8$\times$8 $\mathrm{Si}_3\mathrm{N}_4$ Ring Array}\\$500\,\mathrm{nm}$ LPCVD ($n=1.996$)\\Spatial dims $(k_x, k_y)$ on $2\mathrm{D}$ die};
+\node[blk, draw=wekkGold] at (eom) {\textbf{TFLN EOM Synthetic Gauge}\\$25\,\mathrm{GHz}$ RF phase comb\\Freq dim $k_\omega$, Peierls flux $\pi/2$};
+\node[blk, draw=wekkGreen] at (taper) {\textbf{Kovacic--SUSY Tapers (Q1/Q8)}\\$|R|^2 = -109.57\,\mathrm{dB}$ nominal\\$-57\,\mathrm{dB}$ MC med (kills Fabry--P\'erot)};
+\node[blk, draw=wekkTeal] at (mux) {\textbf{SUSY $\mathrm{TE}_0/\mathrm{TE}_1$ MUX (Q8)}\\$97.19\%$ $\mathrm{TE}_1$ drop, $-30.3\,\mathrm{dB}$ xtalk\\Mode dim $k_m$ + 6D Pol/Vernier};
+\node[blk, draw=wekkPurple, text width=7.45cm] at (port) {\textbf{YIG Chern Port Isolators (Q8 $|c_1|=1$) + $\pm 1\,\mathrm{mK}$ TEC + FPGA RFSoC}\\$87.20\,\mathrm{dB}$ port isolation; locks $25\,\mathrm{GHz}$ FSR; programs $SU(d)$ waveforms (BOM: $\$56{,}000.00$)};
+\node[blk, draw=wekkRed, text width=3.15cm] at (ehr) {\textbf{Ehrenfest $D_{\mathrm{st}} > 4$ No-Go}\\$V_{\mathrm{eff}}''(r_0) < 0$ for $D_{\mathrm{sp}}\ge 5$\\$D_{\mathrm{sp}}\ge 4$ atomic collapse};
+\node[blk, draw=wekkRed, text width=3.15cm] at (wekk) {\textbf{WEKK NO-PEAK \& $C^0$ Wall}\\Theorem~F4 bulk ejection\\M1-I/II Regime~III ($p=1/9$)};
+\node[blk, draw=wekkRed, text width=3.15cm] at (kk) {\textbf{H1-I / Q3 KK Barriers}\\$R_{\mathrm{KK}}\le 58\,\mu\mathrm{m}$ ($3.4\,\mathrm{meV}$)\\$11\mathrm{D}\;M^{3,2}$: $8.4\times 10^{-35}\,\mathrm{m}$};
+\node[blk, draw=wekkBlue, text width=3.15cm] at (chern) {\textbf{4D Dirac Bloch $H(\mathbf{k})$}\\$C_2 = +1.00000136$ ($N_k=20$)\\$3\mathrm{D}$ Weyl boundary cones};
+\node[blk, draw=wekkBlue, text width=3.15cm] at (iso) {\textbf{Non-Reciprocal Routing}\\$300$-MC: $54.49\,\mathrm{dB}$ med ISO\\$100.0\% > 40\,\mathrm{dB}$ ($0.23\,\mathrm{dB}$ IL)};
+\node[blk, draw=wekkTeal, text width=3.15cm] at (qudit) {\textbf{6D Qudits \& WDM Switch}\\$d=8$: $99.94\%$, $d=16$: $99.97\%$\\$16{,}384$ modes ($6.4\,\mathrm{Tbps/fiber}$)};
+
+% Orthogonal routing arrows
+\draw[arr, wekkBlue] (wekk.east) -- node[above, fill=white, inner sep=1.2pt, font=\scriptsize]{\textbf{Fence}} (taper.west);
+\draw[arr, wekkGold] (rings.east) -- (eom.west);
+\draw[arr, wekkGreen] (rings.south) -- (taper.north);
+\draw[arr, wekkTeal] (eom.south) -- (mux.north);
+\draw[arr, wekkBlue] (eom.east) -- node[above, fill=white, inner sep=1.2pt, font=\scriptsize]{\textbf{$H(\mathbf{k})$}} (chern.west);
+\draw[arr, wekkBlue] (mux.east) -- node[above, fill=white, inner sep=1.2pt, font=\scriptsize]{\textbf{Edge}} (iso.west);
+\draw[arr, wekkTeal] (port.east) -- node[above, fill=white, inner sep=1.2pt, font=\scriptsize]{\textbf{$SU(d)$}} (qudit.west);
+\end{tikzpicture}}
+\caption{Native vector schematic of \texttt{SYS-23}: physical $5\mathrm{D}$--$11\mathrm{D}$ spacetime hopping is blocked by Theorem~\ref{thm:ehrenfest} and \texttt{WEKK--SUK} obstructions (left), while synthetic $4\mathrm{D}$--$6\mathrm{D}$ photonic topology runs on a flat $2\mathrm{D}$ $\mathrm{Si}_3\mathrm{N}_4$/TFLN chip (center) delivering quantized $C_2=\pm 1$, $>45\,\mathrm{dB}$ worst-case non-reciprocal routing, and $>99.9\%$ qudit switching (right).}
+\label{fig:tikz-sys23}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_sys23_architecture.png}
+  \caption{\textbf{\texttt{SYS-23} Architecture Schematic (Dynamically Populated).} Live metrics pulled directly from \texttt{results.json} and \texttt{sys23\_bom.csv}, integrating Q1/Q8 Kovacic--SUSY tapers, Q8 $\mathrm{TE}_1$ mode-MUX, Q4/Q8 YIG isolators, and $25\,\mathrm{GHz}$ TFLN EOM synthetic gauge modulation.}
+  \label{fig:sys23-arch}
+\end{figure}
+
+Figures~\ref{fig:tikz-sys23} and~\ref{fig:sys23-arch} present the monolithic \texttt{SYS-23} chip architecture. On a planar $500\,\mathrm{nm}$ LPCVD $\mathrm{Si}_3\mathrm{N}_4$ ($n_{\mathrm{core}} = 1.996$, $n_{\mathrm{clad}} = 1.444$) and $600\,\mathrm{nm}$ x-cut thin-film lithium niobate (TFLN) waveguide platform~\cite{Hu2022TFLNComb}, photons occupy four synthetic lattice coordinates mapped onto reciprocal momentum $\mathbf{k} = (k_x, k_y, k_\omega, k_m) \in [-\pi,\pi]^4$:
+\begin{equation}
+  H(\mathbf{k}) = \sum_{\mu=1}^5 d_\mu(\mathbf{k})\,\Gamma_\mu, \qquad
+  d_{1..4}(\mathbf{k}) = J_0 \sin k_\mu, \qquad
+  d_5(\mathbf{k}) = M_0 + J_0 \sum_{\mu=1}^4 \cos k_\mu,
+  \label{eq:dirac4d}
+\end{equation}
+where the five Euclidean $4\times 4$ Dirac matrices $\Gamma_1 = \sigma_x \otimes \sigma_z$, $\Gamma_2 = \sigma_y \otimes \sigma_z$, $\Gamma_3 = I_2 \otimes \sigma_x$, $\Gamma_4 = I_2 \otimes \sigma_y$, and $\Gamma_5 = \sigma_z \otimes \sigma_z$ satisfy $\{\Gamma_\mu, \Gamma_\nu\} = 2\delta_{\mu\nu}I_4$ and $\Gamma_1\Gamma_2\Gamma_3\Gamma_4\Gamma_5 = -I_4$ (verified to \texttt{0} residual in \texttt{SymPy}). Here $(k_x, k_y)$ arise from the $8\times 8$ spatial ring-resonator lattice, $k_\omega$ is conjugate to the $16$-line $25\,\mathrm{GHz}$ FSR frequency comb coupled via traveling-wave TFLN electro-optic phase modulation (EOM), and $k_m$ indexes the Q8 SUSY $\mathrm{TE}_0/\mathrm{TE}_1$ waveguide mode ladder.
+
+Because $H(\mathbf{k})^2 = \|\mathbf{d}(\mathbf{k})\|^2 I_4$, the occupied $2$-band subspace projector $P(\mathbf{k}) = \frac{1}{2}(I_4 - H(\mathbf{k})/\|\mathbf{d}(\mathbf{k})\|)$ carries non-Abelian $SU(2)$ Berry curvature $\mathcal{F}_{ij} = i P[\partial_i P, \partial_j P]P$ and second Chern invariant
+\begin{equation}
+  C_2 = \frac{1}{8\pi^2} \int_{\mathrm{BZ}^4} \Tr(\mathcal{F} \wedge \mathcal{F})
+  = -\frac{1}{8\pi^2} \int_{\mathrm{BZ}^4} \varepsilon^{ijkl} \Tr\!\left(P\,\partial_i P\,\partial_j P\,\partial_k P\,\partial_l P\right) d^4 k.
+  \label{eq:c2}
+\end{equation}
+Exact hyperspherical integration over $S^4$ and north-pole projector evaluation in \texttt{SymPy} confirm the exact winding factor $+3$ (\texttt{0} residual). Direct $4\times 4$ matrix diagonalization (\texttt{np.linalg.eigh}) and periodic spectral quadrature across $\mathrm{BZ}^4$ (Table~\ref{tab:chern-conv} and Figure~\ref{fig:chern4d}) yield $C_2(M_0=+3.0) = +1.00000136$ at $N_k=20$ (error $1.36\times 10^{-6} \ll 10^{-4}$), converging to $9.16\times 10^{-8}$ at $N_k=24$, and resolve all topological plateaus $C_2 \in \{0, \pm 1, \mp 3\}$ alongside the protected $3\mathrm{D}$ boundary Weyl cone crossing $E=0$ inside the bulk gap $\Delta = 2.0\,J_0$~\cite{Zilberberg2018FourDPump,Lohse2018FourDQHE}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_4d_second_chern_and_bandstructure.png}
+  \caption{\textbf{4D Dirac Second Chern Verification and 3D Boundary Surface States.} (a) Phase diagram $C_2(M_0)$ across $M_0 \in [-5, 5]$ matching exact plateaus $\{0, \pm 1, \mp 3\}$ and bulk bandgap $\Delta/J_0$. (b) Spectral $\mathrm{BZ}^4$ convergence showing $|C_2^{\mathrm{num}} - C_2^{\mathrm{exact}}| = 1.36\times 10^{-6} < 10^{-4}$ at $N_k=20$ ($9.16\times 10^{-8}$ at $N_k=24$). (c) Open-$y$ slab dispersion ($N_y=12$, $k_m=\pi$) revealing the gapless $3\mathrm{D}$ boundary Weyl crossing at $E=0$.}
+  \label{fig:chern4d}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Grid convergence of the numerical 2nd Chern number $C_2$ computed directly from $4\times 4$ eigenvectors of Eq.~\eqref{eq:dirac4d} at $M_0 = \pm 3.0$ ($\Delta_{\mathrm{gap}} = 2.000\,J_0$).}
+\label{tab:chern-conv}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N_k$ & $\mathrm{BZ}^4$ Grid Points & $C_2(M_0=+3)$ & $C_2(M_0=-3)$ & $|C_2(+3) - 1|$ & $|C_2(-3) + 1|$ \\
+\midrule
+$8$  & $4{,}096$   & $+0.99828643$ & $-0.99828643$ & $1.71\times 10^{-3}$ & $1.71\times 10^{-3}$ \\
+$12$ & $20{,}736$  & $+1.00018874$ & $-1.00018874$ & $1.89\times 10^{-4}$ & $1.89\times 10^{-4}$ \\
+$16$ & $65{,}536$  & $+1.00001874$ & $-1.00001874$ & $1.87\times 10^{-5}$ & $1.87\times 10^{-5}$ \\
+$20$ & $160{,}000$ & $+1.00000136$ & $-1.00000136$ & $1.36\times 10^{-6}$ & $1.36\times 10^{-6}$ \\
+$24$ & $331{,}776$ & $+1.00000009$ & $-1.00000009$ & $9.16\times 10^{-8}$ & $9.16\times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Non-Reciprocal Routing, High-Dim Qudits, and 6D Extension}
+\label{sec:routing}
+%======================================================================
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_synthetic_routing_and_bom.png}
+  \caption{\textbf{Synthetic Boundary Routing, 300-Run Disorder MC, Qudit Switching, and Itemized BOM.} (a) Non-reciprocal frequency-space isolation versus detuning $\delta/J$. (b) $300$-run fabrication disorder Monte Carlo: Kovacic--SUSY achieves $54.49\,\mathrm{dB}$ median ($45.94\,\mathrm{dB}$ min, $100.0\% > 40\,\mathrm{dB}$) vs.\ $21.40\,\mathrm{dB}$ ($0.0\% > 40\,\mathrm{dB}$) for abrupt tapers. (c) $d=8$ and $d=16$ $SU(d)$ QFT switching fidelity across $300$ MC dies. (d) Itemized \texttt{SYS-23} prototype BOM breakdown ($\$56{,}000.00$ total).}
+  \label{fig:routing}
+\end{figure}
+
+To quantify foundry robustness, we simulate a $12\times 12\times 2 = 288$-site open-boundary synthetic $(x, \omega, m)$ QWZ chiral router ($M_{\mathrm{eff}} = 1.0\,J$, $\gamma_0 = 0.002\,J$, critical port coupling $\Gamma_{\mathrm{port}} = 4.0\,J$ matched to the chiral edge spinor at each boundary) cascaded with heterogeneous $\mathrm{Si}_3\mathrm{N}_4$-to-TFLN port tapers (\texttt{seed=20261223}, $300$ MC dies with Q8's $\pm 15\,\mathrm{nm}$ width bias, $3.0\,\mathrm{nm}$ RMS roughness, $\sigma_{\delta\omega}=0.05\,J$ detuning, $1.0^\circ$ EOM phase jitter, and $2.5\%$ coupling disorder; Figure~\ref{fig:routing} and Table~\ref{tab:mc-perf}):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Non-Reciprocal Isolation ($>40\,\mathrm{dB}$ Spec):} Nominally, Kovacic--SUSY tapers ($-109.57\,\mathrm{dB}$) achieve $78.75\,\mathrm{dB}$ isolation ($0.226\,\mathrm{dB}$ insertion loss). Across $300$ disordered dies, \texttt{SYS-23} preserves \textbf{$54.49\,\mathrm{dB}$ median} and \textbf{$45.94\,\mathrm{dB}$ minimum} isolation (\textbf{$100.0\%$} passing $>40\,\mathrm{dB}$), whereas abrupt tapers ($-21.39\,\mathrm{dB}$) couple forward edge power into backward bus channels and collapse to \textbf{$21.40\,\mathrm{dB}$ median} (\textbf{$0.0\% > 40\,\mathrm{dB}$}).
+  \item \textbf{High-Dimensional Qudit Switching ($d=8$--$16$):} Programming multi-tone RF EOM harmonics to synthesize $SU(d)$ quantum Fourier transforms ($\mathrm{QFT}_d$) across frequency-mode bins yields \textbf{$99.94\%$ ($d=8$)} and \textbf{$99.97\%$ ($d=16$)} mean process fidelity under $300$-run disorder, outperforming both trivial $C_2=0$ meshes ($97.65\%$ / $97.57\%$) and abrupt-taper dies ($97.48\%$ / $98.07\%$, worst-case $85.99\%$).
+  \item \textbf{Flat-Chip $6\mathrm{D}$ Extension:} Adding orthogonal polarization ($\mathrm{TE}/\mathrm{TM}$, $2\times$) and Vernier sub-comb sidebands ($4\times$) expands the $2{,}048$-state $4\mathrm{D}$ chip ($8\times 8\times 16\times 2$) to \textbf{$16{,}384$ addressable $6\mathrm{D}$ photonic modes}, supporting up to $d=64$ qudits and $6.4\,\mathrm{Tbps/fiber}$ ($50\,\mathrm{GBaud}$ PAM4 across $64$ spectral-mode-polarization channels).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{300-run fabrication-disorder Monte Carlo comparison (\texttt{seed=20261223}) between \texttt{SYS-23} Kovacic--SUSY, trivial $C_2=0$, and abrupt-taper baselines.}
+\label{tab:mc-perf}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & Nom.\ ISO & MC Med.\ ISO & MC Min ISO & Pass $>40\,\mathrm{dB}$ & Qudit $F_{d=8}/F_{d=16}$ \\
+ & [dB] & [dB] & [dB] & [\%] & [\%] \\
+\midrule
+\textbf{SYS-23 Kovacic--SUSY ($C_2=\pm 1$)} & $78.75$ & $\mathbf{54.49}$ & $\mathbf{45.94}$ & $\mathbf{100.0\%}$ & $\mathbf{99.94\%}$ / $\mathbf{99.97\%}$ \\
+Trivial Lattice ($C_2 = 0$) & --- & --- & --- & --- & $97.65\%$ / $97.57\%$ \\
+Abrupt Taper ($-21.39\,\mathrm{dB}$) & $21.39$ & $21.40$ & $19.48$ & $0.0\%$ & $97.48\%$ / $98.07\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Itemized System Bill of Materials (BOM) and TRL Assessment}
+\label{sec:bom}
+%======================================================================
+
+Table~\ref{tab:bom} reproduces the exact itemized prototype BOM from \texttt{sys23\_bom.csv}, totaling \textbf{$\$56{,}000.00$} across eight subsystems spanning TRL~$3$--$9$ (mean TRL~$6.5$), with an estimated $1\mathrm{k}$-unit volume price of \textbf{$\$13{,}440.00$} per node under standard silicon-photonic/TFLN multi-project-wafer scaling.
+
+\begin{table}[t]
+\centering
+\caption{Itemized \texttt{SYS-23} prototype Bill of Materials matching \texttt{sys23\_bom.csv} to the cent.}
+\label{tab:bom}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.7cm}rrr r}
+\toprule
+Part ID & Subsystem & Component & Vendor / Process & Qty & Unit [\$] & Ext [\$] & TRL \\
+\midrule
+\texttt{SYS23-01} & Photonic Chip & Monolithic $\mathrm{Si}_3\mathrm{N}_4$--TFLN 4D/6D PIC Die & Ligentec / HyperLight MPW & 1 & 16,500.00 & 16,500.00 & 4 \\
+\texttt{SYS23-02} & Optical Source & C-Band Low-RIN Comb Seed Laser & RIO / NKT Koheras OEM & 1 & 4,800.00 & 4,800.00 & 9 \\
+\texttt{SYS23-03} & RF Synth.\ Gauge & $25\,\mathrm{GHz}$ Multi-Tone RF EOM Driver & Analog Dev.\ / Keysight & 2 & 4,200.00 & 8,400.00 & 7 \\
+\texttt{SYS23-04} & Chern Isolation & YIG Photonic-Crystal Boundary Isolator & Custom YIG--$\mathrm{Si}_3\mathrm{N}_4$ (Q8) & 2 & 1,250.00 & 2,500.00 & 3 \\
+\texttt{SYS23-05} & Thermal Control & Dual-Stage TEC \& PID FSR Locker & Arroyo / Thorlabs OEM & 1 & 1,850.00 & 1,850.00 & 8 \\
+\texttt{SYS23-06} & Fiber Packaging & $16$-Ch PM SMF-28 Edge Fiber Array & OZ Optics / MPW Pack & 2 & 1,900.00 & 3,800.00 & 6 \\
+\texttt{SYS23-07} & Quantum Readout & $16$-Ch AWG Qudit Demux + Detector & Enablence / PhotonSpot & 1 & 14,500.00 & 14,500.00 & 7 \\
+\texttt{SYS23-08} & Control Elec. & FPGA RFSoC Phase-Waveform Controller & AMD-Xilinx Eval Carrier & 1 & 3,650.00 & 3,650.00 & 8 \\
+\midrule
+\multicolumn{6}{r}{\textbf{Total Prototype System BOM (\texttt{sys23\_bom.csv})}} & \textbf{\$56,000.00} & \textbf{6.5} \\
+\multicolumn{6}{r}{\textbf{Estimated $1\mathrm{k}$-Volume Production Cost ($\approx 0.24\times$ scaling)}} & \textbf{\$13,440.00} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Societal Impact, World-Shaping Applications, and Honest Scope Fences}
+\label{sec:societal}
+%======================================================================
+
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Ultra-Dense Optical Routing for Hyperscale AI and Telecom:} By unifying wavelength-division multiplexing ($16\times 25\,\mathrm{GHz}$ comb bins), SUSY spatial-mode multiplexing, and polarization on one monolithic $\mathrm{Si}_3\mathrm{N}_4$/TFLN die, \texttt{SYS-23} provides $6.4\,\mathrm{Tbps/fiber}$ non-reciprocal switching with $>45\,\mathrm{dB}$ worst-case isolation, eliminating bulky discrete optical circulators in data-center optical backplanes.
+  \item \textbf{Fault-Tolerant High-Dimensional Quantum Networks:} Encoding $d=8$--$16$ photonic qudits in frequency-mode bins increases per-photon capacity up to $4\,\mathrm{bits/photon}$ while Kovacic--SUSY tapers preserve $>99.9\%$ switching fidelity against foundry disorder, enabling noise-resilient metropolitan quantum key distribution and entanglement distribution.
+  \item \textbf{Tabletop $4\mathrm{D}$--$6\mathrm{D}$ Topological Physics Laboratories:} Rather than requiring national-facility ultracold atomic optical lattices~\cite{Lohse2018FourDQHE}, a $\$56\mathrm{k}$ room-temperature photonic node lets university laboratories probe second Chern numbers, $3\mathrm{D}$ Weyl boundary cones, and non-Abelian Berry curvature directly on a $2\mathrm{D}$ chip.
+  \item \textbf{Anti-Pseudoscience Public Protection \& Scope Fences:} Theorem~\ref{thm:ehrenfest} and \texttt{WEKK--SUK} bounds establish an auditable scientific fence against ``dimensional portal'' or macroscopic spacetime-hopping claims. Conversely, \texttt{SYS-23}'s synthetic $4\mathrm{D}$--$6\mathrm{D}$ coordinates exist strictly within the guided photonic Hilbert space and do not generate bulk higher-dimensional gravity or transmit matter outside $3+1$ spacetime.
+\end{enumerate}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

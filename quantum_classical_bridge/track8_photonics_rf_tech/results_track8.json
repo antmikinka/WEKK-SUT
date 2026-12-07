@@ -1,0 +1,611 @@
+{
+  "track": "track8_photonics_rf_tech",
+  "paper": "paper_q8_kovacic_susy_photonic_chern_rf",
+  "data_manifest_sha256": {
+    "verified_count": 9,
+    "all_ok": true,
+    "files": [
+      {
+        "file": "desi_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+        "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+        "ok": true
+      },
+      {
+        "file": "desi_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+        "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+        "ok": true
+      },
+      {
+        "file": "gw170817/low_spin_PhenomPNRT_posterior_samples.dat",
+        "sha256": "664e0142ca4ac242f7ef5745556e70b9144c2384446b5ddef48aea22b8ea6762",
+        "ok": true
+      },
+      {
+        "file": "nanograv15/bandwidths.npy",
+        "sha256": "6a5578208f2c6baf6204f5ef53679127795d9812611fbec62eded8768dfd98ea",
+        "ok": true
+      },
+      {
+        "file": "nanograv15/density.npy",
+        "sha256": "2845ec3c5af217a47451c31fea613cbb92cd017f1b71db180c9f51b4656f1eee",
+        "ok": true
+      },
+      {
+        "file": "nanograv15/freqs.npy",
+        "sha256": "1189fd8c985ffa30d977a309fe82ae08f2300dd893f981233058f5b70e933aaa",
+        "ok": true
+      },
+      {
+        "file": "nanograv15/log.txt",
+        "sha256": "578564a21a506030de256efecaf63d4a63f5a53483018263bef94df58c7ca8c8",
+        "ok": true
+      },
+      {
+        "file": "nanograv15/log10rhogrid.npy",
+        "sha256": "ac1710e28fe897360732f2c72d006ce11c0b5a1c700e924c86b1f1752bc93a48",
+        "ok": true
+      },
+      {
+        "file": "eotwash/Data.txt",
+        "sha256": "d2e1f40e1ccc786b0a9b0d55ac727513cbc36f4392e06c336d4a1e1b063f6514",
+        "ok": true
+      }
+    ]
+  },
+  "q1_q4_read_only_anchors": {
+    "q1_n0_SiO2": 1.444,
+    "q1_n_core_Si3N4": 1.996,
+    "q1_pt_nu2_bound_n_modes": [
+      1.480987679999881,
+      1.4533351736877
+    ],
+    "q1_ds4_cutoff_hz": 171.50000000000003,
+    "q4_f0_GHz": 10.0,
+    "q4_M_edge_modes": 3
+  },
+  "t81_si3n4_kovacic_susy_cad": {
+    "symbolic": {
+      "all_zero_residuals": true,
+      "residuals": {
+        "pt_Vminus_identity": "0",
+        "pt_Vplus_identity": "0",
+        "pt_shape_invariance_identity": "0",
+        "pt_R2_nu1_zero": "0",
+        "pt_R2_nu2_zero": "0",
+        "pt_R2_nu3_zero": "0",
+        "grin_refractive_map_identity": "0"
+      }
+    },
+    "platform": {
+      "core_material": "LPCVD Si3N4",
+      "cladding_material": "Thermal/PECVD SiO2",
+      "n_core": 1.996,
+      "n_clad": 1.444,
+      "slab_thickness_nm": 500.0,
+      "n_slab_TE0_1550": 1.7949666976301906,
+      "lambda0_nm": 1550.0,
+      "min_feature_nm": 283.63210797820216
+    },
+    "coupler_design": {
+      "nu_pt": 1,
+      "a_pt_um": 0.4,
+      "length_um": 8.0,
+      "n_slices": 400,
+      "n_eff_bg": 1.5,
+      "n_eff_peak": 1.7349993732483637,
+      "w_bg_um": 0.28363210797820215,
+      "w_peak_um": 1.3625107430389387,
+      "csv_blueprint": "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_si3n4_pt_coupler.csv"
+    },
+    "cband_performance_summary": {
+      "pt_nu1_max_R_dB": -76.41228084926881,
+      "pt_nu1_1550_R_dB": -109.56559780000275,
+      "linear_R_range_dB": [
+        -36.2551226290834,
+        -33.80467253939898
+      ],
+      "abrupt_R_range_dB": [
+        -22.233219887886687,
+        -20.548345529004877
+      ],
+      "max_unitarity_err": 7.105427357601002e-15
+    },
+    "monte_carlo_yield": {
+      "seed": 20260801,
+      "N_mc": 300,
+      "width_bias_range_nm": [
+        -15.0,
+        15.0
+      ],
+      "sidewall_roughness_rms_nm": 3.0,
+      "roughness_corr_length_nm": 50.0,
+      "yield_1550_below_minus40dB_pct": 100.0,
+      "yield_full_cband_below_minus40dB_pct": 100.0,
+      "median_R_1550_dB": -52.06422384532003,
+      "p95_R_1550_dB": -44.97990259432399,
+      "worst_R_1550_dB": -42.68231493306387,
+      "worst_R_cband_dB": -41.43684320939474,
+      "max_IL_1550_dB": 0.00023418794050557458,
+      "roughness_sensitivity_sweep": [
+        {
+          "sigma_rough_nm": 1.0,
+          "yield_minus40dB_pct": 100.0,
+          "median_R_dB": -60.67774000197632,
+          "p95_R_dB": -54.261659727427514
+        },
+        {
+          "sigma_rough_nm": 2.0,
+          "yield_minus40dB_pct": 100.0,
+          "median_R_dB": -55.74703671136021,
+          "p95_R_dB": -48.04191744835454
+        },
+        {
+          "sigma_rough_nm": 3.0,
+          "yield_minus40dB_pct": 100.0,
+          "median_R_dB": -51.11709851273909,
+          "p95_R_dB": -44.78547412191121
+        },
+        {
+          "sigma_rough_nm": 4.0,
+          "yield_minus40dB_pct": 99.16666666666667,
+          "median_R_dB": -48.77479175723188,
+          "p95_R_dB": -42.9792569032753
+        },
+        {
+          "sigma_rough_nm": 5.0,
+          "yield_minus40dB_pct": 95.83333333333334,
+          "median_R_dB": -46.7164772281442,
+          "p95_R_dB": -40.06200767809093
+        },
+        {
+          "sigma_rough_nm": 6.0,
+          "yield_minus40dB_pct": 87.5,
+          "median_R_dB": -45.196185578502856,
+          "p95_R_dB": -39.02539139776387
+        },
+        {
+          "sigma_rough_nm": 8.0,
+          "yield_minus40dB_pct": 72.5,
+          "median_R_dB": -42.73237356663941,
+          "p95_R_dB": -36.94104726047395
+        }
+      ]
+    },
+    "susy_mode_multiplexer": {
+      "grin_wb_um": 1.5,
+      "d_sep_um": 6.0,
+      "L_c_um": 333.0,
+      "idx_lc": 333,
+      "bus_bound_E_um_inv2": [
+        -1.7779638819750079,
+        -0.44480520131851076
+      ],
+      "te1_drop_eff_1550": 0.9718632727244029,
+      "te0_crosstalk_1550_dB": -30.259213964063242,
+      "te0_bar_1550": 0.9988835441087383,
+      "bpm_norm_te0": 0.9999999976719754,
+      "bpm_norm_te1": 0.9999994440042734,
+      "cband_mux_sweep": [
+        {
+          "lambda_nm": 1530.0,
+          "te1_drop_efficiency": 0.9715502474343423,
+          "te1_insertion_loss_dB": 0.12534733284326208,
+          "te0_crosstalk_dB": -30.136939222903877,
+          "te0_bar_retention": 0.998854919999356
+        },
+        {
+          "lambda_nm": 1532.5,
+          "te1_drop_efficiency": 0.9716238316717809,
+          "te1_insertion_loss_dB": 0.1250184150315894,
+          "te0_crosstalk_dB": -30.144295653395883,
+          "te0_bar_retention": 0.998856755740303
+        },
+        {
+          "lambda_nm": 1535.0,
+          "te1_drop_efficiency": 0.9716862894093073,
+          "te1_insertion_loss_dB": 0.12473925165488503,
+          "te0_crosstalk_dB": -30.154076497711763,
+          "te0_bar_retention": 0.9988591164402659
+        },
+        {
+          "lambda_nm": 1537.5,
+          "te1_drop_efficiency": 0.9717389364650467,
+          "te1_insertion_loss_dB": 0.1245039523956468,
+          "te0_crosstalk_dB": -30.16624267965239,
+          "te0_bar_retention": 0.9988620621465295
+        },
+        {
+          "lambda_nm": 1540.0,
+          "te1_drop_efficiency": 0.9717822794078422,
+          "te1_insertion_loss_dB": 0.12431024624276382,
+          "te0_crosstalk_dB": -30.181875574506098,
+          "te0_bar_retention": 0.9988657943829159
+        },
+        {
+          "lambda_nm": 1542.5,
+          "te1_drop_efficiency": 0.9718164940229355,
+          "te1_insertion_loss_dB": 0.12415734206583084,
+          "te0_crosstalk_dB": -30.201351494793748,
+          "te0_bar_retention": 0.9988703018340161
+        },
+        {
+          "lambda_nm": 1545.0,
+          "te1_drop_efficiency": 0.9718412639521239,
+          "te1_insertion_loss_dB": 0.12404664929062274,
+          "te0_crosstalk_dB": -30.22272776570315,
+          "te0_bar_retention": 0.9988751749146261
+        },
+        {
+          "lambda_nm": 1547.4999999999998,
+          "te1_drop_efficiency": 0.9718567490552376,
+          "te1_insertion_loss_dB": 0.1239774503225824,
+          "te0_crosstalk_dB": -30.242724202767647,
+          "te0_bar_retention": 0.9988797400022745
+        },
+        {
+          "lambda_nm": 1550.0,
+          "te1_drop_efficiency": 0.9718632727244029,
+          "te1_insertion_loss_dB": 0.12394829804253667,
+          "te0_crosstalk_dB": -30.259213964063242,
+          "te0_bar_retention": 0.9988835441087383
+        },
+        {
+          "lambda_nm": 1552.5,
+          "te1_drop_efficiency": 0.9718599431198818,
+          "te1_insertion_loss_dB": 0.12396317700121398,
+          "te0_crosstalk_dB": -30.27202568702085,
+          "te0_bar_retention": 0.9988864975208517
+        },
+        {
+          "lambda_nm": 1555.0,
+          "te1_drop_efficiency": 0.9718454909832145,
+          "te1_insertion_loss_dB": 0.12402775965963853,
+          "te0_crosstalk_dB": -30.281503019522994,
+          "te0_bar_retention": 0.9988886869335979
+        },
+        {
+          "lambda_nm": 1557.4999999999998,
+          "te1_drop_efficiency": 0.9718193622976411,
+          "te1_insertion_loss_dB": 0.12414452406936109,
+          "te0_crosstalk_dB": -30.289660983999937,
+          "te0_bar_retention": 0.9988905657795929
+        },
+        {
+          "lambda_nm": 1560.0,
+          "te1_drop_efficiency": 0.9717815482361514,
+          "te1_insertion_loss_dB": 0.12431351388775853,
+          "te0_crosstalk_dB": -30.29925911231083,
+          "te0_bar_retention": 0.9988927949281955
+        },
+        {
+          "lambda_nm": 1562.5,
+          "te1_drop_efficiency": 0.9717334795887348,
+          "te1_insertion_loss_dB": 0.12452834061182243,
+          "te0_crosstalk_dB": -30.3110294288755,
+          "te0_bar_retention": 0.998895506566538
+        },
+        {
+          "lambda_nm": 1565.0,
+          "te1_drop_efficiency": 0.9716767632139549,
+          "te1_insertion_loss_dB": 0.12478182912459194,
+          "te0_crosstalk_dB": -30.32350319799842,
+          "te0_bar_retention": 0.9988983478196812
+        }
+      ],
+      "si3n4_strip_mux_partner": {
+        "h_slab_nm": 500.0,
+        "w_bus_um": 1.2,
+        "n_eff_TE0_bus": 1.7217711402288753,
+        "n_eff_TE1_bus": 1.5323038279385577,
+        "w_partner_um": 0.37099248064569146,
+        "phase_matched_TE0_partner": 1.5323038279385577,
+        "delta_n_eff_mismatch_TE0": 0.18946731229031766
+      }
+    },
+    "bom_and_trl": {
+      "TRL": 5,
+      "trl_justification": "Si3N4 MPW passive photonic foundry processes (AIM/LioniX) are TRL 8-9; the Kovacic-SUSY PT coupler + mode-MUX layout is ready for MPW GDSII tape-out (TRL 5 component validation in relevant environment).",
+      "mpw_tapeout_bom": [
+        {
+          "item": "Multi-Project Wafer (MPW) 500 nm Si3N4/SiO2 4x4 mm die share (LioniX/AIM/IMEC)",
+          "est_cost_usd": 3500
+        },
+        {
+          "item": "Edge-coupled PM fiber array / lensed-fiber fixture (C-band)",
+          "est_cost_usd": 1200
+        },
+        {
+          "item": "C-band tunable laser + optical power meter / OVA return-loss test (lab shared)",
+          "est_cost_usd": 0
+        }
+      ],
+      "est_prototype_cost_usd": 4700
+    },
+    "honest_scope_fences": [
+      "1D EIM + TMM models the fundamental TE0 forward/backward scattering accurately for single-mode width profiles; full 3D FDTD is required at sharp abrupt junctions to capture out-of-plane radiation loss.",
+      "GRIN sech^2 BPM mode-multiplexing maps to physical Si3N4 strips via modal effective-index matching (n_TE1(bus) = n_TE0(partner)); sidewall roughness below ~4.5 nm RMS is required to preserve >90% yield at |R|^2 < -40 dB.",
+      "This is classical telecom linear integrated optics; it does not probe 5D bulk quantum gravity."
+    ]
+  },
+  "t82_yig_chern_isolator": {
+    "symbolic": {
+      "all_zero_residuals": true,
+      "residuals": {
+        "polder_voigt_mu_eff_identity": "0",
+        "polder_lossless_hermitian": "Matrix([[0, 0], [0, 0]])",
+        "polder_determinant_identity": "0",
+        "unbiased_reciprocity_identity": "Matrix([[0, 0], [0, 0]])",
+        "hofstadter_plaquette_flux_identity": "0"
+      }
+    },
+    "hardware_dimensions": {
+      "carrier_frequency_GHz": 10.0,
+      "wavelength_free_space_mm": 29.9792458,
+      "lattice_constant_a_mm": 12.0,
+      "yig_rod_radius_mm": 1.65,
+      "yig_rod_height_mm": 5.0,
+      "parallel_plate_gap_mm": 5.0,
+      "grid_size_Lx_Ly": [
+        20,
+        18
+      ],
+      "active_footprint_mm": [
+        240.0,
+        216.0,
+        5.0
+      ],
+      "port_interface": "WR-90 X-band / 50-Ohm SMA probe coupled to top edge (4 lattice sites)",
+      "absorber": "Eccosorb MF-117 / CR-117 bottom-edge strip (rows y=0,1)"
+    },
+    "yig_material_and_polder_tensor": {
+      "eps_r": 15.0,
+      "tan_delta_300K": 0.0002,
+      "tan_delta_4K": 5e-05,
+      "four_pi_Ms_G": 1780.0,
+      "bias_H0_Oe": 1850.0,
+      "f_GHz": 10.0,
+      "f_M_GHz": 4.982663220000001,
+      "f_H_GHz": 5.1786106499999995,
+      "mu_r": 0.6474095306172776,
+      "kappa_r": -0.6808591979833865,
+      "gyrotropy_ratio_abs": 1.0516669368988374,
+      "mu_eff_voigt": -0.0686275765853096
+    },
+    "chern_bands_summary": {
+      "c1_1": {
+        "fhs_topology": {
+          "M": 1,
+          "q_lat": 7,
+          "c1_fhs_signed": -1,
+          "c1_fhs_abs": 1,
+          "c1_fhs_raw": -1.0000000000000004,
+          "e_mid_GHz_offset": -2.132564668912321,
+          "bandgap_GHz": 1.1707548046549479
+        },
+        "clean_10GHz": {
+          "S21_dB": -0.7252990413189504,
+          "S12_dB": -87.92328226143597,
+          "isolation_dB": 87.19798322011702,
+          "T21_channel_sum": 0.846194300562873
+        },
+        "defect_10GHz": {
+          "S21_dB": -0.7641735357317968,
+          "S12_dB": -87.93355262563195,
+          "isolation_dB": 87.16937908990015,
+          "T21_channel_sum": 0.8386536595900826
+        }
+      },
+      "c1_2": {
+        "fhs_topology": {
+          "M": 2,
+          "q_lat": 9,
+          "c1_fhs_signed": -2,
+          "c1_fhs_abs": 2,
+          "c1_fhs_raw": -2.0000000000000018,
+          "e_mid_GHz_offset": -1.4788935854215488,
+          "bandgap_GHz": 0.77088904065027
+        },
+        "clean_10GHz": {
+          "S21_dB": -1.163527046417894,
+          "S12_dB": -46.894424995558246,
+          "isolation_dB": 45.73089794914035,
+          "T21_channel_sum": 1.4321021344382714
+        },
+        "defect_10GHz": {
+          "S21_dB": -1.3777016916162288,
+          "S12_dB": -46.82349043698109,
+          "isolation_dB": 45.44578874536486,
+          "T21_channel_sum": 1.4177472232168928
+        }
+      },
+      "c1_3": {
+        "fhs_topology": {
+          "M": 3,
+          "q_lat": 11,
+          "c1_fhs_signed": -3,
+          "c1_fhs_abs": 3,
+          "c1_fhs_raw": -2.9999999999999982,
+          "e_mid_GHz_offset": -1.1156779020813135,
+          "bandgap_GHz": 0.5597679492395644
+        },
+        "clean_10GHz": {
+          "S21_dB": -1.2598459654496024,
+          "S12_dB": -29.48023974977143,
+          "isolation_dB": 28.22039378432183,
+          "T21_channel_sum": 1.5504601661658377
+        },
+        "defect_10GHz": {
+          "S21_dB": -1.6095152973826146,
+          "S12_dB": -29.54439993743195,
+          "isolation_dB": 27.934884640049336,
+          "T21_channel_sum": 1.3433944324003415
+        }
+      }
+    },
+    "trivial_baseline_10GHz": {
+      "clean_S21_dB": -19.699721817752792,
+      "clean_S12_dB": -19.69972181775281,
+      "clean_isolation_dB": 1.7763568394002505e-14,
+      "defect_S21_dB": -18.778269046677853,
+      "defect_isolation_dB": 1.7763568394002505e-14
+    },
+    "disorder_monte_carlo_10GHz": {
+      "seed": 20260802,
+      "N_mc": 30,
+      "rod_detuning_MHz": 120.0,
+      "n_missing_boundary_rods": 3,
+      "c1_1_S21_mean_dB": -0.7564324832318781,
+      "c1_1_S21_min_dB": -0.8697384205831199,
+      "c1_1_ISO_mean_dB": 86.81157097469541,
+      "c1_1_ISO_min_dB": 85.18922492684169,
+      "c1_2_S21_mean_dB": -1.2714817832998453,
+      "c1_2_ISO_mean_dB": 45.36888082161102,
+      "trivial_S21_mean_dB": -18.20667434048779,
+      "trivial_S21_min_dB": -21.997670619659473,
+      "trivial_ISO_mean_dB": 3.730349362740526e-15
+    },
+    "bom_and_trl": {
+      "TRL": 4,
+      "trl_summary": "TRL 4 for single-channel (c1=1) room-temp/4K YIG photonic-crystal isolator breadboard; TRL 3 for multi-channel (c1=2,3) multiplexed cryo-qubit readout.",
+      "bom": [
+        {
+          "item": "Single-crystal YIG ferrite rods (d=3.3 mm, h=5.0 mm, qty 360, bulk batch)",
+          "est_cost_usd": 420
+        },
+        {
+          "item": "CNC-machined OFHC copper / 6061-Al parallel-plate housing + WR-90/SMA launchers",
+          "est_cost_usd": 240
+        },
+        {
+          "item": "N52 NdFeB Halbach / soft-iron yoke magnet assembly (0.185 T uniform gap)",
+          "est_cost_usd": 110
+        },
+        {
+          "item": "Eccosorb CR-117 epoxy absorber strip (bottom-edge termination)",
+          "est_cost_usd": 45
+        }
+      ],
+      "est_prototype_cost_usd": 815
+    },
+    "honest_scope_fences": [
+      "Cryogenic stage placement: pure YIG exhibits a rare-earth impurity damping peak near 30-50 K and requires permanent-magnet thermalization; practical cryo-qubit readout places YIG isolators at the 4 K stage (not 10 mK mixing chamber unless using low-loss epitaxial/doped YIG or JJ parametric isolators).",
+      "Footprint trade-off: a 20x18 PhC lattice (240x216 mm) is bulky compared to a 15 mm commercial 4 K ferrite junction circulator; the architectural advantage here is multi-channel (c1=2,3) defect-immune routing rather than miniaturization.",
+      "NEGF tight-binding models the topological Wannier/resonator bands calibrated to 10 GHz YIG rod coupling; full 3D HFSS/COMSOL eigenmode tuning of rod diameter is needed before CNC machining."
+    ]
+  },
+  "t83_webster_horn_experiment": {
+    "symbolic": {
+      "all_zero_residuals": true,
+      "residuals": {
+        "webster_liouville_identity": "0",
+        "exp_horn_constant_potential": "0",
+        "ds4_sinh_horn_potential": "0",
+        "ads4_cosine_ell1_eigenmode": "0",
+        "ads4_cosine_ell2_eigenmode": "0"
+      }
+    },
+    "q1_acoustic_parameters": {
+      "c_air_m_s": 343.0,
+      "rho_air_kg_m3": 1.204,
+      "L_scale_m": 0.5,
+      "alpha_m_inv": 6.283185307179586,
+      "f_scale_Hz": 343.00000000000006,
+      "ds4_garriga_sasaki_cutoff_Hz": 171.50000000000003,
+      "ds4_higuchi_Hz": 161.6917506313239
+    },
+    "cad_geometry": {
+      "ds4_horn_length_m": 0.44,
+      "ds4_x0_offset_m": 0.06,
+      "ds4_R_throat_mm": 14.0,
+      "ds4_R_mouth_mm": 76.57911415552532,
+      "ds4_mouth_diameter_mm": 153.15822831105064,
+      "fits_220mm_printer_bed": true,
+      "wall_thickness_mm": 2.4,
+      "pla_mass_g": 342.2083103907934,
+      "ads4_cavity_length_m": 0.484,
+      "ads4_R_max_mm": 40.0,
+      "csv_blueprint": "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_webster_horn_profile.csv"
+    },
+    "simulated_transfer_summary": {
+      "ds4_passband_mean_S21_dB_above_260Hz": -1.5977120256954864,
+      "ds4_cutoff_171_5Hz_S21_dB": -19.607680954539287,
+      "ds4_stopband_80Hz_S21_dB": -29.990531757664446,
+      "ds4_stopband_rejection_80Hz_vs_passband_dB": 28.39281973196896,
+      "ds4_at_350Hz_S21_dB": -2.819198728994974,
+      "straight_tube_350Hz_S21_dB": -18.15922372363792,
+      "ads4_resonances": [
+        {
+          "ell": 1,
+          "freq_theory_Hz": 485.0752518939717,
+          "freq_sim_peak_Hz": 484.60905349794234,
+          "peak_S21_dB": -7.4388576688937995
+        },
+        {
+          "ell": 2,
+          "freq_theory_Hz": 840.1749817746302,
+          "freq_sim_peak_Hz": 842.0987654320987,
+          "peak_S21_dB": -5.704781823213082
+        },
+        {
+          "ell": 3,
+          "freq_theory_Hz": 1188.18685399225,
+          "freq_sim_peak_Hz": 1190.5761316872427,
+          "peak_S21_dB": -5.614654485468332
+        }
+      ]
+    },
+    "bom_and_trl": {
+      "TRL": 7,
+      "trl_summary": "TRL 7 (system prototype ready for immediate tabletop demonstration using off-the-shelf FDM printing and smartphone audio measurement).",
+      "total_bom_usd": 22.46,
+      "under_30_usd_verified": true,
+      "bom": [
+        {
+          "item": "PLA filament (~342 g for 2-piece dS4 horn, 2.4 mm wall, $18/kg spool)",
+          "est_cost_usd": 6.66
+        },
+        {
+          "item": "50 mm (2-inch) 4-Ohm 3 W full-range speaker driver (e.g., Dayton/generic)",
+          "est_cost_usd": 7.5
+        },
+        {
+          "item": "PAM8403 5V USB 3 W Class-D amplifier module + 3.5 mm/USB-C audio cable",
+          "est_cost_usd": 2.8
+        },
+        {
+          "item": "Closed-cell foam / cardboard rear baffle enclosure + M3 screws + hot-glue seal",
+          "est_cost_usd": 5.5
+        },
+        {
+          "item": "Smartphone with free Phyphox / Spectroid / REW acoustic sweep app",
+          "est_cost_usd": 0.0
+        }
+      ]
+    },
+    "diy_experiment_protocol": [
+      "1. Slice cad_webster_horn_profile.csv (revolved 360 deg with 2.4 mm wall) in two 220 mm PLA halves (0.2 mm layer height, 20% gyroid infill, 6 perimeters for acoustic rigidity); bond or thread halves airtight.",
+      "2. Mount the 50 mm 4-Ohm driver onto the 28 mm throat flange inside a small foam-stuffed rear enclosure (eliminating dipole back-wave cancellation).",
+      "3. Drive with PAM8403 at ~0.5 W and place smartphone microphone 50 mm on-axis in front of the mouth (or 50 mm from bare driver for reference calibration).",
+      "4. Run a 40-1500 Hz log-chirp sweep in Phyphox or REW, take H_horn(f) = S_horn(f) - S_bare_driver(f) in dB to cancel speaker frequency response, and observe the steep high-pass knee at f_cut = 171.5 Hz (above the 161.7 Hz Higuchi marker)."
+    ],
+    "honest_scope_fences": [
+      "EXPLICIT SCOPE FENCE: This acoustic Webster horn realizes a classical linear wave-equation analog of the 5D de Sitter / anti-de Sitter Sturm-Liouville differential operator. It is a passive acoustic filter / resonator technology, NOT an experimental test of 5D/6D quantum gravity, dark energy, or general relativity.",
+      "Finite-length truncation (L=0.44 m vs infinite sinh flare) produces mild passband impedance ripple (~2-3 dB) above 171.5 Hz and smooth finite stopband roll-off rather than a brick-wall infinite-horn gap.",
+      "Viscothermal wall losses and 3D non-planar mouth diffraction above ~1.4 kHz (where ka > 1.8) set the high-frequency validity limit of the 1D Webster planar-wavefront model."
+    ]
+  },
+  "all_symbolic_zero_residuals": true,
+  "blueprints": [
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_si3n4_pt_coupler.csv",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_si3n4_pt_coupler.json",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_yig_chern_isolator.json",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_webster_horn_profile.csv",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\cad_webster_horn_profile.json"
+  ],
+  "figures_300dpi": [
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\figures\\fig1_t81_si3n4_coupler_cband.png",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\figures\\fig2_t81_susy_modemux_bpm.png",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\figures\\fig3_t82_yig_chern_isolator.png",
+    "C:\\Users\\antmi\\wekk-suk\\quantum_classical_bridge\\track8_photonics_rf_tech\\figures\\fig4_t83_webster_horn_experiment.png"
+  ]
+}

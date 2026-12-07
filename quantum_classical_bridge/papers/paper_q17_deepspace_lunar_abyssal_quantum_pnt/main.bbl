@@ -1,0 +1,138 @@
+\begin{thebibliography}{10}
+
+\bibitem{AshbyPatla2024}
+Neil Ashby and Bijunath~R. Patla.
+\newblock {A Relativistic Framework to Estimate Clock Rates on the Moon}.
+\newblock {\em Astron. J.}, 168:112, 2024.
+
+\bibitem{Turyshev2024LTC}
+Slava~G. Turyshev, James~G. Williams, Dale~H. Boggs, and Ryan~S. Park.
+\newblock {Relativistic Reference Frames and Timekeeping for Lunar
+  Exploration}.
+\newblock {\em Phys. Rev. D}, 110:064012, 2024.
+
+\bibitem{Cox2009Sonar}
+T.~M. Cox, T.~J. Ragen, A.~J. Read, E.~Vos, R.~W. Baird, K.~Balcomb, J.~Barlow,
+  J.~Caldwell, T.~Cranford, L.~Crum, A.~D'Amico, G.~D'Spain, A.~Fernandez,
+  J.~Finneran, R.~Gentry, W.~Gerth, F.~Gulland, J.~Hildebrand, D.~Houser,
+  T.~Hullar, P.~D. Jepson, D.~Ketten, C.~D. MacLeod, P.~Miller, S.~Moore, D.~C.
+  Mountain, D.~Palka, P.~Ponganis, S.~Rommel, T.~Rowles, B.~Taylor, P.~Tyack,
+  D.~Wartzok, R.~Gisiner, J.~Mead, and L.~Benner.
+\newblock {Understanding the impacts of anthropogenic sound on beaked whales}.
+\newblock {\em J. Cetacean Res. Manage.}, 7:177--187, 2006.
+
+\bibitem{Huelga1997}
+S.~F. Huelga, C.~Macchiavello, T.~Pellizzari, A.~K. Ekert, M.~B. Plenio, and
+  J.~I. Cirac.
+\newblock {Improvement of Frequency Standards with Quantum Entanglement}.
+\newblock {\em Phys. Rev. Lett.}, 79:3865--3868, 1997.
+
+\bibitem{Escher2011}
+B.~M. Escher, R.~L. de~Matos~Filho, and L.~Davidovich.
+\newblock {General framework for estimating the ultimate precision limit in
+  noisy quantum-enhanced metrology}.
+\newblock {\em Nature Phys.}, 7:406--411, 2011.
+
+\bibitem{Zhang2024}
+Chuankun Zhang et~al.
+\newblock {Frequency ratio of the $^{229\mathrm{m}}${Th} nuclear isomeric
+  transition and the $^{87}${Sr} atomic clock}.
+\newblock {\em Nature}, 633:63--70, 2024.
+
+\bibitem{PaperQ3WEKK}
+Anthony Mikinka.
+\newblock {Open-Quantum-System Metrology, {Lifshitz--Matsubara} Phase
+  Boundaries, and Nanosphere Decoherence Ceilings for Scalar--Tensor Gravity},
+  2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q3}.
+
+\bibitem{PaperQ9WEKK}
+Anthony Mikinka.
+\newblock {{QFI}-Optimal Chronometric Geodesy, {Casimir--Lifshitz} {MEMS}
+  Anti-Stiction, and Cryogenic Submillimeter Metrology Engineering}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q9}.
+
+\bibitem{Babichev2011}
+Eugeny Babichev, Cedric Deffayet, and Gilles Esposito-Farese.
+\newblock {Constraints on Shift-Symmetric Scalar-Tensor Theories with a
+  {Vainshtein} Mechanism from Bounds on the Time Variation of {$G$}}.
+\newblock {\em Phys. Rev. Lett.}, 107:251102, 2011.
+
+\bibitem{PaperQ6WEKK}
+Anthony Mikinka.
+\newblock {Quantum {UV} Positivity, Multi-Messenger Real-Data Posteriors,
+  {Vainshtein} Clock Screening, and Emergent Acoustic Shocks in Luminal Cubic
+  {Galileon--Dilaton} Gravity}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q6}.
+
+\bibitem{Badurina2020}
+L.~Badurina et~al.
+\newblock {{AION}: An Atom Interferometer Observatory and Network}.
+\newblock {\em JCAP}, 05:011, 2020.
+
+\bibitem{Abe2021MAGIS}
+Mahiro Abe et~al.
+\newblock {Matter-wave Atomic Gradiometer Interferometric Sensor
+  ({MAGIS-100})}.
+\newblock {\em Quantum Sci. Technol.}, 6:044003, 2021.
+
+\bibitem{Badurina2023GGN}
+Leonardo Badurina, Valerie Gibson, Christopher McCabe, and Jeremiah Mitchell.
+\newblock {Ultralight dark matter searches at the sub-{Hz} frontier with atom
+  multigradiometry}.
+\newblock {\em Phys. Rev. D}, 107:055002, 2023.
+
+\bibitem{PaperQ8WEKK}
+Anthony Mikinka.
+\newblock {Foundry $\mathrm{Si}_3\mathrm{N}_4$ {Kovacic--SUSY} Photonic
+  Couplers, 10~{GHz} {YIG} {Chern} Isolators, and 3D-Printed {Webster} Acoustic
+  Horns}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q8}.
+
+\bibitem{PaperQ12WEKK}
+Anthony Mikinka.
+\newblock {Integrated Million-Qubit Cryo-Optical Interconnect and Chip-Scale
+  Reflectionless $\mathrm{Si}_3\mathrm{N}_4$ Gyroscope / {FMCW} {LiDAR}
+  System}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q12}.
+
+\bibitem{Ball1982Cavitation}
+J.~M. Ball.
+\newblock {Discontinuous equilibrium solutions and cavitation in nonlinear
+  elasticity}.
+\newblock {\em Phil. Trans. R. Soc. Lond. A}, 306:557--611, 1982.
+
+\bibitem{PaperQ7WEKK}
+Anthony Mikinka.
+\newblock {$C^0$ Quantum Singularity Self-Adjoint Extensions, 3D Nonlinear
+  Elasticity Cavitation, and Vortex Dynamics}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q7}.
+
+\bibitem{PaperQ11WEKK}
+Anthony Mikinka.
+\newblock {Soft-Robotics Elastomer Cavitation, {Sobolev--Piola} Finite-Element
+  Diagnostics, {Miura-Ori} Origami Margins, and Reusable Unitary--Shock
+  Solvers}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q11}.
+
+\bibitem{LiOldenburg1996}
+Yaoguo Li and Douglas~W. Oldenburg.
+\newblock {3-D inversion of magnetic data}.
+\newblock {\em Geophysics}, 61:394--408, 1996.
+
+\bibitem{PaperQ13WEKK}
+Anthony Mikinka.
+\newblock {{SYS-13}: A Planetary Chronometric Geodesy, 3-Cloud
+  Atom-Gradiometer, and Subsurface Quantum Gravity-Imaging Network}, 2026.
+\newblock {WEKK--SUT} {Quantum--Classical} Bridge Series, Paper {Q13}.
+
+\bibitem{Zuber2013GRAIL}
+Maria~T. Zuber, David~E. Smith, Michael~M. Watkins, Sami~W. Asmar, Alexander~S.
+  Konopliv, Frank~G. Lemoine, H.~Jay Melosh, Gregory~A. Neumann, Roger~J.
+  Phillips, Sean~C. Solomon, Mark~A. Wieczorek, James~G. Williams, Sander~J.
+  Goossens, Gerhard Kruizinga, Erwan Mazarico, Ryan~S. Park, and Dah-Ning Yuan.
+\newblock {Gravity Field of the {Moon} from the {Gravity Recovery and Interior
+  Laboratory} ({GRAIL}) Mission}.
+\newblock {\em Science}, 339:668--671, 2013.
+
+\end{thebibliography}

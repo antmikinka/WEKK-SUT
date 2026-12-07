@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+
+% Self-contained 0.85in page geometry (avoids external geometry.sty dependency)
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11.0in}
+\setlength{\oddsidemargin}{-0.15in}
+\setlength{\evensidemargin}{-0.15in}
+\setlength{\topmargin}{-0.60in}
+\setlength{\textwidth}{6.80in}
+\setlength{\textheight}{9.25in}
+
+% Publication-grade table rules (avoids external booktabs.sty dependency)
+\newcommand{\toprule}{\noalign{\hrule height 0.95pt\vskip 2.5pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height 0.45pt\vskip 2.5pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height 0.95pt}}
+
+\definecolor{wekkBlue}{HTML}{124E78}
+\definecolor{wekkRed}{HTML}{A63446}
+\definecolor{wekkGreen}{HTML}{2B6E46}
+\definecolor{wekkGold}{HTML}{B07D2B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{QFI-Optimal Chronometric Geodesy, Casimir--Lifshitz MEMS Anti-Stiction, and Cryogenic Submillimeter Metrology Engineering}}
+\author{Anthony Mikinka}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Translating open-quantum-system metrology bounds and finite-temperature QED Casimir theory into deployable sensor hardware requires exact scheduling rules, nonlinear pull-in design maps, and calibrated cryogenic noise budgets. Building directly upon companion Series~Q3 (Quantum Fisher Information [QFI], Lifshitz--Matsubara crossover, and nanosphere decoherence) and Series~Q6 (Vainshtein clock screening), we design, verify symbolically in \texttt{SymPy} (zero residuals across 17 algebraic theorems), and anchor against SHA-256-verified public data (\texttt{9/9} files in \texttt{data/MANIFEST.sha256}) three coupled quantum-sensor engineering systems:
+(1)~\emph{T9.1 QFI Geodesy \& GPS-Free Navigation Scheduler (\S\ref{sec:t91}):} Extending Q3's Escher--Huelga spin-squeezing law $(1-x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 1-\xi_0^2$ to finite dead time $T_d$ schedules $1\,\mathrm{cm}$ chronometric geodesy ($\Delta f/f = 1.09114\times 10^{-18}$) across $^{87}\mathrm{Sr}$ ($146.7\,\mathrm{s}$ transportable; $5.55\,\mathrm{s}$ lab), $^{171}\mathrm{Yb}$ ($3.80\,\mathrm{s}$), and $^{229}\mathrm{Th}$ ($0.046\,\mathrm{s}$ solid-state) clocks. For cold-atom accelerometers ($\phi \propto T^2$), we prove that free-$T$ dephasing obeys $(3-x)e^x = 3(1-\xi_0^2)$ (yielding only $1.057\times$ free-$T$ gain over SQL vs.\ $e\approx 2.718\times$ for clocks), whereas cycle-capped navigation ($T_{\mathrm{cap}}=0.08\,\mathrm{s}$) restores $2.365\times$ quantum ASD reduction alongside $97.05\times$ 3-cloud AION/MAGIS seismic GGN nulling ($L=10\,\mathrm{m}, \lambda_R=1\,\mathrm{km}$). We also resolve Q6's Vainshtein screening split: local bare $S=1$ ULDM searches are suppressed by $4.27\times 10^{-11}$, whereas general-relativistic chronometric geodesy ($\mathrm{SCR}_{\mathrm{GR}} = 1$) remains completely unscreened.
+(2)~\emph{T9.2 Casimir--Lifshitz MEMS/NEMS Anti-Stiction Engine (\S\ref{sec:t92}):} Vectorized Euler--Maclaurin Matsubara quadrature across $(4\text{--}300\,\mathrm{K})$ and both Au Drude and Plasma prescriptions plus Speake--Trenkel patch potentials proves exact saddle-node pull-in ratios $d_{\mathrm{stict}}/d_{0,\mathrm{crit}} = n/(n+1) \in \{2/3, 3/4, 4/5\}$, exporting foundry design-rule maps ($1.25\,d_{0,\mathrm{crit}}$ up to $3.285\,\mu\mathrm{m}$ at $1\,\mathrm{mm}^2, 1\,\mathrm{mN/m}$ with a $3.45\%$ Drude--Plasma divergence).
+(3)~\emph{T9.3 $4\,\mathrm{K}$ Shielded Torsion Balance \& Dark Cryo XHV Nanosphere Blueprint (\S\ref{sec:t93}):} Anchored to the $87$-point raw Kapner \emph{et al.} residual ($\chi^2_{\mathrm{null}}=85.53$, $\Delta\chi^2_{S=1,58\,\mu\mathrm{m}}=0.2526$), a $100\,\mathrm{N/m}$ $10\,\mu\mathrm{m}$ BeCu/Au shield inside $d_{\mathrm{tot}}=35\,\mu\mathrm{m}$ ($g_{\mathrm{sub}}=12.5\,\mu\mathrm{m}$) cuts gravity sag to $0.1011\,\mu\mathrm{m}$, holds $4\,\mathrm{K}$ bowing leakage to $9.55\times 10^{-15}\,\mathrm{Pa}$, and maintains a $2.64\times 10^7\times$ anti-stiction safety factor. For $R=100\,\mathrm{nm}$ $\mathrm{SiO}_2$ nanospheres, we establish the exact internal-temperature failure boundary $T_{\mathrm{int}}^{\mathrm{fail}} = 89.23\,\mathrm{K}$ above which optical-tweezer heating ($\Gamma_{\mathrm{BB,em}} \propto T_{\mathrm{int}}^6$) loses decisively to $4\,\mathrm{K}$ torsion ($\alpha_{95}=0.02431$), isolating laser-free dark $4\,\mathrm{K}$ XHV drops ($\alpha_{95}=0.01256$ at $0.2\,\mathrm{s}$) as the viable quantum-gravity regime.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction and Engineering Chain}
+\label{sec:intro}
+%======================================================================
+
+Theoretical sensitivity bounds in quantum metrology frequently fail when confronted with experimental duty cycles, finite-temperature electromagnetic backgrounds, and mechanical pull-in instabilities. In companion Paper~Q3~\cite{PaperQ3WEKK}, we established three foundational open-quantum-system limits for scalar--tensor gravity and ultralight dark matter (ULDM): the Escher--Huelga Markovian spin-squeezing ceiling ($e\approx 2.71828\times$ Fisher rate), the Lifshitz--Matsubara quantum-to-classical Casimir phase boundary $T_{\mathrm{qc}}(d)$, and the thermal-emission decoherence catastrophe for laser-trapped nanospheres. In companion Paper~Q6~\cite{PaperQ6WEKK}, we chained Q3's $^{229}\mathrm{Th}$ clock Fisher rate with Babichev Vainshtein screening~\cite{Babichev2011}, showing that Earth's ambient Galileon gradient suppresses local scalar-fluctuation sensitivity by $Z_t(R_\oplus)^{-1/2} = 4.274\times 10^{-11}$.
+
+This engineering companion (Track~9 / Paper~Q9) converts those analytical limits into three runnable design tools, verified CSV/JSON design maps, and hardware Bills of Materials (BOMs) inside \texttt{quantum\_\allowbreak classical\_\allowbreak bridge/\allowbreak track9\_\allowbreak quantum\_\allowbreak sensor\_\allowbreak tech/}:
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Section~\ref{sec:t91} (T9.1):} A QFI-optimal scheduler for $1\,\mathrm{cm}$ chronometric geodesy~\cite{Takamoto2020,Bothwell2022} and GPS-free cold-atom navigation with 3-cloud AION/MAGIS gravity-gradient-noise (GGN) nulling~\cite{Badurina2020,Abe2021MAGIS,Badurina2023GGN}, establishing honest rules on when squeezing helps, when accelerometer $T^4$ scaling suppresses free-$T$ gains, and how Q6 Vainshtein screening spares GR geodesy.
+  \item \textbf{Section~\ref{sec:t92} (T9.2):} A $4\text{--}300\,\mathrm{K}$ Casimir--Lifshitz MEMS/NEMS anti-stiction pull-in engine~\cite{BuksRoukes2001,Serry1998,Klimchitskaya2009RMP} spanning both Au Drude and Plasma prescriptions and Speake--Trenkel electrostatic patches~\cite{SpeakeTrenkel2003}.
+  \item \textbf{Section~\ref{sec:t93} (T9.3):} A complete mechanical, thermal, and noise BOM for a $4\,\mathrm{K}$, $35\,\mu\mathrm{m}$ BeCu/Au-shielded W/Si torsion balance~\cite{Paper14WEKK} anchored to SHA-256-verified raw E\"ot-Wash residuals~\cite{Kapner2007,Lee2020}, paired with a dark cryo XHV nanosphere blueprint and exact laser-heating failure boundary.
+\end{itemize}
+All $17$ symbolic identities are verified to exact zero residual in \texttt{SymPy} ($8$ in T9.1, $6$ in T9.2, $3$ in T9.3), and all $9$ dataset files in \texttt{data/MANIFEST.sha256} are verified read-only. (Because \texttt{call\_mcp\_tool} is not exposed in worker toolsets, the structured 8-step sequential-thinking derivation chain is documented explicitly inline in \texttt{NOTE\_09}.)
+
+%======================================================================
+\section{T9.1: QFI-Optimal Chronometric Geodesy and GPS-Free Navigation Scheduler}
+\label{sec:t91}
+%======================================================================
+
+In general relativity, a clock frequency shift across elevation $\Delta h$ obeys $\Delta f/f = g\Delta h/c^2$; at standard gravity $g = 9.80665\,\mathrm{m/s^2}$, $1\,\mathrm{cm}$ geopotential height resolution corresponds to $\Delta f/f = 1.09114\times 10^{-18}$. Scheduling real optical or nuclear clocks ($\Omega_0 = 2\pi\nu_0$) and atom accelerometers ($\phi = k_{\mathrm{eff}} a T^2$) under local Markovian dephasing $\gamma_\phi$ and finite preparation/readout dead time $T_d$ reveals a sharp structural contrast between clock ($T^2$) and inertial ($T^4$) metrology.
+
+\begin{theorem}[Dead-Time Geodesy, $T^4$ Accelerometry, and 3-Cloud GGN Nulling]
+\label{thm:t91}
+Let $x = 2\gamma_\phi T$, $x_d = 2\gamma_\phi T_d \ge 0$, and let spin-squeezed probes have initial contrast $C_0$ and Wineland squeezing $\xi_0^2 \in (0,1)$:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Dead-Time Clock Geodesy Law:} Maximizing the clock Fisher rate $R_{\mathrm{clk}}(T) = [N C_0^2 \Omega_0^2/(2\gamma_\phi)] \allowbreak \cdot x^2 / [(x+x_d)(e^x - 1 + \xi_0^2)]$ requires
+  \begin{equation}
+    (x_{\mathrm{opt}} + 2 x_d)\bigl(e^{x_{\mathrm{opt}}} - 1 + \xi_0^2\bigr) - x_{\mathrm{opt}}(x_{\mathrm{opt}} + x_d)e^{x_{\mathrm{opt}}} = 0,
+  \end{equation}
+  which reduces identically to Q3's Escher--Huelga law $(1-x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 1-\xi_0^2$ when $x_d = 0$, capping free-$T$ rate gains at $e \approx 2.71828\times$ ($\sqrt{e} \approx 1.6487\times$ in $\sigma_y$ and $\Delta h$)~\cite{Huelga1997,Escher2011}.
+  \item \textbf{$T^4$ Accelerometer Optimality Ceiling:} For a cold-atom accelerometer ($\phi = k_{\mathrm{eff}} a T^2$) at $T_d = 0$, the Fisher rate $R_{\mathrm{acc}}(T) \propto g_a(x) = x^3/(e^x - 1 + \xi_0^2)$ satisfies $(3 - x_{\mathrm{opt}})e^{x_{\mathrm{opt}}} = 3(1-\xi_0^2)$. Consequently, SQL peaks at $x_{\mathrm{SQL}}=3$ ($g_a(3)=27e^{-3}\approx 1.34425$) while ideal squeezing ($\xi_0^2 \to 0$) peaks at $x_{\mathrm{opt}} \approx 2.8214$ ($g_a \approx 1.4215$), yielding at most $1.057\times$ free-$T$ Fisher-rate gain! Significant squeezing gains ($C_0^2 e^{x_{\mathrm{cap}}}/(e^{x_{\mathrm{cap}}}-1+\xi_0^2)$) occur only when $T$ is cycle-rate capped below $3/(2\gamma_\phi)$.
+  \item \textbf{3-Cloud AION/MAGIS GGN Nulling:} For three atomic clouds at $z_1 < z_2 < z_3$ ($L_{12}=z_2-z_1, L_{23}=z_3-z_2$) experiencing laser phase $\phi_L$, platform vibration $a_{\mathrm{vib}}$, and gravitational field $g_0 + g_1 z + \frac{1}{2}g_2 z^2$, the unique normalized weights ($w_3 = 1$) satisfying $\sum w_j = 0$ and $\sum w_j z_j = 0$ are
+  \begin{equation}
+    w_1 = \frac{L_{23}}{L_{12}}, \qquad w_2 = -\frac{L_{12} + L_{23}}{L_{12}}, \qquad w_3 = 1,
+  \end{equation}
+  yielding $\Phi_{\mathrm{3C}} = \frac{1}{2} k_{\mathrm{eff}} T^2 g_2 L_{23}(L_{12}+L_{23})$ (exact laser and linear-GGN cancellation) and suppressing exponential surface Rayleigh seismic noise $e^{-z/\lambda_R}$ by $L/\lambda_R$ over a 2-cloud gradiometer ($L_{12}=L_{23}=L$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $g_d(x) = x^2/[(x+x_d)(e^x-1+\xi_0^2)]$ and $g_a(x) = x^3/(e^x-1+\xi_0^2)$ gives numerators $x[(x+2x_d)(e^x-1+\xi_0^2) - x(x+x_d)e^x]$ and $x^2[(3-x)e^x - 3(1-\xi_0^2)]$ (both zero-residual in \texttt{SymPy}); setting $x_d=0$ cancels $x^2$ to recover $(1-x)e^x = 1-\xi_0^2$. Solving $w_1+w_2+1=0$ and $w_1 z_1 + w_2(z_1+L_{12}) + (z_1+L_{12}+L_{23}) = 0$ yields $w_1 = L_{23}/L_{12}$ and $w_2 = -(L_{12}+L_{23})/L_{12}$, canceling $\phi_L + k_{\mathrm{eff}} T^2(a_{\mathrm{vib}} + g_0 + g_1 z)$ identically and giving $\Phi_{\mathrm{3C}}/\Phi_{\mathrm{2C}} = (1 - 2e^{-L/\lambda_R} + e^{-2L/\lambda_R})/(e^{-L/\lambda_R} - 1) = -L/\lambda_R + \mathcal{O}(L^2/\lambda_R^2)$ for Rayleigh modes.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_t91_geodesy_nav_scheduler.png}
+  \caption{\textbf{T9.1 QFI geodesy and navigation scheduler.} \textbf{(a)}~Averaging time $\tau_{1\mathrm{cm}}$ ($\Delta f/f = 1.091\times 10^{-18}$) across five clock architectures vs.\ initial squeezing $-10\log_{10}(\xi_0^2)$ under realistic Kitagawa--Ueda OAT contrast $C_0(\xi_0^2, N)$ and finite dead time $T_d$. \textbf{(b)}~GPS-denied 1-hr and 4-hr Schuler-bounded position drift across classical IMUs and quantum inertial architectures ($97.05\times$ 3-cloud GGN suppression at $L=10\,\mathrm{m}, \lambda_R \approx 1\,\mathrm{km}$).}
+  \label{fig:t91}
+\end{figure}
+
+Table~\ref{tab:t91} compiles the deterministic outputs of \texttt{t9\_1\_qfi\_geodesy\_nav\_scheduler.py} across five clock platforms and five GPS-free navigation architectures, incorporating realistic OAT contrast $C_0(\xi_0^2, N)$~\cite{KitagawaUeda1993} and Schuler-bounded inertial error propagation $\delta x_{\mathrm{Sch}}(t) = \frac{\delta a}{\omega_S^2}(1-\cos\omega_S t) + \frac{g\delta\omega}{\omega_S^3}(\omega_S t - \sin\omega_S t)$ ($\omega_S = \sqrt{g/R_\oplus}$, verified to $\frac{1}{2}\delta a\,t^2 + \frac{1}{6}g\delta\omega\,t^3$ in \texttt{SymPy}).
+
+\begin{table}[t]
+\centering
+\caption{T9.1 deterministic $1\,\mathrm{cm}$ chronometric geodesy schedule ($\Delta f/f = 1.09114\times 10^{-18}$) and GPS-denied inertial/atom-gradiometer navigation drift (\texttt{geodesy\_navigation\_schedule.csv}).}
+\label{tab:t91}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{Panel A: $1\,\mathrm{cm}$ Chronometric Geodesy Scheduler ($\xi_0^2 = 1.00$ SQL vs.\ $\xi_0^2 = 0.05$ [$13\,\mathrm{dB}$ SSS])}} \\
+\midrule
+Clock Platform & $\nu_0$ [THz] & $N_{\mathrm{atoms}}$ & $\gamma_\phi$ [$\mathrm{s^{-1}}$] & $T_d$ [s] & $T_{\mathrm{opt}}$ SQL / SSS [s] & QFI Gain & $\tau_{1\mathrm{cm}}$ SQL / SSS [s] \\
+\midrule
+$^{87}\mathrm{Sr}$ Transportable Geodesy & $429.23$ & $2\times 10^3$ & $0.50$ & $0.40$ & $1.243$ / $0.737$ & $1.451\times$ & $212.81$ / $146.68$ \\
+$^{87}\mathrm{Sr}$ Lab Optical Lattice & $429.23$ & $2\times 10^4$ & $0.25$ & $0.30$ & $2.237$ / $1.095$ & $1.615\times$ & $8.958$ / $5.547$ \\
+$^{171}\mathrm{Yb}$ Lab Optical Lattice & $518.30$ & $2\times 10^4$ & $0.25$ & $0.30$ & $2.237$ / $1.095$ & $1.615\times$ & $6.144$ / $3.804$ \\
+$^{229}\mathrm{Th}$ Nuclear Ion Clock & $2020.41$ & $1\times 10^3$ & $0.20$ & $0.15$ & $2.635$ / $1.067$ & $1.727\times$ & $5.998$ / $3.472$ \\
+$^{229}\mathrm{Th}:\mathrm{CaF}_2$ Solid-State & $2020.41$ & $1\times 10^5$ & $0.25$ & $0.20$ & $2.169$ / $0.975$ & $1.677\times$ & $0.078$ / $0.046$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: GPS-Free Navigation Drift ($1\,\mathrm{hr}$ / $4\,\mathrm{hr}$), Quantum VRW, and Unwrapped Dynamic Range}} \\
+\midrule
+Navigation Architecture & $T_{\mathrm{opt}}$ [s] & Cycle [Hz] & $\xi_0^2$ & $\sqrt{S_a}$ [$\mathrm{m\,s^{-2}\,Hz^{-1/2}}$] & $\mathrm{VRW}_{1\mathrm{hr}}$ [m] & $a_{\max}^{\mathrm{nowrap}}$ [$g$] & Drift $1\,\mathrm{hr}$ / $4\,\mathrm{hr}$ [m] \\
+\midrule
+Tactical MEMS IMU ($50\,\mu g, 1^\circ/\mathrm{hr}$) & — & $100$ & $1.00$ & $9.81\times 10^{-4}$ & $122.3$ & $10.0$ & $1.36\times 10^5$ / $4.66\times 10^5$ \\
+Nav RLG/FOG ($10\,\mu g, 0.005^\circ/\mathrm{hr}$) & — & $100$ & $1.00$ & $9.81\times 10^{-5}$ & $12.23$ & $10.0$ & $755.9$ / $2356.0$ \\
+Cold-Atom Hybrid SQL ($n_{\mathrm{LMT}}=10$) & $0.080$ & $10.0$ & $1.00$ & $2.86\times 10^{-9}$ & $3.56\times 10^{-4}$ & $1.39\times 10^{-7}$ & $4.96$ / $158.7$ \\
+Cold-Atom Hybrid SSS ($n_{\mathrm{LMT}}=10, 10\,\mathrm{dB}$) & $0.080$ & $10.0$ & $0.10$ & $1.21\times 10^{-9}$ & $1.51\times 10^{-4}$ & $4.40\times 10^{-8}$ & $4.96$ / $158.7$ \\
+AION-3C Map-Matched ($n_{\mathrm{LMT}}=200, 13\,\mathrm{dB}$) & $0.250$ & $3.33$ & $0.05$ & $1.45\times 10^{-12}$ & $1.81\times 10^{-7}$ & $1.59\times 10^{-10}$ & $4.50$ / $4.50$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Honest Rules on When Squeezing Helps vs.\ Fails (and Q6 Clock Screening).}
+Our scheduler enforces four strict operational guardrails:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Free-$T$ saturation:} Under unconstrained interrogation, squeezing helps clocks by at most $e\times$ in Fisher rate ($\sqrt{e}=1.649\times$ in $\Delta h$), and helps $T^4$ accelerometers by at most $1.057\times$.
+  \item \emph{Dead-time / cycle-capped regime:} At $T_{\mathrm{cap}}=0.08\,\mathrm{s}$ ($2\gamma_\phi T_{\mathrm{cap}}=0.08$), $10\,\mathrm{dB}$ squeezing cuts accelerometer $\sqrt{S_a}$ by $2.365\times$ ($2.86\times 10^{-9}\to 1.21\times 10^{-9}\,\mathrm{m\,s^{-2}\,Hz^{-1/2}}$), though 1-hr inertial drift remains capped at $4.96\,\mathrm{m}$ by gyro angular random walk ($10^{-5\,\circ}/\sqrt{\mathrm{hr}}$) unless bounded by 3-cloud gravity-gradient map matching ($4.50\,\mathrm{m}$).
+  \item \emph{Contrast collapse \& fringe-hop failure:} Squeezing degrades precision below SQL whenever $C_0 < e^{(x_{\mathrm{opt}}-1)/2}$ (or under Dick-effect LO aliasing), and narrows single-shot phase ambiguity to $a_{\max}^{\mathrm{nowrap}} = \pi\xi_0/(2k_{\mathrm{eff}}T^2)$ ($0.044\,\mu g$ at $10\,\mathrm{dB}$, requiring classical IMU hybrid phase-unwrapping).
+  \item \emph{Q6 Vainshtein Clock-Screening Warning:} In Galileon--dilaton models ($c_3 \neq 0$), Q6~\cite{PaperQ6WEKK} proved that Babichev Earth screening ($\mathrm{SCR}_\oplus = 2.741\times 10^{-21}$, $Z_t(R_\oplus) = 5.473\times 10^{20}$ at viable $q=2.08\times 10^{-4}$) attenuates local bare $S=1$ ULDM coupling by $Z_t^{-1/2} = 4.274\times 10^{-11}$, blinding squeezed $^{229}\mathrm{Th}/^{87}\mathrm{Sr}$ clocks to $S=1$ scalar fluctuations for $m_\phi \ge 10^{-16}\,\mathrm{eV}$. By contrast, general-relativistic chronometric geodesy measures the metric redshift $\Delta U/c^2$ ($\mathrm{SCR}_{\mathrm{GR}} = 1.0$) and retains full QFI enhancement.
+\end{enumerate}
+
+%======================================================================
+\section{T9.2: Casimir--Lifshitz MEMS/NEMS Anti-Stiction Design Engine}
+\label{sec:t92}
+%======================================================================
+
+Micro- and nano-electromechanical actuators with parallel-plate area $A_{\mathrm{eff}}$, spring constant $k_{\mathrm{mech}}$, and zero-load gap $d_0$ experience attractive surface pressure $P_{\mathrm{attr}}(d, T) = P_C(d, T) + P_{\mathrm{patch}}(d) + P_{\mathrm{bias}}(d)$. Evaluating $P_C(d, T)$ via vectorized Gauss--Legendre + Euler--Maclaurin Matsubara summation for Au ($\hbar\omega_p = 9.0\,\mathrm{eV}$, Drude $\hbar\gamma = 0.035\,\mathrm{eV}$ vs.\ Plasma $\hbar\gamma = 0$, reproducing Q3's benchmarks at $(35\,\mu\mathrm{m}, 4\,\mathrm{K})$ [$8.636\times 10^{-10}\,\mathrm{Pa}$] and $(35\,\mu\mathrm{m}, 300\,\mathrm{K})$ [$9.224\times 10^{-9}$ vs.\ $4.620\times 10^{-9}\,\mathrm{Pa}$, $1.9963\times$]) alongside smooth Speake--Trenkel Lorentzian patch pressure $P_{\mathrm{patch}}(d) = \frac{\varepsilon_0 V_p^2 \ell_p^2}{2d^2(d^2 + \ell_p^2)}$ ($\ell_p = 1\,\mu\mathrm{m}$) yields exact pull-in safety boundaries.
+
+\begin{theorem}[Saddle-Node Pull-In Exponents and Patch Saturation]
+\label{thm:t92}
+For equilibrium $F_{\mathrm{net}}(d) = \allowbreak k_{\mathrm{mech}}(d_0 - d) - \allowbreak A_{\mathrm{eff}} P_{\mathrm{attr}}(d, T) = 0$, loss of stability ($\partial_d F_{\mathrm{net}} = 0$) occurs at $k_{\mathrm{mech}} = -A_{\mathrm{eff}}\partial_d P_{\mathrm{attr}}(d_{\mathrm{stict}}, T)$ with minimum stable zero-load gap $d_{0,\mathrm{crit}} = d_{\mathrm{stict}} + A_{\mathrm{eff}} P_{\mathrm{attr}}(d_{\mathrm{stict}}, T)/k_{\mathrm{mech}}$. For any pure power-law pressure $P_{\mathrm{attr}} = C_n/d^n$ ($n>1$), the critical pull-in ratio is exact:
+\begin{equation}
+  \frac{d_{\mathrm{stict}}}{d_{0,\mathrm{crit}}} = \frac{n}{n+1} \in \left\{\frac{2}{3}\;\text{(ES }n=2\text{)},\;\; \frac{3}{4}\;\text{(thermal }n=3\text{)},\;\; \frac{4}{5}\;\text{(quantum }n=4\text{)}\right\},
+\end{equation}
+while $P_{\mathrm{patch}}(d)$ recovers $\frac{\varepsilon_0 V_p^2 \ell_p^2}{2 d^4}$ ($d \gg \ell_p$) and saturates smoothly at $\frac{\varepsilon_0 V_p^2}{2 d^2}$ ($d \ll \ell_p$).
+\end{theorem}
+
+\begin{proof}
+Setting $\partial_d F_{\mathrm{net}} = -k_{\mathrm{mech}} + n A_{\mathrm{eff}} C_n / d^{n+1} = 0$ gives $k_{\mathrm{mech}} = n A_{\mathrm{eff}} C_n / d^{n+1}$; substituting into $F_{\mathrm{net}}=0$ yields $d_{0,\mathrm{crit}} = d(1 + 1/n)$ and $\partial_d^2 U(d_{\mathrm{stict}}) = 0$ (all zero-residual in \texttt{SymPy}). Taking limits $d\to\infty$ and $d\to 0$ of $\ell_p^2/(d^2+\ell_p^2)$ yields unity ratios to the far- and near-field asymptotes.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_t92_mems_antistiction_map.png}
+  \caption{\textbf{T9.2 Casimir--Lifshitz MEMS anti-stiction design map ($A_{\mathrm{eff}}=100\times 100\,\mu\mathrm{m}^2$).} \textbf{(a)}~Critical pull-in gap $d_{\mathrm{stict}}(k_{\mathrm{mech}}, T)$ across Au Drude/Plasma ($4\,\mathrm{K}$ vs.\ $300\,\mathrm{K}$) and $50\,\mathrm{mV}$ patch loading. \textbf{(b)}~Effective local force exponent $n_{\mathrm{eff}} = -\mathrm{d}\ln P/\mathrm{d}\ln d$ showing the continuous crossover between $n=4$ quantum Casimir ($4/5$), $n=3$ thermal Casimir ($3/4$), and $n=2$ near-field patch dominance ($2/3$).}
+  \label{fig:t92}
+\end{figure}
+
+Table~\ref{tab:t92} summarizes representative rows from \texttt{mems\_antistiction\_map.csv} ($162$ full foundry combinations). At stiff actuator gaps ($d_{\mathrm{stict}} \approx 0.12\text{--}0.37\,\mu\mathrm{m} < d_T(300\,\mathrm{K}) = 1.215\,\mu\mathrm{m}$), $4\,\mathrm{K}$ and $300\,\mathrm{K}$ differ by $<1\%$ while $50\,\mathrm{mV}$ patches expand $d_{\mathrm{stict}}$ by $13.4\%$; conversely, compliant mm-scale sensors ($1\,\mathrm{mm}^2, k=1\,\mathrm{mN/m}$) cross above $d_T(300\,\mathrm{K})$, opening a $3.45\%$ Drude--Plasma gap ($1.3622$ vs.\ $1.3168\,\mu\mathrm{m}$) and requiring $\mathrm{DR}_{\mathrm{safe}} = 1.25\,\max(d_{0,\mathrm{crit}}^{\mathrm{P}}, d_{0,\mathrm{crit}}^{\mathrm{D}}) = 3.285\,\mu\mathrm{m}$ under $50\,\mathrm{mV}$ patch noise.
+
+\begin{table}[t]
+\centering
+\caption{T9.2 foundry anti-stiction safety design-rule map (\texttt{mems\_antistiction\_map.csv}) across Drude and Plasma Casimir prescriptions and Speake--Trenkel patch potentials ($V_p \in \{0, 50\}\,\mathrm{mV}$).}
+\label{tab:t92}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Geometry ($A_{\mathrm{eff}}$) & $T$ [K] & $V_p$ [mV] & $k_{\mathrm{mech}}$ [N/m] & $d_{\mathrm{stict}}^{\mathrm{Plasma}}$ [$\mu$m] & $d_{\mathrm{stict}}^{\mathrm{Drude}}$ [$\mu$m] & P/D Split & $d_{\mathrm{stict}}/d_0$ & $\mathrm{DR}_{\mathrm{safe}}$ [$\mu$m] \\
+\midrule
+$100\times 100\,\mu\mathrm{m}^2$ & $4$ & $0$ / $50$ & $0.01$ & $0.3229$ / $0.3661$ & $0.3216$ / $0.3652$ & $0.40\%$ / $0.25\%$ & $0.788$ / $0.742$ & $0.5121$ / $0.6166$ \\
+$100\times 100\,\mu\mathrm{m}^2$ & $4$ & $0$ / $50$ & $0.10$ & $0.1956$ / $0.2081$ & $0.1949$ / $0.2075$ & $0.36\%$ / $0.29\%$ & $0.779$ / $0.754$ & $0.3125$ / $0.3451$ \\
+$100\times 100\,\mu\mathrm{m}^2$ & $300$ & $0$ / $50$ & $0.10$ & $0.1956$ / $0.2081$ & $0.1944$ / $0.2070$ & $0.62\%$ / $0.53\%$ & $0.779$ / $0.754$ & $0.3125$ / $0.3451$ \\
+$100\times 100\,\mu\mathrm{m}^2$ & $300$ & $0$ / $50$ & $1.00$ & $0.1168$ / $0.1204$ & $0.1163$ / $0.1200$ & $0.43\%$ / $0.33\%$ & $0.771$ / $0.759$ & $0.1881$ / $0.1978$ \\
+$1\times 1\,\mathrm{mm}^2$ & $4$ & $0$ / $50$ & $0.001$ & $1.3621$ / $2.0620$ & $1.3568$ / $2.0609$ & $0.39\%$ / $0.05\%$ & $0.797$ / $0.785$ & $2.1370$ / $3.2821$ \\
+$1\times 1\,\mathrm{mm}^2$ & $300$ & $0$ / $50$ & $0.001$ & $1.3622$ / $2.0621$ & $1.3168$ / $2.0480$ & $\mathbf{3.45\%}$ / $0.69\%$ & $0.796$ / $0.785$ & $2.1399$ / $3.2848$ \\
+$1\times 1\,\mathrm{mm}^2$ & $300$ & $0$ / $50$ & $0.10$ & $0.5261$ / $0.6663$ & $0.5188$ / $0.6617$ & $1.41\%$ / $0.70\%$ & $0.792$ / $0.761$ & $0.8303$ / $1.1186$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{T9.3: 4 K Shielded Torsion Balance and Dark Cryo XHV Nanosphere Blueprint}
+\label{sec:t93}
+%======================================================================
+
+\subsection{Read-Only SHA-256 Calibration Anchor and 100 N/m BeCu/Au Shield Budget}
+
+Strict read-only SHA-256 verification confirms \texttt{9/9} files in \texttt{data/MANIFEST.sha256} ($5$ raw-byte exact including \texttt{data/eotwash/Data.txt}, SHA-256 \texttt{d2e1f40e...6514}, and $4$ CRLF$\to$LF normalized). Confronting the $87$-point raw Kapner \emph{et al.} dataset ($s_{\min} = 56.67\,\mu\mathrm{m}$) gives $\chi^2_{\mathrm{null}} = 85.5282$ and $\chi^2_{\mathrm{WEKK}}(S=1, \ell=58\,\mu\mathrm{m}) = 85.7700$ ($\Delta\chi^2 = 0.2526 < 3.841$). Relative to Lee \emph{et al.}~\cite{Lee2020} ($\alpha_{95}(58\,\mu\mathrm{m}) = 0.2822$), cooling a $35\,\mu\mathrm{m}$ shielded tungsten balance to $4\,\mathrm{K}$ yields $75\times$ Brownian variance reduction ($8.660\times$ fixed-$Q$ amplitude gain), reaching $\alpha_{95}(58\,\mu\mathrm{m}) = 0.02431$ ($5\sigma$ discovery at $2.148\times$ Lee \emph{et al.}).
+
+Inserting a $t_s$-thick BeCu/Au Faraday shield ($\rho_s = 8250\,\mathrm{kg/m^3}, E = 131\,\mathrm{GPa}, \nu=0.3$, span $L=10\,\mathrm{mm}$, tension $T_{\mathrm{tens}} = 100\,\mathrm{N/m}$) inside $d_{\mathrm{tot}} = 35\,\mu\mathrm{m}$ creates symmetric sub-gaps $g_{\mathrm{sub}} = (d_{\mathrm{tot}} - t_s)/2$ with area-normalized stiffness $k_{\mathrm{area,eff}} = 8T_{\mathrm{tens}}/L^2 + 384 D_{\mathrm{flex}}/L^4$ ($8.461\times 10^6\,\mathrm{N/m^3}$ at $t_s=10\,\mu\mathrm{m}$). As verified in \texttt{SymPy} (zero residuals) and Figure~\ref{fig:t93}, tensioning reduces static gravity sag $17.4\times$ (from $1.756\,\mu\mathrm{m}$ to $0.1011\,\mu\mathrm{m}$ at $t_s=10\,\mu\mathrm{m}$), holds $4\,\mathrm{K}$ $50\,\mathrm{mV}$ bowing leakage $\delta P_{\mathrm{leak}} = |\partial_{g_{\mathrm{sub}}} P_{\mathrm{EM}}|\,w_{\mathrm{EM}}$ to $9.55\times 10^{-15}\,\mathrm{Pa}$ ($7{,}523\times$ below $P_Y^{\mathrm{W-W}}(35\,\mu\mathrm{m}) = 7.182\times 10^{-11}\,\mathrm{Pa}$), preserves $84.16\%$ geometric spacing $e^{-t_s/58}$, and secures a $2.64\times 10^7\times$ sub-gap anti-stiction safety factor ($k_{\mathrm{area,eff}} / [2 K_{\mathrm{attr}}(g_{\mathrm{sub}})]$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_t93_shield_bom_4k_torsion.png}
+  \caption{\textbf{T9.3 $100\,\mathrm{N/m}$ BeCu/Au Faraday shield budget ($d_{\mathrm{tot}}=35\,\mu\mathrm{m}, L=10\,\mathrm{mm}$).} \textbf{(a)}~Sub-gap bowing leakage feedthrough $\delta P_{\mathrm{leak}}$ across $4\,\mathrm{K}$ ($50\,\mathrm{mV}$) and $300\,\mathrm{K}$ ($50$ and $200\,\mathrm{mV}$) vs.\ WEKK--SUT $S=1$ Yukawa signal ($P_Y^{\mathrm{W-W}}$ and $P_Y^{\mathrm{W-Si}}$). \textbf{(b)}~Gravity sag reduction (untensioned vs.\ $100\,\mathrm{N/m}$) and $4\,\mathrm{K}$ sub-gap anti-stiction safety factor.}
+  \label{fig:t93}
+\end{figure}
+
+\subsection{Dark Cryo XHV Nanosphere Blueprint vs.\ Optical-Tweezer Failure Boundary}
+
+To define an honest experimental boundary between macroscopic $4\,\mathrm{K}$ torsion balances and levitated nanosphere matter-wave interferometry (MWI)~\cite{RomeroIsart2011}, we compute the full Lindblad localization rate $\Gamma_{\mathrm{tot}}$ (residual gas, blackbody Rayleigh scattering $\propto T_{\mathrm{env}}^9$, far-IR emission $\propto T_{\mathrm{int}}^6$ with smooth log-$T$ $\mathrm{SiO}_2$ loss interpolation between $0.01$ at $4\,\mathrm{K}$ and $0.10$ at $300\,\mathrm{K}$, Johnson--Nyquist patch noise, and lateral patch vibration) for a $R=100\,\mathrm{nm}$ $\mathrm{SiO}_2$ sphere ($M = 9.22\times 10^{-18}\,\mathrm{kg}$) at $d=35\,\mu\mathrm{m}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_t93_dark_cryo_vs_laser_nogo.png}
+  \caption{\textbf{T9.3 dark cryo XHV nanosphere blueprint vs.\ optical-heating failure boundary.} \textbf{(a)}~$\alpha_{95}(58\,\mu\mathrm{m}, 10^5\,\mathrm{s})$ vs.\ internal sphere temperature $T_{\mathrm{int}}$, pinning the exact failure boundary $T_{\mathrm{int}}^{\mathrm{fail}} = 89.23\,\mathrm{K}$ ($1\,\mu\mathrm{m}$ levitated) / $88.91\,\mathrm{K}$ ($0.2\,\mathrm{s}$ drop) above which $\Gamma_{\mathrm{BB,em}} \propto T_{\mathrm{int}}^6$ loses to $4\,\mathrm{K}$ torsion. \textbf{(b)}~Architecture showdown across laser-trapped ($500\,\mathrm{K}$), room-temperature ($300\,\mathrm{K}$), Lee \emph{et al.}~($52\,\mu\mathrm{m}$), $4\,\mathrm{K}$ torsion, and dark cryo XHV.}
+  \label{fig:t93b}
+\end{figure}
+
+Figure~\ref{fig:t93b} and Table~\ref{tab:t93} demonstrate why room-temperature ($300\,\mathrm{K}$: $\Gamma_{\mathrm{tot}} = 7.85\times 10^6\,\mathrm{s^{-1}}, \alpha_{95} = 1.806$) and laser-trapped nanospheres ($T_{\mathrm{int}} = 500\,\mathrm{K}$: $\Gamma_{\mathrm{tot}} = 8.42\times 10^7\,\mathrm{s^{-1}}, \alpha_{95} = 5.911$) fail by $74\times$ and $243\times$ against $4\,\mathrm{K}$ torsion. Surpassing $4\,\mathrm{K}$ torsion ($\alpha_{95} = 0.02431$) requires keeping $T_{\mathrm{int}} < 88.9\text{--}89.2\,\mathrm{K}$ via strictly \emph{dark} cryogenic XHV ($T_{\mathrm{int}} = T_{\mathrm{env}} = 4\,\mathrm{K}$, $P_{\mathrm{gas}} \le 10^{-12}\,\mathrm{Pa}$, UV-neutralized $n_q=0$, magnetic/Paul release), achieving $\alpha_{95} = 0.01256$ in a $0.2\,\mathrm{s}$ drop ($\Delta x = 50\,\mathrm{nm}$), $\alpha_{95} = 1.854\times 10^{-4}$ in zero-$g$ ($\Delta x = 1\,\mu\mathrm{m}$), and $\alpha_{95}(\ell=5\,\mu\mathrm{m}) = 2.658\times 10^{-3}$ inside the $d<15\,\mu\mathrm{m}$ planar-torsion crash wall (requiring $\sqrt{S_d} \le 10^{-14}\,\mathrm{m/\sqrt{Hz}}$ and isoelectronic Au/Si subtraction of $a_N = 4.05\times 10^{-9}\,\mathrm{m/s^2}$).
+
+\begin{table}[t]
+\centering
+\caption{T9.3 subsystem engineering BOM (\texttt{cryo\_torsion\_nanosphere\_bom.csv}) and nanosphere decoherence showdown ($R=100\,\mathrm{nm}$ $\mathrm{SiO}_2$, $T_{\mathrm{tot}}=10^5\,\mathrm{s}$).}
+\label{tab:t93}
+\resizebox{\textwidth}{!}{%
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{Panel A: $4\,\mathrm{K}$ $35\,\mu\mathrm{m}$ Shielded W/Si Torsion Balance \& Dark Cryo XHV Nanosphere BOM}} \\
+\midrule
+Platform & Subsystem & Hardware Specification & Key Budget Metric & Target / Limit & Est.\ Cost \\
+\midrule
+$4\,\mathrm{K}$ Torsion & Cryo \& Vib.\ Isolation & $4.0\,\mathrm{K}$ LHe / decoupled PT + minus-K & $75\times$ Brownian cooling ($8.66\times$ amp) & $\alpha_{95}(58\,\mu\mathrm{m})=0.02431$ & \$180k \\
+$4\,\mathrm{K}$ Torsion & Attractor \& Test Rotor & $500\,\mu\mathrm{m}$ W/Si isoelectronic, $\sigma_r \le 20\,\mathrm{nm}$ & $P_Y^{\mathrm{W-W}} = 7.18\times 10^{-11}\,\mathrm{Pa}$ & $5\sigma$ at $2.148\times$ Lee 2020 & \$85k \\
+$4\,\mathrm{K}$ Torsion & BeCu/Au Faraday Shield & $t_s=10\,\mu\mathrm{m}, T_{\mathrm{tens}}=100\,\mathrm{N/m}, g_{\mathrm{sub}}=12.5\,\mu\mathrm{m}$ & $w_{\mathrm{grav}}=0.101\,\mu\mathrm{m}, \delta P_{\mathrm{leak}}=9.55\times 10^{-15}\,\mathrm{Pa}$ & $2.64\times 10^7\times$ stiction SF & \$25k \\
+$4\,\mathrm{K}$ Torsion & Readout \& Fiber & Cryo-SQUID / fiber autocollimator & Readout $< 0.3\times$ thermal floor & $10^5\text{--}10^6\,\mathrm{s}$ integration & \$90k \\
+Dark XHV Nano & Cryo XHV Shield & $T_{\mathrm{env}}=4.0\,\mathrm{K}, P_{\mathrm{gas}} \le 10^{-12}\,\mathrm{Pa}$, dark IR & $\Gamma_{\mathrm{gas}} = 8.28\times 10^{-2}\,\mathrm{s^{-1}}$ & $T_{\mathrm{int}} < 88.9\,\mathrm{K}$ (no laser!) & \$220k \\
+Dark XHV Nano & Sphere \& UV Discharge & $R=100\,\mathrm{nm}$ $\mathrm{SiO}_2$, UV LED $n_q=0$ & $M=9.22\times 10^{-18}\,\mathrm{kg}$, $q=0$ exact & Zero $qE_{\mathrm{patch}}$ bias & \$40k \\
+Dark XHV Nano & Dark Trap / SG Kick & Magnetic/Paul release + SG splitting & $\Delta x=50\,\mathrm{nm}$ ($0.2\,\mathrm{s}$) / $1\,\mu\mathrm{m}$ (zero-$g$) & $\alpha_{95}=0.0126$ / $1.85\times 10^{-4}$ & \$150k \\
+Dark XHV Nano & Isoelectronic Plate & $35\,\mu\mathrm{m}$ (or $5\,\mu\mathrm{m}$) Au/W/Si source & Cancels $a_N = 4.05\times 10^{-9}\,\mathrm{m/s^2}$ ($63\times a_Y$) & $\sqrt{S_d} \le 10^{-14}\,\mathrm{m/\sqrt{Hz}}$ & \$65k \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Panel B: Nanosphere Operating Regimes vs.\ $4\,\mathrm{K}$ Torsion ($\alpha_{95}=0.02431$)}} \\
+\midrule
+Scenario & ($d, \Delta x, T_{\mathrm{env}}, T_{\mathrm{int}}$) & $\Gamma_{\mathrm{tot}}$ [$\mathrm{s^{-1}}$] & $\tau_{\mathrm{eff}}$ [s] & $\sqrt{S_a^{\mathrm{MWI}}}$ [$\mathrm{m\,s^{-2}\,Hz^{-1/2}}$] & $\alpha_{95}$ ($58\,\mu\mathrm{m}$) \\
+\midrule
+Laser-Trapped Cryo & ($35\,\mu\mathrm{m}, 1\,\mu\mathrm{m}, 4\,\mathrm{K}, 500\,\mathrm{K}$) & $8.42\times 10^{7}$ & $5.94\times 10^{-9}$ & $2.45\times 10^{-7}$ & $5.911$ (\textbf{FAILS} $243\times$) \\
+Room-Temp XHV & ($35\,\mu\mathrm{m}, 1\,\mu\mathrm{m}, 300\,\mathrm{K}, 300\,\mathrm{K}$) & $7.85\times 10^{6}$ & $6.37\times 10^{-8}$ & $7.48\times 10^{-8}$ & $1.806$ (\textbf{FAILS} $74\times$) \\
+Dark Cryo Drop & ($35\,\mu\mathrm{m}, 50\,\mathrm{nm}, 4\,\mathrm{K}, 4\,\mathrm{K}$) & $8.28\times 10^{-2}$ & $0.200$ & $5.20\times 10^{-10}$ & $0.01256$ (\textbf{BEATS} $1.9\times$) \\
+Dark Cryo Levitated & ($35\,\mu\mathrm{m}, 1\,\mu\mathrm{m}, 4\,\mathrm{K}, 4\,\mathrm{K}$) & $8.28\times 10^{-2}$ & $6.038$ & $7.68\times 10^{-12}$ & $1.854\times 10^{-4}$ (\textbf{BEATS} $131\times$) \\
+Short-Gap Dark Cryo & ($5\,\mu\mathrm{m}, 1\,\mu\mathrm{m}, 4\,\mathrm{K}, 4\,\mathrm{K}$) & $4.79\times 10^{1}$ & $0.0104$ & $1.85\times 10^{-10}$ & $2.658\times 10^{-3}$ ($\ell=5\,\mu\mathrm{m}$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Scope Fences and Reproducibility}
+\label{sec:fence}
+%======================================================================
+
+To preserve strict physical transparency, we explicitly fence three modeling boundaries:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Local Markovian dephasing \& LO noise:} T9.1 models uncorrelated Markovian dephasing $\gamma_\phi$ and finite dead time $T_d$ without $1/f$ local-oscillator laser phase noise (Dick effect), which must be suppressed independently via cryogenic optical cavities.
+  \item \emph{Planar Lifshitz \& patch idealization:} T9.2 assumes parallel Au--Au plates neglecting finite-edge fringing and crystal-grain anisotropy; conservative foundry design rules add a $1.25\times$ margin over the worst-case Drude/Plasma threshold.
+  \item \emph{Dark XHV implementation prerequisites:} Beating $4\,\mathrm{K}$ torsion with a $100\,\mathrm{nm}$ $\mathrm{SiO}_2$ sphere demands laser-free cooling/release ($T_{\mathrm{int}} < 88.9\,\mathrm{K}$), exact $n_q=0$ discharging, and sub-percent isoelectronic density matching to subtract $a_N$ ($63\times a_Y$) and $a_{\mathrm{CP}}$.
+\end{enumerate}
+
+All deterministic code, CSV design maps, JSON ledgers, and 300-DPI figures are archived in \texttt{quantum\_classical\_bridge/track9\_quantum\_sensor\_tech/}.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

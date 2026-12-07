@@ -1,0 +1,504 @@
+import WekkSut
+import LeanKovacic
+import LeanScalarTensor
+import LeanThClock
+
+/-!
+# Kernel Axiom Audit for the WEKK-SUT Lean 4 Verification Suite
+
+Run via `lake env lean AxiomAudit.lean` to verify that every major theorem across all 11 modules
+depends ONLY on Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`)
+and uses ZERO `sorryAx` and ZERO custom axioms.
+-/
+
+-- 1. Foundations
+#print axioms WekkSut.Foundations.exact_one_form_field_strength_zero
+#print axioms WekkSut.Foundations.curl_grad_zero
+#print axioms WekkSut.Foundations.fieldStrength_add_exact
+#print axioms WekkSut.Foundations.kkChargeQ_sq_unit_mass
+#print axioms WekkSut.Foundations.one_sub_kkChargeQ_sq
+#print axioms WekkSut.Foundations.stage6_kk_remainder_erratum_check
+
+-- 2. Stage G1: Omega Forks
+#print axioms WekkSut.OmegaForks.frame_pinning_lemma
+#print axioms WekkSut.OmegaForks.kinetic_ratio_redef_invariant
+#print axioms WekkSut.OmegaForks.fork_iii_impossible_for_dynamical_dilaton
+#print axioms WekkSut.OmegaForks.matching_condition_M_iff
+#print axioms WekkSut.OmegaForks.fork_i_ii_merge_kinetic_density
+
+-- 3. SM Background & FORK-3
+#print axioms WekkSut.SMBackground.alpha_ppn_bridge
+#print axioms WekkSut.SMBackground.gammaPPN_mobius_alphaPPNSq
+#print axioms WekkSut.SMBackground.beta0Bg_interlocks
+#print axioms WekkSut.SMBackground.gammaPPN_strictMono_and_bounds
+#print axioms WekkSut.SMBackground.gammaPPN_neg_iff_alpha_gt_one
+#print axioms WekkSut.SMBackground.hasDerivAt_beta0Bg
+#print axioms WekkSut.SMBackground.hasDerivAt_beta0Bg_deriv
+#print axioms WekkSut.SMBackground.beta0Bg_ge_neg_one_twelfth
+#print axioms WekkSut.SMBackground.def_scalarization_unreachable
+#print axioms WekkSut.SMBackground.beta0Bg_tendsto_zero_atTop
+#print axioms WekkSut.SMBackground.cassini_edge_exact_integer
+#print axioms WekkSut.SMBackground.cassini_s1_violation_gt_17391
+#print axioms WekkSut.SMBackground.sealed_landmark_rows
+
+-- 4. DEF β₀ Split, FORK-1, FORK-4 (N1-N7)
+#print axioms WekkSut.Beta0Split.forcing_identities
+#print axioms WekkSut.Beta0Split.f1_arm_gap
+#print axioms WekkSut.Beta0Split.sm_side_identity_theorem
+#print axioms WekkSut.Beta0Split.cb3_7_d2_offset
+#print axioms WekkSut.Beta0Split.hasDerivAt_omegaSeed_N4
+#print axioms WekkSut.Beta0Split.omegaSeed_locus_controls
+#print axioms WekkSut.Beta0Split.n1_closed_forms_and_two_route_check
+#print axioms WekkSut.Beta0Split.route_B_chain_rule_eq_route_A
+#print axioms WekkSut.Beta0Split.n2_split_formula_and_zero_locus
+#print axioms WekkSut.Beta0Split.general_beta0_ratio_n_free
+#print axioms WekkSut.Beta0Split.n3_window_robustness_and_unconditional_split
+#print axioms WekkSut.Beta0Split.n6_and_strip_geometry
+#print axioms WekkSut.Beta0Split.n5_three_halves_witnesses
+#print axioms WekkSut.Beta0Split.n7_exact_integers_and_f3_ladder
+
+-- 5. Stages 3a & 3b: Dilaton Mass & Chameleon
+#print axioms WekkSut.DilatonAndChameleon.dilaton_mass_two_routes_eq
+#print axioms WekkSut.DilatonAndChameleon.safe_harbor_iff
+#print axioms WekkSut.DilatonAndChameleon.theorem_N1_runaway_no_minimum
+#print axioms WekkSut.DilatonAndChameleon.theorem_T3_parts_i_and_ii
+#print axioms WekkSut.DilatonAndChameleon.theorem_T3_part_iii_coupling_strengthens
+#print axioms WekkSut.DilatonAndChameleon.f2_convex_family_boundary
+
+-- 6. Stages G4-1 / G4-2 / G4-4: 5D Warped ODEs
+#print axioms WekkSut.WarpDynamics.trace_lemma_boxChi_zero
+#print axioms WekkSut.WarpDynamics.theorem_W1_exponential_ansatz_nogo_corrected
+#print axioms WekkSut.WarpDynamics.theorem_W1_original_g4_1_witnesses
+#print axioms WekkSut.WarpDynamics.theorem_W2c_s_family_solves_all_three
+#print axioms WekkSut.WarpDynamics.theorem_W2c_reality_floor
+#print axioms WekkSut.WarpDynamics.w2c_named_controls
+#print axioms WekkSut.WarpDynamics.g4_2_mixed_solution_disproved
+#print axioms WekkSut.WarpDynamics.corollary_W4_cosmological_constant_nogo
+
+-- 7. Stage G4-3: Geodesics & Force Law
+#print axioms WekkSut.GeodesicForceLaw.weight_ratio_phi_cancels
+#print axioms WekkSut.GeodesicForceLaw.theorem_F1_F1prime_and_control1
+#print axioms WekkSut.GeodesicForceLaw.theorem_F1_killing_iff
+#print axioms WekkSut.GeodesicForceLaw.theorem_F3_guard_no_y_fifth_force
+#print axioms WekkSut.GeodesicForceLaw.theorem_F4_bulk_ejection
+
+-- 8. S4 Trace Mismatch, On-Shell R-Elimination, & HOLO Theorems
+#print axioms WekkSut.S4TraceAndOnshell.theorem_81_trace_mismatch
+#print axioms WekkSut.S4TraceAndOnshell.theorem_89_onshell_R_elimination
+#print axioms WekkSut.S4TraceAndOnshell.stage3a_DmV_R_elimination
+#print axioms WekkSut.S4TraceAndOnshell.holo_thm2_exact_deriv_and_erratum_flag
+#print axioms WekkSut.S4TraceAndOnshell.holo_thm3_area_dual
+
+-- Helper lemmas (completing 71/71 theorem coverage)
+#print axioms WekkSut.Foundations.kkChargeQ_sq
+#print axioms WekkSut.SMBackground.gammaPPN_sub_one
+#print axioms WekkSut.SMBackground.gEff16Pi_eq_one_add_alphaPPNSq
+#print axioms WekkSut.SMBackground.alphaPPNSq_strictAnti_and_pos
+#print axioms WekkSut.SMBackground.gEff16Pi_strictAnti_and_gt_one
+#print axioms WekkSut.SMBackground.beta0Bg_add_one_twelfth
+#print axioms WekkSut.SMBackground.beta0Bg_sign_map
+#print axioms WekkSut.DilatonAndChameleon.cassini_suppression_rhs
+#print axioms WekkSut.DilatonAndChameleon.hasDerivAt_runawayVeff
+
+-- 9. Kovacic Differential-Galois Non-Integrability & E4 Bare-C⁰ Inextendability
+#print axioms WekkSut.KovacicAndInextendability.kovacic_case_S_potential_exact
+#print axioms WekkSut.KovacicAndInextendability.kovacic_G_to_S_specialization
+#print axioms WekkSut.KovacicAndInextendability.kovacic_case1_order3_pole_impossible
+#print axioms WekkSut.KovacicAndInextendability.kovacic_case2_uniform_death
+#print axioms WekkSut.KovacicAndInextendability.thm_RW1PPR4_1_conformal_exponent
+#print axioms WekkSut.KovacicAndInextendability.witt_orthogonal_nulls_collinear
+#print axioms WekkSut.KovacicAndInextendability.rank_le_two_finisher_det_zero
+
+-- 10. Option B Finishing Computations (Convex 4-Phase/Cusp, B1 Clocks/MICROSCOPE, R-B0n, M5)
+#print axioms WekkSut.OptionB.convex_Fp_hasDerivAt
+#print axioms WekkSut.OptionB.convex_Qp_discriminant
+#print axioms WekkSut.OptionB.convex_cusp_and_global_monotonicity
+#print axioms WekkSut.OptionB.convex_p2_b2_saddle_node
+#print axioms WekkSut.OptionB.convex_p3half_witness_and_finite_ceiling
+#print axioms WekkSut.OptionB.b1_exact_k_alpha_and_gamma_lock
+#print axioms WekkSut.OptionB.b1_clock_kills_cassini_edge
+#print axioms WekkSut.OptionB.b1_microscope_wep_kills_cassini_edge
+#print axioms WekkSut.OptionB.r_b0n_pointwise_slope_sufficiency
+#print axioms WekkSut.OptionB.r_b0n_conformal_exact_non_adiabatic
+#print axioms WekkSut.OptionB.r_b0n_sign_split_against_s4
+#print axioms WekkSut.OptionB.m5_exact_total_conservation_closure
+
+-- 11. Open Z3 Paths & Phase 2 Beyond-Theory Pathways (10 theorems -> 100 total audited)
+#print axioms WekkSut.OpenAndBeyond.defect4_well_source_exact_tmaster_ratio
+#print axioms WekkSut.OpenAndBeyond.defect5_ppn_beta_nonzero
+#print axioms WekkSut.OpenAndBeyond.rc1_conformal_metric_0k_cancellation
+#print axioms WekkSut.OpenAndBeyond.omega_lt_neg4_ghost_classification
+#print axioms WekkSut.OpenAndBeyond.kk_graviton_zero_mode_branch_split
+#print axioms WekkSut.OpenAndBeyond.beyond1_uldm_fixed_coupling_ratio
+#print axioms WekkSut.OpenAndBeyond.beyond2_disformal_bypasses_T3
+#print axioms WekkSut.OpenAndBeyond.beyond3_vainshtein_rescues_natural_S1
+#print axioms WekkSut.OpenAndBeyond.beyond4_freund_rubin_flux_stabilization
+#print axioms WekkSut.OpenAndBeyond.beyond4_freund_rubin_ds_window
+
+-- 12. Deep Relativity ODEs, R-W1pp-r5(a2) ANCS Closure & Witten (1981) Higher-D KK (10 theorems -> 110 total audited)
+#print axioms WekkSut.DeepRelativity.rm1_fam_M1_plus_M2_cancels_omega
+#print axioms WekkSut.DeepRelativity.rm1_fam_first_integral_conserved
+#print axioms WekkSut.DeepRelativity.rm1_fam_sigma_quadrature_deriv
+#print axioms WekkSut.DeepRelativity.rw1ppr4_f1_gode_integrating_factor
+#print axioms WekkSut.DeepRelativity.rw1ppr4_2d_c0_inextendability_core
+#print axioms WekkSut.DeepRelativity.rw1ppr5_rank1_sym_outer_zero
+#print axioms WekkSut.DeepRelativity.rw1ppr5_null_perp_psd
+#print axioms WekkSut.DeepRelativity.rw1ppr5_rank_le2_block_det_zero
+#print axioms WekkSut.DeepRelativity.rw1ppr5_subcase2a_square_completion
+#print axioms WekkSut.DeepRelativity.witten_1981_kk_minimal_dimension
+
+-- 13. Pillar 3: Inverse Kovacic Design, Defect #8 Resolution & Exact Curved-Base Braneworlds (16 theorems -> 126 total)
+#print axioms WekkSut.InverseKovacic.curved_5d_bianchi_with_potential
+#print axioms WekkSut.InverseKovacic.curved_5d_canonical_trace_scalar_identity
+#print axioms WekkSut.InverseKovacic.curved_5d_universal_noether_current_conserved
+#print axioms WekkSut.InverseKovacic.defect8_riccati_reduction_exact_and_disproof
+#print axioms WekkSut.InverseKovacic.universal_kovacic_factorization_identity
+#print axioms WekkSut.InverseKovacic.kovacic_case2_hasDerivAt_log_deriv
+#print axioms WekkSut.InverseKovacic.inverse_kovacic_case1_rational_square
+#print axioms WekkSut.InverseKovacic.true_slot_potential_partial_fractions_and_asymptotics
+#print axioms WekkSut.InverseKovacic.fuchsian_zero_indicial_invariant
+#print axioms WekkSut.InverseKovacic.master_warp_ode_ds4_sinh_hasDerivAt
+#print axioms WekkSut.InverseKovacic.master_warp_ode_ads4_cosh_hasDerivAt_and_throat
+#print axioms WekkSut.InverseKovacic.conformal_gauge_gudermannian_ads4_hasDerivAt
+#print axioms WekkSut.InverseKovacic.designer_family1_rational_case1_riccati_and_sign_split
+#print axioms WekkSut.InverseKovacic.designer_family2_ads4_cosh_onshell_exact
+#print axioms WekkSut.InverseKovacic.designer_family2_ds4_sinh_onshell_exact
+#print axioms WekkSut.InverseKovacic.designer_family3_weyl_invariant_ads5_hamiltonian
+
+-- 14. Certified LeanKovacic Differential-Galois & Riccati–Schrödinger Engine (8 theorems -> 134 total audited)
+#print axioms WekkSut.LeanKovacic.riccati_to_damped_linear_hasDerivAt
+#print axioms WekkSut.LeanKovacic.damped_linear_to_schrodinger_hasDerivAt
+#print axioms WekkSut.LeanKovacic.abel_wronskian_invariance_hasDerivAt
+#print axioms WekkSut.LeanKovacic.kovacic_case1_exponential_solution_sound
+#print axioms WekkSut.LeanKovacic.kovacic_case2_conjugate_pair_wronskian_nonzero
+#print axioms WekkSut.LeanKovacic.kovacic_verifier_certifies_airy_and_odd_poles
+#print axioms WekkSut.LeanKovacic.kovacic_verifier_accepts_repaired_slot_case2
+#print axioms WekkSut.LeanKovacic.kovacic_verifier_soundness_case2_degree_neg
+
+-- 15. Paper 4A: Universal KK Graviton/Radion SUSY Spectra & Non-Critical V(χ) Breaking (16 theorems -> 150 total audited)
+#print axioms WekkSut.CurvedPerturbations.einstein_frame_harmonic_warp_ode_all_branches
+#print axioms WekkSut.CurvedPerturbations.conformal_ads4_gudermannian_inversion
+#print axioms WekkSut.CurvedPerturbations.conformal_ds4_inversion_exact
+#print axioms WekkSut.CurvedPerturbations.einstein_frame_weyl_potential_shift_criterion
+#print axioms WekkSut.CurvedPerturbations.universal_graviton_radion_susy_partner_identity
+#print axioms WekkSut.CurvedPerturbations.universal_susy_intertwining_and_gauge_mode
+#print axioms WekkSut.CurvedPerturbations.ads4_universal_graviton_and_radion_potentials
+#print axioms WekkSut.CurvedPerturbations.mink4_universal_bessel_graviton_and_radion
+#print axioms WekkSut.CurvedPerturbations.ds4_universal_graviton_mass_gap_above_higuchi
+#print axioms WekkSut.CurvedPerturbations.ads4_legendre_graviton_operator_reduction
+#print axioms WekkSut.CurvedPerturbations.ads4_graviton_legendre_tower_explicit
+#print axioms WekkSut.CurvedPerturbations.ads4_radion_gapped_tower_explicit
+#print axioms WekkSut.CurvedPerturbations.ds4_conical_legendre_operator_reduction
+#print axioms WekkSut.CurvedPerturbations.karch_randall_vs_scalar_volcano_transition
+#print axioms WekkSut.CurvedPerturbations.noncritical_potential_breaks_noether_current
+#print axioms WekkSut.CurvedPerturbations.noncritical_schrodinger_certifies_sl2_via_leanKovacic
+
+-- 16. Pillar 1 / Paper 5: Cusp-Wedge Neutron Stars, Bounces & Thermal QED Destabilization (16 theorems -> 166 total)
+#print axioms WekkSut.CuspWedge.conformal_factor_duality_and_Up_hasDerivAt
+#print axioms WekkSut.CuspWedge.clausius_clapeyron_maxwell_uniqueness
+#print axioms WekkSut.CuspWedge.cusp_whitney_A3_normal_form_and_factorization
+#print axioms WekkSut.CuspWedge.cusp_wedge_universal_spinodal_bracketing
+#print axioms WekkSut.CuspWedge.cusp_wedge_rational_spinodal_uniformization
+#print axioms WekkSut.CuspWedge.cusp_wedge_strict_hysteresis_band_and_rational_witness
+#print axioms WekkSut.CuspWedge.relativistic_tov_conformal_conservation_identity
+#print axioms WekkSut.CuspWedge.neutron_star_stiff_core_trace_inversion
+#print axioms WekkSut.CuspWedge.bogomolnyi_bps_domain_wall_tension_bound
+#print axioms WekkSut.CuspWedge.thin_wall_O3_thermal_bounce_exact
+#print axioms WekkSut.CuspWedge.thin_wall_O4_vacuum_bounce_exact
+#print axioms WekkSut.CuspWedge.bounce_thermal_quantum_crossover_and_spinodal_completion
+#print axioms WekkSut.CuspWedge.thermal_plasma_destabilizing_sign_and_sm_charge_sum
+#print axioms WekkSut.CuspWedge.quadratic_p2_thermal_runaway_exact_boundary
+#print axioms WekkSut.CuspWedge.thermal_crossover_p_gt_2_and_3D_critical_endpoint
+#print axioms WekkSut.CuspWedge.physical_benchmarks_thermal_runaway_and_gw_bands
+
+-- 17. Pillar 4 / Paper 6: Luminal c_T = 1 Cubic Galileon + Dilaton Cosmology, ISW, Quasars & LLR (16 theorems -> 182 total)
+#print axioms WekkSut.GalileonCosmology.conformal_dilaton_canonical_couplings_exact
+#print axioms WekkSut.GalileonCosmology.flrw_cubic_galileon_covariant_conservation
+#print axioms WekkSut.GalileonCosmology.flrw_dust_shift_symmetry_exact_first_integral
+#print axioms WekkSut.GalileonCosmology.flrw_matter_domination_quadratic_attractor
+#print axioms WekkSut.GalileonCosmology.bellini_sawicki_no_ghost_and_unitary_action
+#print axioms WekkSut.GalileonCosmology.bellini_sawicki_sound_speed_epsilonH_cancellation
+#print axioms WekkSut.GalileonCosmology.quasistatic_2x2_poisson_cramer_solution
+#print axioms WekkSut.GalileonCosmology.quasistatic_limits_recovery_BD_and_galileon
+#print axioms WekkSut.GalileonCosmology.isw_destructive_interference_and_sign_reversal
+#print axioms WekkSut.GalileonCosmology.vainshtein_braided_subluminal_attractor
+#print axioms WekkSut.GalileonCosmology.quasar_delta_alpha_redshift_integral_convergence
+#print axioms WekkSut.GalileonCosmology.self_accelerating_and_lambdaDE_quasar_falsification
+#print axioms WekkSut.GalileonCosmology.llr_precession_mass_radius_cancellation_exact
+#print axioms WekkSut.GalileonCosmology.llr_excludes_lambdaDE_at_natural_S1
+#print axioms WekkSut.GalileonCosmology.viable_low_lambda3_universal_window
+#print axioms WekkSut.GalileonCosmology.eft_strong_coupling_scale_tradeoff
+
+-- 18. Pillar 5 / Paper 7: Standalone LeanKovacic (10 theorems -> 192)
+#print axioms LeanKovacic.ratSqrt_sound
+#print axioms LeanKovacic.ratSqrt_complete
+#print axioms LeanKovacic.laurent_order_inf_benchmarks
+#print axioms LeanKovacic.case2_order2_integer_exponents_iff
+#print axioms LeanKovacic.case3_degree_nonneg_int_obstruction
+#print axioms LeanKovacic.certifies_classic_sl2_potentials
+#print axioms LeanKovacic.certifies_fuchsian_case2_case3_kill
+#print axioms LeanKovacic.accepts_repaired_wekk_slot_and_bessel_limits
+#print axioms LeanKovacic.riccati_schrodinger_equivalence_hasDerivAt
+#print axioms LeanKovacic.case1_case2_liouvillian_certificate_sound
+
+-- 19. Pillar 5 / Paper 7: Standalone LeanScalarTensor (9 theorems -> 201)
+#print axioms LeanScalarTensor.jordan_to_einstein_kinetic_positivity
+#print axioms LeanScalarTensor.einstein_A4_effective_potential_hasDerivAt
+#print axioms LeanScalarTensor.weyl_invariant_potential_exact_lock
+#print axioms LeanScalarTensor.conformal_anti_screening_general_criterion
+#print axioms LeanScalarTensor.disformal_metric_det_and_sherman_morrison_inverse
+#print axioms LeanScalarTensor.disformal_kinetic_renormalization_screening
+#print axioms LeanScalarTensor.horndeski_unitary_stability_and_slip_lock
+#print axioms LeanScalarTensor.ppn_def_clock_wep_universal_interlocks
+#print axioms LeanScalarTensor.experimental_exclusion_ladder_general
+
+-- 20. Pillar 5 / Paper 7: Standalone LeanThClock (9 theorems -> 210)
+#print axioms LeanThClock.uldm_rigid_coupling_and_th229_shift
+#print axioms LeanThClock.maxwell_boltzmann_halo_psd_unique_peak
+#print axioms LeanThClock.rayleigh_stochastic_pdf_and_unit_second_moment
+#print axioms LeanThClock.stochastic_degradation_and_incoherent_crossover
+#print axioms LeanThClock.th229_paper2_benchmarks_certified
+#print axioms LeanThClock.mach_zehnder_gradiometer_exact_intervalIntegral
+#print axioms LeanThClock.gradiometer_envelope_and_resonance_peaks
+#print axioms LeanThClock.dual_channel_th229_sr87_parameter_free_discriminator
+#print axioms LeanThClock.aion_magis_aedge_certified_benchmarks
+
+-- 21. Pillar 5 / Paper 7: WekkSut Bridge (Module 18, 4 theorems -> 214 total audited)
+#print axioms WekkSut.Pillar5Bridge.wekk_sm_instantiates_leanScalarTensor
+#print axioms WekkSut.Pillar5Bridge.wekk_disformal_instantiates_leanScalarTensor
+#print axioms WekkSut.Pillar5Bridge.wekk_uldm_instantiates_leanThClock
+#print axioms WekkSut.Pillar5Bridge.wekk_kovacic_instantiates_leanKovacic
+
+-- 22. Pillar 2 / Paper 8: Compensated Compactness, Measure Compression & Rotating-Null 5D C^0 Closure (Module 19, 18 theorems -> 232 total audited)
+#print axioms WekkSut.CompensatedCompactnessC0.adapted_chart_5d_metric_det_factorization
+#print axioms WekkSut.CompensatedCompactnessC0.uniform_det_W_floor_from_C0_nondegeneracy
+#print axioms WekkSut.CompensatedCompactnessC0.bounded_W_row_forces_O_t_rescaled_slice
+#print axioms WekkSut.CompensatedCompactnessC0.piola_cofactor_div_free_4d
+#print axioms WekkSut.CompensatedCompactnessC0.div_curl_cube_ibp_4d
+#print axioms WekkSut.CompensatedCompactnessC0.murat_tartar_piola_det_pairing_4d
+#print axioms WekkSut.CompensatedCompactnessC0.sector_a1_injective_area_closure
+#print axioms WekkSut.CompensatedCompactnessC0.sector_a1_murat_tartar_weak_closure
+#print axioms WekkSut.CompensatedCompactnessC0.gradient_young_measure_barycenter_zero_contradiction
+#print axioms WekkSut.CompensatedCompactnessC0.boost_balanced_transverse_cofactor_scale_cancellation
+#print axioms WekkSut.CompensatedCompactnessC0.oscillatory_sector_a2_murat_tartar_closure
+#print axioms WekkSut.CompensatedCompactnessC0.oscillatory_sector_a2_anisotropic_box_closure
+#print axioms WekkSut.CompensatedCompactnessC0.regime_III_codimension_minkowski_exclusion
+#print axioms WekkSut.CompensatedCompactnessC0.c8a_k_zero_analytic_e5_sanity_battery
+#print axioms WekkSut.CompensatedCompactnessC0.rotating_null_exact_and_fractional_order_rigidity
+#print axioms WekkSut.CompensatedCompactnessC0.rotating_null_pde_compatibility_and_exponent_matching
+#print axioms WekkSut.CompensatedCompactnessC0.rotating_null_ode_rigidity_and_x_conv_kills_rotation
+#print axioms WekkSut.CompensatedCompactnessC0.logarithmic_drift_null_curve_and_2to1_boost_obstruction
+
+-- 23. Horizon II Pillar 6 / Paper 9: 6D S² Monopole Freund–Rubin & 11D Witten M^{m,n} Compactification (Module 20, 18 theorems -> 250 total audited)
+#print axioms WekkSut.HigherDimFluxAndWittenKK.kk_einstein_frame_radion_kinetic_coeff
+#print axioms WekkSut.HigherDimFluxAndWittenKK.freund_rubin_6d_exact_roots_and_canonical_mass
+#print axioms WekkSut.HigherDimFluxAndWittenKK.freund_rubin_6d_ads4_pure_flux_delta_six_and_bf_stability
+#print axioms WekkSut.HigherDimFluxAndWittenKK.freund_rubin_6d_ds4_phase_transitions_and_higuchi_safety
+#print axioms WekkSut.HigherDimFluxAndWittenKK.monopole_dirac_spectrum_and_lichnerowicz_bypass
+#print axioms WekkSut.HigherDimFluxAndWittenKK.sixd_to_fourd_anomaly_equivalence_and_single_chirality_nogo
+#print axioms WekkSut.HigherDimFluxAndWittenKK.weinberg_s2_killing_average_intervalIntegral
+#print axioms WekkSut.HigherDimFluxAndWittenKK.sixd_monopole_topological_coupling_lock
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_gysin_spin_structure_criterion
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_oneill_ricci_and_scalar_curvature
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_einstein_cubic_reduction
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_unique_einstein_metric_existence
+#print axioms WekkSut.HigherDimFluxAndWittenKK.sasakian_einstein_m32_exact_volume_ratio
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_killing_norms_and_exact_coupling_formula
+#print axioms WekkSut.HigherDimFluxAndWittenKK.witten_mpqr_universal_coupling_trap_two_thirds_to_one
+#print axioms WekkSut.HigherDimFluxAndWittenKK.one_loop_rg_m32_planck_crossing_window
+#print axioms WekkSut.HigherDimFluxAndWittenKK.lichnerowicz_and_odd_dim_chirality_obstruction_11d
+#print axioms WekkSut.HigherDimFluxAndWittenKK.dimensional_unification_ladder_5d_6d_10d_11d
+
+-- 24. Horizon II Pillar 7 / Paper 4B: Two-Brane Goldberger–Wise Stabilization & Holographic AdS₅/CFT₄ Entanglement (Module 21, 18 theorems -> 268 total audited)
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.rs1_planck_integral_and_israel_junction
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.rs1_radion_exact_4d_reduction_and_einstein_frame
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.garriga_tanaka_brane_bd_duality_and_ir_catastrophe
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.goldberger_wise_exact_probe_potential_untuned_vs_tuned
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.five_d_einstein_scalar_bianchi_and_nec_raychaudhuri
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.dfgk_superpotential_exact_backreacted_solution
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.dfgk_exact_israel_brane_junctions_and_radion_mass_scaling
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.curved_two_brane_israel_tension_trichotomy
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.karch_randall_two_brane_planck_integral_and_laplace_overshoot
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.holographic_a_theorem_from_5d_nec
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.holographic_a_theorem_dfgk_and_gubser_family3_exact
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.ryu_takayanagi_sphere_euler_lagrange_minimality
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.ryu_takayanagi_sphere_exact_intervalIntegral_and_4a_lock
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.ads5_black_brane_thermodynamics_and_gkp_three_quarters
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.hartman_maldacena_entanglement_velocity_ads5_exact
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.island_area_equals_4d_bh_entropy_with_dgp_and_conformal_bridge
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.unitary_page_curve_phase_transition_and_page_time
+#print axioms WekkSut.GoldbergerWiseHolographicEntanglement.wekk_holo_theorem_and_paper4a_unification_bridge
+
+-- 25. Horizon II Pillar 8 (Write-In) / Paper 8B: Pushing Pillar 2's 5D C⁰ Frontier Fence (Module 22, 18 theorems -> 286 total audited)
+#print axioms WekkSut.FrontierC0Obstructions.sobolev_piola_4d_critical_exponents_and_holder_closure
+#print axioms WekkSut.FrontierC0Obstructions.orlicz_llogl_exp_young_duality_and_critical_modulus_closure
+#print axioms WekkSut.FrontierC0Obstructions.anisotropic_multiscale_cofactor_scaling_and_pigeonhole_wall
+#print axioms WekkSut.FrontierC0Obstructions.ball_4d_cavitation_exact_unit_det_and_w1q_threshold
+#print axioms WekkSut.FrontierC0Obstructions.muller_llogl_equiintegrability_and_biting_det_contradiction
+#print axioms WekkSut.FrontierC0Obstructions.subcritical_velocity_traps_trajectory_in_compact_ball
+#print axioms WekkSut.FrontierC0Obstructions.noncompact_polynomial_det_escape_closure
+#print axioms WekkSut.FrontierC0Obstructions.noncompact_exponential_escape_threshold_and_coercive_dichotomy
+#print axioms WekkSut.FrontierC0Obstructions.noncompact_einstein_bases_minkowski_ks_ads4_closure_and_wall
+#print axioms WekkSut.FrontierC0Obstructions.fractional_minkowski_box_dim_ceiling_regime_III
+#print axioms WekkSut.FrontierC0Obstructions.critical_minkowski_zero_content_closure_and_supercritical_fence
+#print axioms WekkSut.FrontierC0Obstructions.upper_det_bound_volume_collapse_and_degree_ball_closure
+#print axioms WekkSut.FrontierC0Obstructions.weak_jacobian_zero_lusin_n_and_quasiregular_distortion_blowup
+#print axioms WekkSut.FrontierC0Obstructions.steiner_peano_d4_perimeter_and_cofactor_explosion_bridge
+#print axioms WekkSut.FrontierC0Obstructions.peano_ribbon_scaling_sharpness_and_aspect_ratio_witness
+#print axioms WekkSut.FrontierC0Obstructions.nonlinear_lorentzian_escape_cross_term_obstruction
+#print axioms WekkSut.FrontierC0Obstructions.c8a_k_zero_frontier_turnoff_sanity_battery
+#print axioms WekkSut.FrontierC0Obstructions.unified_5d_c0_frontier_fence_classification_bridge
+
+-- 26. Horizon II Pillar 9 / Paper 10: 6D Green–Schwarz Anomaly Cancellation & Chiral SM-like Flux Completions (Module 23, 18 theorems -> 304 total audited)
+#print axioms WekkSut.GreenSchwarzChiral6D.sixd_gravitational_anomaly_ahat_hirzebruch_and_273_law
+#print axioms WekkSut.GreenSchwarzChiral6D.gssw_so1t_factorization_and_dilaton_kinetic_cone
+#print axioms WekkSut.GreenSchwarzChiral6D.sun_quartic_trace_identities_and_irreducible_t4_cancellation
+#print axioms WekkSut.GreenSchwarzChiral6D.heterotic_k3_e7_e7_and_e7_e8_green_schwarz_factorization
+#print axioms WekkSut.GreenSchwarzChiral6D.exceptional_e6_e7_912_trace_indices_from_su8_weights
+#print axioms WekkSut.GreenSchwarzChiral6D.rsss_e6_e7_u1r_ten_monomial_factorization_and_ghost_free_cone
+#print axioms WekkSut.GreenSchwarzChiral6D.single_chirality_gs_bypass_and_multi_u1_rank_criterion
+#print axioms WekkSut.GreenSchwarzChiral6D.sixd_to_fourd_gs_stueckelberg_inflow_and_massless_hypercharge
+#print axioms WekkSut.GreenSchwarzChiral6D.sixd_sm_irreducible_anomalies_force_right_handed_neutrino
+#print axioms WekkSut.GreenSchwarzChiral6D.sixd_sm_single_b2_green_schwarz_factorization_exact
+#print axioms WekkSut.GreenSchwarzChiral6D.dobrescu_poppitz_global_su2_z12_three_generations_law
+#print axioms WekkSut.GreenSchwarzChiral6D.fourd_sm_complete_anomaly_cancellation_and_hypercharge_uniqueness
+#print axioms WekkSut.GreenSchwarzChiral6D.sixd_su5_and_so10_gut_green_schwarz_embeddings
+#print axioms WekkSut.GreenSchwarzChiral6D.magnetized_t2_landau_dirac_spectrum_and_s2_comparison
+#print axioms WekkSut.GreenSchwarzChiral6D.magnetized_t2_z2_orbifold_zero_modes_and_three_gen_classification
+#print axioms WekkSut.GreenSchwarzChiral6D.magnetized_t2_yukawa_flux_selection_and_flavor_triad_rule
+#print axioms WekkSut.GreenSchwarzChiral6D.flat_t2_radion_ads4_obstruction_vs_s2_curvature_stabilization
+#print axioms WekkSut.GreenSchwarzChiral6D.horizon_ii_pillar9_6d_green_schwarz_chiral_unification_bridge
+
+-- 27. Horizon III Pillar 10 / Paper 11: Real-Data Empirical Confrontation Pipeline (Module 24, 18 theorems -> 322 total audited)
+#print axioms WekkSut.RealDataConfrontation.gaussian_2x2_chisquare_schur_profile_and_fisher
+#print axioms WekkSut.RealDataConfrontation.laplace_bic_evidence_and_occam_penalty
+#print axioms WekkSut.RealDataConfrontation.desi_dr1_modified_gravity_isw_lock_and_braided_ray
+#print axioms WekkSut.RealDataConfrontation.joint_cosmology_espresso_llr_desi_fisher_dominance
+#print axioms WekkSut.RealDataConfrontation.cassini_ptb_microscope_exact_stat_syst_joint_chisquare
+#print axioms WekkSut.RealDataConfrontation.nanograv15_strain_to_omega_gw_and_spectral_slope_lock
+#print axioms WekkSut.RealDataConfrontation.fopt_sound_wave_broken_power_law_peak_and_bbn_ceiling
+#print axioms WekkSut.RealDataConfrontation.cusp_wedge_pta_amplitude_tension_and_supercooling_window
+#print axioms WekkSut.RealDataConfrontation.pta_multibin_chisquare_fopt_vs_smbhb_bic_comparison
+#print axioms WekkSut.RealDataConfrontation.uldm_rayleigh_marginalized_likelihood_and_cl_inversion
+#print axioms WekkSut.RealDataConfrontation.th229_beeks2025_uncertainty_and_microscope_discovery_triangle
+#print axioms WekkSut.RealDataConfrontation.ptb_filzinger2023_alpha_drift_and_vainshtein_screening_dichotomy
+#print axioms WekkSut.RealDataConfrontation.eot_wash_lee2020_yukawa_torque_curve_and_3p4mev_island
+#print axioms WekkSut.RealDataConfrontation.microscope_finite_range_form_factor_and_complementarity
+#print axioms WekkSut.RealDataConfrontation.gw170817_nicer_qcd_trace_anomaly_and_mantle_shell_lock
+#print axioms WekkSut.RealDataConfrontation.double_pulsar_j0737_scalar_dipole_and_yukawa_shielding
+#print axioms WekkSut.RealDataConfrontation.global_wekk_sut_empirical_concordance_scorecard
+#print axioms WekkSut.RealDataConfrontation.horizon_iii_pillar10_empirical_unification_bridge
+
+-- 28. Horizon III Pillar 11 / Paper 12: Covariance-Matrix, Multi-Band GW, Relativistic TOV/Tidal & MH-MCMC Pipeline (Module 25, 18 theorems -> 340 total audited)
+#print axioms WekkSut.CovarianceGWTovMCMC.spd_cholesky_2x2_3x3_mahalanobis_and_woodbury_update
+#print axioms WekkSut.CovarianceGWTovMCMC.desi_dr1_correlated_mu0_sigma0_rho_sweep_and_espresso_invariance
+#print axioms WekkSut.CovarianceGWTovMCMC.canonical_scalar_phantom_divide_obstruction_vs_desi_dr2_w0wa
+#print axioms WekkSut.CovarianceGWTovMCMC.desi_dr2_bao_block_covariance_alcock_paczynski_and_dv_identity
+#print axioms WekkSut.CovarianceGWTovMCMC.fisher_information_loewner_additivity_and_cramer_rao_projection
+#print axioms WekkSut.CovarianceGWTovMCMC.hellings_downs_spatial_correlation_bounds_and_antipodal_recovery
+#print axioms WekkSut.CovarianceGWTovMCMC.thrane_romano_pls_cauchy_schwarz_optimality_and_snr_scaling
+#print axioms WekkSut.CovarianceGWTovMCMC.lisa_redbook_transfer_noise_floor_and_ew_cusp_wedge_reach
+#print axioms WekkSut.CovarianceGWTovMCMC.einstein_telescope_triangle_overlap_and_tev_fopt_multiband_fisher
+#print axioms WekkSut.CovarianceGWTovMCMC.nanograv15_16p03yr_free_spectrum_frequency_grid_and_prior_volume_penalty
+#print axioms WekkSut.CovarianceGWTovMCMC.tov_pressure_gradient_negativity_and_buchdahl_compactness_ceiling
+#print axioms WekkSut.CovarianceGWTovMCMC.hinderer_tidal_love_number_c5_scaling_and_gw170817_radius_wall
+#print axioms WekkSut.CovarianceGWTovMCMC.relativistic_scalar_tov_mantle_shell_shift_and_tidal_signature
+#print axioms WekkSut.CovarianceGWTovMCMC.piecewise_polytrope_eos_continuity_causality_and_trace_anomaly_sign
+#print axioms WekkSut.CovarianceGWTovMCMC.metropolis_hastings_detailed_balance_and_stationarity
+#print axioms WekkSut.CovarianceGWTovMCMC.gelman_rubin_split_rhat_variance_decomposition_and_convergence_floor
+#print axioms WekkSut.CovarianceGWTovMCMC.multi_channel_pillar11_global_concordance_and_branch6_closure
+#print axioms WekkSut.CovarianceGWTovMCMC.horizon_iii_pillar11_covariance_gw_tov_bridge
+
+-- 29. Horizon III Pillar 12 / Paper 13: Pre-Registered Experimental Discovery Protocols (Module 26, 18 theorems -> 358 total audited)
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.uldm_spatial_coherence_gaussian_and_earth_link_unity
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.cross_psd_uncorrelated_noise_rejection_and_coherence_snr
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.th229_sr87_ratio_veto_band_and_beeks2025_error_propagation
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.coherent_incoherent_allan_crossover_and_integration_time_law
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.look_elsewhere_bonferroni_rayleigh_gamma_averaging_threshold
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.gradiometer_common_mode_laser_noise_exact_cancellation
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.aion_magis_aedge_lmt_scaling_and_band_coverage_hierarchy
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.gravity_gradient_noise_f4_wall_and_multicloud_space_bypass
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.clock_interferometer_joint_fisher_degeneracy_breaking
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.planar_yukawa_finite_slab_pressure_and_density_gain
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.casimir_d4_wall_vs_conducting_shield_yukawa_transmission
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.torsion_microcantilever_brownian_thermal_floor_and_cryogenic_gain
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.lee2020_hust2020_upgrade_factor_for_3p4mev_island
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.isoelectronic_and_harmonic_modulation_systematic_nulling
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.neyman_pearson_likelihood_ratio_monotonicity_and_power_floor
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.four_gate_pre_registration_discovery_and_veto_logic
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.three_channel_horizon_iii_complete_coverage_and_falsifiability
+#print axioms WekkSut.ClockInterferometerTorsionProtocol.horizon_iii_pillar12_protocol_master_bridge_and_scope_fence
+
+-- 30. Horizon IV Pillar 13: Raw Public Collaboration Data Ingestion (Module 27, 18 theorems -> 376 total audited)
+#print axioms WekkSut.RawPublicDataIngestion.npy_c_order_3d_index_bijection_and_bounds
+#print axioms WekkSut.RawPublicDataIngestion.ieee754_little_endian_byte_packing_bounds
+#print axioms WekkSut.RawPublicDataIngestion.desi_dr2_block_permutation_invariance_chi2_and_det
+#print axioms WekkSut.RawPublicDataIngestion.covariance_precision_perturbation_stability_bound
+#print axioms WekkSut.RawPublicDataIngestion.desi_dr2_bgs_lrg1_variance_shift_exact_bounds
+#print axioms WekkSut.RawPublicDataIngestion.gw170817_detector_to_source_mass_and_chirp_scaling
+#print axioms WekkSut.RawPublicDataIngestion.binary_tidal_deformability_redshift_invariance_and_equal_mass
+#print axioms WekkSut.RawPublicDataIngestion.binary_tidal_deformability_convex_envelope
+#print axioms WekkSut.RawPublicDataIngestion.empirical_posterior_kish_effective_sample_size_bounds
+#print axioms WekkSut.RawPublicDataIngestion.empirical_bayes_factor_monotonicity_and_log_additivity
+#print axioms WekkSut.RawPublicDataIngestion.nanograv_strain_to_timing_residual_rho_and_omega_lock
+#print axioms WekkSut.RawPublicDataIngestion.nanograv_16p03yr_harmonic_grid_and_kde_normalization
+#print axioms WekkSut.RawPublicDataIngestion.multibin_kde_product_loglikelihood_and_gibbs_inequality
+#print axioms WekkSut.RawPublicDataIngestion.eotwash_profiled_yukawa_amplitude_mle_and_chi2_reduction
+#print axioms WekkSut.RawPublicDataIngestion.eotwash_onesided_95cl_upper_bound_and_positive_definiteness
+#print axioms WekkSut.RawPublicDataIngestion.eotwash_exponential_attenuation_monotonicity_across_separations
+#print axioms WekkSut.RawPublicDataIngestion.raw_vs_summary_global_concordance_bridge
+#print axioms WekkSut.RawPublicDataIngestion.horizon_iv_pillar13_raw_data_provenance_and_scope_fence
+
+-- 31. Horizon IV Pillar 14: Submillimeter 3.4 meV Dark Matter & Realistic 35 um Casimir Systematics (Module 28, 20 theorems -> 396 total audited)
+#print axioms WekkSut.SubmmDarkMatterCasimir.misalignment_oscillation_temperature_and_3p4mev_benchmark
+#print axioms WekkSut.SubmmDarkMatterCasimir.p2_saddle_node_critical_density_vs_trace_anomaly_reheat_ceiling
+#print axioms WekkSut.SubmmDarkMatterCasimir.whitney_cusp_and_quartic_stabilization_eliminates_reheat_wall
+#print axioms WekkSut.SubmmDarkMatterCasimir.radiative_diphoton_decay_lifetime_and_super_hubble_stability
+#print axioms WekkSut.SubmmDarkMatterCasimir.thermal_freezein_abundance_and_bbn_delta_alpha_safety
+#print axioms WekkSut.SubmmDarkMatterCasimir.subplanckian_initial_misalignment_and_saddle_margin
+#print axioms WekkSut.SubmmDarkMatterCasimir.thermal_casimir_wavelength_and_300k_vs_4k_crossover
+#print axioms WekkSut.SubmmDarkMatterCasimir.thermal_lifshitz_amplification_ratio_and_cryogenic_shutdown
+#print axioms WekkSut.SubmmDarkMatterCasimir.finite_conductivity_gold_plasma_correction_bounds
+#print axioms WekkSut.SubmmDarkMatterCasimir.pfa_surface_roughness_second_order_suppression
+#print axioms WekkSut.SubmmDarkMatterCasimir.electrostatic_patch_potential_scaling_and_faraday_shield_suppression
+#print axioms WekkSut.SubmmDarkMatterCasimir.shield_thickness_sag_vs_yukawa_transmission_tradeoff
+#print axioms WekkSut.SubmmDarkMatterCasimir.raw_87pt_eotwash_floor_and_25um_35um_discovery_gains
+#print axioms WekkSut.SubmmDarkMatterCasimir.hb_stellar_cooling_margin_eight_orders
+#print axioms WekkSut.SubmmDarkMatterCasimir.thz_dish_antenna_power_scaling_and_haloscope_gap
+#print axioms WekkSut.SubmmDarkMatterCasimir.static_fifth_force_vs_haloscope_dominance_ratio
+#print axioms WekkSut.SubmmDarkMatterCasimir.submm_2d_parameter_island_closure_map
+#print axioms WekkSut.SubmmDarkMatterCasimir.subgap_12p5um_amplification_and_bowing_feedthrough_bound
+#print axioms WekkSut.SubmmDarkMatterCasimir.tungsten_slab_unscreened_linearity_and_general_S_upgrade_law
+#print axioms WekkSut.SubmmDarkMatterCasimir.horizon_iv_pillar14_submm_dm_casimir_master_bridge
+
+-- 32. Peano, Poincaré AdS₄ & Curved-ODE Remainder 5D C⁰ Obstructions (Module 29, 12 theorems -> 408 total audited)
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_corrected_t2k_cross_term_blowup_all_k_pos
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_constant_tau_tilde_rank2_collapse_and_det_zero
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_time_dependent_shift_and_log_z_rank1_cancellation
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_conformal_absorption_commutator_and_horizon_cancellation
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_conformal_boundary_velocity_blowup_obstruction
+#print axioms WekkSut.PeanoAdS4CausalObstructions.ads4_poincare_horizon_double_null_g55_blowup
+#print axioms WekkSut.PeanoAdS4CausalObstructions.lorentzian_svd_metric_entry_and_witt_sigma2_cap
+#print axioms WekkSut.PeanoAdS4CausalObstructions.lorentzian_svd_sandwich_sigma3_lower_bound
+#print axioms WekkSut.PeanoAdS4CausalObstructions.unfolded_1d_peano_sigma2_zero_rank2_collapse
+#print axioms WekkSut.PeanoAdS4CausalObstructions.folded_3d_sheet_svd_sigma23_unit_sharpness_witness
+#print axioms WekkSut.PeanoAdS4CausalObstructions.subleading_curved_ode_remainder_det_and_volume_stability
+#print axioms WekkSut.PeanoAdS4CausalObstructions.module29_peano_ads4_remainder_stability_master_bridge
+
+-- 33. Holographic Islands, Laplace Page-Time Peak & Backreacted Entanglement c-Function (Module 30, 12 theorems -> 420 total audited)
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.kr_page_time_nonmonotonic_laplace_peak_vs_rs2
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.kr_dgp_peak_invariance_and_janus_monotonic_page_time
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.kr_tension_angle_duality_and_laplace_brane_tension_bracket
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.ads5_black_string_rt_ode_and_dgp_neumann_boundary
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.ads5_kr_island_exact_csc3_integral_and_brane_monotonicity
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.ads5_critical_page_angle_threshold_and_phase_exchange
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.ads4_kr_massive_graviton_bound_and_gauss_law_screening
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.two_brane_gw_radion_vs_kk_graviton_hierarchy_and_geng_karch_window
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.geng_karch_non_gravitating_vs_gravitating_bath_dichotomy
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.liu_mezei_4d_entanglement_c_function_exact_ads5_lock
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.dfgk_backreacted_rt_first_variation_and_liu_mezei_monotonicity
+#print axioms WekkSut.HolographicIslandsAndLaplacePageCurve.series_m2_3_holographic_islands_laplace_master_bridge
+
+
+
+
